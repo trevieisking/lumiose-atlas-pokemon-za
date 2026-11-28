@@ -646,3 +646,8 @@
     await installDexHabitatLinks(document);
   }).catch(()=>{/* The original map and Pokédex controls remain available. */});
 })();
+
+/* Load optional guide playback through the shared, same-origin component. */
+if (typeof document !== "undefined" && document.querySelector?.("main")) {
+  import("./atlas-read-aloud.mjs").catch(error => console.warn("Read Aloud unavailable", error));
+}

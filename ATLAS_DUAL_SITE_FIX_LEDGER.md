@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-349 — Permanent Read Aloud accessibility (Manifest 158 / Joint Ledger 166)
+
+Provide optional local-device Read Aloud for published Pokémon capture and evolution entries, Alpha guides, missions, map directions, collectibles and other written guide sections. Each new guide template must inherit the shared player or mark its public reading region with `data-atlas-read-aloud`. Preserve written guides, map and image controls, player progress, feedback and Supabase. Additional service budget £0. A1 photographs and A2 Pokédex research continue in parallel.
+
+GitHub implementation is in a dedicated draft based on the reviewed PR #229 guide checkpoint. Workspace implementation is staged separately from live v42. Publication awaits exact GitHub validation and applicable native-audio preview tests. [Tracking issue #230](https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/230) · [Validation and Workspace handoff](docs/qa/AT349_READ_ALOUD_WORKSPACE.md)
+
 ## AT-348 A2-25 — Hyperspace regional evolutions and forms (Manifest 157 / Joint Ledger 165)
 
 28 November 2026. Preserve concurrent A2-24 Mankey-family improvements at parent `a4b0eb6269f67e21287a6b5824c866ca94efa981`. Extend 14 existing Hyperspace acquisition cards with regional-form and evolution instructions, including Meowth, Farfetch'd, Porygon, Rotom, Qwilfish, Yamask and Toxel families. All 132 IDs, 202 encounter bands, prior capture routes and seven existing evolution-only cards remain intact; five mission-link instances checked. [Research and regression evidence](docs/qa/AT348_A2_25_HYPERSPACE_REGIONAL_EVOLUTION_FORMS.md). Reversible source changes checked; fresh exact-head CI and independent preview pending. No map, photograph, player-progress or storage changes. Workspace v42 remains the last verified live version, with v41 rollback. Next incremental written-only handoff: three Weedle cards, three Mankey-family cards and fourteen regional/form cards after exact validation and independent Workspace acceptance. All remaining A2–A8 work stays open. A1 photo intake is parallel, permanent and non-blocking.
