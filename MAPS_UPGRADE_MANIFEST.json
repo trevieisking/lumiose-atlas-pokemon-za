@@ -1,9 +1,9 @@
 {
   "at_348_consolidated_guide_completion": {
     "id": "AT-348-CONSOLIDATED-GUIDE-COMPLETION",
-    "revision": 153,
-    "ledger_revision": 161,
-    "status": "workspace_v41_first_incremental_batch_live_verified_full_guide_open",
+    "revision": 154,
+    "ledger_revision": 162,
+    "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",
     "active_pr": 229,
     "base_sha": "bdfce92bfa7324517d0a1e2f8db7eec84983eefb",
     "previous_recovery_checkpoint": "428b517cfb31e88b00553182d2e34b263ba82659",
@@ -27,7 +27,7 @@
     "field_intake_pr": 226,
     "previous_historical_heads_preserved": 24,
     "release_decision": "HOLD_FULL_GUIDE_INTEGRATION; CONDITIONAL_SCOPED_WORKSPACE_BATCHES",
-    "workspace_last_recorded_live": "v41",
+    "workspace_last_recorded_live": "v42",
     "workspace_publication_claimed": true,
     "tracker_id": "AT-348-GUIDE-COMPLETION",
     "tracker_sync": "guarded_closeout_pending",
@@ -51,7 +51,7 @@
     },
     "current_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md",
     "whole_guide_audit": "docs/qa/AT348_WHOLE_GUIDE_AUDIT_2026-11-27.md",
-    "latest_slice": "docs/qa/AT348_WORKSPACE_BATCH_01_RELEASE_RECEIPT.md",
+    "latest_slice": "docs/qa/AT348_WORKSPACE_PHOTO_VIEWER_V42.md",
     "next_slice": "Identify the next checked written Hyperspace capture, evolution and form batch. Continue remaining Lumiose and Alpha research, and independent PR226 photo intake.",
     "field_intake_checkpoint": {
       "id": "AT-348-A3-04-FIELD-BATCH-43-50",
@@ -131,13 +131,13 @@
       }
     },
     "workspace_site_readback": {
-      "version": 41,
+      "version": 42,
       "live_url": "https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site",
       "publication_of_this_checkpoint": true,
-      "source_sha": "586d20bde90c36220ab38beb75031dee1e6b99ff",
-      "deployment_id": "appgdep_6b0b4454b400819184c395232bc1f2ec",
-      "rollback_version": 40,
-      "evidence": "docs/qa/AT348_WORKSPACE_BATCH_01_RELEASE_RECEIPT.md"
+      "source_sha": "e3cc835196a241f05d6013f7be8519529aeffa58",
+      "deployment_id": "appgdep_6b0b4965bfc08191899716a93086c573",
+      "rollback_version": 41,
+      "evidence": "docs/qa/AT348_WORKSPACE_PHOTO_VIEWER_V42.md"
     },
     "prior_candidate_validation": {
       "head": "f4609b9733b685b1a5e9fa7b5a2cfe80a1506e9e",
@@ -608,6 +608,30 @@
         "archive_hash": "sha256:dd8c2a075a7adc8e12b644fbf3910b688c888e57825d1b6fb004683e8a029651"
       },
       "report": "docs/qa/AT348_WORKSPACE_BATCH_01_RELEASE_RECEIPT.md"
+    },
+    "workspace_photo_viewer_release": {
+      "id": "AT-348-WORKSPACE-PHOTO-VIEWER",
+      "date": "2026-11-28",
+      "manifest_revision": 154,
+      "ledger_revision": 162,
+      "status": "workspace_live_verified",
+      "version": 42,
+      "version_id": "appgprj_6afda588d5948191b4143e40a1f9c291~appgver_ac3154358cf48191953fc0ffbec73d30",
+      "source_sha": "e3cc835196a241f05d6013f7be8519529aeffa58",
+      "deployment_id": "appgdep_6b0b4965bfc08191899716a93086c573",
+      "published_at": "2026-11-28T21:36:52.311175+00:00",
+      "live_url": "https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/sector-maps#vert-8",
+      "rollback_version": 41,
+      "rollback_version_id": "appgprj_6afda588d5948191b4143e40a1f9c291~appgver_3ae55592ba6c8191b4f02e119f7d9e30",
+      "rollback_source_sha": "586d20bde90c36220ab38beb75031dee1e6b99ff",
+      "scope": [
+        "Home map",
+        "Maps and Wild Zones",
+        "Sector Maps",
+        "Atlas Explorer"
+      ],
+      "record": "docs/qa/AT348_WORKSPACE_PHOTO_VIEWER_V42.md",
+      "additional_cost_gbp": 0
     }
   },
   "at_348_workspace_photo_recovery": {
@@ -793,7 +817,9 @@
       "full_branch_import": false,
       "release_receipt": "docs/qa/AT348_WORKSPACE_BATCH_01_RELEASE_RECEIPT.md"
     },
-    "policy": "docs/qa/AT348_INCREMENTAL_WORKSPACE_RELEASE_POLICY.md"
+    "policy": "docs/qa/AT348_INCREMENTAL_WORKSPACE_RELEASE_POLICY.md",
+    "latest_original_workspace_version": 42,
+    "photo_viewer_release": "docs/qa/AT348_WORKSPACE_PHOTO_VIEWER_V42.md"
   },
   "at_346_dossier_intake": {
     "id": "AT-346-DOSSIER-INTAKE",
@@ -978,11 +1004,11 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 153,
+  "revision": 154,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
-  "status": "workspace_v41_first_incremental_batch_live_verified_full_guide_open",
-  "current_phase": "AT-348 incremental batch 01 live verified in the original Workspace at v41. Continue the remaining city and Hyperspace capture, forms and evolution research in PR229. Maintain ongoing photo intake in PR226.",
+  "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",
+  "current_phase": "Workspace v42 map photograph enlargement repair verified. Continue incremental checked guide batches in PR229 and ongoing field intake in PR226.",
   "canonical_plan": "MAPS_SECTOR_UPGRADE_MASTER_PLAN.md",
   "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/28",
   "cross_site_ledger": "ATLAS_DUAL_SITE_FIX_LEDGER.md#AT-238",

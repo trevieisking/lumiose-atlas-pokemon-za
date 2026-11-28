@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-348 — Photo enlargement repair live in Workspace v42 (Manifest 154 / Joint Ledger 162)
+
+Tapping a linked photograph in the original Workspace guide opens an in-page viewer with Fit to screen, Actual size and Close. Checked the exact asset and return to the gallery on desktop and at 390 px phone width. Live checks opened the Vert Sector 8 map photograph, Wild Zone 3 map and Favorite Holovator photographs. The four hosting pages use the original image URLs and asset bytes. The six Workspace regression checks passed. v41 is the rollback. The external GitHub Pages edition is independent of this Workspace repair. [Live gallery](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/sector-maps#vert-8) · [Release receipt](docs/qa/AT348_WORKSPACE_PHOTO_VIEWER_V42.md)
+
 ## AT-348 — Workspace batch 01 live (Manifest 153 / Joint Ledger 161)
 
 Workspace v41 is published and independently verified on the [original Pokédex](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/#pokedex). [Release receipt](docs/qa/AT348_WORKSPACE_BATCH_01_RELEASE_RECEIPT.md) · [checked GitHub content](https://github.com/trevieisking/lumiose-atlas-pokemon-za/commit/956f569ba0e7c7b4801dfa19286b891241ce872b). The update adds 31 Lumiose capture guides and 27 accompanying Wild Zone condition records. All 31 species matched their existing Workspace dex IDs. The guides retain published limits and disputed conditions. Preview checks covered 1,348 px desktop and 375 px phone widths in Chromium. Live readback found all 31 guides, both regional Pokédexes, working map and mission destinations, feedback, and 364 HOME controls. v40 is the rollback. PR #229 continues guide development and PR #226 remains open for photo intake.
