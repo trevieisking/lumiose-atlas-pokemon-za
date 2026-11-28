@@ -1,9 +1,9 @@
 {
   "at_348_consolidated_guide_completion": {
     "id": "AT-348-CONSOLIDATED-GUIDE-COMPLETION",
-    "revision": 154,
-    "ledger_revision": 162,
-    "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",
+    "revision": 155,
+    "ledger_revision": 163,
+    "status": "a2_23_weedle_family_candidate_workspace_v42_preserved",
     "active_pr": 229,
     "base_sha": "bdfce92bfa7324517d0a1e2f8db7eec84983eefb",
     "previous_recovery_checkpoint": "428b517cfb31e88b00553182d2e34b263ba82659",
@@ -27,8 +27,8 @@
     "field_intake_pr": 226,
     "previous_historical_heads_preserved": 24,
     "release_decision": "HOLD_FULL_GUIDE_INTEGRATION; CONDITIONAL_SCOPED_WORKSPACE_BATCHES",
-    "workspace_last_recorded_live": "v42",
-    "workspace_publication_claimed": true,
+    "workspace_last_recorded_live": 42,
+    "workspace_publication_claimed": false,
     "tracker_id": "AT-348-GUIDE-COMPLETION",
     "tracker_sync": "guarded_closeout_pending",
     "field_intake_review": {
@@ -51,8 +51,8 @@
     },
     "current_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md",
     "whole_guide_audit": "docs/qa/AT348_WHOLE_GUIDE_AUDIT_2026-11-27.md",
-    "latest_slice": "docs/qa/AT348_WORKSPACE_PHOTO_VIEWER_V42.md",
-    "next_slice": "Identify the next checked written Hyperspace capture, evolution and form batch. Continue remaining Lumiose and Alpha research, and independent PR226 photo intake.",
+    "latest_slice": "docs/qa/AT348_A2_23_WEEDLE_FAMILY_CAPTURE_ROUTES.md",
+    "next_slice": "Continue next bounded Hyperspace capture, evolution and form audit; keep remaining Lumiose and Alpha research open, preserve existing Workspace v42 and the verified batch 01, and prepare next incremental written batch after exact-source checks and independent Workspace compatibility validation. PR226 urgent photo intake remains parallel and non-blocking. No extra spending.",
     "field_intake_checkpoint": {
       "id": "AT-348-A3-04-FIELD-BATCH-43-50",
       "date": "2026-11-28",
@@ -511,13 +511,18 @@
         ],
         "source_live_github": false,
         "handoff": "docs/qa/AT348_WORKSPACE_BATCH_01_CITY_CAPTURE.md",
-        "workspace_status": "published_live_verified",
-        "workspace_last_recorded": "v41",
+        "workspace_status": "published_live_verified_v41",
+        "workspace_last_recorded": "v42",
         "workspace_live_readback": true,
         "owner_editor_access_verified": true,
         "unresolved_claims_preserved": true,
         "full_branch_import": false,
-        "release_receipt": "docs/qa/AT348_WORKSPACE_BATCH_01_RELEASE_RECEIPT.md"
+        "release_receipt": "docs/qa/AT348_WORKSPACE_BATCH_01_RELEASE_RECEIPT.md",
+        "owner_editor_access_verified_at_release": true,
+        "release_version": 41,
+        "related_wild_zone_conditions": 27,
+        "subsequent_photo_viewer_receipt": "docs/qa/AT348_WORKSPACE_PHOTO_VIEWER_V42.md",
+        "subsequent_photo_viewer_version": 42
       }
     },
     "workspace_batch_01_release": {
@@ -1004,7 +1009,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 154,
+  "revision": 155,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",
@@ -11897,12 +11902,49 @@
       ],
       "source_live_github": false,
       "handoff": "docs/qa/AT348_WORKSPACE_BATCH_01_CITY_CAPTURE.md",
-      "workspace_status": "checked_source_handoff_prepared_not_adapted_or_published",
-      "workspace_last_recorded": "v40",
-      "workspace_live_readback": false,
-      "owner_editor_access_verified": false,
+      "workspace_status": "published_live_verified_v41",
+      "workspace_last_recorded": "v42",
+      "workspace_live_readback": true,
+      "owner_editor_access_verified": true,
       "unresolved_claims_preserved": true,
-      "full_branch_import": false
+      "full_branch_import": false,
+      "release_receipt": "docs/qa/AT348_WORKSPACE_BATCH_01_RELEASE_RECEIPT.md",
+      "owner_editor_access_verified_at_release": true,
+      "release_version": 41,
+      "related_wild_zone_conditions": 27,
+      "subsequent_photo_viewer_receipt": "docs/qa/AT348_WORKSPACE_PHOTO_VIEWER_V42.md",
+      "subsequent_photo_viewer_version": 42
     }
+  },
+  "at_348_a2_23_weedle_family_capture_routes": {
+    "id": "AT-348-A2-23",
+    "date": "2026-11-28",
+    "manifest_revision": 155,
+    "ledger_revision": 163,
+    "reviewed_parent": "ad7a47e771aca6049ffe6ac661f9dd1e09ebf194",
+    "report": "docs/qa/AT348_A2_23_WEEDLE_FAMILY_CAPTURE_ROUTES.md",
+    "changed_lumiose_ids": [
+      18,
+      19,
+      20
+    ],
+    "city_capture_notes": 34,
+    "lumiose_roster": 232,
+    "condition_supplements": 249,
+    "chance_alpha_rows": 146,
+    "anchor_instances_checked": 22,
+    "source_homepage_reversible": true,
+    "regression_assertions_added": true,
+    "local_tests_run": false,
+    "exact_candidate_ci": "pending",
+    "independent_workspace_preview": "pending",
+    "workspace_latest_verified_version": 42,
+    "workspace_publication_this_slice": false,
+    "source_photo_head": "04347376a33d71c11dff232bc3e959952fcda9bc",
+    "original_photos_preserved": 318,
+    "photo_files_changed": false,
+    "photo_rehash_performed": false,
+    "additional_cost_gbp": 0,
+    "full_guide_open": true
   }
 }

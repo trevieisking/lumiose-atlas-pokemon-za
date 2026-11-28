@@ -1,15 +1,15 @@
 {
   "id": "AT-348-CONSOLIDATED-GUIDE-COMPLETION",
   "schema_version": 1,
-  "manifest_revision": 152,
-  "ledger_revision": 160,
+  "manifest_revision": 155,
+  "ledger_revision": 163,
   "scope": "one active non-item guide completion candidate; staged, not release approval",
   "base_sha": "bdfce92bfa7324517d0a1e2f8db7eec84983eefb",
   "base_tree": "b8f7cdfadfb2f792220f7bc0d8487a66aed0e8f1",
   "active_pr": 229,
-  "previous_checkpoint": "956f569ba0e7c7b4801dfa19286b891241ce872b",
+  "previous_checkpoint": "ad7a47e771aca6049ffe6ac661f9dd1e09ebf194",
   "resume_prompt": "docs/qa/AT348_WORKSPACE_RESUME_PROMPT.md",
-  "workspace_last_recorded_live": "v40",
+  "workspace_last_recorded_live": 42,
   "workspace_v41_verified": false,
   "field_collection": {
     "pr": 226,
@@ -292,9 +292,9 @@
     {
       "id": "A2",
       "title": "Pokédex encounter and form coverage",
-      "status": "p0_31_written_city_routes_249_condition_supplements_146_chance_alpha_rows_full_research_open",
+      "status": "p0_34_written_city_routes_249_condition_supplements_146_chance_alpha_rows_full_research_open",
       "source": "AT-346 / #220",
-      "acceptance": "Retain 232+132 roster, 202 capture bands and 364 HOME IDs; resolve the 115 unindexed Alpha species with source-qualified availability, alternative encounters, regional forms, conditions, evolution/learnset/stat gaps, and verified habitat links. No permanent random distortion pins. Owner 28 Nov: every confirmed location, route-specific time/weather/level/elevation/access/unlock/respawn, encounter class, alternate acquisition and map links; explicitly mark unknowns; no completion until source and map consistency verified. A2-02: first six Wild Zones, 39 ordinary and 11 fixed Alpha records enriched; 38 additional chance Alpha records; all remaining areas/forms and standalone Alpha/Hyperspace review remain open. A2-11 adds the six ordinary, three preserved fixed and six chance Alpha Zone 17 records; unresolved extra claims remain excluded; exact-head CI and independent visual review required. A2-12: eight WZ18 supplements and six chance rows, combined source register; exact CI and independent visual QA pending. A2-20 adds five city notes and retains all prior encounter records; exact CI and independent visuals pending. A2-21 adds three city notes and preserves earlier routes; new exact CI and visuals pending. A2-22 enriches three alternate acquisition cards; new exact CI and visual review pending.",
+      "acceptance": "Retain 232+132 roster, 202 capture bands and 364 HOME IDs; resolve the 115 unindexed Alpha species with source-qualified availability, alternative encounters, regional forms, conditions, evolution/learnset/stat gaps, and verified habitat links. No permanent random distortion pins. Owner 28 Nov: every confirmed location, route-specific time/weather/level/elevation/access/unlock/respawn, encounter class, alternate acquisition and map links; explicitly mark unknowns; no completion until source and map consistency verified. A2-02: first six Wild Zones, 39 ordinary and 11 fixed Alpha records enriched; 38 additional chance Alpha records; all remaining areas/forms and standalone Alpha/Hyperspace review remain open. A2-11 adds the six ordinary, three preserved fixed and six chance Alpha Zone 17 records; unresolved extra claims remain excluded; exact-head CI and independent visual review required. A2-12: eight WZ18 supplements and six chance rows, combined source register; exact CI and independent visual QA pending. A2-20 adds five city notes and retains all prior encounter records; exact CI and independent visuals pending. A2-21 adds three city notes and preserves earlier routes; new exact CI and visuals pending. A2-22 enriches three alternate acquisition cards; new exact CI and visual review pending. A2-23: three Weedle family capture guides, existing roster and encounter rows retained, 22 link instances checked, exact new CI and visual review pending. Continue Hyperspace, Lumiose and Alpha coverage.",
       "priority": "P0"
     },
     {
@@ -335,7 +335,7 @@
     {
       "id": "A8",
       "title": "Exact final validation and single Workspace handoff",
-      "status": "incremental_policy_active_batch_01_checked_source_workspace_comparison_pending",
+      "status": "incremental_policy_active_batch_01_live_v41_photo_viewer_live_v42_next_batch_in_development",
       "source": "AT-325/297, #229",
       "acceptance": "Release independently checked and compatible batches under AT-348 incremental policy. Exact GitHub checks and factual review; live GitHub and owner review for functional changes. Existing Workspace source, backup/rollback, compatibility, mobile/desktop preview, publish and independently verify live per batch. Unrelated incomplete A2–A8 coverage and pending future A1 photographs are not release prerequisites. Full-guide completion remains tracked. No automatic full-branch import or paid services."
     }
@@ -416,7 +416,7 @@
     "runtime_changed": false,
     "new_prs": 0
   },
-  "next_slice": "Reconcile first 31 written city/alternate capture records in existing Workspace with independent scoped safety checks; continue remaining city routes, Hyperspace acquisition/evolution/forms, and full-guide development in PR229 without waiting for unrelated batches or future photographs. No extra spend.",
+  "next_slice": "Continue next bounded Hyperspace capture, evolution and form audit; keep remaining Lumiose and Alpha research open, preserve existing Workspace v42 and the verified batch 01, and prepare next incremental written batch after exact-source checks and independent Workspace compatibility validation. PR226 urgent photo intake remains parallel and non-blocking. No extra spending.",
   "ordered_slices": [
     "A2",
     "A7",
@@ -584,9 +584,13 @@
     "new_prs": 0
   },
   "workspace_site_readback": {
-    "version": 40,
+    "version": 42,
     "live_url": "https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site",
-    "publication_of_this_checkpoint": false
+    "publication_of_this_checkpoint": true,
+    "source_sha": "e3cc835196a241f05d6013f7be8519529aeffa58",
+    "deployment_id": "appgdep_6b0b4965bfc08191899716a93086c573",
+    "rollback_version": 41,
+    "evidence": "docs/qa/AT348_WORKSPACE_PHOTO_VIEWER_V42.md"
   },
   "prior_candidate_validation": {
     "head": "f4609b9733b685b1a5e9fa7b5a2cfe80a1506e9e",
@@ -2652,12 +2656,162 @@
       ],
       "source_live_github": false,
       "handoff": "docs/qa/AT348_WORKSPACE_BATCH_01_CITY_CAPTURE.md",
-      "workspace_status": "checked_source_handoff_prepared_not_adapted_or_published",
-      "workspace_last_recorded": "v40",
-      "workspace_live_readback": false,
-      "owner_editor_access_verified": false,
+      "workspace_status": "published_live_verified_v41",
+      "workspace_last_recorded": "v42",
+      "workspace_live_readback": true,
+      "owner_editor_access_verified": true,
       "unresolved_claims_preserved": true,
-      "full_branch_import": false
+      "full_branch_import": false,
+      "release_receipt": "docs/qa/AT348_WORKSPACE_BATCH_01_RELEASE_RECEIPT.md",
+      "owner_editor_access_verified_at_release": true,
+      "release_version": 41,
+      "related_wild_zone_conditions": 27,
+      "subsequent_photo_viewer_receipt": "docs/qa/AT348_WORKSPACE_PHOTO_VIEWER_V42.md",
+      "subsequent_photo_viewer_version": 42
     }
+  },
+  "workspace_batch_01_release": {
+    "id": "AT-348-WORKSPACE-BATCH-01-RELEASE",
+    "date": "2026-11-28",
+    "manifest_revision": 153,
+    "ledger_revision": 161,
+    "status": "workspace_v41_published_live_verified",
+    "workspace": {
+      "version": 41,
+      "version_id": "appgprj_6afda588d5948191b4143e40a1f9c291~appgver_3ae55592ba6c8191b4f02e119f7d9e30",
+      "source_sha": "586d20bde90c36220ab38beb75031dee1e6b99ff",
+      "deployment_id": "appgdep_6b0b4454b400819184c395232bc1f2ec",
+      "verified_url": "https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/#pokedex",
+      "published_at": "2026-11-28T21:15:15.526771+00:00",
+      "rollback_version": 40,
+      "rollback_version_id": "appgprj_6afda588d5948191b4143e40a1f9c291~appgver_1b17368d1b088191bb8f45e381a4b48e",
+      "rollback_source_sha": "f0fd141bdb5a6a3a533ed03bfe5667ed166d0535"
+    },
+    "github": {
+      "pr": 229,
+      "reviewed_source_sha": "956f569ba0e7c7b4801dfa19286b891241ce872b",
+      "policy_checkpoint": "f0a7966b2956bc8c3ff3b483b2bb2a36faadce1e",
+      "source_path": "src/sections/pokedex.html",
+      "workflows": [
+        46188321769,
+        46188321771,
+        46188321772,
+        46188321775
+      ],
+      "source_live_on_github_pages": false
+    },
+    "scope": {
+      "updated": [
+        10,
+        12,
+        13,
+        15,
+        21,
+        22,
+        23,
+        32,
+        33,
+        38,
+        49,
+        50,
+        51,
+        53,
+        55,
+        62,
+        77,
+        79,
+        81,
+        87,
+        96,
+        98,
+        100,
+        135,
+        145,
+        146,
+        165,
+        166,
+        180,
+        181,
+        206
+      ],
+      "already_current": [],
+      "held": [],
+      "existing_correct_entries_retained": true,
+      "related_wild_zone_conditions": 27,
+      "link_instances_checked": 214,
+      "changed_site_files": [
+        "dist/app.js",
+        "dist/dex-capture-guides.mjs",
+        "dist/styles.css"
+      ],
+      "additional_cost_gbp": 0
+    },
+    "validation": {
+      "workspace_automated": "6/6",
+      "browser_preview_widths_px": [
+        1348,
+        375
+      ],
+      "browser": "Chromium, phone-width emulation and desktop",
+      "assets_packaged_and_compared": 1215,
+      "live_readback": true,
+      "archive_hash": "sha256:dd8c2a075a7adc8e12b644fbf3910b688c888e57825d1b6fb004683e8a029651"
+    },
+    "report": "docs/qa/AT348_WORKSPACE_BATCH_01_RELEASE_RECEIPT.md"
+  },
+  "workspace_photo_viewer_release": {
+    "id": "AT-348-WORKSPACE-PHOTO-VIEWER",
+    "date": "2026-11-28",
+    "manifest_revision": 154,
+    "ledger_revision": 162,
+    "status": "workspace_live_verified",
+    "version": 42,
+    "version_id": "appgprj_6afda588d5948191b4143e40a1f9c291~appgver_ac3154358cf48191953fc0ffbec73d30",
+    "source_sha": "e3cc835196a241f05d6013f7be8519529aeffa58",
+    "deployment_id": "appgdep_6b0b4965bfc08191899716a93086c573",
+    "published_at": "2026-11-28T21:36:52.311175+00:00",
+    "live_url": "https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/sector-maps#vert-8",
+    "rollback_version": 41,
+    "rollback_version_id": "appgprj_6afda588d5948191b4143e40a1f9c291~appgver_3ae55592ba6c8191b4f02e119f7d9e30",
+    "rollback_source_sha": "586d20bde90c36220ab38beb75031dee1e6b99ff",
+    "scope": [
+      "Home map",
+      "Maps and Wild Zones",
+      "Sector Maps",
+      "Atlas Explorer"
+    ],
+    "record": "docs/qa/AT348_WORKSPACE_PHOTO_VIEWER_V42.md",
+    "additional_cost_gbp": 0
+  },
+  "a2_23_weedle_family_capture_routes": {
+    "id": "AT-348-A2-23",
+    "date": "2026-11-28",
+    "manifest_revision": 155,
+    "ledger_revision": 163,
+    "reviewed_parent": "ad7a47e771aca6049ffe6ac661f9dd1e09ebf194",
+    "report": "docs/qa/AT348_A2_23_WEEDLE_FAMILY_CAPTURE_ROUTES.md",
+    "changed_lumiose_ids": [
+      18,
+      19,
+      20
+    ],
+    "city_capture_notes": 34,
+    "lumiose_roster": 232,
+    "condition_supplements": 249,
+    "chance_alpha_rows": 146,
+    "anchor_instances_checked": 22,
+    "source_homepage_reversible": true,
+    "regression_assertions_added": true,
+    "local_tests_run": false,
+    "exact_candidate_ci": "pending",
+    "independent_workspace_preview": "pending",
+    "workspace_latest_verified_version": 42,
+    "workspace_publication_this_slice": false,
+    "source_photo_head": "04347376a33d71c11dff232bc3e959952fcda9bc",
+    "original_photos_preserved": 318,
+    "photo_files_changed": false,
+    "photo_rehash_performed": false,
+    "additional_cost_gbp": 0,
+    "full_guide_open": true
   }
 }
