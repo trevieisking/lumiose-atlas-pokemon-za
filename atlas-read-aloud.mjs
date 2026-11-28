@@ -78,6 +78,8 @@ export function mountReadAloud(doc = document) {
   const page = win.location.pathname.split('/').pop().replace(/\.html$/, '');
   if (['coverage', 'guide', 'feedback', 'feedback-owner', 'feedback-admin'].includes(page)) return;
   root.dataset.atlasSpeechMounted = '';
+  // Some browsers populate the local voice list after the first query.
+  synth?.getVoices?.();
   let stylesheet = doc.querySelector('link[href$="atlas-read-aloud.css"]');
   if (!stylesheet) {
     stylesheet = doc.createElement('link');

@@ -9,7 +9,7 @@ Read Aloud is a permanent accessibility requirement for current and future playe
 | Edition | Implementation | Validation and publication |
 | --- | --- | --- |
 | GitHub | Dedicated Read Aloud branch extends the reviewed #229 guide candidate at `9f977360ac717006e1e538e3e25e1f8d98ebf3e2`. | Static build, 200 existing checks and the new playback simulation at phone and desktop widths pass locally. Review the draft PR for exact-commit CI. GitHub Pages publication is pending. |
-| Original Workspace | Same two assets applied in place to the existing v42 source on `atlas/read-aloud-preview`, commit `afa3d8674e2505dc38e4cd7daa32999c1cb1a634`. | Six preservation checks pass. The preview verified fallback, map rotation and north reset, full-size photo opening, and progress across reload. Native audible speech on supported Android, desktop and Safari remains to be checked where available. **Release on hold.** |
+| Original Workspace | Same two assets applied in place to the existing v42 source on `atlas/read-aloud-preview`, commit `e8b35abcc95f8616e83081bc8156426e894d13ef`. | Six preservation checks pass. The preview verified fallback, map rotation and north reset, full-size photo opening, and progress across reload. Native audible speech on supported Android, desktop and Safari remains to be checked where available. **Release on hold.** |
 
 Workspace v42 is the live recovery point at source `e3cc835196a241f05d6013f7be8519529aeffa58`. Version 41 is the previous live rollback. GitHub production baseline at implementation start was `bdfce92bfa7324517d0a1e2f8db7eec84983eefb`. A1 photographs in PR #226 and A2 guide development in PR #229 can proceed independently.
 

@@ -24,12 +24,12 @@ try {
       // utterances and exercise the platform's asynchronous events deterministically.
       const device = { lang: 'en-GB', localService: true, name: 'Local English' };
       const remote = { lang: 'en', localService: false, default: true };
-      const speech = window.speechTest = { voices: [remote, device], calls: [], utterance: null };
+      const speech = window.speechTest = { voices: [remote, device], voiceReads: 0, calls: [], utterance: null };
       window.SpeechSynthesisUtterance = class {
         constructor(text) { this.text = text; }
       };
       Object.defineProperty(window, 'speechSynthesis', { value: {
-        getVoices: () => speech.voices,
+        getVoices: () => ++speech.voiceReads === 1 ? [] : speech.voices,
         speak(utterance) {
           if (speech.utterance) throw new Error('Overlapping utterances');
           speech.utterance = utterance;
