@@ -34,6 +34,14 @@ const omitted = [
   '#mega-budget-result', '#aeRouteProgress', '[data-collectible-progress]', '[data-player-progress]',
 ].join(',');
 
+// Explorer placeholders and overlap choices are interface text. Their
+// panels only get a player once they contain a selected guide record.
+const selectedGuideContent = new Map([
+  ['aeSelected', 'a[href^="atlas-explorer.html?place="]'],
+  ['aeCollectibleDetail', '[data-collectible-progress]'],
+  ['aeRouteDetail', 'strong'],
+]);
+
 const paragraphs = 'address,article,dd,div,dl,dt,figcaption,h1,h2,h3,h4,h5,h6,li,ol,p,section,small,summary,table,td,th,tr,ul';
 const rates = [[0.75, '0.75×'], [1, '1×'], [1.25, '1.25×'], [1.5, '1.5×']];
 const noSpeech = 'Read Aloud is unavailable in this browser. You can still read the guide below.';
@@ -47,7 +55,7 @@ export function speechChunks(text) {
   for (const line of text.split('\n').map(normalize).filter(Boolean)) {
     const sentences = sentenceSegmenter
       ? Array.from(sentenceSegmenter.segment(line), ({ segment }) => segment.trim())
-      : line.split(/(?<=[.!?])\s+/);
+      : line.match(/[^.!?]+[.!?]*|[.!?]+/g).map(normalize);
     for (let sentence of sentences) {
       while (sentence.length > 220) {
         const space = sentence.lastIndexOf(' ', 220);
@@ -70,8 +78,9 @@ export function mountReadAloud(doc = document) {
   const page = win.location.pathname.split('/').pop().replace(/\.html$/, '');
   if (['coverage', 'guide', 'feedback', 'feedback-owner', 'feedback-admin'].includes(page)) return;
   root.dataset.atlasSpeechMounted = '';
-  if (!doc.querySelector('link[href$="atlas-read-aloud.css"]')) {
-    const stylesheet = doc.createElement('link');
+  let stylesheet = doc.querySelector('link[href$="atlas-read-aloud.css"]');
+  if (!stylesheet) {
+    stylesheet = doc.createElement('link');
     stylesheet.rel = 'stylesheet';
     stylesheet.href = new URL('./atlas-read-aloud.css', import.meta.url);
     doc.head.append(stylesheet);
@@ -218,6 +227,12 @@ export function mountReadAloud(doc = document) {
   }
 
   function install(scope) {
+    const requiredContent = scope.hasAttribute('data-area-detail')
+      ? '.aa-encounter-list, [data-area-focus]' : selectedGuideContent.get(scope.id);
+    if (requiredContent && !scope.querySelector(requiredContent)) {
+      controls.get(scope)?.panel.remove();
+      return;
+    }
     if (scope.closest(omitted) || scope.parentElement?.closest('[aria-live]') ||
         scope.id === 'alpha-catalogue' || controls.get(scope)?.panel.isConnected) return;
     if (scope.matches('article') && scope.querySelector(':scope > .side-route')) return;
@@ -317,6 +332,23 @@ export function mountReadAloud(doc = document) {
   }
 
   scan(root);
+  // Inserting controls changes the height of long guide indexes. Resolve
+  // their inbound fragment again after the playback stylesheet is ready.
+  const fragment = win.location.hash;
+  const anchor = doc.getElementById(fragment.slice(1));
+  if (anchor && root.contains(anchor) && !anchor.classList.contains('view')) {
+    const alignAnchor = () => win.requestAnimationFrame(() => {
+      if (win.location.hash !== fragment || !visible(anchor)) return;
+      anchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+      win.requestAnimationFrame(() => {
+        if (win.location.hash === fragment && Math.abs(anchor.getBoundingClientRect().top) > 160) {
+          anchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+      });
+    });
+    if (stylesheet.sheet) alignAnchor();
+    else stylesheet.addEventListener('load', alignAnchor, { once: true });
+  }
   // Existing guide renderers replace whole lists and selected map panels.
   // Mount the same control on their new entries and invalidate stale speech.
   new win.MutationObserver(records => {

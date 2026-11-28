@@ -18,7 +18,8 @@ try {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.route('https://raw.githubusercontent.com/**', route => route.abort());
-    await page.addInitScript(() => {
+    await page.addInitScript(({ testSentenceFallback }) => {
+      if (testSentenceFallback) Object.defineProperty(Intl, 'Segmenter', { value: undefined });
       // The headless CI browser has no installed device voice. Capture the actual
       // utterances and exercise the platform's asynchronous events deterministically.
       const device = { lang: 'en-GB', localService: true, name: 'Local English' };
@@ -42,7 +43,7 @@ try {
           queueMicrotask(() => old?.onerror?.({ error: 'interrupted' }));
         },
       } });
-    });
+    }, { testSentenceFallback: width === 390 });
     const spoken = () => page.evaluate(() => speechTest.calls);
     const complete = () => page.evaluate(() => {
       for (let count = 0; count < 300 && speechTest.utterance; count++) {
@@ -119,12 +120,18 @@ try {
     assert.ok(await page.locator('[data-alpha-national]').first().locator(controls).isVisible());
     await page.goto(address + '/atlas-explorer.html');
     await page.locator('#aeViewport img').first().waitFor();
-    await page.locator('#aeSelected').locator(controls).waitFor({ state: 'attached' });
-    await page.locator('#aeCollectibleDirectory summary').click();
+    assert.equal(await page.locator('#aeSelected').locator(controls).count(), 0);
+    assert.equal(await page.locator('#aeCollectibleDetail + ' + controls).count(), 0);
+    await page.locator('#aeCollectibleDirectory:not([open]) > summary').click();
     await page.locator('#aeCollectibleResults button[data-collectible-id]:visible').first().click();
     await page.locator('#aeCollectibleDetail + ' + controls).getByRole('button', { name: 'Read Aloud', exact: true }).click();
     assert.doesNotMatch(await complete(), /Original checklist ID|already collected/i);
     assert.equal(await page.locator('#aeViewport').locator(controls).count(), 0);
+    await page.goto(address + '/journey.html#journey-dlc-14');
+    await page.waitForFunction(() => {
+      const top = document.getElementById('journey-dlc-14')?.getBoundingClientRect().top;
+      return top >= -20 && top < 160;
+    });
     await page.goto(address + '/feedback.html');
     assert.equal(await page.locator(controls).count(), 0);
     assert.deepEqual(errors, []);
