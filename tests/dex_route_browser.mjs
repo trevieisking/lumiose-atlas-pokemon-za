@@ -37,6 +37,13 @@ for (const viewport of [{width:390,height:844},{width:1366,height:900}]) {
   assert.ok((await card.innerText()).includes(method),method);
   await card.locator('button.dex-toggle').click();
  }
+ for(const [dexIndex,phrase] of [[1,"Mankey can evolve into Primeape from Lv. 28"],[2,"A Lv. 37–39 Alpha Primeape can already equip Rage Fist"],[3,"misses count in Z-A"]]){
+  const card=page.locator('#dex-hyperspace-'+dexIndex);
+  await card.locator('button.dex-toggle').click();
+  assert.ok((await card.innerText()).includes(phrase),phrase);
+  assert.equal(await card.locator('a[href="alphas.html#alpha-rosebud-mission-180"]').count(),1);
+  await card.locator('button.dex-toggle').click();
+ }
  assert.equal(await page.locator('#dexGrid [data-atlas-portal-route]').count(),202);
  for(const [dexIndex,route] of [[1,"1★ Fighting — catch Lv. 16–18; Alpha Lv. 25–27"],[2,"3★ Fighting — catch Lv. 28–30; Alpha Lv. 37–39"],[16,"2★ Steel — catch Lv. 18–20; Alpha Lv. 27–29"],[18,"4★ Fairy — catch Lv. 41–43; Alpha Lv. 50–52"],[35,"5★ Ghost — catch Lv. 62–64; Alpha Lv. 71–73"],[57,"3★ Fighting — catch Lv. 26–28; Alpha Lv. 35–37"],[58,"3★ Fighting — catch Lv. 26–28; Alpha Lv. 35–37"],[88,"4★ Ice — catch Lv. 38–40; Alpha Lv. 47–49"]]){
   const card=page.locator('#dex-hyperspace-'+dexIndex);

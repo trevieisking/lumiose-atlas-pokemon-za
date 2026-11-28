@@ -1,8 +1,8 @@
 {
   "id": "AT-348-CONSOLIDATED-GUIDE-COMPLETION",
   "schema_version": 1,
-  "manifest_revision": 155,
-  "ledger_revision": 163,
+  "manifest_revision": 156,
+  "ledger_revision": 164,
   "scope": "one active non-item guide completion candidate; staged, not release approval",
   "base_sha": "bdfce92bfa7324517d0a1e2f8db7eec84983eefb",
   "base_tree": "b8f7cdfadfb2f792220f7bc0d8487a66aed0e8f1",
@@ -416,7 +416,7 @@
     "runtime_changed": false,
     "new_prs": 0
   },
-  "next_slice": "Continue next bounded Hyperspace capture, evolution and form audit; keep remaining Lumiose and Alpha research open, preserve existing Workspace v42 and the verified batch 01, and prepare next incremental written batch after exact-source checks and independent Workspace compatibility validation. PR226 urgent photo intake remains parallel and non-blocking. No extra spending.",
+  "next_slice": "Validate the current exact draft, then continue adjacent Hyperspace acquisition, evolution and form audits and remaining guide work. Scope any incremental Workspace handoff to checked changes with independent preview; photo intake continues in parallel.",
   "ordered_slices": [
     "A2",
     "A7",
@@ -2813,5 +2813,34 @@
     "photo_rehash_performed": false,
     "additional_cost_gbp": 0,
     "full_guide_open": true
+  },
+  "a2_24_hyperspace_mankey_family": {
+    "id": "AT-348-A2-24-HYPERSPACE-MANKEY-FAMILY",
+    "date": "2026-11-28",
+    "manifest_revision": 156,
+    "ledger_revision": 164,
+    "reviewed_parent": "9814e1cc87e9ca84e552cc390177859a262eecfb",
+    "active_pr": 229,
+    "regional_ids": [
+      1,
+      2,
+      3
+    ],
+    "capture_bands_preserved": 202,
+    "hyperspace_ids_preserved": 132,
+    "report": "docs/qa/AT348_A2_24_HYPERSPACE_MANKEY_FAMILY.md",
+    "parent_ci": [
+      46194488803,
+      46194488899,
+      46194488794,
+      46194488921
+    ],
+    "local_unit_tests": 200,
+    "new_head_ci": "pending",
+    "visual_qa": "pending",
+    "coordinates_added": 0,
+    "workspace_live_version": "v42",
+    "workspace_changed": false,
+    "next_slice": "Validate the current exact draft, then continue adjacent Hyperspace acquisition, evolution and form audits and remaining guide work. Scope any incremental Workspace handoff to checked changes with independent preview; photo intake continues in parallel."
   }
 }

@@ -212,7 +212,8 @@ console.log("PASS: full owner-PDF 364 digest, exact original 232 parity, 256 loc
   assert.ok(r.note.length>40);
   if(r.quest)assert.ok(missions.includes('id="quest-'+r.quest+'"'),r.quest);
  }
- assert.match(evolutions[979].note,/Rage Fist at least 20 times/);
+ assert.match(evolutions[979].note,/Rage Fist at least 20 times; misses count/);
+ assert.match(evolutions[979].note,/Lv. 35.*No extra level-up or Seed of Mastery/);
  assert.match(evolutions[865].note,/three critical hits/);
  assert.match(evolutions[867].note,/49 HP missing/);
  assert.match(evolutions[350].note,/Prism Scale/);
