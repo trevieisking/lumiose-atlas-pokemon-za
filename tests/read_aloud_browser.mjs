@@ -113,6 +113,11 @@ try {
     assert.match(await newEntry.getByRole('status').textContent(), /No English device voice/);
     assert.equal(await page.evaluate(() => speechTest.utterance), null);
 
+    for (const view of ['rewards', 'battles']) {
+      await page.goto(address + '/index.html#' + view);
+      await page.locator('#' + view + ' ' + controls + ':visible').first().waitFor();
+      assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth + 1), view + ' width');
+    }
     await page.goto(address + '/walkthrough.html#mission-1');
     assert.ok(await page.locator('#mission-1').locator(controls).count());
     await page.goto(address + '/alphas.html');
