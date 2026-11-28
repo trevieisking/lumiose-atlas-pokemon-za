@@ -3127,7 +3127,7 @@
     "matching_guide_photo_blobs": 318
   },
   "last_intake_check_source_head": "04347376a33d71c11dff232bc3e959952fcda9bc",
-  "last_intake_check_guide_head": "1482de4f13b67c024f622d6161d20edee39629c6",
+  "last_intake_check_guide_head": "a4b0eb6269f67e21287a6b5824c866ca94efa981",
   "previous_pending_intake": [
     {
       "field_find": 43,
@@ -3227,7 +3227,7 @@
     }
   ],
   "validation_boundary": "Never wait for future, unuploaded, staged, pending, unreviewed or incomplete photographs. Check only incorporated/referenced assets for real integrity, link, accessibility, identity or rendering regressions. Fix or safely isolate an actual regression without deleting original evidence or weakening functioning features. A2–A8, GitHub accuracy/testing/owner review and existing Workspace acceptance gates remain independent.",
-  "last_intake_check_note": "A2-20 preflight: PR226 remains open, exact source head unchanged from A1 field batch 51–64. 318 candidate originals retained; no new committed delta, no rehash or per-find usage/coordinate changes. Future photo intake remains non-blocking.",
+  "last_intake_check_note": "Source draft #226 unchanged at preflight; no photo assets touched or newly rehashed. Prior 318 original photographs recorded. Permanent independent intake remains open.",
   "a1_permanent_photo_policy": {
     "id": "AT-348-A1-PERMANENT-PHOTO-PROGRAMME",
     "owner_instruction_date": "2026-11-28",
@@ -3299,8 +3299,8 @@
     "photo_release_dependency": false,
     "note": "No asset changes; incoming photo head unchanged; ongoing intake independent of scoped written releases."
   },
-  "manifest_revision": 155,
-  "ledger_revision": 163,
+  "manifest_revision": 157,
+  "ledger_revision": 165,
   "a2_23_preflight_closeout_check": {
     "source_head": "04347376a33d71c11dff232bc3e959952fcda9bc",
     "guide_parent": "ad7a47e771aca6049ffe6ac661f9dd1e09ebf194",
@@ -3309,5 +3309,42 @@
     "source_pr_remains_open": true,
     "rehash_performed": false,
     "note": "No photo mutations; source head readback unchanged. Workspace v42 photo viewer receipt is preserved separately; owner confirms update looks great. No new Workspace publication."
+  },
+  "a2_24_preserved": {
+    "id": "AT-348-A2-24-HYPERSPACE-MANKEY-FAMILY",
+    "date": "2026-11-28",
+    "manifest_revision": 156,
+    "ledger_revision": 164,
+    "reviewed_parent": "9814e1cc87e9ca84e552cc390177859a262eecfb",
+    "active_pr": 229,
+    "regional_ids": [
+      1,
+      2,
+      3
+    ],
+    "capture_bands_preserved": 202,
+    "hyperspace_ids_preserved": 132,
+    "report": "docs/qa/AT348_A2_24_HYPERSPACE_MANKEY_FAMILY.md",
+    "parent_ci": [
+      46194488803,
+      46194488899,
+      46194488794,
+      46194488921
+    ],
+    "local_unit_tests": 200,
+    "new_head_ci": "pending",
+    "visual_qa": "pending",
+    "coordinates_added": 0,
+    "workspace_live_version": "v42",
+    "workspace_changed": false,
+    "next_slice": "Validate the current exact draft, then continue adjacent Hyperspace acquisition, evolution and form audits and remaining guide work. Scope any incremental Workspace handoff to checked changes with independent preview; photo intake continues in parallel."
+  },
+  "a2_25_preflight_closeout_check": {
+    "source_head": "04347376a33d71c11dff232bc3e959952fcda9bc",
+    "reviewed_guide_parent": "a4b0eb6269f67e21287a6b5824c866ca94efa981",
+    "original_photographs_previously_integrated": 318,
+    "source_pr_open": true,
+    "photo_files_changed": false,
+    "photo_rehash_performed": false
   }
 }

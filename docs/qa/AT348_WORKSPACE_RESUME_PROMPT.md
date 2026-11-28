@@ -1,5 +1,10 @@
 # AT-348 — Resume interrupted Workspace photograph repair (do not restart)
 
+## AT-348 A2-25 — Hyperspace regional evolutions and forms (Manifest 157 / Joint Ledger 165)
+
+28 November 2026. Preserve concurrent A2-24 Mankey-family improvements at parent `a4b0eb6269f67e21287a6b5824c866ca94efa981`. Extend 14 existing Hyperspace acquisition cards with regional-form and evolution instructions, including Meowth, Farfetch'd, Porygon, Rotom, Qwilfish, Yamask and Toxel families. All 132 IDs, 202 encounter bands, prior capture routes and seven existing evolution-only cards remain intact; five mission-link instances checked. [Research and regression evidence](AT348_A2_25_HYPERSPACE_REGIONAL_EVOLUTION_FORMS.md). Reversible source changes checked; fresh exact-head CI and independent preview pending. No map, photograph, player-progress or storage changes. Workspace v42 remains the last verified live version, with v41 rollback. Next incremental written-only handoff: three Weedle cards, three Mankey-family cards and fourteen regional/form cards after exact validation and independent Workspace acceptance. All remaining A2–A8 work stays open. A1 photo intake is parallel, permanent and non-blocking.
+
+
 ## AT-348 A2-24 — Hyperspace Mankey family (Manifest 156 / Joint Ledger 164)
 
 28 November 2026. Existing draft #229, parent `9814e1cc87e9ca84e552cc390177859a262eecfb` passed all four workflows. Hyperspace #001–003 now explain the earlier 1★ Fighting Mankey route, preserve the existing 3★ alternatives and show that Rage Fist misses count in Z-A. Rosebud remains uncapturable, and all 202 capture bands and 132 IDs remain unchanged. [Evidence and checks](AT348_A2_24_HYPERSPACE_MANKEY_FAMILY.md). All 200 local tests and the static build passed; exact-head CI and scoped independent validation remain pending. Workspace v42 remains the last verified publication; v41 rollback preserved. Validate the current exact draft, then continue adjacent Hyperspace acquisition, evolution and form audits and remaining guide work. Scope any incremental Workspace handoff to checked changes with independent preview; photo intake continues in parallel.
