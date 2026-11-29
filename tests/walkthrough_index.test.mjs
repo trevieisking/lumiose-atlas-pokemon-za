@@ -241,3 +241,25 @@ for(const [id,art,quickPlan] of plans1518){
   assert.match(plan,quickPlan);
   assert.deepEqual([...plan.matchAll(/src="dex-art\/(\d+).webp"/g)].map(m=>Number(m[1])),art);
 }
+
+
+// AT-350: Mission 19 — four battles, fountain and capture.
+const plans19=[
+  ["19",[282,663,67,308],/35,000 Ticket Points.*Psychic against Machoke.*Dazzling Gleam against Medicham.*Seed of Mastery.*2,064 or 2,374 Pokédollars/s],
+  ["19-canari",[530,282,695,181,618,604],/Drill Run against Heliolisk, Ampharos and Mega Eelektross.*Magical Leaf against Stunfisk.*3,168 Pokédollars.*Fire Punch.*Giga Drain/s],
+  ["19-fountain",[582],/Equip Ice Beam.*level 35.*TM013 Ice Beam.*Icy Wind is not a substitute/s],
+  ["19-klefki",[707],/10 Ultra Balls.*mandatory capture.*event data lists level 40.*Check the actual in-game level/s],
+  ["19-gwynn",[359,354,711,609],/Mega Absol with Night Slash and Knock Off against Banette, Gourgeist and Mega Chandelure.*2,880 Pokédollars.*Trick-or-Treat.*Protect/s],
+  ["19-promotion",[663,282,214,308,68,870],/Air Slash against Heracross.*Dazzling Gleam against Medicham.*Psychic against Machamp and Mega Falinks.*3,384 Pokédollars.*TM011 Bulk Up.*level 45; one guide lists 44.*super effective; Psychic is neutral.*level 70.*Performance Sneakers/s],
+];
+for(const [id,art,quickPlan] of plans19){
+  const extract=s=>s.match(new RegExp('<div class="mission-battle-plan" data-mission-battle="'+id+'">([\\s\\S]*?)<\\/div>'))?.[1];
+  const plan=extract(original);assert.ok(plan,id);
+  for(const s of [html,journey,read("index.html")])assert.equal(extract(s),plan,id);
+  assert.match(plan,quickPlan);
+  assert.deepEqual([...plan.matchAll(/src="dex-art\/(\d+).webp"/g)].map(m=>Number(m[1])),art);
+}
+const rankD=read("royale-guide.html").match(/id="royale-match-7"[\s\S]*?<\/article>/)?.[0];
+assert.match(rankD,/Medicham is weak to Flying and Fairy; Psychic is neutral/);
+assert.doesNotMatch(rankD,/Flying neutral/);
+assert.match(journey,/Vanillite from Wild Zone 12 learns it at Lv\. 35/);

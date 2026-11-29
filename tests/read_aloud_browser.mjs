@@ -401,6 +401,35 @@ try {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
       }
     }
+
+    // AT-350: Mission 19 — every encounter spoken in route order.
+    for (const [url, missionSelector] of [
+      ['/index.html#walkthrough:mission-19', '#mission-19'],
+      ['/walkthrough.html#mission-19', '#mission-19'],
+      ['/journey.html#journey-mission-19', '#journey-mission-19'],
+    ]) {
+      await page.goto(address + url);
+      const mission = page.locator(missionSelector);
+      console.log('Checking mission ' + url + ' at ' + width + 'px');
+      await mission.waitFor({ state: 'visible' });
+      const expand = mission.locator('button[data-expand="19"][aria-expanded="false"]');
+      if (await expand.isVisible()) await expand.click();
+      const disclosure = mission.locator('details.route-index-details:not([open]) > summary');
+      if (await disclosure.isVisible()) await disclosure.click();
+      const playMission = mission.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first();
+      await playMission.waitFor();
+      await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+      for (const [id,count] of [['19',4],['19-canari',6],['19-fountain',1],['19-klefki',1],['19-gwynn',4],['19-promotion',6]]) {
+        const plan = mission.locator('[data-mission-battle="' + id + '"]');
+        assert.ok(await plan.isVisible(), url + ' ' + id);
+        assert.equal(await plan.locator('img').count(), count);
+      }
+      if (width === 390) await playMission.tap();
+      else await playMission.press('Enter');
+      const transcript = await complete();
+      assert.match(transcript, /35,000 Ticket Points.*Psychic against Machoke.*Dazzling Gleam against Medicham.*Drill Run against Heliolisk, Ampharos and Mega Eelektross.*3,168 Pokédollars.*Equip Ice Beam.*10 Ultra Balls.*mandatory capture.*Mega Absol with Night Slash and Knock Off against Banette, Gourgeist and Mega Chandelure.*2,880 Pokédollars.*Air Slash against Heracross.*Psychic against Machamp and Mega Falinks.*3,384 Pokédollars.*TM011 Bulk Up.*Performance Sneakers/is);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
+    }
     await page.goto(address + '/alphas.html');
     await page.locator('[data-alpha-national]').first().waitFor();
     assert.ok(await page.locator('[data-alpha-national]').first().locator(controls).isVisible());

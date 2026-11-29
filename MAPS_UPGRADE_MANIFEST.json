@@ -1,8 +1,8 @@
 {
   "at_350_mission_battle_guides": {
     "id": "AT-350-MISSION-BATTLE-GUIDES",
-    "manifest_revision": 172,
-    "ledger_revision": 180,
+    "manifest_revision": 173,
+    "ledger_revision": 181,
     "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/232",
     "permanent_requirement": true,
     "scope": "all 42 main, 203 side and DLC missions with applicable battles; fixed versus variable encounters; phase-legal counters and moves",
@@ -30,7 +30,7 @@
       "publication": "pending",
       "rollback": 44
     },
-    "remaining": "Main Missions 3–18 drafted; exact combined validation through Mission 13; Mission 14 Explorer still in_progress; validate new head then continue Mission 19. Workspace acceptance and private checklist synchronization open.",
+    "remaining": "Main Missions 3–19 drafted; exact combined validation through Mission 18; validate new head and continue Mission 20. Physical device acceptance and private checklist synchronization open.",
     "root_revision_reconciled_from": 161,
     "additional_cost_gbp": 0,
     "mission_04": {
@@ -229,7 +229,7 @@
         "Excadrill"
       ],
       "source_discrepancy": "Ampharos versus Stunfisk second; advise reacting to opponent actually sent out",
-      "exact_head_ci": "Article workflow 46261921622: success; Explorer workflow 46261921541: in_progress at parent b0156c940faac1c554fd8a0d7a8ef98674c44072",
+      "exact_head_ci": "passed at b0156c940faac1c554fd8a0d7a8ef98674c44072; articles 46261921622 and Explorer 46261921541",
       "read_aloud_on_device": "pending",
       "workspace_changed": false,
       "private_ledger_sync": "pending"
@@ -270,6 +270,65 @@
         "reward": "Banettite"
       },
       "order": "complete 16–18 in any order after unlock; no boss catch rewards",
+      "exact_head_ci": "passed at 8d72a97e6f79bbabecb524b38e54097f45232c42; articles 46262347739 and Explorer 46262347780",
+      "read_aloud_on_device": "pending",
+      "workspace_changed": false,
+      "private_ledger_sync": "pending"
+    },
+    "mission_19": {
+      "parent_sha": "8d72a97e6f79bbabecb524b38e54097f45232c42",
+      "source_receipt": "docs/qa/AT350_MISSION_19_BATTLE_PLANS.md",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "index.html",
+        "walkthrough.html",
+        "journey.html"
+      ],
+      "art_references": 22,
+      "ticket_points": 35000,
+      "battles": [
+        {
+          "trainer": "Josée",
+          "team": [
+            "Machoke Lv43",
+            "Medicham Lv43"
+          ],
+          "reward": "Seed of Mastery; cash discrepancy 2064/2374"
+        },
+        {
+          "trainer": "Canari",
+          "team": [
+            "Heliolisk Lv42",
+            "Ampharos Lv43",
+            "Stunfisk Lv43",
+            "Mega Eelektross Lv44"
+          ],
+          "reward": 3168
+        },
+        {
+          "trainer": "Gwynn",
+          "team": [
+            "Banette Lv43",
+            "Gourgeist Lv44",
+            "Mega Chandelure Lv45"
+          ],
+          "reward": 2880
+        },
+        {
+          "trainer": "Ivor",
+          "team": [
+            "Heracross Lv45 (one source Lv44)",
+            "Medicham Lv46",
+            "Machamp Lv46",
+            "Mega Falinks Lv47"
+          ],
+          "reward": 3384
+        }
+      ],
+      "fountain": "natural Lv35 Vanillite or TM013 Ice Beam; journey parity correction",
+      "capture": "mandatory Klefki; 10 Ultra Balls; event table Lv40 but independent level confirmation pending",
+      "promotion": "Rank D, catch obedience Lv70, TM011 Bulk Up, next morning Performance Sneakers",
+      "royale_correction": "Medicham weak to Flying/Fairy; Psychic neutral; phase-legal Gardevoir and Talonflame",
       "exact_head_ci": "pending",
       "read_aloud_on_device": "pending",
       "workspace_changed": false,
@@ -1382,7 +1441,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 172,
+  "revision": 173,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",
