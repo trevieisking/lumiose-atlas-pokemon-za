@@ -587,7 +587,7 @@ try {
     }
     // Read the visible guide, not a second speech-only script.
     for (const [url, card, planSelector, expected] of [
-      ['/walkthrough.html#mission-42', '#mission-42', '[data-mission-battle="42"]', /Beat L and heal.*Ice Beam.*Core Enforcer.*throw a ball/is],
+      ['/walkthrough.html#mission-42', '#mission-42', '[data-mission-battle="42"]', /Beat L and heal.*an Ice move.*Core Enforcer.*throw a ball.*catch is guaranteed.*Icy Wind.*Side Mission 120 untouched/is],
       ['/mega-dimension.html#hyper-13', '#hyper-13', '[data-hyperspace-battle="13"]', /Omega Old-Fashioned Donut.*switch away from Water.*Desolate Land blocks Water damage/is],
       ['/side-missions.html#quest-4', '#quest-4', '[data-side-battle="4"]', /Battle preparation.*Sommi.*Moves:/is],
     ]) {
@@ -604,6 +604,18 @@ try {
       if (width === 390) await playEntry.tap(); else await playEntry.press('Enter');
       assert.match(await complete(),expected);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
+    }
+    await page.goto(address + '/index.html#pokedex');
+    for (const [number, cue] of [[116, 'not a fixed spawn'], [117, 'fixed level'], [145, 'Restaurant Le Nah'], [146, 'Alpha Dratini'], [147, 'in the rotating pool']]) {
+      const card = page.locator('#dex-base-' + number);
+      if ((await card.locator('.dex-toggle').getAttribute('aria-expanded')) === 'false') await card.locator('.dex-toggle').click();
+      const habitat = card.locator('.dex-location');
+      assert.ok((await habitat.innerText()).includes(cue), 'Visible habitat for ' + number);
+      const play = habitat.locator(controls).getByRole('button', {name:'Read Aloud', exact:true});
+      await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+      if (width === 390) await play.tap(); else await play.press('Enter');
+      assert.ok((await complete()).toLowerCase().includes(cue.toLowerCase()), 'Spoken habitat for ' + number);
+      await card.locator('.dex-toggle').click();
     }
     await page.goto(address + '/alphas.html');
     await page.locator('[data-alpha-national]').first().waitFor();

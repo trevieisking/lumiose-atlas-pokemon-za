@@ -1,5 +1,9 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-348 — Dragonite line and Wild Zone 8 habitat cards (Manifest 206 / Joint Ledger 214)
+
+29 November 2026. [Scope, encounter evidence and Preview gate](docs/qa/AT348_POKEDEX_FIELD_VIEW_DRAGON_AND_WZ8.md). Five existing cards now lead with playable catch routes and distinguish fixed from chance Alphas; the field-view style covers thirteen entries without adding a page. Existing maps, search, progress and shared Read Aloud stay in place. Workspace v47 and photo PR #226 are unchanged. Preview only after exact-head checks; the next field-view batch is Riolu/Lucario and the Froakie line.
+
 ## AT-350 — Rank A and Zygarde optional setups (Manifest 205 / Joint Ledger 213)
 
 29 November 2026. [Tactics and evidence](docs/qa/AT350_RANK_A_AND_ZYGARDE_FIELD_OPTIONS.md). Main 35 adds a reportedly used Dragonite sequence, with the current Buddy Vidz outcome pending. Main 42 adds Gardevoir's optional Icy Wind, scripted catch advice and the clean-map DLC cutoff. No release changes; use a scoped Preview and keep the Pokédex pilot separately selectable.
