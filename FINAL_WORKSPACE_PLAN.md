@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-350 — Base-game survey and Tyranitar (Manifest 201 / Joint Ledger 209)
+
+29 November 2026. [Survey rules, evidence snapshot and Main 33 check](docs/qa/AT350_BASE_GAME_SWEEP_AND_TYRANITAR.md). Buddy Vidz is the no-DLC survey save: unlock the base-game map, clear the white and blue side missions, then record fixed items, TMs and Screws. Track written routes and photo proof separately. The later Atlas-only replay is gated on at least 99% accounted for in the agreed pickup scope, not on releasing verified text. Main 33 now gives a legal Wild Zone 13 Heracross route, move levels, dodge cues and the next objective. Preserve open photo PR #226, live v47 and the shared Read Aloud player. No publish or merge.
+
 ## AT-350 — Fresh-save route check: Main 03–04 (Manifest 200 / Joint Ledger 208)
 
 29 November 2026. [Fresh-save checkpoint and evidence](docs/qa/AT350_FRESH_SAVE_OPENING_CHECK.md). Clarify the five-species count, Rock Smash return to Hotel Z and Zach’s level 9 Pidgey on the existing mission cards. Preserve optional Pichu qualifications and the live guide. A2-26 keeps its separate checked Preview scope. No publish or merge. Use the first missions for the new playthrough check; continue verifying later handoffs and outstanding catch details.
