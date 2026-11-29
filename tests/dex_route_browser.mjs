@@ -12,6 +12,24 @@ for (const viewport of [{width:390,height:844},{width:1366,height:900}]) {
  await page.goto(base+"/index.html#pokedex");
  await page.locator("#dexCount").waitFor({state:"visible"});
  assert.equal(await page.locator("#dexGrid .dex-card:visible").count(),232);
+
+ const catchRoutes = [[36,/night.*8 pm to 4 am/],[37,/northern fountain/],[111,/central plaza/],[112,/west garden/],[158,/exact start time is unconfirmed/],[182,/narrow northern path/],[183,/unconfirmed alternative/],[190,/upper roofs at night/]];
+ for (const [dexIndex, expected] of catchRoutes) {
+  const card = page.locator('#dex-base-'+dexIndex);
+  await card.locator('.dex-toggle').click();
+  const note = card.locator('[data-atlas-catch-brief="'+dexIndex+'"]');
+  assert.ok(await note.isVisible());
+  const copy = await note.innerText();
+  assert.match(copy, expected);
+  assert.match(copy, /No special weather requirement is documented/);
+  if (dexIndex === 37) {
+   const link = card.getByRole("link", {name:"Side Mission 100: Starmie on High"});
+   assert.ok(await link.isVisible());
+   assert.equal(await link.getAttribute("href"),"side-missions.html#quest-100");
+  }
+  await card.locator('.dex-toggle').click();
+ }
+
  await page.locator("#dexSort").selectOption("speed");
  await page.getByRole("button",{name:"Hyperspace · 132"}).click();
  assert.equal(await page.locator("#dexCount").innerText(),"132 of 132 Hyperspace entries");

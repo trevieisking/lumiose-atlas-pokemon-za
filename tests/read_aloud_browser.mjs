@@ -105,6 +105,20 @@ try {
     assert.doesNotMatch(dexText, /Read Aloud|BASE STAT TOTAL|Open HOME checklist/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 
+
+    // New catch copy is visible in the original card and read by the existing player.
+    const staryu = page.locator('#dex-base-36');
+    await staryu.locator('.dex-toggle').click();
+    const brief = staryu.locator('[data-atlas-catch-brief="36"]');
+    assert.ok(await brief.isVisible());
+    assert.match(await brief.innerText(), /8 pm to 4 am/);
+    await page.evaluate(() => { speechTest.calls.length = 0; });
+    await staryu.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first().click();
+    const catchText = await complete();
+    assert.match(catchText, /Check the water around the island/);
+    assert.match(catchText, /follow the lower canal path east/);
+    assert.doesNotMatch(catchText, /BASE STAT TOTAL/);
+
     // A future entry mounts automatically, and hidden/private fragments stay silent.
     await page.evaluate(() => {
       const entry = document.createElement('article');

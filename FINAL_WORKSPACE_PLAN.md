@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-348 A2-26 — Eight Lumiose catch routes in place (Manifest 199 / Joint Ledger 207)
+
+29 November 2026. [Source and release scope](docs/qa/AT348_A2_26_LUMIOSE_CATCH_BRIEFS.md). Add eight missing readable route summaries inside the existing Pokédex cards rather than a new guide page. Keep the old card IDs, links, evolution notes, data and shared Read Aloud player. Workspace v47 remains live; transfer only the checked eight-card content and one existing Side Mission 100 link after exact-head validation and audible Preview. Future images are not a dependency. Continue with the remaining thin Lumiose cards and reconcile Hyperspace/Alpha conditions without inventing missing details.
+
 ## AT-350 — Workspace v47 live; one guide, updated in place (Manifest 198 / Joint Ledger 206)
 
 29 November 2026. [Lumiose Atlas](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site) is live on Workspace **v47**; **v46** is the rollback. The published content baseline is [GitHub `3c670f547b53428176d769e24e23b70318b625e6`](https://github.com/trevieisking/lumiose-atlas-pokemon-za/commit/3c670f547b53428176d769e24e23b70318b625e6): 42 Main, 14 Hyperspace and 203 Side/EX mission cards. GitHub and Workspace remain separate release surfaces. This record doesn't merge GitHub or change production.
