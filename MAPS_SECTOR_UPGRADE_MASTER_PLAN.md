@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-350 — Mega Dimension Side 120–134 field routes (Manifest 192 / Joint Ledger 200)
+
+29 November 2026. [Evidence](docs/qa/AT350_SIDE_120_134_FIELD_AUDIT.md). Correct the opening DLC route, early Survey gates, separate party slots for Crivain and the required solo parties for Adver and Farfetch’d. Add named move options and preserve the Cyclizoom cash discrepancy. Draft only; remaining DLC review and device playback still gate handoff.
+
 ## AT-350 — Final base-game side mission pass (Manifest 191 / Joint Ledger 199)
 
 29 November 2026. [Evidence](docs/qa/AT350_SIDE_106_119_AND_BASE_EX.md). Detailed Side 106–119 and the two base-game extra missions. Correct the XL Avalugg route, one-on-one move options, final tournament and official Mystery Gift prerequisites. Continue DLC and remaining disputed facts, exact checks and physical sound. Draft only.

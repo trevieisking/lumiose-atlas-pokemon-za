@@ -476,3 +476,18 @@ assert.match(forQuest(117),/Seed of Mastery ×10.*two level 65 Alpha Pangoro.*Da
 assert.match(forQuest(118),/Side Mission 117.*₽4,480.*Galerie de la Lune/s);
 assert.match(forQuest(119),/Luxury Ball ×30.*20 Infinite Z-A Royale Reward Matches.*four rounds.*Thunderbolt/s);
 for(const n of [201,202]) assert.match(forQuest(n),/Complete the main story.*Get via Internet/s);
+
+assert.match(forQuest(120),/Lumiosian Butter.*Saison Canal.*defeat the wild Primeape/s);
+assert.match(forQuest(121),/Complete Side Mission 120.*Seed of Mastery ×5.*level 78 Bunnelby.*Drill Run/s);
+assert.match(forQuest(122),/413 coins.*586 more.*999.*decline to hand it over/s);
+assert.match(forQuest(123),/Complete one Hyperspace Lumiose outing.*Galarian Farfetch.*TM146 Skull Bash/s);
+assert.match(forQuest(124),/roof north of the Wild Zone 12 battle court.*Triple Axel/);
+assert.match(forQuest(126),/all three level 81 Cyclizar.*Flame Charge.*Ice Beam/s);
+assert.match(forQuest(127),/two Sandile and one Krokorok/);
+assert.match(forQuest(128),/three different Pokémon.*Flamethrower equipped.*holding a Mega Stone/);
+assert.match(forQuest(129),/four different Pokémon.*Fairy.*Dragon.*two separate Alphas/);
+assert.match(forQuest(130),/five different Pokémon.*Normal, Dark, Fighting.*Teleport equipped/);
+assert.match(forQuest(131),/female Pyroar.*male Pyroar will not count/);
+assert.match(forQuest(132),/only your chosen evolution.*Shadow Ball.*Shadow Claw.*alternate fights/s);
+assert.match(forQuest(133),/only one Farfetch’d.*Leek.*At night.*all three ambush battles/s);
+assert.match(forQuest(134),/Rowdey.*four squabbling Squawkabilly.*Thunderbolt/s);
