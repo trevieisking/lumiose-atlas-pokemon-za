@@ -447,3 +447,18 @@ assert.match(forQuest(86),/level 54 Drilbur, which cannot be caught/);
 assert.match(forQuest(87),/Psycho Cut at level 20.*Substitute doll/);
 assert.match(forQuest(88),/Swift Feather ×10.*Ice Beam.*Rock Smash.*₽3,888 separately/s);
 assert.match(forQuest(89),/Roto-Glide.*catch or defeat level 53 Emolga/s);
+
+assert.match(forQuest(91),/₽4,998 separately.*Ice Beam.*Gabite.*Iron Head/s);
+assert.match(forQuest(92),/cannot be caught.*level-46 Earthquake/);
+assert.match(forQuest(93),/Café Gallant.*food stalls.*long ladder/);
+assert.match(forQuest(94),/Mega Tyranitar stays Rock and Dark.*four-times Fighting damage/);
+assert.match(forQuest(95),/only Ghost-type.*Dazzling Gleam from Wild Zone 7/s);
+assert.match(forQuest(96),/All six opponents know Self-Destruct or Explosion.*Gengar/s);
+assert.match(forQuest(97),/level 59.*cannot be caught/);
+assert.match(forQuest(99),/scrap metal, not on an Aron.*Trubbish learns it at level 27/);
+assert.match(forQuest(100),/Staryu at night in Wild Zone 2.*Water Stone/);
+assert.match(forQuest(101),/level 55 Excadrill, Steelix and Mawile, then level 56 Scizor/);
+assert.match(forQuest(102),/only Pokémon with Ice.*Avalugg.*TM012 Rock Slide/s);
+assert.match(forQuest(103),/Only Furfrou are allowed.*TM004 Rock Smash/s);
+assert.match(forQuest(104),/Air Slash.*Heracross.*Rock Slide.*after it Mega Evolves/s);
+assert.match(forQuest(105),/return to the Director at night/);

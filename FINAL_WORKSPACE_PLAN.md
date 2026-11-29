@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-350 — Side Mission 091–105 field routes (Manifest 190 / Joint Ledger 198)
+
+29 November 2026. [Evidence](docs/qa/AT350_SIDE_091_105_FIELD_AUDIT.md). Add named Ghost-only, Ice-only and Furfrou-only options, correct the Steel battle levels, and preserve disputed Beldum evidence. Draft only; full validation and physical audio remain open.
+
 ## AT-350 — Side Mission 076–089 field routes (Manifest 189 / Joint Ledger 197)
 
 29 November 2026. [Source receipts](docs/qa/AT350_SIDE_076_089_FIELD_AUDIT.md). Correct the rooftop Mawile, level-53 Honedge and required Pupitar-only strategy. Add exact move and challenge routes, paid battle separation, and scripted catch restrictions. Draft only. Full validation and device audio still required before Workspace.
