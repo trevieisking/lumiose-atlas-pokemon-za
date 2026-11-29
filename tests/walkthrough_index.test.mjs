@@ -191,3 +191,19 @@ for(const [id,art,quickPlan] of plans1011){
   if(id==="10")assert.match(plan,/Chikorita: fight Croconaw, then Pignite.*Tepig: fight Bayleef, then Croconaw.*Totodile: fight Pignite, then Bayleef/s);
   if(id==="11")assert.match(plan,/Rogue Mega Slowbro, level 34.*Bug Buzz at level 30/s);
 }
+
+ // AT-350: Mission 12 access battle and both Rogue Mega boss plans.
+const plans1213=[
+  ["12-access",[660,120,602,322],/Mud Shot against Tynamo.*Bubble Beam against Numel.*1,536 Pokédollars.*opens the scaffolding route/s],
+  ["12",[323],/Bubble Beam against level 34 Mega Camerupt.*four times damage.*Mega Power orbs.*Earth Power.*Cameruptite/s],
+  ["13",[71,662,323],/Fletchinder with Ember, Flame Wheel or Wing Attack against level 34 Mega Victreebel.*poison pools.*Antidotes.*Victreebelite/s],
+];
+for(const [id,art,quickPlan] of plans1213){
+  const extract=s=>s.match(new RegExp('<div class="mission-battle-plan" data-mission-battle="'+id+'">([\\s\\S]*?)<\\/div>'))?.[1];
+  const plan=extract(original);assert.ok(plan,id);
+  for(const s of [html,journey,read("index.html")]) assert.equal(extract(s),plan,id);
+  assert.match(plan,quickPlan);
+  assert.deepEqual([...plan.matchAll(/src="dex-art\/(\d+).webp"/g)].map(m=>Number(m[1])),art);
+  if(id==="12-access")assert.match(plan,/exact equipped moves and held items have not been verified/);
+  if(id==="13")assert.match(plan,/you do not have to complete Mission 12 before Mission 13/);
+}

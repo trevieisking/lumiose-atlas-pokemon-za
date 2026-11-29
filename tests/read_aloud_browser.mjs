@@ -301,6 +301,43 @@ try {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
       }
     }
+
+    // AT-350: verify the access battle and both Rogue Mega plans are spoken.
+    for (const number of [12,13]) {
+      for (const [url, missionSelector] of [
+        ['/index.html#walkthrough:mission-' + number, '#mission-' + number],
+        ['/walkthrough.html#mission-' + number, '#mission-' + number],
+        ['/journey.html#journey-mission-' + number, '#journey-mission-' + number],
+      ]) {
+        await page.goto(address + url);
+        const mission = page.locator(missionSelector);
+        console.log('Checking mission ' + url + ' at ' + width + 'px');
+        await mission.waitFor({ state: 'visible' });
+        const expand = mission.locator('button[data-expand="' + number + '"][aria-expanded="false"]');
+        if (await expand.isVisible()) await expand.click();
+        const disclosure = mission.locator('details.route-index-details:not([open]) > summary');
+        if (await disclosure.isVisible()) await disclosure.click();
+        const playMission = mission.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first();
+        await playMission.waitFor();
+        await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+        const plans = number === 12 ? [['12-access',4],['12',1]] : [['13',3]];
+        for (const [id,count] of plans) {
+          const plan = mission.locator('[data-mission-battle="' + id + '"]');
+          assert.ok(await plan.isVisible(), url + ' ' + id);
+          assert.equal(await plan.locator('img').count(), count);
+        }
+        if (width === 390) await playMission.tap();
+        else await playMission.press('Enter');
+        const transcript = await complete();
+        if (number === 12) {
+          assert.match(transcript, /Mud Shot against Tynamo.*Bubble Beam against Numel.*1,536 Pokédollars.*opens the scaffolding route.*Bubble Beam against level 34 Mega Camerupt.*four times damage.*Mega Power orbs.*Earth Power.*Cameruptite/is);
+        } else {
+          assert.match(transcript, /Fletchinder with Ember, Flame Wheel or Wing Attack against level 34 Mega Victreebel.*poison pools.*Antidotes.*Victreebelite/is);
+          assert.match(transcript, /you do not have to complete Mission 12 before Mission 13/is);
+        }
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
+      }
+    }
     await page.goto(address + '/alphas.html');
     await page.locator('[data-alpha-national]').first().waitFor();
     assert.ok(await page.locator('[data-alpha-national]').first().locator(controls).isVisible());
