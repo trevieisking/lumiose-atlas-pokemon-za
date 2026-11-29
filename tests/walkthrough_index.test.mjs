@@ -296,3 +296,25 @@ const mission20=original.match(/id="mission-20"[\s\S]*?<\/article>/)?.[0];
 assert.match(mission20,/Earth Power against Garbodor and Lairon.*2,112 Pokédollars.*Earth Power against Steelix.*3,008 Pokédollars.*Catch them before ending the job.*Two Gengar, level 42 each.*27 Mega Crystals.*TM013 Ice Beam against Gabite and Sliggoo.*without a healing break.*3,196 and 3,264 Pokédollars.*Bubble Beam against Onix.*2,352 Pokédollars.*Rank D remains unchanged/s);
 assert.match(mission20,/Ground cannot hit it.*Skarmorite/s);
 assert.match(mission20,/Rare Candy photographs.*Taunt photographs and interior map/s);
+
+
+// AT-350: Missions 21–23 — three level-48 bosses and Gwynn's mandatory access battle.
+const plans2123=[["21",[323,530,303],"Earth Power or Lava Plume against level 48 Mega Mawile.*Mawilite.*Roto-Glide across the gap.*tracking orbs"],["22",[282,689,688],"Psychic or Dazzling Gleam against level 48 Mega Barbaracle.*Rock and Fighting, not Rock and Water.*Grass is only twice effective.*Electric is neutral.*Barbaracite.*Summoned Binacle, level 23.*four times damage.*Fire move on the ice block.*punch barrage"],["23-gwynn",[359,354,711,94,609],"Mega Absol with Night Slash and Knock Off.*3,008 Pokédollars.*Banette, level 45.*Gourgeist, level 46.*Gengar, level 46.*Chandelure, level 47.*Chandelurite.*Phantump.*Holovator.*scaffolding.*Toxic Spikes"],["23",[530,282,181],"Drill Run or Earthquake against level 48 Mega Ampharos.*Dazzling Gleam.*Ampharosite.*Mission 12 Cameruptite.*Dragon Pulse.*Breaking Swipe.*Discharge.*Trainer can still be hurt.*resume Mission 20"]];
+for(const [id,art,pattern] of plans2123){
+  const extract=s=>s.match(new RegExp('<div class="mission-battle-plan" data-mission-battle="'+id+'">([\\s\\S]*?)<\\/div>'))?.[1];
+  const plan=extract(original);assert.ok(plan,id);
+  for(const s of [html,journey,read("index.html")])assert.equal(extract(s),plan,id);
+  assert.deepEqual([...plan.matchAll(/src="dex-art\/(\d+)\.webp"/g)].map(m=>Number(m[1])),art);
+  assert.match(plan,new RegExp(pattern,"s"));
+}
+for(const s of [original,html,journey,read("index.html")]){
+  const card=s.match(/id="(?:journey-)?mission-22"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(card);assert.doesNotMatch(card,/4× Grass weakness|Barbaracle is Rock\/Water and takes fourfold Grass damage/);
+  assert.match(card,/Mega Barbaracle is Rock\/Fighting and takes twice damage/);
+}
+const barbaracleBoss=read("boss-guide.html").match(/id="boss-09"[\s\S]*?<\/article>/)?.[0];
+assert.match(barbaracleBoss,/Rock \/ Fighting.*Psychic \/ Dazzling Gleam.*Fighting · Ground · Steel · Water · Grass · Psychic · Fairy/s);
+assert.doesNotMatch(barbaracleBoss,/Grass ×4 · Electric/);
+const barbaracleHome=read("src/sections/bosses.html").match(/<h3>Mega Barbaracle<\/h3>[\s\S]*?<\/article>/)?.[0];
+assert.match(barbaracleHome,/Rock \/ Fighting.*Fighting · Ground · Steel · Water · Grass · Psychic · Fairy/s);
+assert.ok(read("index.html").includes(barbaracleHome));

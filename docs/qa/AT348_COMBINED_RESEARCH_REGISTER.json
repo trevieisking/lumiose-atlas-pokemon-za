@@ -1105,5 +1105,57 @@
     "private_checklist_sync": "pending",
     "workspace_changed": false,
     "live_release_hold": true
+  },
+  "missions_21_23_rogue_mega": {
+    "id": "AT-350-MISSIONS-21-23",
+    "date": "2026-11-29",
+    "manifest_revision": 178,
+    "ledger_revision": 186,
+    "active_pr": 233,
+    "parent_sha": "0b745e91a165a316c6b120c05b4fc2feb0eb36a3",
+    "source_receipt": "docs/qa/AT350_MISSIONS_21_23_BATTLE_PLANS.md",
+    "missions": [
+      21,
+      22,
+      23
+    ],
+    "boss_levels": [
+      48,
+      48,
+      48
+    ],
+    "mandatory_trainer_battles": 1,
+    "trainer_opponents": 4,
+    "summoned_binacle_level": 23,
+    "blocks": 4,
+    "existing_art_references": 14,
+    "guide_surfaces": [
+      "src/sections/walkthrough.html",
+      "walkthrough.html",
+      "journey.html",
+      "index.html"
+    ],
+    "corrected_boss_surfaces": [
+      "src/sections/bosses.html",
+      "boss-guide.html",
+      "index.html"
+    ],
+    "parent_ci": [
+      {
+        "id": 46276629672,
+        "conclusion": "success"
+      },
+      {
+        "id": 46276629675,
+        "conclusion": "success"
+      }
+    ],
+    "barbaracle_correction": "Rock/Fighting Mega; Grass x2, Electric neutral, Rock/Water Binacle Grass x4",
+    "source_dispute": "Thonky calls summons Barbaracles; Serebii and Bleu Sector 5 encounter data identify Binacle, level 23; exact timing of Mawile Swords Dance and Ampharos Charge not established",
+    "exact_head_ci": "pending",
+    "physical_audio_visual": "pending",
+    "private_checklist_sync": "pending",
+    "workspace_changed": false,
+    "live_release_hold": true
   }
 }

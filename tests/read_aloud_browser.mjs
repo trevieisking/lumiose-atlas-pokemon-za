@@ -459,6 +459,38 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
     }
 
+    // AT-350: Missions 21–23 — each battle's spoken plan matches all guide views.
+    for (const number of [21,22,23]) {
+      for (const [url,missionSelector] of [
+        ['/index.html#walkthrough:mission-' + number, '#mission-' + number],
+        ['/walkthrough.html#mission-' + number, '#mission-' + number],
+        ['/journey.html#journey-mission-' + number, '#journey-mission-' + number],
+      ]) {
+        await page.goto(address + url);
+        const mission = page.locator(missionSelector);
+        await mission.waitFor({ state: 'visible' });
+        const expand = mission.locator('button[data-expand="' + number + '"][aria-expanded="false"]');
+        if (await expand.isVisible()) await expand.click();
+        const disclosure = mission.locator('details.route-index-details:not([open]) > summary');
+        if (await disclosure.isVisible()) await disclosure.click();
+        const playMission = mission.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first();
+        await playMission.waitFor();
+        await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+        for (const [id,count] of number === 21 ? [['21',3]] : number === 22 ? [['22',3]] : [['23-gwynn',5],['23',3]]) {
+          const plan = mission.locator('[data-mission-battle="' + id + '"]');
+          assert.ok(await plan.isVisible(), url + ' ' + id);
+          assert.equal(await plan.locator('img').count(), count);
+        }
+        if (width === 390) await playMission.tap();
+        else await playMission.press('Enter');
+        const transcript = await complete();
+        if (number === 21) assert.match(transcript,/Earth Power or Lava Plume against level 48 Mega Mawile.*Mawilite.*Roto-Glide across the gap.*tracking orbs/is);
+        if (number === 22) assert.match(transcript,/Psychic or Dazzling Gleam against level 48 Mega Barbaracle.*Rock and Fighting, not Rock and Water.*Grass is only twice effective.*Electric is neutral.*Barbaracite.*Summoned Binacle, level 23.*four times damage.*Fire move on the ice block.*punch barrage/is);
+        if (number === 23) assert.match(transcript,/Mega Absol with Night Slash and Knock Off.*3,008 Pokédollars.*Banette, level 45.*Gourgeist, level 46.*Gengar, level 46.*Chandelure, level 47.*Phantump.*Holovator.*scaffolding.*Toxic Spikes.*Drill Run or Earthquake against level 48 Mega Ampharos.*Ampharosite.*resume Mission 20/is);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
+      }
+    }
+
     // AT-350: the optional Pichu route must be read aloud in all mission views.
     for (const [url, missionSelector] of [
       ['/index.html#walkthrough:mission-3', '#mission-3'],

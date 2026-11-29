@@ -1,8 +1,22 @@
 {
+  "at_351_contact_form_test_cleanup_2026_11_29": {
+    "date": "2026-11-29",
+    "scope": "AT-351 contact-form test record cleanup only",
+    "table": "public.atlas_reports",
+    "deleted_test_report_count": 3,
+    "remaining_target_test_count": 0,
+    "prior_reports_preserved": 5,
+    "known_genuine_reports_preserved": 3,
+    "deleted_rows_had_photo_references": true,
+    "storage_images_deleted": false,
+    "form_or_schema_changed": false,
+    "workspace_changed_by_cleanup": false,
+    "verification": "Previous turn DELETE RETURNING and separate readback confirmed count; no private submission text or images published."
+  },
   "at_350_mission_battle_guides": {
     "id": "AT-350-MISSION-BATTLE-GUIDES",
-    "manifest_revision": 177,
-    "ledger_revision": 185,
+    "manifest_revision": 178,
+    "ledger_revision": 186,
     "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/232",
     "permanent_requirement": true,
     "scope": "all 42 main, 203 side and DLC missions with applicable battles; fixed versus variable encounters; phase-legal counters and moves",
@@ -30,7 +44,54 @@
       "publication": "owner_hold_until_full_mission_audit_and_validation",
       "rollback": 44
     },
-    "remaining": "Main Missions 3–20 drafted. Pichu correction and owner release-hold parent both passed exact workflows. Mission 20 adds all five trainer battles and Old Building/sewer tasks; fresh exact-head CI and physical acceptance pending. Next Missions 21–23. No partial live mission release.",
+    "remaining": "Main Missions 3–23 drafted. Mission 20 passed both exact workflows. Missions 21–23 include three level-48 bosses, Gwynn access battle and corrected Mega Barbaracle typing across affected boss and mission cards. Owner release hold remains. Next Mission 24, then remaining mission audit; exact-head CI and device acceptance pending.",
+    "missions_21_23": {
+      "parent_sha": "0b745e91a165a316c6b120c05b4fc2feb0eb36a3",
+      "source_receipt": "docs/qa/AT350_MISSIONS_21_23_BATTLE_PLANS.md",
+      "missions": [
+        21,
+        22,
+        23
+      ],
+      "boss_levels": [
+        48,
+        48,
+        48
+      ],
+      "mandatory_trainer_battles": 1,
+      "trainer_opponents": 4,
+      "summoned_binacle_level": 23,
+      "blocks": 4,
+      "existing_art_references": 14,
+      "guide_surfaces": [
+        "src/sections/walkthrough.html",
+        "walkthrough.html",
+        "journey.html",
+        "index.html"
+      ],
+      "corrected_boss_surfaces": [
+        "src/sections/bosses.html",
+        "boss-guide.html",
+        "index.html"
+      ],
+      "parent_ci": [
+        {
+          "id": 46276629672,
+          "conclusion": "success"
+        },
+        {
+          "id": 46276629675,
+          "conclusion": "success"
+        }
+      ],
+      "barbaracle_correction": "Rock/Fighting Mega; Grass x2, Electric neutral, Rock/Water Binacle Grass x4",
+      "source_dispute": "Thonky calls summons Barbaracles; Serebii and Bleu Sector 5 encounter data identify Binacle, level 23; exact timing of Mawile Swords Dance and Ampharos Charge not established",
+      "exact_head_ci": "pending",
+      "physical_audio_visual": "pending",
+      "private_checklist_sync": "pending",
+      "workspace_changed": false,
+      "live_release_hold": true
+    },
     "mission_20": {
       "parent_sha": "71c1c6855c82adb3f6aeb13ff8c88501b4d402d2",
       "source_receipt": "docs/qa/AT350_MISSION_20_BATTLE_PLANS.md",
@@ -1531,7 +1592,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 177,
+  "revision": 178,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",
