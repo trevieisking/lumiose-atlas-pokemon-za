@@ -1,5 +1,10 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-350 — Side-mission reward and objective reconciliation (Manifest 181 / Joint Ledger 189)
+
+29 November 2026. Check all 203 side and EX IDs in two public indexes; add 141 corroborated item-quantity notes, three fixed battle encounters and Soignée’s roster. Preserve disputed names and payout evidence. All 42 main and 14 Hyperspace battle or story blocks remain staged. [Audit and limits](docs/qa/AT350_SIDE_MISSION_REWARD_RECONCILIATION.md) · [Workspace handoff checklist](docs/qa/AT350_WORKSPACE_MISSION_HANDOFF_GATES.md). Do not publish the mission changes before full detailed verification and actual audio acceptance. Preserve the existing Read Aloud and verify it reads visible text. No original Site change. Photo PR #226 remains permanently open and draft for new original sets, item labels, written routes and corroborating sources. Future or unreviewed images never block written implementation or otherwise validated releases.
+
+
 ## AT-350 — All-mission coverage checkpoint (Manifest 180 / Joint Ledger 188)
 
 29 November 2026. Draft #233, parent `a21d2a27467c8620f58a9805401bffaf2b6cb172`. 42 main and 14 Hyperspace cards have battle or story preparation; compared all 203 side card identities and added 104 side battle blocks. [Research, gaps and checks](docs/qa/AT350_MISSIONS_ALL_COVERAGE_2026-11-29.md). 200 local tests and static QA passed; exact-head browser and on-device audible checks remain pending. Complete all detailed mission checks and open side rewards, prerequisites and phase-legal moves before live changes. Preserve existing Read Aloud: it must read the visible guide across public pages. No player replacement, no costs, no mission publication. Existing Workspace v46 (unrelated form release) and rollback v45 untouched.

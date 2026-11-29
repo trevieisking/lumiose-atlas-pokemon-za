@@ -314,9 +314,15 @@ const battleEvidence=JSON.parse(read("docs/qa/AT350_SIDE_MISSION_EVIDENCE_INDEX.
 assert.equal(battleEvidence.side_entries.length,203);
 assert.equal(new Set(battleEvidence.side_entries.map(e=>e.card_id)).size,203);
 assert.ok(battleEvidence.side_entries.every(e=>e.title_comparison==="confirmed"&&e.objective_reward_and_phase_check));
-assert.equal(battleEvidence.added_structured_rosters,136);
+assert.equal(battleEvidence.added_structured_rosters,137);
 const sideBattle=(s)=>[...s.matchAll(/<div class="mission-battle-plan" data-side-battle="(\d+)">([\s\S]*?)<\/div>/g)].map(m=>[m[1],m[2]]);
 const allBattle=sideBattle(read("src/sections/sidequests.html"));
-assert.equal(allBattle.length,104);
+assert.equal(allBattle.length,107);
 assert.deepEqual(sideBattle(html),allBattle);
 assert.deepEqual(sideBattle(read("index.html")),allBattle);
+assert.equal(battleEvidence.side_titles_cross_checked_independently,203);
+assert.equal(battleEvidence.with_two_source_item_counts,172);
+assert.deepEqual(battleEvidence.cash_conflict_review_cards,[8]);
+assert.equal((html.match(/data-side-verified-reward="/g)||[]).length,141);
+assert.doesNotMatch(html,/Moves:[^<]*,\s*,|Moves:\s*\./);
+assert.match(html,/Champion Soignée at Café Woof.*five at level 59 and one shiny Furfrou at level 60/s);

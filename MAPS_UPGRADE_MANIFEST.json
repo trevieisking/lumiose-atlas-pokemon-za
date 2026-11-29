@@ -15,8 +15,8 @@
   },
   "at_350_mission_battle_guides": {
     "id": "AT-350-MISSION-BATTLE-GUIDES",
-    "manifest_revision": 180,
-    "ledger_revision": 188,
+    "manifest_revision": 181,
+    "ledger_revision": 189,
     "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/232",
     "permanent_requirement": true,
     "scope": "all 42 main, 203 side and DLC missions with applicable battles; fixed versus variable encounters; phase-legal counters and moves",
@@ -45,7 +45,7 @@
       "rollback": 45,
       "last_recorded_release_scope": "Unrelated contact-form photo update; no AT-350 publication"
     },
-    "remaining": "Main 42/42 and Hyperspace 14/14 guidance staged; 203 side identities checked and 104 battle cards updated, exact objective/reward/phase-legal tactics and audio acceptance still open. Owner holds any mission publication until full detailed validation.",
+    "remaining": "All 42 main and 14 Hyperspace guidance staged; two-source index pass for all 203 side and EX entries; some exact named stage-legal moves, rare conflicts, independent visual checks and actual Android audio remain open. Hold all mission publication.",
     "missions_24_25": {
       "parent_sha": "b03b44aeb7f6430793b28537542faa91b10798ae",
       "source_receipt": "docs/qa/AT350_MISSIONS_24_25_BATTLE_PLANS.md",
@@ -555,6 +555,24 @@
       "physical_audio": "pending",
       "read_aloud_runtime_changed": false,
       "workspace_changed": false
+    },
+    "side_mission_reconciliation": {
+      "parent_sha": "845bea13a1da9a37445eb7f6fa16bab41e9f1db8",
+      "source_receipt": "docs/qa/AT350_SIDE_MISSION_REWARD_RECONCILIATION.md",
+      "side_and_ex_ids": 203,
+      "title_wording_conflicts": [
+        101,
+        168
+      ],
+      "two_source_item_count_cards": 172,
+      "additional_reward_notes": 141,
+      "side_battle_cards": 107,
+      "structured_side_rosters": 137,
+      "local_unit_tests": 200,
+      "workspace_handoff": "docs/qa/AT350_WORKSPACE_MISSION_HANDOFF_GATES.md",
+      "workspace_changed": false,
+      "photo_intake_pr": 226,
+      "photo_intake_permanent_non_blocking": true
     }
   },
   "at_349_read_aloud_accessibility": {
@@ -1663,7 +1681,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 180,
+  "revision": 181,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",
