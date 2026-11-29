@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-350 — Mega Dimension Side 181–200 and EX3 (Manifest 196 / Joint Ledger 204)
+
+29 November 2026. [Evidence](docs/qa/AT350_SIDE_181_200_EX3_FIELD_AUDIT.md). Complete the detailed side and extra content pass, including alternate faction rifts, one-starter trials, endgame catches and the final Hotel Z roster. Keep disputed fields and device acceptance open. No live change.
+
 ## AT-350 — Mega Dimension Side 166–180 field routes (Manifest 195 / Joint Ledger 203)
 
 29 November 2026. [Evidence](docs/qa/AT350_SIDE_166_180_FIELD_AUDIT.md). Correct appliance Rotom forms and matchups, Porygon trade direction and Sawk/Throh rules. Write exact move and timed challenge guidance, preserve uncertain rewards. Draft only.
