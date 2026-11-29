@@ -365,7 +365,7 @@ for (const card of [forQuest(9),original[8][2]]) {
 assert.match(forQuest(7),/Wing Attack if you have evolved it into Fletchinder/);
 assert.match(forQuest(11),/₽440 separately.*?Ember from a Wild Zone 6 Houndour/s);
 assert.match(forQuest(15),/₽960 separately.*?Rock Smash.*?Zen Headbutt/s);
-assert.doesNotMatch(forQuest(90),/<b>Reward:<\/b> ₽/);
+assert.match(forQuest(90),/<b>Reward:<\/b> ₽400, Dawn Stone ×1/);
 
 const localizedCash = battleEvidence.dlc_localized_cash_crosscheck;
 assert.equal(localizedCash.visibly_added_on.length,69);
@@ -377,10 +377,20 @@ for (const n of localizedCash.visibly_added_on) {
   assert.ok(forQuest(n).includes(tag),'Wrong DLC completion payout '+n);
   assert.ok(original[n-1][2].includes(tag),'Wrong authored DLC payout '+n);
 }
-assert.doesNotMatch(forQuest(197),/<b>Reward:<\/b> ₽/);
+assert.match(forQuest(197),/<b>Reward:<\/b> ₽30,000 and Lucarionite Z/);
 assert.match(forQuest(17),/two ladders.*guaranteed level 11 Shiny Mareep.*Catching it is optional/);
 assert.match(forQuest(19),/₽1,088.*₽768.*Mud Shot.*Houndour/s);
 assert.match(forQuest(20),/₽1,056 separately.*Rock Throw.*Fletchinder with Wing Attack/s);
 assert.match(forQuest(21),/stair rail.*Poké Ball display table.*red-headdress mannequin.*Dia[l]ga and Palkia.*Riolu statue.*Marine Pattern/s);
 assert.match(forQuest(23),/Catch or defeat the level 28 Diggersby.*Water Gun/s);
 assert.match(forQuest(26),/level 30 Litleo, Houndoom and Numel.*Water Gun.*Numel for four-times damage/s);
+assert.match(forQuest(28),/₽1,440 separately.*Rock Smash.*Super Fang/s);
+assert.match(forQuest(29),/first course is free.*₽1,440.*Occa Berries.*Rindo Berries.*Passho Berries/s);
+assert.match(forQuest(30),/level 33.*Cameruptite from Main Mission 12.*Sharpedo’s Aqua Jet/s);
+assert.match(forQuest(31),/180 Mega Shards.*Dazzling Gleam/s);
+assert.match(forQuest(32),/during the day.*level 37.*₽50,000.*Mega Evolve Medicham/s);
+assert.match(forQuest(33),/north edge.*shallow water.*Rock Smash.*Alpha Magikarp/s);
+assert.match(forQuest(34),/Night Slash.*Reflect.*Rock Throw.*Light Screen/s);
+assert.match(forQuest(35),/indoor stairs to the roof/);
+assert.match(forQuest(36),/Poison Jab at level 36.*Heracross/s);
+assert.match(forQuest(90),/check during Main Mission 30.*start Main Mission 31.*hit the ice chunk/i);

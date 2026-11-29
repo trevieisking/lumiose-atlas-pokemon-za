@@ -1,5 +1,9 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-350 — Side Mission 028–036 routes and Froslass (Manifest 185 / Joint Ledger 193)
+
+29 November 2026. [Battle and route evidence](docs/qa/AT350_SIDE_028_036_AND_FROSLASS.md). Add named counters, the free Le Nah course, Arden’s three real Mega Evolution checks, route detail for Kingsley and Paix, and supported Side Mission 90 cash and unlock fallback. Resolve the separate Side 197 payout against the illustrated report. Do not merge or publish; actual device audio and remaining missions still open.
+
 ## AT-350 — Side Mission 016–027 routes and DLC cash (Manifest 184 / Joint Ledger 192)
 
 29 November 2026. [Field evidence and remaining work](docs/qa/AT350_SIDE_016_027_AND_DLC_CASH.md). Specify all twelve Spewpa searches, the Diggersby catch option, Armie’s full roster and phase-legal moves for the status and berry battles. Add 69 matching cash amounts from two guides for DLC requests. Keep under-evidenced fields, on-device audio and full mission review open. No live change, playback rewrite or photo intake change.
