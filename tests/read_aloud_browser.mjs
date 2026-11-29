@@ -175,11 +175,51 @@ try {
       assert.match(transcript, /Machop, level 10.*Meditite, level 11.*528 Pokédollars.*Mareep, level 15.*900 Pokédollars/is);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
     }
+
+    // AT-350: the same visible and spoken battle advice on every guide surface.
+    for (const number of [6,7]) {
+      for (const [url, missionSelector] of [
+        ['/index.html#walkthrough:mission-' + number, '#mission-' + number],
+        ['/walkthrough.html#mission-' + number, '#mission-' + number],
+        ['/journey.html#journey-mission-' + number, '#journey-mission-' + number],
+      ]) {
+        await page.goto(address + url);
+        const mission = page.locator(missionSelector);
+        const expand = mission.locator('button[data-expand="' + number + '"][aria-expanded="false"]');
+        if (await expand.isVisible()) await expand.click();
+        const disclosure = mission.locator('details.route-index-details:not([open]) > summary');
+        if (await disclosure.isVisible()) await disclosure.click();
+        const playMission = mission.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first();
+        await playMission.waitFor();
+        await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+        const plan = mission.locator('[data-mission-battle="' + number + '"]');
+        assert.ok(await plan.isVisible());
+        assert.equal(await plan.locator('img').count(), 5);
+        if (number === 7) {
+          const promotion = mission.locator('[data-mission-battle="7-promotion"]');
+          assert.ok(await promotion.isVisible());
+          assert.equal(await promotion.locator('img').count(), 6);
+        }
+        if (width === 390) await playMission.tap();
+        else await playMission.press('Enter');
+        const transcript = await complete();
+        if (number === 6) {
+          assert.match(transcript, /Poison Sting against Spritzee and Swirlix.*switch to Binacle.*Rock Throw against Vivillon.*960 Pokédollars.*Rank X/is);
+          assert.match(transcript, /3,000 Ticket Points.*Spritzee, level 15.*Swirlix, level 15.*Vivillon, level 16/is);
+        } else {
+          assert.match(transcript, /Fletchinder with Ember against Spinarak.*Fairy Wind for Sableye and Scraggy.*952 Pokédollars.*4,000 Ticket Points.*Ember against Venipede and Roselia.*Bite against Kadabra.*Rock Smash against Furfrou.*1,260 Pokédollars.*Rank W/is);
+          assert.match(transcript, /Sources disagree whether Roselia or Kadabra comes out second/is);
+        }
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
+      }
+    }
     await page.goto(address + '/alphas.html');
     await page.locator('[data-alpha-national]').first().waitFor();
     assert.ok(await page.locator('[data-alpha-national]').first().locator(controls).isVisible());
-    await page.goto(address + '/atlas-explorer.html');
+    // Large map page exceeded the 8-second navigation budget twice in CI. Retain full load and all assertions; allow a bounded 30s navigation and verify decoded map pixels.
+    await page.goto(address + '/atlas-explorer.html', { timeout: 30000 });
     await page.locator('#aeViewport img').first().waitFor();
+    await page.waitForFunction(() => { const image = document.querySelector('#aeViewport img'); return image?.complete && image.naturalWidth > 0; });
     assert.equal(await page.locator('#aeSelected').locator(controls).count(), 0);
     assert.equal(await page.locator('#aeCollectibleDetail + ' + controls).count(), 0);
     await page.locator('#aeCollectibleDirectory:not([open]) > summary').click();

@@ -1,8 +1,8 @@
 {
   "at_350_mission_battle_guides": {
     "id": "AT-350-MISSION-BATTLE-GUIDES",
-    "manifest_revision": 166,
-    "ledger_revision": 174,
+    "manifest_revision": 167,
+    "ledger_revision": 175,
     "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/232",
     "permanent_requirement": true,
     "scope": "all 42 main, 203 side and DLC missions with applicable battles; fixed versus variable encounters; phase-legal counters and moves",
@@ -30,7 +30,7 @@
       "publication": "pending",
       "rollback": 44
     },
-    "remaining": "Main Missions 3–5 drafted. Validate Mission 5, continue Mission 6 and later applicable battles, Workspace acceptance and private checklist synchronization remain open.",
+    "remaining": "Main Missions 3–7 drafted; validate exact new head, continue Mission 8 and later applicable battles; independent Workspace acceptance and private checklist synchronization open.",
     "root_revision_reconciled_from": 161,
     "additional_cost_gbp": 0,
     "mission_04": {
@@ -65,6 +65,39 @@
         "Alpha Bunnelby encounter moves",
         "Revive reward quantity"
       ],
+      "exact_head_ci": "article/static success; mobile speech integration passed; desktop map navigation timed out twice in workflow 46255387896; full CI not passed",
+      "read_aloud_on_device": "pending",
+      "workspace_changed": false,
+      "private_ledger_sync": "pending"
+    },
+    "missions_06_07": {
+      "parent_sha": "544cdb6a5366daed8a7c3e9b2d875ea9b97d11be",
+      "source_receipt": "docs/qa/AT350_MISSIONS_06_07_BATTLE_PLANS.md",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "index.html",
+        "walkthrough.html",
+        "journey.html"
+      ],
+      "art_references": 16,
+      "mission_06": {
+        "opponent": "Yvon",
+        "ticket_points": 3000,
+        "reward": 960
+      },
+      "mission_07": {
+        "opponents": [
+          "Naveen",
+          "Xavi"
+        ],
+        "ticket_points": 4000,
+        "rewards": [
+          952,
+          1260
+        ],
+        "unverified": "Xavi middle-two order: Roselia/Kadabra"
+      },
+      "test_repair": "single map navigation full-load timeout 8s to 30s; positive decoded image check added; no previous assertions removed",
       "exact_head_ci": "pending",
       "read_aloud_on_device": "pending",
       "workspace_changed": false,
@@ -1177,7 +1210,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 166,
+  "revision": 167,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",

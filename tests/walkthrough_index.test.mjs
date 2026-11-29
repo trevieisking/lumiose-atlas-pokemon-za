@@ -141,3 +141,19 @@ assert.match(plan5,/Fletchling with Peck against Josée.*Flabébé for Fairy Win
 assert.match(plan5,/Machop, level 10.*Meditite, level 11.*528 Pokédollars.*Mareep, level 15.*900 Pokédollars/s);
 assert.match(plan5,/scripted level and moves still need confirmation/);
 assert.deepEqual([...plan5.matchAll(/src="dex-art\/(\d+).webp"/g)].map(m=>Number(m[1])),[661,66,307,214,659,302,669,179]);
+
+ // AT-350: Mission 6 and both Mission 7 battles stay at their own walkthrough steps.
+const plans67=[
+  ["6",[23,688,682,684,666],/Poison Sting against Spritzee and Swirlix.*switch to Binacle.*Rock Throw against Vivillon.*960 Pokédollars.*Rank X/s],
+  ["7",[662,669,167,302,559],/Fletchinder with Ember against Spinarak.*Switch to Flabébé or Floette with Fairy Wind for Sableye and Scraggy.*952 Pokédollars/s],
+  ["7-promotion",[228,214,543,315,64,676],/4,000 Ticket Points.*Ember against Venipede and Roselia.*Bite against Kadabra.*switch to Heracross.*Rock Smash against Furfrou.*1,260 Pokédollars.*Rank W/s],
+];
+for(const [id,art,quickPlan] of plans67){
+  const extract=s=>s.match(new RegExp('<div class="mission-battle-plan" data-mission-battle="'+id+'">([\\s\\S]*?)<\\/div>'))?.[1];
+  const plan=extract(original);assert.ok(plan,id);
+  for(const s of [html,journey,read("index.html")]) assert.equal(extract(s),plan,id);
+  assert.match(plan,quickPlan);
+  assert.deepEqual([...plan.matchAll(/src="dex-art\/(\d+).webp"/g)].map(m=>Number(m[1])),art);
+  if(id==="7-promotion")assert.match(plan,/Sources disagree whether Roselia or Kadabra comes out second/);
+  if(id==="6")assert.match(plan,/3,000 Ticket Points.*up to three Bonus Cards/s);
+}
