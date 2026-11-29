@@ -15,8 +15,8 @@
   },
   "at_350_mission_battle_guides": {
     "id": "AT-350-MISSION-BATTLE-GUIDES",
-    "manifest_revision": 178,
-    "ledger_revision": 186,
+    "manifest_revision": 179,
+    "ledger_revision": 187,
     "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/232",
     "permanent_requirement": true,
     "scope": "all 42 main, 203 side and DLC missions with applicable battles; fixed versus variable encounters; phase-legal counters and moves",
@@ -44,7 +44,51 @@
       "publication": "owner_hold_until_full_mission_audit_and_validation",
       "rollback": 44
     },
-    "remaining": "Main Missions 3–23 drafted. Mission 20 passed both exact workflows. Missions 21–23 include three level-48 bosses, Gwynn access battle and corrected Mega Barbaracle typing across affected boss and mission cards. Owner release hold remains. Next Mission 24, then remaining mission audit; exact-head CI and device acceptance pending.",
+    "remaining": "Main Missions 3–25 drafted. Mission 21–23 article workflow failed due to stale Barbaracle boss data; synchronized its one record without changing tests or other cards. Missions 24–25 cover Corbeau and both Team MZ fights with the Hotel Z handoff. Fresh exact-head CI and physical acceptance pending. Full mission publication hold remains. Next Mission 26.",
+    "missions_24_25": {
+      "parent_sha": "b03b44aeb7f6430793b28537542faa91b10798ae",
+      "source_receipt": "docs/qa/AT350_MISSIONS_24_25_BATTLE_PLANS.md",
+      "missions": [
+        24,
+        25
+      ],
+      "trainer_battles": 3,
+      "opponent_entries": 12,
+      "blocks": 3,
+      "existing_art_references": 19,
+      "rank_c_ticket_points": 38000,
+      "rewards_pokedollars": [
+        3744,
+        2688,
+        2800
+      ],
+      "guide_surfaces": [
+        "src/sections/walkthrough.html",
+        "walkthrough.html",
+        "journey.html",
+        "index.html"
+      ],
+      "parent_ci": [
+        {
+          "id": 46280601499,
+          "conclusion": "failure",
+          "job": 141401665170,
+          "failed_assertion": "PDF transcription missing Barbaracle / counter"
+        },
+        {
+          "id": 46280601522,
+          "conclusion": null,
+          "status": "in_progress at observation"
+        }
+      ],
+      "boss_data_fix": "Synchronize only boss-09's five corrected fields to approved corrected HTML; preserve other 27 records and existing regression tests",
+      "source_dispute": "Corbeau middle two opponents are reversed in Thonky compared with Serebii/StrategyWiki; use counter to actual opponent",
+      "exact_head_ci": "pending",
+      "physical_audio_visual": "pending",
+      "private_checklist_sync": "pending",
+      "workspace_changed": false,
+      "live_release_hold": true
+    },
     "missions_21_23": {
       "parent_sha": "0b745e91a165a316c6b120c05b4fc2feb0eb36a3",
       "source_receipt": "docs/qa/AT350_MISSIONS_21_23_BATTLE_PLANS.md",
@@ -1592,7 +1636,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 178,
+  "revision": 179,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",

@@ -491,6 +491,37 @@ try {
       }
     }
 
+    // AT-350: Missions 24–25 — battle guidance and the Hotel Z handoff in spoken order.
+    for (const number of [24,25]) {
+      for (const [url,missionSelector] of [
+        ['/index.html#walkthrough:mission-' + number, '#mission-' + number],
+        ['/walkthrough.html#mission-' + number, '#mission-' + number],
+        ['/journey.html#journey-mission-' + number, '#journey-mission-' + number],
+      ]) {
+        await page.goto(address + url);
+        const mission = page.locator(missionSelector);
+        await mission.waitFor({ state: 'visible' });
+        const expand = mission.locator('button[data-expand="' + number + '"][aria-expanded="false"]');
+        if (await expand.isVisible()) await expand.click();
+        const disclosure = mission.locator('details.route-index-details:not([open]) > summary');
+        if (await disclosure.isVisible()) await disclosure.click();
+        const playMission = mission.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first();
+        await playMission.waitFor();
+        await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+        for (const [id,count] of number === 24 ? [['24',7]] : [['25-lida',6],['25-naveen',6]]) {
+          const plan = mission.locator('[data-mission-battle="' + id + '"]');
+          assert.ok(await plan.isVisible(), url + ' ' + id);
+          assert.equal(await plan.locator('img').count(), count);
+        }
+        if (width === 390) await playMission.tap();
+        else await playMission.press('Enter');
+        const transcript = await complete();
+        if (number === 24) assert.match(transcript,/38,000 Ticket Points.*Drill Run against Arbok.*Thunderbolt against Gyarados.*Air Slash against Roserade and Mega Scolipede.*3,744 Pokédollars.*Ground is neutral.*Return to Hotel Z.*following morning/is);
+        if (number === 25) assert.match(transcript,/Thunderbolt against Clawitzer and Staryu.*Power Gem against Emolga and Vanillish.*2,688 Pokédollars.*Heal and change your party first.*Air Slash against Ariados.*Dazzling Gleam or Moonblast against Sableye, Krookodile and Mega Scrafty.*2,800 Pokédollars.*Fairy deals four times damage.*Rank C remains unchanged/is);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
+      }
+    }
+
     // AT-350: the optional Pichu route must be read aloud in all mission views.
     for (const [url, missionSelector] of [
       ['/index.html#walkthrough:mission-3', '#mission-3'],

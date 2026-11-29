@@ -318,3 +318,20 @@ assert.doesNotMatch(barbaracleBoss,/Grass ×4 · Electric/);
 const barbaracleHome=read("src/sections/bosses.html").match(/<h3>Mega Barbaracle<\/h3>[\s\S]*?<\/article>/)?.[0];
 assert.match(barbaracleHome,/Rock \/ Fighting.*Fighting · Ground · Steel · Water · Grass · Psychic · Fairy/s);
 assert.ok(read("index.html").includes(barbaracleHome));
+
+
+// AT-350: Missions 24–25, promotion and both separately initiated Team MZ battles.
+const plans2425=[["24",[530,181,663,24,130,407,545],"38,000 Ticket Points.*Drill Run against Arbok.*Thunderbolt against Gyarados.*Air Slash against Roserade and Mega Scolipede.*3,744 Pokédollars.*TM100 Gunk Shot.*Ground is neutral.*Scolipite.*Return to Hotel Z.*following morning"],["25-lida",[181,323,693,583,587,120],"Thunderbolt against Clawitzer and Staryu.*Power Gem against Emolga and Vanillish.*2,688 Pokédollars.*Clawitzer, level 46.*Vanillish, level 46.*Emolga, level 47.*Ground cannot hit it.*Staryu, level 48.*cannot Mega Evolve.*Heal and change your party first"],["25-naveen",[663,282,168,302,553,560],"Air Slash against Ariados.*Dazzling Gleam or Moonblast against Sableye, Krookodile and Mega Scrafty.*2,800 Pokédollars.*Ariados, level 48.*Sableye, level 48.*Krookodile, level 49.*Scrafty, level 50.*Fairy deals four times damage.*Scraftinite.*Rank C remains unchanged"]];
+for(const [id,art,pattern] of plans2425){
+  const extract=s=>s.match(new RegExp('<div class="mission-battle-plan" data-mission-battle="'+id+'">([\\s\\S]*?)<\\/div>'))?.[1];
+  const plan=extract(original);assert.ok(plan,id);
+  for(const s of [html,journey,read("index.html")])assert.equal(extract(s),plan,id);
+  assert.deepEqual([...plan.matchAll(/src="dex-art\/(\d+)\.webp"/g)].map(m=>Number(m[1])),art);
+  assert.match(plan,new RegExp(pattern,"s"));
+}
+const bossCtx={window:{}};runInNewContext(read("boss-guide-data.js"),bossCtx);
+const correctedBarbaracle=bossCtx.window.ATLAS_ROGUE_BOSSES.find(x=>x.id==="boss-09");
+assert.equal(correctedBarbaracle.type,"Rock / Fighting");
+assert.equal(correctedBarbaracle.counter,"Gardevoir");
+assert.equal(correctedBarbaracle.weak,"Fighting · Ground · Steel · Water · Grass · Psychic · Fairy");
+assert.match(correctedBarbaracle.tactic,/Mega Barbaracle twice and summoned Rock\/Water Binacle four times/);

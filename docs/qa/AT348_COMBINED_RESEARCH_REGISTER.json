@@ -1157,5 +1157,54 @@
     "private_checklist_sync": "pending",
     "workspace_changed": false,
     "live_release_hold": true
+  },
+  "missions_24_25_rank_c_team_mz": {
+    "id": "AT-350-MISSIONS-24-25",
+    "date": "2026-11-29",
+    "manifest_revision": 179,
+    "ledger_revision": 187,
+    "active_pr": 233,
+    "parent_sha": "b03b44aeb7f6430793b28537542faa91b10798ae",
+    "source_receipt": "docs/qa/AT350_MISSIONS_24_25_BATTLE_PLANS.md",
+    "missions": [
+      24,
+      25
+    ],
+    "trainer_battles": 3,
+    "opponent_entries": 12,
+    "blocks": 3,
+    "existing_art_references": 19,
+    "rank_c_ticket_points": 38000,
+    "rewards_pokedollars": [
+      3744,
+      2688,
+      2800
+    ],
+    "guide_surfaces": [
+      "src/sections/walkthrough.html",
+      "walkthrough.html",
+      "journey.html",
+      "index.html"
+    ],
+    "parent_ci": [
+      {
+        "id": 46280601499,
+        "conclusion": "failure",
+        "job": 141401665170,
+        "failed_assertion": "PDF transcription missing Barbaracle / counter"
+      },
+      {
+        "id": 46280601522,
+        "conclusion": null,
+        "status": "in_progress at observation"
+      }
+    ],
+    "boss_data_fix": "Synchronize only boss-09's five corrected fields to approved corrected HTML; preserve other 27 records and existing regression tests",
+    "source_dispute": "Corbeau middle two opponents are reversed in Thonky compared with Serebii/StrategyWiki; use counter to actual opponent",
+    "exact_head_ci": "pending",
+    "physical_audio_visual": "pending",
+    "private_checklist_sync": "pending",
+    "workspace_changed": false,
+    "live_release_hold": true
   }
 }
