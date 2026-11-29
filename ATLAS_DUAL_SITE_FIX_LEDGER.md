@@ -1,5 +1,9 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-349 — Read Aloud repair candidate (Manifest 161 / Joint Ledger 169)
+
+The shared player now handles delayed voices, starts from the user's tap and recovers from silence, interruption or errors with bundled local speech. Test Voice and playback controls are present on the existing guide entries. Real speech reached the audio output in desktop and Android-emulated Chromium. The original Workspace preview passed playback, map, photographic, search and progress checks. Physical Android listening remains the publication gate. Live v42 is the recovery point, with v41 retained as the prior rollback. A1 and A2 continue independently. Added service cost £0. [Repair verification](docs/qa/AT349_READ_ALOUD_REPAIR_2026-11-29.md)
+
 ## AT-349 — Essential accessibility acceptance (Manifest 160 / Joint Ledger 168)
 
 29 November 2026. Read Aloud is an essential access requirement, not an optional polish item. P0 repair and actual audible output take precedence over visual index and universal search implementation; ongoing content/evidence intake remains independent. Acceptance requires a clearly labelled one-tap playback control on public guide entries, understandable recovery guidance and demonstrated native Android playback without requiring a user to read technical diagnostics or depend on another person. Offer Android Select to Speak as an interim, device-dependent alternative, not a substitute for Atlas's own working control. Keep existing no-cost, preservation and independent release gates. The device-specific failure remains unconfirmed; no runtime or live change is made by this record. [Repair procedure](https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/230).

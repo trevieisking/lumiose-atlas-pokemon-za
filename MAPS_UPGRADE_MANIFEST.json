@@ -1,23 +1,23 @@
 {
   "at_349_read_aloud_accessibility": {
     "id": "AT-349-READ-ALOUD",
-    "manifest_revision": 160,
-    "ledger_revision": 168,
+    "manifest_revision": 161,
+    "ledger_revision": 169,
     "permanent_priority": true,
     "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/230",
     "workspace_handoff": "docs/qa/AT349_READ_ALOUD_WORKSPACE.md",
     "github": {
       "branch": "atlas/read-aloud-230",
-      "implementation": "draft",
+      "implementation": "repair_candidate_draft_pr231",
       "baseline_pr229": "9f977360ac717006e1e538e3e25e1f8d98ebf3e2",
-      "validation": "prior_exact_runtime_ci_3_of_3_pass_simulated_speech_only_owner_failure_triage_open",
+      "validation": "local_static_200_regressions_real_web_audio_desktop_and_android_emulation_pass_exact_ci_required",
       "publication": "hold"
     },
     "workspace": {
       "implementation": "separate_preview_source",
       "preview_branch": "atlas/read-aloud-preview",
-      "preview_source_sha": "e8b35abcc95f8616e83081bc8156426e894d13ef",
-      "validation": "owner_reported_read_aloud_not_working_exact_device_root_cause_unconfirmed",
+      "preview_source_sha": "7f98b89596a79c71eacdf9bc1998fa8ea809ddfd",
+      "validation": "browser_preview_and_six_preservation_tests_pass_physical_android_listening_pending",
       "publication": "hold",
       "live_version": 42,
       "live_source_sha": "e3cc835196a241f05d6013f7be8519529aeffa58",
@@ -30,7 +30,7 @@
     "additional_service_budget_gbp": 0,
     "failure_triage": {
       "reported_date": "2026-11-29",
-      "status": "open_p0_native_audio_release_blocker",
+      "status": "repair_candidate_real_audio_verified_physical_android_pending",
       "prior_tested_runtime": "d1e8da16207db9d004abc5a6db4a6534dac9365a",
       "prior_ci": [
         46203887196,
@@ -54,6 +54,12 @@
       "interim": "Android Select to Speak where supported; not a substitute",
       "native_failure_root_cause": "unconfirmed",
       "runtime_changed": false
+    },
+    "repair_verification": "docs/qa/AT349_READ_ALOUD_REPAIR_2026-11-29.md",
+    "local_voice": {
+      "engine": "Flite 2.2 CMU SLT",
+      "asset_sha256": "af14b2385b22ccd162612b444473da179bfa02b76ccca5de06237ae6eac6c23f",
+      "host": "same-origin static asset"
     }
   },
   "at_348_consolidated_guide_completion": {
@@ -1066,7 +1072,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 160,
+  "revision": 161,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",

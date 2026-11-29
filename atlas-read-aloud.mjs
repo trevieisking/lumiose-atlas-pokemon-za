@@ -44,8 +44,8 @@ const selectedGuideContent = new Map([
 
 const paragraphs = 'address,article,dd,div,dl,dt,figcaption,h1,h2,h3,h4,h5,h6,li,ol,p,section,small,summary,table,td,th,tr,ul';
 const rates = [[0.75, '0.75×'], [1, '1×'], [1.25, '1.25×'], [1.5, '1.5×']];
-const noSpeech = 'Read Aloud is unavailable in this browser. You can still read the guide below.';
-const noVoice = 'No English device voice is available. Enable an English text-to-speech voice in your device settings and try again.';
+const voiceSample = 'This is Lumiose Atlas. You can listen to the guide as you play.';
+const publicDetails = '.dex-location details, .route-index-details, .journey-note, .legend-steps, .wz-fieldbook details, .dlc-index-detail';
 const sentenceSegmenter = typeof Intl.Segmenter === 'function'
   ? new Intl.Segmenter('en', { granularity: 'sentence' }) : null;
 const normalize = text => text.replace(/\s+/g, ' ').trim();
@@ -78,8 +78,6 @@ export function mountReadAloud(doc = document) {
   const page = win.location.pathname.split('/').pop().replace(/\.html$/, '');
   if (['coverage', 'guide', 'feedback', 'feedback-owner', 'feedback-admin'].includes(page)) return;
   root.dataset.atlasSpeechMounted = '';
-  // Some browsers populate the local voice list after the first query.
-  synth?.getVoices?.();
   let stylesheet = doc.querySelector('link[href$="atlas-read-aloud.css"]');
   if (!stylesheet) {
     stylesheet = doc.createElement('link');
@@ -91,6 +89,8 @@ export function mountReadAloud(doc = document) {
   const controls = new WeakMap();
   let active = null;
   let rate = 1;
+  let voice;
+  let context;
 
   const visible = node => {
     if (!node.isConnected || node.closest('[hidden],[inert],[aria-hidden="true"]')) return false;
@@ -131,7 +131,7 @@ export function mountReadAloud(doc = document) {
       if (style.display === 'none' || style.contentVisibility === 'hidden' || style.opacity === '0') return;
       const block = node.matches(paragraphs);
       if (block || node.tagName === 'BR') parts.push('\n');
-      if (node.tagName === 'DETAILS' && !node.open) return;
+      if (node.tagName === 'DETAILS' && !node.open && !node.matches(publicDetails)) return;
       for (const child of node.childNodes) {
         if (child.nodeType !== 3 || style.visibility === 'visible') visit(child);
       }
@@ -142,19 +142,44 @@ export function mountReadAloud(doc = document) {
     return parts.join('').split('\n').map(normalize).filter(Boolean).join('\n');
   }
 
-  function deviceVoice() {
-    const locale = doc.documentElement.lang.toLowerCase();
-    const english = synth.getVoices().filter(voice => voice.localService && /^en(?:[-_]|$)/i.test(voice.lang));
-    return english.find(voice => voice.lang.toLowerCase() === locale)
-      || english.find(voice => voice.default) || english[0];
+  function updateVoice() {
+    try {
+      const locale = (doc.documentElement.lang || win.navigator.language || 'en').toLowerCase();
+      const english = (synth?.getVoices?.() || []).filter(voice => voice.localService && /^en(?:[-_]|$)/i.test(voice.lang));
+      voice = english.find(candidate => candidate.lang.toLowerCase() === locale)
+        || english.find(candidate => candidate.default) || english[0];
+    } catch {
+      voice = undefined;
+    }
+  }
+
+  synth?.addEventListener?.('voiceschanged', updateVoice);
+  updateVoice();
+
+  // Unlock Web Audio during the same tap that starts the device voice.
+  // An unavailable or interrupted device voice can then recover on that tap.
+  function unlockAudio() {
+    try {
+      const Audio = win.AudioContext || win.webkitAudioContext;
+      if (!Audio) return Promise.resolve(null);
+      context ||= new Audio();
+      return context.resume().then(() => context, () => null);
+    } catch {
+      return Promise.resolve(null);
+    }
   }
 
   function cancel(session) {
-    const utterance = session.utterance;
-    if (!utterance) return;
-    session.utterance = null;
-    win.clearTimeout(session.startTimeout);
-    synth.cancel();
+    const part = session.part;
+    if (!part) return;
+    session.part = null;
+    win.clearTimeout(part.timer);
+    if (part.utterance) synth.cancel();
+    if (part.node) {
+      session.seconds += Math.max(0, context.currentTime - part.started) * part.rate;
+      part.node.stop();
+      part.node.disconnect();
+    }
   }
 
   function stop(message = 'Playback stopped.') {
@@ -165,66 +190,136 @@ export function mountReadAloud(doc = document) {
     session.ui.update('idle', message);
   }
 
-  function speak(session) {
-    const chunk = session.chunks[session.index];
-    if (!chunk) {
-      stop('Finished reading.');
-      return;
-    }
-    const start = session.offset;
-    const utterance = new Utterance(chunk.slice(start));
-    utterance.voice = session.voice;
-    utterance.lang = session.voice.lang;
-    utterance.rate = rate;
-    session.utterance = utterance;
-    const current = () => active === session && session.utterance === utterance;
-    utterance.onstart = () => { if (current()) win.clearTimeout(session.startTimeout); };
-    utterance.onboundary = event => {
-      if (current() && event.name === 'word' && event.charIndex >= 0 && start + event.charIndex < chunk.length) {
-        session.offset = start + event.charIndex;
-      }
+  function isCurrent(session, part) {
+    return active === session && session.part === part;
+  }
+
+  function advance(session) {
+    win.clearTimeout(session.part.timer);
+    session.part.node?.disconnect();
+    session.part = null;
+    session.index++;
+    session.offset = 0;
+    session.seconds = 0;
+    session.buffer = null;
+    speak(session);
+  }
+
+  async function playLocal(session, part, text) {
+    const failed = () => {
+      if (isCurrent(session, part)) stop('Tap Read Aloud again. If you still hear nothing, try Chrome.');
     };
-    utterance.onend = () => {
-      if (!current()) return;
-      win.clearTimeout(session.startTimeout);
-      session.utterance = null;
-      session.index++;
-      session.offset = 0;
-      speak(session);
-    };
-    utterance.onerror = () => {
-      if (!current()) return;
-      stop('Your device could not read this section. Try again or check its text-to-speech settings.');
-    };
-    session.startTimeout = win.setTimeout(() => {
-      if (current()) stop('Your device did not start reading. Try again or check its text-to-speech settings.');
-    }, 8000);
+    part.timer = win.setTimeout(failed, 15000);
     try {
-      synth.speak(utterance);
+      const audio = await session.audio;
+      if (!isCurrent(session, part)) return;
+      if (!audio) {
+        failed();
+        return;
+      }
+      if (!session.buffer) {
+        const { synthesizeGuideAudio } = await import('./atlas-local-voice.mjs');
+        if (!isCurrent(session, part)) return;
+        const { samples, sampleRate } = await synthesizeGuideAudio(text);
+        if (!isCurrent(session, part)) return;
+        const buffer = audio.createBuffer(1, samples.length, sampleRate);
+        const channel = buffer.getChannelData(0);
+        for (let i = 0; i < samples.length; i++) channel[i] = samples[i] / 32768;
+        session.buffer = buffer;
+      }
+      win.clearTimeout(part.timer);
+      if (session.seconds >= session.buffer.duration) {
+        advance(session);
+        return;
+      }
+      const node = audio.createBufferSource();
+      node.buffer = session.buffer;
+      node.playbackRate.value = rate;
+      node.connect(audio.destination);
+      part.node = node;
+      part.rate = rate;
+      part.started = audio.currentTime;
+      node.onended = () => { if (isCurrent(session, part)) advance(session); };
+      node.start(0, session.seconds);
+      session.ui.update('playing', 'Reading aloud.');
     } catch {
-      stop('Your device could not start reading. You can still read this guide on screen.');
+      failed();
     }
   }
 
-  function start(scope, ui) {
+  function speak(session) {
+    const chunk = session.chunks[session.index];
+    if (!chunk) {
+      stop(session.sample ? 'Voice test finished.' : 'Finished reading.');
+      return;
+    }
+    const start = session.offset;
+    const text = chunk.slice(start);
+    const part = {};
+    session.part = part;
+    if (!session.voice) {
+      if (!session.buffer) session.ui.update('playing', 'Getting the voice ready…');
+      void playLocal(session, part, text);
+      return;
+    }
+
+    const fallback = reason => {
+      if (!isCurrent(session, part)) return;
+      // Keep diagnostics local and independent of the guide text.
+      win.console.debug('Atlas device voice:', reason);
+      cancel(session);
+      session.voice = null;
+      speak(session);
+    };
+    try {
+      const utterance = new Utterance(text);
+      utterance.voice = session.voice;
+      utterance.lang = session.voice.lang;
+      utterance.rate = rate;
+      part.utterance = utterance;
+      part.timer = win.setTimeout(() => fallback('start-timeout'), 3000);
+      utterance.onstart = () => {
+        if (!isCurrent(session, part)) return;
+        part.started = true;
+        win.clearTimeout(part.timer);
+        part.timer = win.setTimeout(() => fallback('chunk-timeout'), Math.max(9000, text.length * 180 / rate));
+        session.ui.update('playing', 'Reading aloud.');
+      };
+      utterance.onboundary = event => {
+        if (isCurrent(session, part) && event.name === 'word' && event.charIndex >= 0 && start + event.charIndex < chunk.length) {
+          session.offset = start + event.charIndex;
+        }
+      };
+      utterance.onend = event => {
+        if (!isCurrent(session, part)) return;
+        if (!part.started || (text.length >= 20 && Number.isFinite(event?.elapsedTime) && event.elapsedTime < 0.12)) {
+          fallback('premature-end');
+          return;
+        }
+        advance(session);
+      };
+      utterance.onerror = event => fallback(event.error || 'speech-error');
+      synth.speak(utterance);
+    } catch {
+      fallback('speech-initialization');
+    }
+  }
+
+  function start(scope, ui, sample = false) {
     stop();
     ui.show();
-    if (!synth || !Utterance || typeof synth.getVoices !== 'function') {
-      ui.update('idle', noSpeech);
-      return;
-    }
-    const voice = deviceVoice();
-    if (!voice) {
-      ui.update('idle', noVoice);
-      return;
-    }
-    const text = readText(scope);
+    const text = sample ? voiceSample : readText(scope);
     if (!text) {
-      ui.update('idle', 'Open the guide details to read this section aloud.');
+      ui.update('idle', 'Open the guide details, then tap Read Aloud.');
       return;
     }
-    active = { scope, ui, text, chunks: speechChunks(text), voice, index: 0, offset: 0, paused: false };
-    ui.update('playing', 'Reading aloud.');
+    updateVoice();
+    const audio = unlockAudio();
+    active = {
+      scope, ui, sample, text, audio, chunks: speechChunks(text), voice: Utterance && voice,
+      index: 0, offset: 0, seconds: 0, paused: false,
+    };
+    ui.update('playing', 'Getting the voice ready…');
     speak(active);
   }
 
@@ -258,16 +353,22 @@ export function mountReadAloud(doc = document) {
     }
     speedLabel.append(speed);
 
-    function button(label, action) {
+    function button(label, action, icon) {
       const node = doc.createElement('button');
       node.type = 'button';
-      node.textContent = label;
+      if (icon) {
+        const symbol = doc.createElement('span');
+        symbol.setAttribute('aria-hidden', 'true');
+        symbol.textContent = icon + ' ';
+        node.append(symbol);
+      }
+      node.append(label);
       node.addEventListener('click', action);
       actions.append(node);
       return node;
     }
 
-    const play = button('Read Aloud', () => start(scope, ui));
+    const play = button('Read Aloud', () => start(scope, ui), '🔊');
     const pause = button('Pause', () => {
       if (active?.scope !== scope || active.paused) return;
       active.paused = true;
@@ -275,15 +376,17 @@ export function mountReadAloud(doc = document) {
       // and resume at the last reported word, or at the current short sentence.
       cancel(active);
       ui.update('paused', 'Paused.');
-    });
+    }, '⏸️');
     const resume = button('Resume', () => {
       if (active?.scope !== scope || !active.paused) return;
       active.paused = false;
+      active.audio = unlockAudio();
       ui.update('playing', 'Reading aloud.');
       speak(active);
-    });
-    const stopButton = button('Stop', () => { if (active?.scope === scope) stop(); });
-    const restart = button('Restart', () => start(scope, ui));
+    }, '▶️');
+    const stopButton = button('Stop', () => { if (active?.scope === scope) stop(); }, '⏹️');
+    const restart = button('Restart', () => start(scope, ui, active?.scope === scope && active.sample), '🔄');
+    button('Test Voice', () => start(scope, ui, true));
     actions.append(speedLabel);
     panel.append(actions, status);
 
@@ -368,7 +471,7 @@ export function mountReadAloud(doc = document) {
       if (scope && root.contains(scope)) install(scope);
       for (const node of record.addedNodes) scan(node);
     }
-    if (checkActive && active && (!active.ui.panel.isConnected || readText(active.scope) !== active.text)) stop();
+    if (checkActive && active && (!active.ui.panel.isConnected || (!active.sample && readText(active.scope) !== active.text))) stop();
   }).observe(root, {
     subtree: true, childList: true, characterData: true, attributes: true,
     attributeFilter: ['class', 'style', 'hidden', 'open', 'aria-hidden', 'inert'],

@@ -1,0 +1,18 @@
+# AT-349 — Read Aloud repair verification
+
+29 November 2026. Manifest 161 and Joint Ledger 169. [Issue #230](https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/230)
+
+## Reproduced
+
+Workspace v42 at `e3cc835196a241f05d6013f7be8519529aeffa58` is the current live version. Its public homepage has no Read Aloud module. The earlier staged source required an enumerated local English voice and stopped when the list was empty or native speech errored. This reproduced in the available preview browser. The exact failure on the owner's physical handset has not been observed.
+
+## Implemented and checked
+
+- The shared player refreshes names on `voiceschanged`. A user gesture starts device speech immediately when there is a local English voice and unlocks the audio output. Missing voices, interrupted or prematurely ended speech, initialization errors and watchdog timeouts recover to the bundled voice. Test Voice uses the same player.
+- The fallback uses compiled Flite 2.2 and the 16 kHz CMU SLT voice in a worker. The 3.2 MiB binary is a same-origin static asset loaded on demand. It processes the selected public guide inside the browser. The asset SHA-256 is `af14b2385b22ccd162612b444473da179bfa02b76ccca5de06237ae6eac6c23f`. [Flite source](https://github.com/festvox/flite/tree/e9e2e37c329dbe98bfeb27a1828ef9a71fa84f88) and [WASI SDK 34](https://github.com/WebAssembly/wasi-sdk/releases/tag/wasi-sdk-34). Build and port changes are in `scripts/build-atlas-voice.sh` and `scripts/atlas-flite.c`. The upstream notices ship with the voice.
+- Desktop Chromium with the device voice removed and Android-emulated Chromium with a device interruption both rendered real speech through Web Audio. Tests observed live audio, stopped it, resumed from a nonzero position, restarted at the beginning, switched guide entries, changed speed and played a six-part guide to completion. The browser-produced first test phrase was 1.63 seconds, 16 kHz mono, peak −3.8 dBFS. Voice enumeration and native callback behaviour have separate simulated coverage.
+- Local static build and 200 regression checks pass. Original Workspace preview at `7f98b89596a79c71eacdf9bc1998fa8ea809ddfd` passed six preservation tests and browser checks for Test Voice, read/pause/resume/stop, map zoom and rotation, compass reset, photo opening at full size, Pokédex search and saved mission progress. Runtime assets match the GitHub candidate.
+
+## Publication
+
+GitHub draft [#231](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/231) and the same-site Workspace preview source are separate. Check the draft actions for the exact head. Physical Android listening is pending under the acceptance requirement. Hold publication and retain v42 as the recovery point. Prior rollback v41 is retained. A1 photo intake and A2 Pokédex research continue. Added service cost £0.
