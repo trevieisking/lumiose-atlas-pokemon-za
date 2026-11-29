@@ -264,6 +264,43 @@ try {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
       }
     }
+
+    // AT-350: verify that all Mission 10 encounters and the Slowbro plan are spoken.
+    for (const number of [10,11]) {
+      for (const [url, missionSelector] of [
+        ['/index.html#walkthrough:mission-' + number, '#mission-' + number],
+        ['/walkthrough.html#mission-' + number, '#mission-' + number],
+        ['/journey.html#journey-mission-' + number, '#journey-mission-' + number],
+      ]) {
+        await page.goto(address + url);
+        const mission = page.locator(missionSelector);
+        console.log('Checking mission ' + url + ' at ' + width + 'px');
+        await mission.waitFor({ state: 'visible' });
+        const expand = mission.locator('button[data-expand="' + number + '"][aria-expanded="false"]');
+        if (await expand.isVisible()) await expand.click();
+        const disclosure = mission.locator('details.route-index-details:not([open]) > summary');
+        if (await disclosure.isVisible()) await disclosure.click();
+        const playMission = mission.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first();
+        await playMission.waitFor();
+        await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+        const plans = number === 10 ? [['10',5],['10-security',2],['10-promotion',4],['10-zygarde',2]] : [['11',3]];
+        for (const [id,count] of plans) {
+          const plan = mission.locator('[data-mission-battle="' + id + '"]');
+          assert.ok(await plan.isVisible(), url + ' ' + id);
+          assert.equal(await plan.locator('img').count(), count);
+        }
+        if (width === 390) await playMission.tap();
+        else await playMission.press('Enter');
+        const transcript = await complete();
+        if (number === 10) {
+          assert.match(transcript, /Give Absol its Absolite.*Diggersby against Manectric.*1,560 Pokédollars.*both level 30 Dedenne.*6,000 Ticket Points.*Bubble Beam against Houndoom.*Thunder Shock against Sharpedo.*Brick Break against Buneary and Mega Drampa.*2,048 Pokédollars.*Rank F.*TM051 Safeguard.*Complete Missions 11, 12 and 13 first.*Vanillite with Icy Wind against level 33 Zygarde.*mysterious Pebble/is);
+        } else {
+          assert.match(transcript, /Heracross with Bug Buzz.*special attacks against Mega Slowbro.*Mega Power orbs.*Water Pulse, Psybeam and the water tornadoes.*Slowbronite/is);
+          assert.match(transcript, /Rogue Mega Slowbro, level 34.*Bug Buzz at level 30/is);
+        }
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
+      }
+    }
     await page.goto(address + '/alphas.html');
     await page.locator('[data-alpha-national]').first().waitFor();
     assert.ok(await page.locator('[data-alpha-national]').first().locator(controls).isVisible());

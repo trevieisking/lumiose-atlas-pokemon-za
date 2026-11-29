@@ -173,3 +173,21 @@ for(const [id,art,quickPlan] of plans89){
   if(id==="8-promotion")assert.match(plan,/Each opponent can use Plus Protect/);
   if(id==="9")assert.match(plan,/Rogue Mega Absol, level 25, Dark.*Borrowed Lucario, Fighting and Steel/s);
 }
+
+ // AT-350: all four Mission 10 encounters and the Slowbro boss plan match every guide surface.
+const plans1011=[
+  ["10",[359,153,159,499,310],/Give Absol its Absolite.*Fletchinder against Bayleef.*Flaaffy against Croconaw.*Binacle against Pignite.*Diggersby against Manectric.*1,560 Pokédollars/s],
+  ["10-security",[660,702],/Diggersby with Mud Shot or Dig against both level 30 Dedenne.*damaging Dedenne first.*support Dedenne/s],
+  ["10-promotion",[229,319,427,780],/6,000 Ticket Points.*Bubble Beam against Houndoom.*Thunder Shock against Sharpedo.*Brick Break against Buneary and Mega Drampa.*2,048 Pokédollars.*Rank F.*TM051 Safeguard/s],
+  ["10-zygarde",[582,718],/Complete Missions 11, 12 and 13 first.*Vanillite with Icy Wind against level 33 Zygarde.*four times damage.*mysterious Pebble.*cannot catch Zygarde here/s],
+  ["11",[80,214,180],/Heracross with Bug Buzz.*special attacks against Mega Slowbro.*Mega Power orbs.*Water Pulse, Psybeam and the water tornadoes.*Slowbronite/s],
+];
+for(const [id,art,quickPlan] of plans1011){
+  const extract=s=>s.match(new RegExp('<div class="mission-battle-plan" data-mission-battle="'+id+'">([\\s\\S]*?)<\\/div>'))?.[1];
+  const plan=extract(original);assert.ok(plan,id);
+  for(const s of [html,journey,read("index.html")]) assert.equal(extract(s),plan,id);
+  assert.match(plan,quickPlan);
+  assert.deepEqual([...plan.matchAll(/src="dex-art\/(\d+).webp"/g)].map(m=>Number(m[1])),art);
+  if(id==="10")assert.match(plan,/Chikorita: fight Croconaw, then Pignite.*Tepig: fight Bayleef, then Croconaw.*Totodile: fight Pignite, then Bayleef/s);
+  if(id==="11")assert.match(plan,/Rogue Mega Slowbro, level 34.*Bug Buzz at level 30/s);
+}
