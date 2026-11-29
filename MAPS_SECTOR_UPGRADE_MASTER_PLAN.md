@@ -1,5 +1,13 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-349 — Read Aloud live in Workspace (Manifest 163 / Joint Ledger 171)
+
+29 November 2026. The owner heard the hosted playback check on a physical Android phone in Chrome. Workspace v44 enabled Read Aloud on the original guides from `333cd4fb4cc0c287e9740dc521bb03b6753afc50`. Test Voice, playback, pause, resume, restart and stop passed on the live Side Mission 8 page. v45 added the full Wild Zone 5 route to the fieldbook, journey and interactive mission guide. The mission now covers the sludge, Alpha Whirlipede, four glowing twigs and the ladder to the Revitalizing Twig. The v45 preview and six preservation tests passed. Live desktop Chrome showed the updated four-step route and started speech. [Get Well, Fennekin](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/side-missions#quest-8)
+
+GitHub draft [#231](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/231) carries the validated runtime at `fc7dc3b4bc798217d569f9e488c1ccbcd5dd1391`. GitHub publication remains pending a separate release review. Workspace v44 is the immediate rollback for v45, and v42 remains the pre-repair recovery point. A1 photographs and A2 Pokédex research continue. Added service cost £0. [Release evidence](docs/qa/AT349_READ_ALOUD_REPAIR_2026-11-29.md)
+
+**Voice choice follow-up.** Offer male and female local English voice choices. Keep the current default and confirm both choices on Android Chrome before publishing the follow-up. Added service budget £0.
+
 ## AT-349 — Browser phone check (Manifest 162 / Joint Ledger 170)
 
 29 November 2026. The Android app displayed the downloadable test as HTML source. The original Atlas now serves a standalone browser check with two existing guide excerpts and the exact staged speech engine. Workspace v43 published from `c7b0ba0bed3557fa06b55e1f957a05ccf6e25b53` and contains six added files under the check route. The guide, maps, photographs, search, feedback and progress files are byte-identical to v42 at the v43 source. The v42 recovery point and v41 prior rollback are retained. [Open the phone check](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/read-aloud-check/)

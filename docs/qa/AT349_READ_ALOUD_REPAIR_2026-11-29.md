@@ -1,5 +1,17 @@
 # AT-349 — Read Aloud repair verification
 
+## Live release and handset confirmation
+
+29 November 2026. The owner confirmed audible playback on the hosted check in physical Android Chrome. Workspace v44 enabled the guide player from `333cd4fb4cc0c287e9740dc521bb03b6753afc50`, version `appgprj_6afda588d5948191b4143e40a1f9c291~appgver_ce070695df8c8191abdd6dcc460f7e7e`, deployment `appgdep_6b0bfa0885a88191b47cf6e1fa366f5d`. Live desktop Chrome completed Test Voice and exercised Read Aloud, pause, resume, restart and stop.
+
+Workspace v45 added the four-step Fennekin mission route from the checked GitHub fieldbook at `fe3947d1cbcd7fdb39186a23adb3c08d33435f7a`. The owner reported the glowing twigs and the Alpha Whirlipede chase. The expanded guide identifies the north ladder and the right turn to the intact twig. Only the Side Mission 8 solution changed in the fieldbook, journey and interactive mission data. The same engine runs in v44 and v45. Preview verified playback and switching. All six preservation tests passed. Live desktop Chrome showed four steps, completed Test Voice and started, paused and stopped the selected guide. [Live mission](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/side-missions#quest-8) · [Route corroboration](https://www.thonky.com/pokemon-legends-z-a/side-mission-008-get-well-fennekin)
+
+v45 source `730748b9568bedb70e5803ee3996794a3eb0647f`, saved version `appgprj_6afda588d5948191b4143e40a1f9c291~appgver_c56da3e960c4819184b8a1705eed5b6e`, deployment `appgdep_6b0bfb159ff48191874be5ae1f1a5d8a`. Immediate rollback v44, pre-repair recovery v42. GitHub runtime `fc7dc3b4bc798217d569f9e488c1ccbcd5dd1391` passed exact workflows 46248811782, 46248811764 and 46248811780. Draft #231 is pending a separately scoped GitHub publication. Manifest 163 and Joint Ledger 171. Added service cost £0.
+
+**Voice choice follow-up.** Offer male and female local English voice choices. Keep the current default and confirm both choices on Android Chrome before publishing the follow-up. Added service budget £0.
+
+## Earlier verification
+
 29 November 2026. Manifest 161 and Joint Ledger 169. [Issue #230](https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/230)
 
 ## Reproduced
