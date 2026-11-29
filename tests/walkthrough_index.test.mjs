@@ -360,3 +360,5 @@ assert.match(prepBlock(31), /Use the team you already have.*not need to catch an
 assert.match(prepBlock(32), /Ice move your Pokémon already knows/);
 assert.match(prepBlock(33), /Start with a Fighting move you already have.*Aura Sphere.*If you need a new catch.*chance spawn.*not a requirement/s);
 assert.match(prepBlock(34), /Greninja.*Night Slash.*do not need Greninjite/s);
+
+assert.match(prepBlock(34), /Tested Grass option.*Victreebel.*Energy Ball from range.*Hydro Pump to end.*Power Whip while it recovers.*level 44.*TM026 from Aymlis Park/s);

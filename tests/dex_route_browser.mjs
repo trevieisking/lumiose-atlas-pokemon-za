@@ -13,9 +13,14 @@ for (const viewport of [{width:390,height:844},{width:1366,height:900}]) {
  await page.locator("#dexCount").waitFor({state:"visible"});
  assert.equal(await page.locator("#dexGrid .dex-card:visible").count(),232);
 
- // Field-view pilot: existing three cards, responsive habitat, same search/sort/player.
+ // Field-view pilot: existing eight cards, responsive habitat, same search/sort/player.
  const search=page.locator('#dexSearch');
  for (const [name,number,habitat] of [
+  ['Staryu',36,'Check the water around the island'],
+  ['Starmie',37,'northern fountain'],
+  ['Bellsprout',74,'fixed level 24–25 encounter'],
+  ['Weepinbell',75,'fixed level 46–47 Alpha'],
+  ['Victreebel',76,'Stone Emporium'],
   ['Ralts',87,'Magenta Sector 7'],
   ['Kirlia',88,'Lv. 20 or higher'],
   ['Gardevoir',89,'Lv. 30 or higher'],
@@ -43,7 +48,7 @@ for (const viewport of [{width:390,height:844},{width:1366,height:900}]) {
   await card.locator('.dex-toggle').click();
  }
  await search.clear();
- assert.equal(await page.locator('#dexGrid [data-dex-field-preview]').count(),3);
+ assert.equal(await page.locator('#dexGrid [data-dex-field-preview]').count(),8);
  assert.equal(await page.locator('#dexGrid .dex-card:visible').count(),232);
 
  const catchRoutes = [[36,/night.*8 pm to 4 am/],[37,/northern fountain/],[111,/central plaza/],[112,/west garden/],[158,/exact start time is unconfirmed/],[182,/narrow northern path/],[183,/unconfirmed alternative/],[190,/upper roofs at night/]];

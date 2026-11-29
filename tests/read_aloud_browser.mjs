@@ -212,6 +212,18 @@ try {
     else await playTyranitar.press('Enter');
     assert.match(await complete(), /Start with a Fighting move you already have.*Aura Sphere.*Alpha Heracross is a chance spawn.*not a requirement/is);
 
+    await page.goto(address + '/index.html#walkthrough:mission-34');
+    const starmieMission = page.locator('#mission-34');
+    if (await starmieMission.locator('button[data-expand="34"][aria-expanded="false"]').isVisible()) {
+      await starmieMission.locator('button[data-expand="34"]').click();
+    }
+    await starmieMission.locator('[data-mission-battle="34"]').waitFor();
+    await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+    const playStarmie = starmieMission.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first();
+    if (width === 390) await playStarmie.tap();
+    else await playStarmie.press('Enter');
+    assert.match(await complete(), /With Victreebel, open with Energy Ball from range.*wait for Hydro Pump to end.*land Power Whip while it recovers/is);
+
     // AT-350: the same visible and spoken battle advice on every guide surface.
     for (const number of [6,7]) {
       for (const [url, missionSelector] of [

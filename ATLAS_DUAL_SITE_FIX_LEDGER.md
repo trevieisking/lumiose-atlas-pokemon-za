@@ -1,5 +1,9 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-348 / AT-350 — Starmie field tactic and habitat cards (Manifest 204 / Joint Ledger 212)
+
+29 November 2026. [Scope, evidence and sources](docs/qa/AT348_AT350_STARMIE_AND_HABITAT.md). Owner-tested Victreebel option added in Main 34. The habitat-first presentation now covers eight existing entries, with short catch directions added for Bellsprout and Weepinbell. No guide pages added. Keep the battle text and Pokédex changes separately selectable for Workspace; live v47 and Photo PR #226 stay unchanged.
+
 ## AT-348 — Pokédex field-view pilot (Manifest 203 / Joint Ledger 211)
 
 29 November 2026. [Pilot and guardrails](docs/qa/AT348_POKEDEX_FIELD_VIEW_PILOT.md). Ralts, Kirlia and Gardevoir open into a habitat-first view on the existing Pokédex page. Reuse the existing cards, art, routes, links and shared Read Aloud player; no species pages or published reference screenshots. Preview-only candidate, separately scoped from active walkthrough and catch-brief work. Workspace v47 and photo PR #226 stay unchanged.
