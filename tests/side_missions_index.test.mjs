@@ -321,8 +321,26 @@ assert.equal(allBattle.length,107);
 assert.deepEqual(sideBattle(html),allBattle);
 assert.deepEqual(sideBattle(read("index.html")),allBattle);
 assert.equal(battleEvidence.side_titles_cross_checked_independently,203);
-assert.equal(battleEvidence.with_two_source_item_counts,172);
+assert.equal(battleEvidence.with_two_source_item_counts,174);
 assert.deepEqual(battleEvidence.cash_conflict_review_cards,[8]);
-assert.equal((html.match(/data-side-verified-reward="/g)||[]).length,141);
+assert.equal((html.match(/data-side-verified-reward="/g)||[]).length,battleEvidence.player_facing_item_quantity_addenda);
 assert.doesNotMatch(html,/Moves:[^<]*,\s*,|Moves:\s*\./);
 assert.match(html,/Champion Soignée at Café Woof.*five at level 59 and one shiny Furfrou at level 60/s);
+
+// AT-350 early pass: preserve usable moves and rewards on every existing side-mission surface.
+const earlySide = {
+  1: [/TM004 Rock Smash/, /level 12 Heracross/, /throw promptly once it falls/],
+  2: [/ordinary level 6–8 Pikachu in Wild Zone 3/, /₽800, Poké Ball ×5, Potion ×3/],
+  3: [/northeast corner of Dormez Bien Cemetery/, /Fairy Wind once it is level 6/, /Great Ball ready/, /₽4,000, Revive ×2/],
+  4: [/₽480 separately/, /₽1,200, Exp\. Candy S ×3/, /Thunder Shock/, /Rock Throw/, /Ground attacks cannot hit Emolga/],
+  5: [/first trip through the cemetery/, /You keep the Pokémon/, /₽500, Pecha Berry ×3/],
+  6: [/₽1,088 separately/, /₽1,000, Nugget ×1/, /starting Absorb/, /Leafage from level 6/, /Peck against Skiddo/],
+};
+for (const [n, signals] of Object.entries(earlySide)) {
+  const authored = original.find(m=>m[1]===n)[2];
+  const built = read('index.html').match(new RegExp('<article class="side-quest" id="quest-'+n+'">([\\s\\S]*?)</article>'))?.[1];
+  assert.equal(authored,built,'Early side mission must match the built home card '+n);
+  for (const card of [authored,forQuest(Number(n))]) {
+    for (const signal of signals) assert.match(card,signal);
+  }
+}

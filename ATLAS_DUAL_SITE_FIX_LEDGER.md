@@ -1,5 +1,9 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-350 — Early side mission field audit (Manifest 182 / Joint Ledger 190)
+
+29 November 2026. [Audit of Side Missions 001–006 and matching Main Mission 5 guidance](docs/qa/AT350_SIDE_001_006_FIELD_AUDIT.md). Clarify capture opportunities, equip named moves obtainable at each unlock, separate battle payouts from mission rewards, and reconcile the trade and cemetery reward. Parent draft passed exact article workflow 46283569292 and Explorer workflow 46283569304. Other phase-specific moves and actual device playback are still open. No live change, Read Aloud rewrite or photo intake change.
+
 ## AT-350 — Side-mission reward and objective reconciliation (Manifest 181 / Joint Ledger 189)
 
 29 November 2026. Check all 203 side and EX IDs in two public indexes; add 141 corroborated item-quantity notes, three fixed battle encounters and Soignée’s roster. Preserve disputed names and payout evidence. All 42 main and 14 Hyperspace battle or story blocks remain staged. [Audit and limits](docs/qa/AT350_SIDE_MISSION_REWARD_RECONCILIATION.md) · [Workspace handoff checklist](docs/qa/AT350_WORKSPACE_MISSION_HANDOFF_GATES.md). Do not publish the mission changes before full detailed verification and actual audio acceptance. Preserve the existing Read Aloud and verify it reads visible text. No original Site change. Photo PR #226 remains permanently open and draft for new original sets, item labels, written routes and corroborating sources. Future or unreviewed images never block written implementation or otherwise validated releases.

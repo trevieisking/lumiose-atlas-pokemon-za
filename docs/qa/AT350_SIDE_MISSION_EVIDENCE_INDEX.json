@@ -16,10 +16,10 @@
       "battle_status": "written_fixed_encounter_guidance_added",
       "roster_tables_read": 0,
       "source_roster_tables": 0,
-      "objective_reward_and_phase_check": "tactics and encounter checked; independent exact moves, on-device reading and unresolved fields still need validation",
+      "objective_reward_and_phase_check": "named obtainable moves and unlock checked; scripted opponent exact moves remain uncorroborated",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
-      "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
+      "objective_index_status": "route, practical next action and written reward checked against direct-play report",
       "independent_index_cash": 400,
       "corroborated_item_quantities": [
         {
@@ -42,13 +42,23 @@
       "battle_status": "no_structured_roster_not_a_no_battle_claim",
       "roster_tables_read": 0,
       "source_roster_tables": 0,
-      "objective_reward_and_phase_check": "requires player-facing review against source unless documented by an existing mission-specific receipt",
+      "objective_reward_and_phase_check": "route, prerequisites and reward checked; no mandatory battle",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
-      "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
+      "objective_index_status": "route, practical next action and written reward checked against direct-play report",
       "objective_combat_screen": "published objective does not specify a mandatory battle",
       "independent_index_cash": 800,
-      "corroborated_item_quantities": []
+      "corroborated_item_quantities": [
+        {
+          "item": "Poké Ball",
+          "quantity": 5
+        },
+        {
+          "item": "Potion",
+          "quantity": 3
+        }
+      ],
+      "quantity_evidence_note": "Direct-play walkthrough and Serebii agree. Ignore the independent consolidated index’s conflicting Potion ×1 for the player-facing count."
     },
     {
       "card_id": "quest-3",
@@ -64,12 +74,18 @@
       "battle_status": "written_fixed_encounter_guidance_added",
       "roster_tables_read": 0,
       "source_roster_tables": 0,
-      "objective_reward_and_phase_check": "tactics and encounter checked; independent exact moves, on-device reading and unresolved fields still need validation",
+      "objective_reward_and_phase_check": "named obtainable moves and unlock checked; scripted opponent exact moves remain uncorroborated",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
-      "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
+      "objective_index_status": "route, practical next action and written reward checked against direct-play report",
       "independent_index_cash": 4000,
-      "corroborated_item_quantities": []
+      "corroborated_item_quantities": [
+        {
+          "item": "Revive",
+          "quantity": 2
+        }
+      ],
+      "quantity_evidence_note": "The detailed Serebii item table and two direct-play walkthroughs agree on two Revives; the consolidated Bulbapedia index differs."
     },
     {
       "card_id": "quest-4",
@@ -85,10 +101,10 @@
       "battle_status": "rosters_matched_source_table",
       "roster_tables_read": 1,
       "source_roster_tables": 1,
-      "objective_reward_and_phase_check": "requires player-facing review against source unless documented by an existing mission-specific receipt",
+      "objective_reward_and_phase_check": "named obtainable moves, trainer roster and separate payouts checked",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
-      "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
+      "objective_index_status": "route, practical next action and written reward checked against direct-play report",
       "independent_index_cash": 1200,
       "corroborated_item_quantities": [
         {
@@ -99,7 +115,8 @@
           "item": "Fresh Water",
           "quantity": 1
         }
-      ]
+      ],
+      "separate_battle_cash": 480
     },
     {
       "card_id": "quest-5",
@@ -115,10 +132,10 @@
       "battle_status": "no_structured_roster_not_a_no_battle_claim",
       "roster_tables_read": 0,
       "source_roster_tables": 0,
-      "objective_reward_and_phase_check": "requires player-facing review against source unless documented by an existing mission-specific receipt",
+      "objective_reward_and_phase_check": "route, prerequisites and reward checked; no mandatory battle",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
-      "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
+      "objective_index_status": "route, practical next action and written reward checked against direct-play report",
       "objective_combat_screen": "published objective does not specify a mandatory battle",
       "independent_index_cash": 500,
       "corroborated_item_quantities": [
@@ -150,17 +167,18 @@
       "battle_status": "rosters_matched_source_table",
       "roster_tables_read": 1,
       "source_roster_tables": 1,
-      "objective_reward_and_phase_check": "requires player-facing review against source unless documented by an existing mission-specific receipt",
+      "objective_reward_and_phase_check": "named obtainable moves, trainer roster and separate payouts checked",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
-      "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
+      "objective_index_status": "route, practical next action and written reward checked against direct-play report",
       "independent_index_cash": 1000,
       "corroborated_item_quantities": [
         {
           "item": "Nugget",
           "quantity": 1
         }
-      ]
+      ],
+      "separate_battle_cash": 1088
     },
     {
       "card_id": "quest-7",
@@ -5684,9 +5702,23 @@
   ],
   "battle_cards_added": 107,
   "side_titles_cross_checked_independently": 203,
-  "with_two_source_item_counts": 172,
-  "player_facing_item_quantity_addenda": 141,
+  "with_two_source_item_counts": 174,
+  "player_facing_item_quantity_addenda": 138,
   "cash_conflict_review_cards": [
     8
-  ]
+  ],
+  "detailed_early_field_audit": {
+    "side_missions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "receipt": "docs/qa/AT350_SIDE_001_006_FIELD_AUDIT.md",
+    "main_mission_parity": [
+      5
+    ]
+  }
 }
