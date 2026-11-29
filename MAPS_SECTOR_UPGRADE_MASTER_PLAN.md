@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-350 — Mega Dimension Side 150–165 field routes (Manifest 194 / Joint Ledger 202)
+
+29 November 2026. [Evidence](docs/qa/AT350_SIDE_150_165_FIELD_AUDIT.md). Add legal plans for the five faction battles, correct Frigibax’s zone, expand the museum exercise and identify the kiosk bonus separately from its base reward. Keep outfit and photo details. Draft only.
+
 ## AT-350 — Mega Dimension Side 135–149 field routes (Manifest 193 / Joint Ledger 201)
 
 29 November 2026. [Evidence](docs/qa/AT350_SIDE_135_149_FIELD_AUDIT.md). Correct Foongus handover, both Mega Raichu matchups, scripted capture choices and move prerequisites; preserve confirmed map/directions and remaining unlock discrepancies. Draft only.

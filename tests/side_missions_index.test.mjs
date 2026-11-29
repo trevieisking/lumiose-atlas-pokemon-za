@@ -321,7 +321,7 @@ assert.equal(allBattle.length,108);
 assert.deepEqual(sideBattle(html),allBattle);
 assert.deepEqual(sideBattle(read("index.html")),allBattle);
 assert.equal(battleEvidence.side_titles_cross_checked_independently,203);
-assert.equal(battleEvidence.with_two_source_item_counts,175);
+assert.equal(battleEvidence.with_two_source_item_counts,176);
 assert.deepEqual(battleEvidence.cash_conflict_review_cards,[8]);
 assert.equal((html.match(/data-side-verified-reward="/g)||[]).length,battleEvidence.player_facing_item_quantity_addenda);
 assert.doesNotMatch(html,/Moves:[^<]*,\s*,|Moves:\s*\./);
@@ -503,3 +503,16 @@ assert.match(forQuest(143),/choose one.*play with.*not receive it.*Rock Smash/s)
 assert.match(forQuest(146),/Hyperspace Mission 6.*Five Sandygast.*Catch or defeat all five/s);
 assert.match(forQuest(148),/exactly one Pokémon.*“Scary!” Then defeat.*Absol.*Night Slash/s);
 assert.match(forQuest(149),/Side Mission 26.*Fire Stone.*Spicy Extract, learned on evolution/s);
+
+assert.match(forQuest(150),/Dirty Scarf.*Asami at Boutique Couture.*Destin at Académie Étoile/s);
+assert.match(forQuest(151),/Naveen.*Canari and Tarragon.*Drill Run.*Mega Eelektross/s);
+assert.match(forQuest(152),/Korrina.*Ivor and Gwynn.*Air Slash.*Mega Falinks/s);
+assert.match(forQuest(153),/Corbeau and Philippe.*Thunderbolt.*Mega Skarmory.*don’t try Ground/s);
+assert.match(forQuest(154),/Join Lida.*Metal Claw.*Ice Beam.*Clefable Mega Evolves/s);
+assert.match(forQuest(155),/Emma.*Grisham and Griselle.*Rock Slide.*Charizard Mega Evolves into X/s);
+assert.match(forQuest(157),/Land Bubble Beam.*before finishing.*Do not knock out Wigglytuff/s);
+assert.match(forQuest(159),/shopping arcade.*Catch it, rather than just defeating it/);
+assert.match(forQuest(160),/give it to her, not just show it.*Vert Sector 4 waterway/s);
+assert.match(forQuest(161),/Start:<\/b> Wild Zone 10.*Bergmite, Torchic and Zangoose/s);
+assert.match(forQuest(164),/₽49,700.*₽50,000 tip.*₽30,000/s);
+assert.match(forQuest(165),/complete Side Mission 50.*Première, Deuxième and Troisième.*second floor.*Sinnohan outfit/s);
