@@ -344,3 +344,25 @@ for (const [n, signals] of Object.entries(earlySide)) {
     for (const signal of signals) assert.match(card,signal);
   }
 }
+
+// Reviewed cash must be on both views, and unverified payouts do not get promoted.
+const payoutBatch = battleEvidence.base_mission_cash_crosscheck;
+assert.equal(payoutBatch.visibly_added_on.length,91);
+assert.equal(new Set(payoutBatch.visibly_added_on).size,91);
+for (const n of payoutBatch.visibly_added_on) {
+  const e=battleEvidence.side_entries[n-1];
+  assert.equal(e.mission_cash_receipt.amount,e.independent_index_cash);
+  assert.ok(e.mission_cash_receipt.direct_play.includes('/side-mission-'));
+  const tag='<b>Reward:</b> ₽'+e.mission_cash_receipt.amount.toLocaleString('en-US')+', ';
+  assert.ok(forQuest(n).includes(tag),'Wrong visible mission reward '+n);
+  assert.ok(original[n-1][2].includes(tag),'Wrong authored mission reward '+n);
+}
+for (const card of [forQuest(9),original[8][2]]) {
+  assert.match(card,/Roto-Glide from Main Mission 16/);
+  assert.match(card,/30-second.*40 seconds.*50 seconds/s);
+  assert.match(card,/₽1,800, Exp\. Candy XS ×3/);
+}
+assert.match(forQuest(7),/Wing Attack if you have evolved it into Fletchinder/);
+assert.match(forQuest(11),/₽440 separately.*?Ember from a Wild Zone 6 Houndour/s);
+assert.match(forQuest(15),/₽960 separately.*?Rock Smash.*?Zen Headbutt/s);
+assert.doesNotMatch(forQuest(90),/<b>Reward:<\/b> ₽/);

@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-350 — Early field routes and base-game reward cash (Manifest 183 / Joint Ledger 191)
+
+29 November 2026. [Source receipts](docs/qa/AT350_SIDE_007_015_AND_BASE_CASH.md). Verify Side Missions 007–015, including the Roto-Glide gate in Side 009 and phase-legal recommendations for Chespin, Montée and Hea. Add missing cash figures to 91 base-game cards after comparing direct-play payouts with the independent index. Keep disputed field data open. No live change, playback rewrite or photo intake change; full walkthrough detail and physical audio remain release gates.
+
 ## AT-350 — Early side mission field audit (Manifest 182 / Joint Ledger 190)
 
 29 November 2026. [Audit of Side Missions 001–006 and matching Main Mission 5 guidance](docs/qa/AT350_SIDE_001_006_FIELD_AUDIT.md). Clarify capture opportunities, equip named moves obtainable at each unlock, separate battle payouts from mission rewards, and reconcile the trade and cemetery reward. Parent draft passed exact article workflow 46283569292 and Explorer workflow 46283569304. Other phase-specific moves and actual device playback are still open. No live change, Read Aloud rewrite or photo intake change.

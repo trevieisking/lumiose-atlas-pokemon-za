@@ -194,7 +194,7 @@
       "battle_status": "written_fixed_encounter_guidance_added",
       "roster_tables_read": 0,
       "source_roster_tables": 0,
-      "objective_reward_and_phase_check": "tactics and encounter checked; independent exact moves, on-device reading and unresolved fields still need validation",
+      "objective_reward_and_phase_check": "named obtainable moves, visible route and separate rewards reviewed; exact Chespin scripted moves remain open",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
       "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
@@ -208,7 +208,13 @@
           "item": "Exp. Candy S",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-007-a-feisty-chespin",
+        "matches_independent_index": true
+      },
+      "route_review_receipt": "https://www.thonky.com/pokemon-legends-z-a/side-mission-007-a-feisty-chespin"
     },
     {
       "card_id": "quest-8",
@@ -227,7 +233,7 @@
       "objective_reward_and_phase_check": "requires player-facing review against source unless documented by an existing mission-specific receipt",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
-      "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
+      "objective_index_status": "played route and confirmed reward reviewed; no mandatory battle",
       "objective_combat_screen": "published objective does not specify a mandatory battle",
       "independent_index_cash": 1000,
       "cash_conflict_with_atlas": true,
@@ -241,7 +247,9 @@
           "quantity": 1
         }
       ],
-      "cash_resolution": "Atlas 1,200 retained per Thonky direct walkthrough; independent index lists 1,000; direct in-game receipt still desired."
+      "cash_resolution": "Atlas 1,200 retained per Thonky direct walkthrough; independent index lists 1,000; direct in-game receipt still desired.",
+      "route_review_receipt": "https://www.thonky.com/pokemon-legends-z-a/side-mission-008-get-well-fennekin",
+      "cash_evidence_note": "Keep 1200: direct-play walkthrough and separately observed reporting agree; consolidated index gives 1000."
     },
     {
       "card_id": "quest-9",
@@ -260,7 +268,7 @@
       "objective_reward_and_phase_check": "requires player-facing review against source unless documented by an existing mission-specific receipt",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
-      "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
+      "objective_index_status": "played route and confirmed reward reviewed; no mandatory battle",
       "objective_combat_screen": "published objective does not specify a mandatory battle",
       "independent_index_cash": 1000,
       "corroborated_item_quantities": [
@@ -272,7 +280,15 @@
           "item": "Exp. Candy S",
           "quantity": 1
         }
-      ]
+      ],
+      "route_review_receipt": "https://www.thonky.com/pokemon-legends-z-a/side-mission-009-a-challenge-from-froakie",
+      "mission_cash_receipt": {
+        "amount": 1800,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-009-a-challenge-from-froakie",
+        "independent_playthrough": "https://bulbapedia.bulbagarden.net/wiki/Walkthrough:Pok%C3%A9mon_Legends:_Z-A/Side_Missions_1-20",
+        "matches_independent_index": false
+      },
+      "unlock_evidence_note": "Start at Main 6; third course requires Roto-Glide from Main 16."
     },
     {
       "card_id": "quest-10",
@@ -291,7 +307,7 @@
       "objective_reward_and_phase_check": "requires player-facing review against source unless documented by an existing mission-specific receipt",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
-      "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
+      "objective_index_status": "played route and confirmed reward reviewed; no mandatory battle",
       "objective_combat_screen": "published objective does not specify a mandatory battle",
       "independent_index_cash": 800,
       "corroborated_item_quantities": [
@@ -303,7 +319,13 @@
           "item": "Persim Berry",
           "quantity": 5
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 800,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-010-skiddos-fragrant-leaves",
+        "matches_independent_index": true
+      },
+      "route_review_receipt": "https://www.thonky.com/pokemon-legends-z-a/side-mission-010-skiddos-fragrant-leaves"
     },
     {
       "card_id": "quest-11",
@@ -319,7 +341,7 @@
       "battle_status": "rosters_matched_source_table",
       "roster_tables_read": 1,
       "source_roster_tables": 1,
-      "objective_reward_and_phase_check": "requires player-facing review against source unless documented by an existing mission-specific receipt",
+      "objective_reward_and_phase_check": "phase-legal named moves, enemy moveset and separate payouts reviewed",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
       "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
@@ -333,7 +355,13 @@
           "item": "Net Ball",
           "quantity": 5
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 700,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-011-the-kakuna-master",
+        "matches_independent_index": true
+      },
+      "route_review_receipt": "https://www.thonky.com/pokemon-legends-z-a/side-mission-011-the-kakuna-master"
     },
     {
       "card_id": "quest-12",
@@ -352,7 +380,7 @@
       "objective_reward_and_phase_check": "requires player-facing review against source unless documented by an existing mission-specific receipt",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
-      "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
+      "objective_index_status": "played route and confirmed reward reviewed; no mandatory battle",
       "objective_combat_screen": "published objective does not specify a mandatory battle",
       "independent_index_cash": 1500,
       "corroborated_item_quantities": [
@@ -360,7 +388,8 @@
           "item": "Rare Candy",
           "quantity": 1
         }
-      ]
+      ],
+      "route_review_receipt": "https://www.thonky.com/pokemon-legends-z-a/side-mission-012-the-many-flowers-of-flabebe"
     },
     {
       "card_id": "quest-13",
@@ -379,7 +408,7 @@
       "objective_reward_and_phase_check": "requires player-facing review against source unless documented by an existing mission-specific receipt",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
-      "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
+      "objective_index_status": "played route and confirmed reward reviewed; no mandatory battle",
       "objective_combat_screen": "published objective does not specify a mandatory battle",
       "independent_index_cash": 1000,
       "corroborated_item_quantities": [
@@ -387,7 +416,13 @@
           "item": "Nest Ball",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-013-stumped-at-the-fountain",
+        "matches_independent_index": true
+      },
+      "route_review_receipt": "https://www.thonky.com/pokemon-legends-z-a/side-mission-013-stumped-at-the-fountain"
     },
     {
       "card_id": "quest-14",
@@ -406,7 +441,7 @@
       "objective_reward_and_phase_check": "requires player-facing review against source unless documented by an existing mission-specific receipt",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
-      "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
+      "objective_index_status": "played route and confirmed reward reviewed; no mandatory battle",
       "objective_combat_screen": "published objective does not specify a mandatory battle",
       "independent_index_cash": 3000,
       "corroborated_item_quantities": [
@@ -414,7 +449,13 @@
           "item": "Whipped Dream",
           "quantity": 2
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 3000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-014-slurpuffs-cafe-visit",
+        "matches_independent_index": true
+      },
+      "route_review_receipt": "https://www.thonky.com/pokemon-legends-z-a/side-mission-014-slurpuffs-cafe-visit"
     },
     {
       "card_id": "quest-15",
@@ -430,7 +471,7 @@
       "battle_status": "rosters_matched_source_table",
       "roster_tables_read": 1,
       "source_roster_tables": 1,
-      "objective_reward_and_phase_check": "requires player-facing review against source unless documented by an existing mission-specific receipt",
+      "objective_reward_and_phase_check": "phase-legal named moves, enemy moveset and separate payouts reviewed",
       "independent_title_status": "matches",
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
       "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
@@ -444,7 +485,13 @@
           "item": "Super Potion",
           "quantity": 5
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 900,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-015-a-sensitive-audino",
+        "matches_independent_index": true
+      },
+      "route_review_receipt": "https://www.thonky.com/pokemon-legends-z-a/side-mission-015-a-sensitive-audino"
     },
     {
       "card_id": "quest-16",
@@ -471,7 +518,12 @@
           "item": "Miracle Seed",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 10000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-016-the-budew-show",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-17",
@@ -498,7 +550,12 @@
           "item": "Pretty Feather",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-017-a-shiny-mareep",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-18",
@@ -529,7 +586,12 @@
           "item": "White Herb",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-018-a-pan-tastic-pot-of-tea",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-19",
@@ -555,7 +617,12 @@
           "item": "Potion",
           "quantity": 5
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1200,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-019-poisonous-paralyzing-strategies",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-20",
@@ -585,7 +652,12 @@
           "item": "Exp. Candy XS",
           "quantity": 2
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 900,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-020-a-berry-clever-plan",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-21",
@@ -616,7 +688,12 @@
           "item": "Normal Gem",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 3000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-021-spewpa-in-the-museum",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-22",
@@ -648,7 +725,12 @@
           "item": "Exp. Candy S",
           "quantity": 2
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-022-a-call-from-mable",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-23",
@@ -679,7 +761,12 @@
           "item": "Revive",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-023-underneath-the-holovator",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-24",
@@ -706,7 +793,12 @@
           "item": "Exp. Candy XS",
           "quantity": 5
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 300,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-024-an-abra-playmate",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-25",
@@ -763,7 +855,12 @@
           "item": "Fire Stone",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 900,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-026-burn-litleo-burn",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-27",
@@ -794,7 +891,12 @@
           "item": "Kelpsy Berry",
           "quantity": 10
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-027-restored-from-a-fossil",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-28",
@@ -820,7 +922,12 @@
           "item": "Silk Scarf",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 3000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-028-who-says-normal-is-weak",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-29",
@@ -876,7 +983,12 @@
           "item": "Fresh Water",
           "quantity": 2
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1200,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-030-show-me-a-mega-camerupt",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-31",
@@ -903,7 +1015,12 @@
           "item": "Soda Pop",
           "quantity": 2
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 3000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-031-show-me-a-mega-sableye",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-32",
@@ -934,7 +1051,12 @@
           "item": "Exp. Candy M",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 5000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-032-show-me-a-mega-medicham",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-33",
@@ -965,7 +1087,12 @@
           "item": "Exp. Candy S",
           "quantity": 10
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-033-who-has-the-bigger-magikarp",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-34",
@@ -991,7 +1118,12 @@
           "item": "Lemonade",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1100,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-034-moves-that-put-up-a-wall",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-35",
@@ -1022,7 +1154,12 @@
           "item": "Exp. Candy S",
           "quantity": 5
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-035-guidance-from-a-yoga-master",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-36",
@@ -1048,7 +1185,12 @@
           "item": "Soothe Bell",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 3000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-036-some-friendly-competition",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-37",
@@ -1075,7 +1217,12 @@
           "item": "Pearl",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-037-binacle-by-the-boatload",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-38",
@@ -1109,7 +1256,12 @@
           "item": "Power Bracer",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-038-chasing-status",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-39",
@@ -1136,7 +1288,12 @@
           "item": "Pearl",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-039-slowpoke-for-slowpoke",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-40",
@@ -1167,7 +1324,12 @@
           "item": "Mega Shard",
           "quantity": 10
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1700,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-040-a-holovator-without-power",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-41",
@@ -1193,7 +1355,12 @@
           "item": "Super Potion",
           "quantity": 5
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1300,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-041-watch-out-for-traps",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-42",
@@ -1219,7 +1386,12 @@
           "item": "Fairy Feather",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2400,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-042-a-fan-of-fairy-types",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-43",
@@ -1282,7 +1454,12 @@
           "item": "Quiet Mint",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-044-vanillites-fragrant-snow",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-45",
@@ -1313,7 +1490,12 @@
           "item": "Chilan Berry",
           "quantity": 10
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 800,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-045-on-maintenance-duty",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-46",
@@ -1339,7 +1521,12 @@
           "item": "Repeat Ball",
           "quantity": 5
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2600,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-046-pidgeot-soaring-high",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-47",
@@ -1370,7 +1557,12 @@
           "item": "Exp. Candy S",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 800,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-047-becoming-a-furfrou-trimmer",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-48",
@@ -1397,7 +1589,12 @@
           "item": "Net Ball",
           "quantity": 10
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-048-all-tied-up",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-49",
@@ -1427,7 +1624,12 @@
           "item": "Sitrus Berry",
           "quantity": 10
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-049-hit-and-heal",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-50",
@@ -1453,7 +1655,12 @@
           "item": "Lax Mint",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-050-just-a-few-questions-for-you",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-51",
@@ -1507,7 +1714,12 @@
           "item": "Ice Heal",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 900,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-052-numel-frozen-solid",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-53",
@@ -1537,7 +1749,12 @@
           "item": "Calcium",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1800,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-053-the-most-electrifying-eelektrik",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-54",
@@ -1567,7 +1784,12 @@
           "item": "Ultra Ball",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 3000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-054-get-energized",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-55",
@@ -1598,7 +1820,12 @@
           "item": "Exp. Candy M",
           "quantity": 2
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1800,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-055-carvanha-menace-of-the-deep",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-56",
@@ -1655,7 +1882,12 @@
           "item": "Charcoal",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 4500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-057-the-camerupt-entrepreneur",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-58",
@@ -1685,7 +1917,12 @@
           "item": "Exp. Candy M",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-058-better-to-detect-than-to-protect",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-59",
@@ -1716,7 +1953,12 @@
           "item": "Coba Berry",
           "quantity": 5
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-059-a-rematch-with-hawlucha",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-60",
@@ -1831,7 +2073,12 @@
           "item": "Carbos",
           "quantity": 10
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 8000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-063-an-extra-large-gogoat",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-64",
@@ -1861,7 +2108,12 @@
           "item": "Fresh Water",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-064-let-it-rain-let-it-pour",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-65",
@@ -1892,7 +2144,12 @@
           "item": "Wacan Berry",
           "quantity": 5
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 4000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-065-apartment-block-eeriness",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-66",
@@ -1919,7 +2176,12 @@
           "item": "Exp. Candy M",
           "quantity": 5
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 3000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-066-investigating-with-shuppet",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-67",
@@ -1950,7 +2212,12 @@
           "item": "Hondew Berry",
           "quantity": 5
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2700,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-067-sylveon-the-soother",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-68",
@@ -1976,7 +2243,12 @@
           "item": "Leftovers",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-068-the-best-use-for-leftovers",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-69",
@@ -2006,7 +2278,12 @@
           "item": "Power Anklet",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 3900,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-069-a-sky-battle-for-old-times-sake",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-70",
@@ -2036,7 +2313,12 @@
           "item": "Focus Band",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-070-whos-the-strongest-huh",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-71",
@@ -2093,7 +2375,12 @@
           "item": "Max Revive",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 800,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-072-find-my-galarian-stunfisk",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-73",
@@ -2150,7 +2437,12 @@
       "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
       "objective_combat_screen": "published objective does not specify a mandatory battle",
       "independent_index_cash": 500,
-      "corroborated_item_quantities": []
+      "corroborated_item_quantities": [],
+      "mission_cash_receipt": {
+        "amount": 500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-074-delibird-gets-in-a-flap",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-75",
@@ -2180,7 +2472,12 @@
           "item": "Galarica Wreath",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 3200,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-075-some-unusual-pokemon",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-76",
@@ -2207,7 +2504,12 @@
           "item": "Mega Shard",
           "quantity": 100
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-076-lets-learn-about-mega-evolution",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-77",
@@ -2234,7 +2536,12 @@
           "item": "Ultra Ball",
           "quantity": 20
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1900,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-077-catch-mawile-if-you-can",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-78",
@@ -2262,7 +2569,12 @@
           "item": "Big Pearl",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-078-inkays-fragrant-ink",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-79",
@@ -2283,7 +2595,12 @@
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
       "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
       "independent_index_cash": 1400,
-      "corroborated_item_quantities": []
+      "corroborated_item_quantities": [],
+      "mission_cash_receipt": {
+        "amount": 1400,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-079-a-fateful-swing-of-a-metronome",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-80",
@@ -2343,7 +2660,12 @@
           "item": "Lemonade",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1200,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-081-pancham-the-courier",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-82",
@@ -2374,7 +2696,12 @@
           "item": "Big Pearl",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-082-clauncher-launching-water-gun",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-83",
@@ -2404,7 +2731,12 @@
           "item": "Hyper Potion",
           "quantity": 2
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-083-honedges-cutting-edge",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-84",
@@ -2430,7 +2762,12 @@
           "item": "King's Rock",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2800,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-084-strike-first-to-make-em-flinch",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-85",
@@ -2457,7 +2794,12 @@
           "item": "Life Orb",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1300,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-085-follow-litwick",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-86",
@@ -2488,7 +2830,12 @@
           "item": "Adamant Mint",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-086-who-messed-up-the-garden",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-87",
@@ -2537,7 +2884,12 @@
       "independent_title_and_objective_index": "https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions",
       "objective_index_status": "external objective present; exact player-facing sequence and exceptions require review",
       "independent_index_cash": 4500,
-      "corroborated_item_quantities": []
+      "corroborated_item_quantities": [],
+      "mission_cash_receipt": {
+        "amount": 4500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-088-the-nervous-novice-cabbie",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-89",
@@ -2572,7 +2924,12 @@
           "item": "Tamato Berry",
           "quantity": 8
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-089-up-up-and-away-after-emolga",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-90",
@@ -2600,7 +2957,8 @@
           "item": "Dawn Stone",
           "quantity": 1
         }
-      ]
+      ],
+      "cash_evidence_note": "Direct-play walkthrough says 400; consolidated index says 800. Also verify Main 30 versus 31 unlock. Leave cash omitted pending further evidence."
     },
     {
       "card_id": "quest-91",
@@ -2630,7 +2988,12 @@
           "item": "Haban Berry",
           "quantity": 5
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 5000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-091-dragon-you-into-battle",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-92",
@@ -2692,7 +3055,12 @@
           "item": "Exp. Candy M",
           "quantity": 2
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 4000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-093-finding-a-place-for-heliolisk",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-94",
@@ -2748,7 +3116,12 @@
           "item": "Spell Tag",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 4444,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-095-a-haunting-experience",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-96",
@@ -2774,7 +3147,12 @@
           "item": "Bottle Cap",
           "quantity": 2
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1900,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-096-let-us-battle-artistically",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-97",
@@ -2804,7 +3182,12 @@
           "item": "Quick Ball",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 3900,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-097-stop-the-runaway-whirlipede",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-98",
@@ -2862,7 +3245,12 @@
           "item": "Power Band",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 3500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-099-pleasing-arons-palate",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-100",
@@ -2893,7 +3281,12 @@
           "item": "Big Pearl",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2800,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-100-starmie-on-high",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-101",
@@ -2923,7 +3316,12 @@
           "item": "Exp. Candy M",
           "quantity": 2
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 3000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-101-steadfast-as-steel",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-102",
@@ -2953,7 +3351,12 @@
           "item": "Ice Stone",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 4200,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-102-a-chilling-challenge",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-103",
@@ -3011,7 +3414,12 @@
           "item": "Power Lens",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 2500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-104-abuzz-about-bug-types",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-105",
@@ -3042,7 +3450,12 @@
           "item": "Soda Pop",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 4800,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-105-trevenant-the-haunted-elder-tree",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-106",
@@ -3069,7 +3482,12 @@
           "item": "Nugget",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 5000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-106-klefkis-lost-key",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-107",
@@ -3099,7 +3517,12 @@
           "item": "Exp. Candy L",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 700,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-107-the-worlds-greatest-pikachu",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-108",
@@ -3129,7 +3552,12 @@
           "item": "Pomeg Berry",
           "quantity": 10
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-108-alola-raichu",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-109",
@@ -3193,7 +3621,12 @@
           "item": "Exp. Candy M",
           "quantity": 5
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 3400,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-110-a-tune-that-beckons-doom",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-111",
@@ -3219,7 +3652,12 @@
           "item": "Moomoo Milk",
           "quantity": 12
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 20000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-111-my-adorable-adorable-babies",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-112",
@@ -3250,7 +3688,12 @@
           "item": "Exp. Candy L",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 4000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-112-exploring-the-scents-of-spritzee",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-113",
@@ -3277,7 +3720,12 @@
           "item": "Exp. Candy L",
           "quantity": 4
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 5000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-113-bergmite-sur-un-avalugg",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-114",
@@ -3308,7 +3756,12 @@
           "item": "Babiri Berry",
           "quantity": 3
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 3500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-114-a-feather-from-skarmory",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-115",
@@ -3336,7 +3789,12 @@
           "item": "Protein",
           "quantity": 10
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 5000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-115-tyrantrums-furious-jaws",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-116",
@@ -3366,7 +3824,12 @@
           "item": "Lemonade",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-116-show-the-power-of-aurorus",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-117",
@@ -3392,7 +3855,12 @@
           "item": "Expert Belt",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 1500,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-117-josees-training",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-118",
@@ -3423,7 +3891,12 @@
           "item": "Exp. Candy XL",
           "quantity": 1
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 4000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-118-goodbye-gengar",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-119",
@@ -3458,7 +3931,12 @@
           "item": "Luxury Ball",
           "quantity": 10
         }
-      ]
+      ],
+      "mission_cash_receipt": {
+        "amount": 300000,
+        "direct_play": "https://www.thonky.com/pokemon-legends-z-a/side-mission-119-le-super-tournoi-de-jacinthe-o",
+        "matches_independent_index": true
+      }
     },
     {
       "card_id": "quest-120",
@@ -5703,7 +6181,7 @@
   "battle_cards_added": 107,
   "side_titles_cross_checked_independently": 203,
   "with_two_source_item_counts": 174,
-  "player_facing_item_quantity_addenda": 138,
+  "player_facing_item_quantity_addenda": 137,
   "cash_conflict_review_cards": [
     8
   ],
@@ -5720,5 +6198,122 @@
     "main_mission_parity": [
       5
     ]
+  },
+  "base_mission_cash_crosscheck": {
+    "visibly_added_on": [
+      7,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      44,
+      45,
+      46,
+      48,
+      49,
+      50,
+      52,
+      53,
+      54,
+      55,
+      57,
+      58,
+      59,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      72,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      88,
+      89,
+      91,
+      93,
+      95,
+      96,
+      97,
+      99,
+      100,
+      101,
+      102,
+      104,
+      105,
+      106,
+      107,
+      108,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "already_in_route_on": [],
+    "alternate_source_verified_on": [
+      9
+    ],
+    "unresolved_cash_ids": [
+      90
+    ],
+    "receipt": "docs/qa/AT350_SIDE_007_015_AND_BASE_CASH.md"
+  },
+  "detailed_second_field_audit": {
+    "side_missions": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "receipt": "docs/qa/AT350_SIDE_007_015_AND_BASE_CASH.md"
   }
 }
