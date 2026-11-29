@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-350 — Side Mission 076–089 field routes (Manifest 189 / Joint Ledger 197)
+
+29 November 2026. [Source receipts](docs/qa/AT350_SIDE_076_089_FIELD_AUDIT.md). Correct the rooftop Mawile, level-53 Honedge and required Pupitar-only strategy. Add exact move and challenge routes, paid battle separation, and scripted catch restrictions. Draft only. Full validation and device audio still required before Workspace.
+
 ## AT-350 — Side Mission 061–075 field routes (Manifest 188 / Joint Ledger 196)
 
 29 November 2026. [Evidence and limits](docs/qa/AT350_SIDE_061_075_FIELD_AUDIT.md). Add the five Sushi High Roller rosters, stage-specific Sky Battle and one-Pokémon options, the late Main 20 follow-up gates, and the Delibird catch and reward details. Draft only; staging and the physical-audio gate remain separate.

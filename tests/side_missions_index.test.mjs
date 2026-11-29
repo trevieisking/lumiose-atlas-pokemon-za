@@ -434,3 +434,16 @@ assert.match(forQuest(72),/southwest riverbank.*Pick Up/);
 assert.match(forQuest(73),/three level 50 Pokémon together.*Round one: Ariados.*Round two: Emolga.*Round three: Lucario.*Round four: Trevenant.*Round five: Jolteon/s);
 assert.match(forQuest(74),/Seed of Mastery ×5.*Aspear Berry.*Roto-Glide.*Catch or defeat the level 50 Garbodor/s);
 assert.match(forQuest(75),/₽3,000 separately.*Galarica Cuff.*Galarian Slowbro.*Wreath for Galarian Slowking.*Night Slash/s);
+
+assert.match(forQuest(76),/Jondre.*Mega Stones.*Eelektrossite.*Plus Moves.*Mega Ampharos/s);
+assert.match(forQuest(77),/southwest of Wild Zone 14.*scaffold.*throw an Ultra Ball promptly/s);
+assert.match(forQuest(79),/₽4,368 separately.*Poison Jab.*Metronome/s);
+assert.match(forQuest(81),/Racine Construction.*₽3,744 separately.*Drill Run.*Bubble Beam.*Flamethrower/s);
+assert.match(forQuest(82),/circle the building clockwise.*use Water Gun specifically.*Bubble Beam is not a substitute/s);
+assert.match(forQuest(83),/leave only Pupitar.*level 53 Honedge.*Crunch.*Earthquake.*Iron Head/s);
+assert.doesNotMatch(forQuest(83),/level 52 Honedge/);
+assert.match(forQuest(84),/₽4,452 separately.*Thunderbolt.*four-times damage.*Drill Run/s);
+assert.match(forQuest(86),/level 54 Drilbur, which cannot be caught/);
+assert.match(forQuest(87),/Psycho Cut at level 20.*Substitute doll/);
+assert.match(forQuest(88),/Swift Feather ×10.*Ice Beam.*Rock Smash.*₽3,888 separately/s);
+assert.match(forQuest(89),/Roto-Glide.*catch or defeat level 53 Emolga/s);
