@@ -1,0 +1,78 @@
+/* Pokédex field-view pilot. The existing card and habitat content stay in place. */
+#dexGrid > .dex-card[data-dex-field-preview].open:not([hidden]) {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(14rem, .8fr) minmax(0, 1.2fr);
+  gap: clamp(12px, 3vw, 28px);
+  align-items: start;
+  padding: clamp(12px, 3vw, 26px);
+  border-color: #85b9cf;
+  background: #edf7fa;
+  transform: none;
+}
+#dexGrid .dex-card[data-dex-field-preview].open .dex-toggle {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #247892;
+  border-radius: 14px;
+  color: white;
+  background: radial-gradient(ellipse at 50% 25%, #17637e, #092a46 72%);
+}
+#dexGrid .dex-card[data-dex-field-preview].open .dex-head {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: 8px;
+}
+#dexGrid .dex-card[data-dex-field-preview].open .dex-head img {
+  width: min(100%, 166px);
+  height: clamp(100px, 23vw, 166px);
+  background: radial-gradient(ellipse at center, #b7eeff, #84bfda 65%, transparent 70%);
+}
+#dexGrid .dex-card[data-dex-field-preview].open .dex-head strong {
+  margin: 4px 0;
+  color: white;
+  font-size: clamp(1.3rem, 4vw, 2rem);
+}
+#dexGrid .dex-card[data-dex-field-preview].open :is(.dex-number, .dex-types, .dex-total, .dex-total span, .dex-total b) {
+  color: #d4f2ff;
+}
+#dexGrid .dex-card[data-dex-field-preview].open .dex-stats {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+#dexGrid .dex-card[data-dex-field-preview].open .dex-location {
+  margin: 0;
+  padding: clamp(12px, 2.5vw, 20px);
+  border: 1px solid #b1d1e0;
+  border-radius: 12px;
+  background: #fff;
+}
+#dexGrid .dex-card[data-dex-field-preview].open .dex-location > b {
+  color: #093d56;
+  font-size: 1.17rem;
+}
+#dexGrid .dex-card[data-dex-field-preview].open .dex-location p {
+  font-size: .91rem;
+  line-height: 1.55;
+}
+#dexGrid .dex-card[data-dex-field-preview].open .dex-location p strong {
+  display: inline;
+  white-space: normal;
+  font: inherit;
+  font-weight: 700;
+}
+#dexGrid .dex-card[data-dex-field-preview].open .dex-field-stats {
+  margin-top: 10px;
+}
+#dexGrid .dex-card[data-dex-field-preview].open .dex-field-stats > summary {
+  padding-block: 10px;
+  cursor: pointer;
+  color: #093d56;
+  font-weight: 700;
+}
+@media (max-width: 660px) {
+  #dexGrid > .dex-card[data-dex-field-preview].open:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,5 +1,9 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-348 — Pokédex field-view pilot (Manifest 203 / Joint Ledger 211)
+
+29 November 2026. [Pilot and guardrails](docs/qa/AT348_POKEDEX_FIELD_VIEW_PILOT.md). Ralts, Kirlia and Gardevoir open into a habitat-first view on the existing Pokédex page. Reuse the existing cards, art, routes, links and shared Read Aloud player; no species pages or published reference screenshots. Preview-only candidate, separately scoped from active walkthrough and catch-brief work. Workspace v47 and photo PR #226 stay unchanged.
+
 ## AT-350 — Use your team first (Manifest 202 / Joint Ledger 210)
 
 29 November 2026. [Scope and sources](docs/qa/AT350_USE_YOUR_TEAM_FIRST.md). Existing Main 31–34 cards lead with useful move types on the player's current team, then optional base-game catches or Alpha choices. Ranked-only stones are labelled explicitly; a catchable Pokémon does not imply its stone is offline. The guide and its shared Read Aloud player stay together. This changes neither the latest v47 live record nor the permanent photo intake.
