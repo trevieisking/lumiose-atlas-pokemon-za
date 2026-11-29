@@ -1,8 +1,8 @@
 {
   "at_350_mission_battle_guides": {
     "id": "AT-350-MISSION-BATTLE-GUIDES",
-    "manifest_revision": 171,
-    "ledger_revision": 179,
+    "manifest_revision": 172,
+    "ledger_revision": 180,
     "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/232",
     "permanent_requirement": true,
     "scope": "all 42 main, 203 side and DLC missions with applicable battles; fixed versus variable encounters; phase-legal counters and moves",
@@ -30,7 +30,7 @@
       "publication": "pending",
       "rollback": 44
     },
-    "remaining": "Main Missions 3–14 drafted; Missions 3–13 exact combined validation passed; validate new head and audit Mission 15 for battle preparation and Missions 16–18 Rogue Mega cases; Workspace acceptance and private checklist synchronization open.",
+    "remaining": "Main Missions 3–18 drafted; exact combined validation through Mission 13; Mission 14 Explorer still in_progress; validate new head then continue Mission 19. Workspace acceptance and private checklist synchronization open.",
     "root_revision_reconciled_from": 161,
     "additional_cost_gbp": 0,
     "mission_04": {
@@ -229,6 +229,47 @@
         "Excadrill"
       ],
       "source_discrepancy": "Ampharos versus Stunfisk second; advise reacting to opponent actually sent out",
+      "exact_head_ci": "Article workflow 46261921622: success; Explorer workflow 46261921541: in_progress at parent b0156c940faac1c554fd8a0d7a8ef98674c44072",
+      "read_aloud_on_device": "pending",
+      "workspace_changed": false,
+      "private_ledger_sync": "pending"
+    },
+    "missions_15_18": {
+      "parent_sha": "b0156c940faac1c554fd8a0d7a8ef98674c44072",
+      "source_receipt": "docs/qa/AT350_MISSIONS_15_18_BATTLE_PLANS.md",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "walkthrough.html",
+        "journey.html",
+        "index.html"
+      ],
+      "art_references": 14,
+      "mission_15": {
+        "kind": "preparation, not independent battle",
+        "unlocks": "Wild Zones 11–13, Roto-Glide and three Rogue Mega cases",
+        "preparation": "Talonflame, Ampharos, Absol, Vanillite at Lv35 for Ice Beam in Mission 19"
+      },
+      "mission_16": {
+        "boss": "Rogue Mega Beedrill Lv41",
+        "route": "Vert Sector 5 courtyard ladder and web bridges",
+        "adds": "Kakuna Lv7; Lunge and Pin Missile",
+        "counter": "Talonflame and Mega Camerupt with already earned Cameruptite",
+        "reward": "Beedrillite"
+      },
+      "mission_17": {
+        "boss": "Rogue Mega Hawlucha Lv41",
+        "route": "Magenta Sector 3 Holovator/scaffold",
+        "counter": "Ampharos Thunderbolt Lv36; Gardevoir; Mega Slowbro using already earned Slowbronite",
+        "constraint": "Ampharosite not available until Mission 23",
+        "reward": "Hawluchanite"
+      },
+      "mission_18": {
+        "boss": "Rogue Mega Banette Lv41",
+        "route": "Jaune Sector 9",
+        "counter": "gift Absol and Absolite; real boss lacks small overhead health bar; Night Slash",
+        "reward": "Banettite"
+      },
+      "order": "complete 16–18 in any order after unlock; no boss catch rewards",
       "exact_head_ci": "pending",
       "read_aloud_on_device": "pending",
       "workspace_changed": false,
@@ -1341,7 +1382,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 171,
+  "revision": 172,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",

@@ -368,6 +368,39 @@ try {
       assert.match(transcript, /Ordinary Levitate is not active.*Ground moves work/is);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
     }
+
+    // AT-350: Mission 15 preparation plus each of the three Rogue Mega battles.
+    for (const number of [15,16,17,18]) {
+      for (const [url, missionSelector] of [
+        ['/index.html#walkthrough:mission-' + number, '#mission-' + number],
+        ['/walkthrough.html#mission-' + number, '#mission-' + number],
+        ['/journey.html#journey-mission-' + number, '#journey-mission-' + number],
+      ]) {
+        await page.goto(address + url);
+        const mission = page.locator(missionSelector);
+        console.log('Checking mission ' + url + ' at ' + width + 'px');
+        await mission.waitFor({ state: 'visible' });
+        const expand = mission.locator('button[data-expand="' + number + '"][aria-expanded="false"]');
+        if (await expand.isVisible()) await expand.click();
+        const disclosure = mission.locator('details.route-index-details:not([open]) > summary');
+        if (await disclosure.isVisible()) await disclosure.click();
+        const playMission = mission.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first();
+        await playMission.waitFor();
+        await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+        const id = number === 15 ? '15-prep' : String(number);
+        const plan = mission.locator('[data-mission-battle="' + id + '"]');
+        assert.ok(await plan.isVisible(), url + ' ' + id);
+        assert.equal(await plan.locator('img').count(), number === 18 ? 2 : 4);
+        if (width === 390) await playMission.tap();
+        else await playMission.press('Enter');
+        const transcript = await complete();
+        if (number === 15) assert.match(transcript, /no separate boss battle in Mission 15.*three level 41 Rogue Mega battles.*Talonflame for Beedrill, Ampharos for Hawlucha and Mega Absol for Banette.*level 35 for Ice Beam.*Missions 16, 17 and 18 in any order/is);
+        if (number === 16) assert.match(transcript, /Talonflame with Air Slash or Flame Wheel against level 41 Mega Beedrill.*Mega Camerupt with Lava Plume.*Pin Missile volleys.*Beedrillite.*web bridges.*level 7 summoned/is);
+        if (number === 17) assert.match(transcript, /Ampharos with Thunderbolt against level 41 Mega Hawlucha.*charged Flying Press attack.*Hawluchanite.*Holovator.*scaffold.*Ampharosite comes from Mission 23.*Slowbronite from Mission 11/is);
+        if (number === 18) assert.match(transcript, /Mega Absol with Night Slash and Knock Off against level 41 Mega Banette.*lack of a small overhead health bar.*Banettite.*Double Team.*Phantom Force.*Shadow Claw/is);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
+      }
+    }
     await page.goto(address + '/alphas.html');
     await page.locator('[data-alpha-national]').first().waitFor();
     assert.ok(await page.locator('[data-alpha-national]').first().locator(controls).isVisible());

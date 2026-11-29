@@ -225,3 +225,19 @@ for(const [id,art,quickPlan] of plans14){
   if(id==="14-mani")assert.match(plan,/Flying type makes them ineffective/);
   if(id==="14-promotion")assert.match(plan,/Ordinary Levitate is not active.*Ground moves work.*disagree on whether Ampharos or Stunfisk appears second/s);
 }
+
+
+// AT-350: Mission 15 preparation and three distinct level-41 bosses.
+const plans1518=[
+  ["15-prep",[663,181,359,582],/no separate boss battle in Mission 15.*three level 41 Rogue Mega battles.*Talonflame for Beedrill, Ampharos for Hawlucha and Mega Absol for Banette.*level 35 for Ice Beam.*Missions 16, 17 and 18 in any order/s],
+  ["16",[15,14,663,323],/Talonflame with Air Slash or Flame Wheel against level 41 Mega Beedrill.*Mega Camerupt with Lava Plume.*Pin Missile volleys.*Beedrillite.*web bridges.*level 7 summoned/s],
+  ["17",[701,181,282,80],/Ampharos with Thunderbolt against level 41 Mega Hawlucha.*charged Flying Press attack.*Hawluchanite.*Holovator.*scaffold.*Ampharosite comes from Mission 23.*Slowbronite from Mission 11/s],
+  ["18",[354,359],/Mega Absol with Night Slash and Knock Off against level 41 Mega Banette.*lack of a small overhead health bar.*Banettite.*Double Team.*Phantom Force.*Shadow Claw/s],
+];
+for(const [id,art,quickPlan] of plans1518){
+  const extract=s=>s.match(new RegExp('<div class="mission-battle-plan" data-mission-battle="'+id+'">([\\s\\S]*?)<\\/div>'))?.[1];
+  const plan=extract(original);assert.ok(plan,id);
+  for(const s of [html,journey,read("index.html")])assert.equal(extract(s),plan,id);
+  assert.match(plan,quickPlan);
+  assert.deepEqual([...plan.matchAll(/src="dex-art\/(\d+).webp"/g)].map(m=>Number(m[1])),art);
+}
