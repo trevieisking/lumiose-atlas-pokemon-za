@@ -1,5 +1,13 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-350 — Workspace v47 live; one guide, updated in place (Manifest 198 / Joint Ledger 206)
+
+29 November 2026. [Lumiose Atlas](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site) is live on Workspace **v47**; **v46** is the rollback. The published content baseline is [GitHub `3c670f547b53428176d769e24e23b70318b625e6`](https://github.com/trevieisking/lumiose-atlas-pokemon-za/commit/3c670f547b53428176d769e24e23b70318b625e6): 42 Main, 14 Hyperspace and 203 Side/EX mission cards. GitHub and Workspace remain separate release surfaces. This record doesn't merge GitHub or change production.
+
+**Read Aloud is a release requirement.** Trev confirmed that the live guide reads its content aloud and reported playback in the Workspace browser too. This is owner acceptance, not an independent all-page/all-device audio audit. Keep the existing shared player. It must read the actual visible guide text in order, including new directions and battle details, without a separate narration script. For each revision, listen to at least one changed entry in Preview on Android Chrome and desktop where available; record what was actually tested. Preserve existing playback controls and do not replace the speech engine for content-only changes.
+
+**Upgrade the entry, not the site.** Use the current live Workspace version as the baseline. Verify each correction against sources or player evidence, write it once in the canonical GitHub entry, regenerate any existing views that show it, and check the exact commit. Workspace applies only the reviewed changes into the same pages, mission cards and Pokédex entries, preserving their IDs and links, saved progress, images, maps, search and report form. Link between missions and Pokédex entries instead of duplicating long text or creating parallel guides. Preview the full in-place result and keep a rollback before publication. Start with one small batch of verified gaps: Pokédex place, time, weather and unlock conditions; if a mission needs that detail to proceed, add the short instruction to its existing card. Label unresolved details rather than guessing. Keep [photo intake PR #226](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/226) open; written updates never wait for photos.
+
 ## AT-350 — Main and Hyperspace review (Manifest 197 / Joint Ledger 205)
 
 29 November 2026. [Evidence](docs/qa/AT350_MAIN_AND_HYPERSPACE_FINAL_REVIEW.md). Verify the opening and SBC battles, clarify Froslass and Starmie, and correct the DLC Mega Evolution test and paired rosters. Written audit covers 42 Main, 14 Hyperspace and 203 Side/EX cards. Device audio and exact-head release checks are separate. No live change.

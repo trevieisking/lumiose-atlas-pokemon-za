@@ -937,6 +937,16 @@
       "read_aloud_runtime_changed": false,
       "workspace_changed": false
     },
+    "workspace_v47_owner_read_aloud_acceptance": {
+      "manifest_revision": 198,
+      "ledger_revision": 206,
+      "github_content_sha": "3c670f547b53428176d769e24e23b70318b625e6",
+      "workspace_live_version": 47,
+      "workspace_rollback_version": 46,
+      "workspace_published_at": "2026-11-29T18:52:55.661661+00:00",
+      "read_aloud_acceptance": "Owner confirmed actual live guide playback and reported Workspace browser playback; not an independent all-device audio audit.",
+      "next_update_policy": "Content-only in-place changes from one canonical entry at an exact checked commit; preserve existing IDs, shared Read Aloud and player state. No photo dependency; PR 226 stays open."
+    },
     "main_hyperspace_final_review": {
       "manifest_revision": 197,
       "ledger_revision": 205,
@@ -2087,7 +2097,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 197,
+  "revision": 198,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",
