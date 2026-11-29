@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-350 — Fresh-save route check: Main 03–04 (Manifest 200 / Joint Ledger 208)
+
+29 November 2026. [Fresh-save checkpoint and evidence](docs/qa/AT350_FRESH_SAVE_OPENING_CHECK.md). Clarify the five-species count, Rock Smash return to Hotel Z and Zach’s level 9 Pidgey on the existing mission cards. Preserve optional Pichu qualifications and the live guide. A2-26 keeps its separate checked Preview scope. No publish or merge. Use the first missions for the new playthrough check; continue verifying later handoffs and outstanding catch details.
+
 ## AT-348 A2-26 — Eight Lumiose catch routes in place (Manifest 199 / Joint Ledger 207)
 
 29 November 2026. [Source and release scope](docs/qa/AT348_A2_26_LUMIOSE_CATCH_BRIEFS.md). Add eight missing readable route summaries inside the existing Pokédex cards rather than a new guide page. Keep the old card IDs, links, evolution notes, data and shared Read Aloud player. Workspace v47 remains live; transfer only the checked eight-card content and one existing Side Mission 100 link after exact-head validation and audible Preview. Future images are not a dependency. Continue with the remaining thin Lumiose cards and reconcile Hyperspace/Alpha conditions without inventing missing details.

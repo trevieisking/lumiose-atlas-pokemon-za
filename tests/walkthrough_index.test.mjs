@@ -127,8 +127,15 @@ const battle4=c=>c.match(/<div class="mission-battle-plan" data-mission-battle="
 const plan4=battle4(original);
 assert.ok(plan4);
 for (const source of [html,journey,read("index.html")]) assert.equal(battle4(source),plan4);
+assert.match(plan4,/Second: Pidgey, level 9, Normal and Flying/);
+assert.doesNotMatch(plan4,/Sources differ on whether it is level 8 or 9/);
+for (const path of ['src/sections/walkthrough.html','walkthrough.html','journey.html','index.html']) {
+  const html = readFileSync(path, 'utf8');
+  assert.match(html,/Your starter, Fletchling and Bunnelby already count as three species/);
+  assert.match(html,/Scatterbug in the central grass and Mareep in the grass by the west exit/);
+  assert.match(html,/Send Bunnelby out, target the rocks and use Rock Smash/);
+}
 assert.match(plan4,/Thunder Shock against Slowpoke.*again against Pidgey.*After Pidgey faints, switch to Bunnelby.*Mud Shot against Pikachu.*540 Pokédollars.*Rank Y/s);
-assert.match(plan4,/Sources differ on whether it is level 8 or 9/);
 assert.match(plan4,/1,000 Ticket Points.*Erica.*Daniel.*Jean/s);
 assert.deepEqual([...plan4.matchAll(/src="dex-art\/(\d+).webp"/g)].map(m=>Number(m[1])),[79,16,25,69,659,661,13]);
 
