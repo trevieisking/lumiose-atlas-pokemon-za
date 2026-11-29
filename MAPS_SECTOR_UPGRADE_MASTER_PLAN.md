@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-350 Workspace v47 publication (Manifest 199 / Joint Ledger 207)
+
+29 November 2026. Owner approved publication of the saved AT-350 Preview. Workspace v47 is live at the original URL, with v46 retained for rollback. Verified the four target mission cards on the public site and started Read Aloud from the Main 03 card in desktop Chrome. Physical playback confirmation is still open. Photo intake PR #226 remains open. [Publication record](docs/qa/AT350_WORKSPACE_V47_PUBLICATION.md).
+
 ## AT-350 Workspace v47 Preview (Manifest 198 / Joint Ledger 206)
 
 29 November 2026. Workspace v47 is saved for Preview using draft PR #233 source `3c670f547b53428176d769e24e23b70318b625e6`, reviewed as Manifest 197 / Joint Ledger 205. Article workflow 46292537967 and Explorer workflow 46292537972 succeeded at that SHA. The existing Workspace site serves v46, which is also the rollback for AT-350. Hold publication for owner approval and audible playback confirmation on Android Chrome and desktop. [Preview and validation record](docs/qa/AT350_WORKSPACE_V47_PREVIEW.md).
