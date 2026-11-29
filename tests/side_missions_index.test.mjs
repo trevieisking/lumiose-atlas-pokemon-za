@@ -317,7 +317,7 @@ assert.ok(battleEvidence.side_entries.every(e=>e.title_comparison==="confirmed"&
 assert.equal(battleEvidence.added_structured_rosters,137);
 const sideBattle=(s)=>[...s.matchAll(/<div class="mission-battle-plan" data-side-battle="(\d+)">([\s\S]*?)<\/div>/g)].map(m=>[m[1],m[2]]);
 const allBattle=sideBattle(read("src/sections/sidequests.html"));
-assert.equal(allBattle.length,107);
+assert.equal(allBattle.length,108);
 assert.deepEqual(sideBattle(html),allBattle);
 assert.deepEqual(sideBattle(read("index.html")),allBattle);
 assert.equal(battleEvidence.side_titles_cross_checked_independently,203);
@@ -366,3 +366,21 @@ assert.match(forQuest(7),/Wing Attack if you have evolved it into Fletchinder/);
 assert.match(forQuest(11),/₽440 separately.*?Ember from a Wild Zone 6 Houndour/s);
 assert.match(forQuest(15),/₽960 separately.*?Rock Smash.*?Zen Headbutt/s);
 assert.doesNotMatch(forQuest(90),/<b>Reward:<\/b> ₽/);
+
+const localizedCash = battleEvidence.dlc_localized_cash_crosscheck;
+assert.equal(localizedCash.visibly_added_on.length,69);
+assert.equal(new Set(localizedCash.visibly_added_on).size,69);
+for (const n of localizedCash.visibly_added_on) {
+  const e=battleEvidence.side_entries[n-1];
+  assert.equal(e.localized_cash_receipt.amount,e.independent_index_cash);
+  const tag='<b>Reward:</b> ₽'+e.localized_cash_receipt.amount.toLocaleString('en-US')+', ';
+  assert.ok(forQuest(n).includes(tag),'Wrong DLC completion payout '+n);
+  assert.ok(original[n-1][2].includes(tag),'Wrong authored DLC payout '+n);
+}
+assert.doesNotMatch(forQuest(197),/<b>Reward:<\/b> ₽/);
+assert.match(forQuest(17),/two ladders.*guaranteed level 11 Shiny Mareep.*Catching it is optional/);
+assert.match(forQuest(19),/₽1,088.*₽768.*Mud Shot.*Houndour/s);
+assert.match(forQuest(20),/₽1,056 separately.*Rock Throw.*Fletchinder with Wing Attack/s);
+assert.match(forQuest(21),/stair rail.*Poké Ball display table.*red-headdress mannequin.*Dia[l]ga and Palkia.*Riolu statue.*Marine Pattern/s);
+assert.match(forQuest(23),/Catch or defeat the level 28 Diggersby.*Water Gun/s);
+assert.match(forQuest(26),/level 30 Litleo, Houndoom and Numel.*Water Gun.*Numel for four-times damage/s);

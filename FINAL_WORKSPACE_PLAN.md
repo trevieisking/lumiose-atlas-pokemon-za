@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-350 — Side Mission 016–027 routes and DLC cash (Manifest 184 / Joint Ledger 192)
+
+29 November 2026. [Field evidence and remaining work](docs/qa/AT350_SIDE_016_027_AND_DLC_CASH.md). Specify all twelve Spewpa searches, the Diggersby catch option, Armie’s full roster and phase-legal moves for the status and berry battles. Add 69 matching cash amounts from two guides for DLC requests. Keep under-evidenced fields, on-device audio and full mission review open. No live change, playback rewrite or photo intake change.
+
 ## AT-350 — Early field routes and base-game reward cash (Manifest 183 / Joint Ledger 191)
 
 29 November 2026. [Source receipts](docs/qa/AT350_SIDE_007_015_AND_BASE_CASH.md). Verify Side Missions 007–015, including the Roto-Glide gate in Side 009 and phase-legal recommendations for Chespin, Montée and Hea. Add missing cash figures to 91 base-game cards after comparing direct-play payouts with the independent index. Keep disputed field data open. No live change, playback rewrite or photo intake change; full walkthrough detail and physical audio remain release gates.
