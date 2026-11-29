@@ -263,3 +263,22 @@ const rankD=read("royale-guide.html").match(/id="royale-match-7"[\s\S]*?<\/artic
 assert.match(rankD,/Medicham is weak to Flying and Fairy; Psychic is neutral/);
 assert.doesNotMatch(rankD,/Flying neutral/);
 assert.match(journey,/Vanillite from Wild Zone 12 learns it at Lv\. 35/);
+
+
+// AT-350: owner field-verified Wild Zone 1 Pichu shortcut without a speculative early gate.
+const pichuRoute=s=>s.match(/<div class="mission-battle-plan" data-owner-route="wz1-pichu">([\s\S]*?)<\/div>/)?.[1];
+const pichuPlan=pichuRoute(original);
+assert.ok(pichuPlan);
+for(const s of [html,journey,read("index.html")])assert.equal(pichuRoute(s),pichuPlan);
+assert.match(pichuPlan,/Turn right and leave through the zone exit.*Turn left outside the zone.*follow the alleyway.*next green Wild Zone 1 gate.*Crouch in the tall grass/s);
+assert.match(pichuPlan,/once the side gate is open.*exact earliest gate unlock is disputed.*return after Mission 4.*later save/s);
+const pichuDex=read("src/sections/pokedex.html").match(/<div data-owner-route="wz1-pichu-dex">([\s\S]*?)<\/div>/)?.[1];
+assert.ok(pichuDex);
+assert.ok(read("index.html").includes(pichuDex));
+assert.match(pichuDex,/Turn right and leave through the zone exit.*Turn left outside the zone.*level 5 Pichu catch at dawn/s);
+const pichuConditions=JSON.parse(read("atlas-area-condition-evidence.json")).records.filter(r=>r.id==="g3-evidence-wz-01-pichu-ordinary");
+assert.equal(pichuConditions.length,1);
+assert.equal(pichuConditions[0].condition.level,"4–5");
+assert.equal(pichuConditions[0].condition.time,"Day and night");
+assert.match(pichuConditions[0].condition.directions,/Turn right and leave through the zone exit.*Turn left outside the zone.*alleyway/s);
+assert.match(pichuConditions[0].condition.unlock,/Side gate timing disputed.*after Mission 4/s);

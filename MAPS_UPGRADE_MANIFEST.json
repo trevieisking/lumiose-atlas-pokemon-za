@@ -1,8 +1,8 @@
 {
   "at_350_mission_battle_guides": {
     "id": "AT-350-MISSION-BATTLE-GUIDES",
-    "manifest_revision": 173,
-    "ledger_revision": 181,
+    "manifest_revision": 174,
+    "ledger_revision": 182,
     "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/232",
     "permanent_requirement": true,
     "scope": "all 42 main, 203 side and DLC missions with applicable battles; fixed versus variable encounters; phase-legal counters and moves",
@@ -30,7 +30,7 @@
       "publication": "pending",
       "rollback": 44
     },
-    "remaining": "Main Missions 3–19 drafted; exact combined validation through Mission 18; validate new head and continue Mission 20. Physical device acceptance and private checklist synchronization open.",
+    "remaining": "Main Missions 3–19 drafted; exact combined validation through Mission 19. Owner-reported Pichu alternate route added to Mission 3, Pokédex and shared Wild Zone 1 evidence; validate new head then resume Mission 20. Physical device acceptance and private checklist synchronization open.",
     "root_revision_reconciled_from": 161,
     "additional_cost_gbp": 0,
     "mission_04": {
@@ -329,10 +329,36 @@
       "capture": "mandatory Klefki; 10 Ultra Balls; event table Lv40 but independent level confirmation pending",
       "promotion": "Rank D, catch obedience Lv70, TM011 Bulk Up, next morning Performance Sneakers",
       "royale_correction": "Medicham weak to Flying/Fairy; Psychic neutral; phase-legal Gardevoir and Talonflame",
-      "exact_head_ci": "pending",
+      "exact_head_ci": "passed at 75ff79ab470dc6dc6f4b7cefdb92b881fba91e65; articles 46263533557 and Explorer 46263533570",
       "read_aloud_on_device": "pending",
       "workspace_changed": false,
       "private_ledger_sync": "pending"
+    },
+    "owner_wz01_pichu_route": {
+      "parent_sha": "75ff79ab470dc6dc6f4b7cefdb92b881fba91e65",
+      "source_receipt": "docs/qa/AT350_OWNER_WZ01_PICHU_ALLEY_ROUTE.md",
+      "record_id": "g3-evidence-wz-01-pichu-ordinary",
+      "observed_catch_level": 5,
+      "observed_time": "dawn transition",
+      "video_duration_seconds": 51.5,
+      "video_sha256": "bf9c3864a2a6089c7c592ca9e8d9225a72b2417cfa346cbf3c69092797535b56",
+      "video_published": false,
+      "earliest_gate_unlock": "disputed; not confirmed before Mable's reward; after Mission 4 documented",
+      "no_rock_smash_route": "owner field confirmed once gate open",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "walkthrough.html",
+        "journey.html",
+        "src/sections/pokedex.html",
+        "index.html",
+        "atlas-area-condition-evidence.json"
+      ],
+      "coordinates_added": 0,
+      "prior_condition_rows_preserved": 248,
+      "exact_head_ci": "pending",
+      "physical_read_aloud": "pending",
+      "private_ledger_sync": "pending",
+      "workspace_changed": false
     }
   },
   "at_349_read_aloud_accessibility": {
@@ -1441,7 +1467,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 173,
+  "revision": 174,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",
