@@ -199,6 +199,19 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
     }
 
+    // The revised team advice must remain in the same visible, spoken walkthrough.
+    await page.goto(address + '/index.html#walkthrough:mission-33');
+    const tyranitar = page.locator('#mission-33');
+    if (await tyranitar.locator('button[data-expand="33"][aria-expanded="false"]').isVisible()) {
+      await tyranitar.locator('button[data-expand="33"]').click();
+    }
+    await tyranitar.locator('[data-mission-battle="33"]').waitFor();
+    await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+    const playTyranitar = tyranitar.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first();
+    if (width === 390) await playTyranitar.tap();
+    else await playTyranitar.press('Enter');
+    assert.match(await complete(), /Start with a Fighting move you already have.*Aura Sphere.*Alpha Heracross is a chance spawn.*not a requirement/is);
+
     // AT-350: the same visible and spoken battle advice on every guide surface.
     for (const number of [6,7]) {
       for (const [url, missionSelector] of [

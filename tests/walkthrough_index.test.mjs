@@ -353,3 +353,10 @@ for (const n of [1,2,...Array.from({length:17},(_,i)=>26+i)]) {
 assert.match(original,/Garchomp, level 53, Dragon and Ground/);
 assert.match(original,/41,000 Ticket Points.*Ice Beam for Zygarde/s);
 assert.match(original,/Nihil Light/);
+
+// AT-350: training advice must not turn optional captures or online stones into story gates.
+const prepBlock = n => original.match(new RegExp('data-mission-battle="' + n + '">([\\s\\S]*?)</div>'))?.[1];
+assert.match(prepBlock(31), /Use the team you already have.*not need to catch an Alpha.*online Z-A Battle Club, not the postgame Infinite Z-A Royale/s);
+assert.match(prepBlock(32), /Ice move your Pokémon already knows/);
+assert.match(prepBlock(33), /Start with a Fighting move you already have.*Aura Sphere.*If you need a new catch.*chance spawn.*not a requirement/s);
+assert.match(prepBlock(34), /Greninja.*Night Slash.*do not need Greninjite/s);

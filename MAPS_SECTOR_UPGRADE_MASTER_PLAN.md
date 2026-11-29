@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-350 — Use your team first (Manifest 202 / Joint Ledger 210)
+
+29 November 2026. [Scope and sources](docs/qa/AT350_USE_YOUR_TEAM_FIRST.md). Existing Main 31–34 cards lead with useful move types on the player's current team, then optional base-game catches or Alpha choices. Ranked-only stones are labelled explicitly; a catchable Pokémon does not imply its stone is offline. The guide and its shared Read Aloud player stay together. This changes neither the latest v47 live record nor the permanent photo intake.
+
 ## AT-350 — Base-game survey and Tyranitar (Manifest 201 / Joint Ledger 209)
 
 29 November 2026. [Survey rules, evidence snapshot and Main 33 check](docs/qa/AT350_BASE_GAME_SWEEP_AND_TYRANITAR.md). Buddy Vidz is the no-DLC survey save: unlock the base-game map, clear the white and blue side missions, then record fixed items, TMs and Screws. Track written routes and photo proof separately. The later Atlas-only replay is gated on at least 99% accounted for in the agreed pickup scope, not on releasing verified text. Main 33 now gives a legal Wild Zone 13 Heracross route, move levels, dodge cues and the next objective. Preserve open photo PR #226, live v47 and the shared Read Aloud player. No publish or merge.
