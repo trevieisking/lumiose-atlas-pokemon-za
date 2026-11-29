@@ -1,8 +1,8 @@
 {
   "at_350_mission_battle_guides": {
     "id": "AT-350-MISSION-BATTLE-GUIDES",
-    "manifest_revision": 175,
-    "ledger_revision": 183,
+    "manifest_revision": 176,
+    "ledger_revision": 184,
     "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/232",
     "permanent_requirement": true,
     "scope": "all 42 main, 203 side and DLC missions with applicable battles; fixed versus variable encounters; phase-legal counters and moves",
@@ -22,15 +22,29 @@
     "github": {
       "branch": "atlas/mission-battle-guides-232",
       "base_pr231": "41c9be6eeaa5496aad1a87bd8f99948fa4b6abbf",
-      "publication": "pending"
+      "publication": "owner_hold_until_full_mission_audit_and_validation"
     },
     "workspace": {
       "last_recorded_live": 45,
       "owner_confirmed_walkthrough_audio": true,
-      "publication": "pending",
+      "publication": "owner_hold_until_full_mission_audit_and_validation",
       "rollback": 44
     },
-    "remaining": "Main Missions 3–19 drafted; exact combined validation through Mission 19. Owner-reported Pichu route saved. Pichu candidate article CI passed; Explorer unit rejected the Nintendo Life URL outside the existing source allowlist. Data-only correction routes that citation through the retained local research receipt; fresh exact-head CI required before Mission 20 and scoped release. Physical device acceptance and private checklist synchronization open.",
+    "remaining": "Main Missions 3–19 drafted; Pichu shortcut saved and data-only source correction committed. Validate the corrected candidate, then resume Mission 20. Continue the full AT-350 mission audit and owner corrections in draft; no partial live publication. Physical device acceptance and private checklist synchronization remain open.",
+    "owner_mission_release_hold": {
+      "date": "2026-11-29",
+      "scope": "AT-350 mission corrections and battle-guide changes, including related Pokédex and habitat corrections in PR 233",
+      "owner_instruction": "No live-site mission corrections until every mission is complete; owner continues listening to existing playback.",
+      "release_gate": "Complete the existing AT-350 scope: all 42 main missions, 203 side missions and DLC mission review; cover applicable battles, routes and owner corrections; exact-head checks and independent mobile/desktop and audible acceptance must pass before release.",
+      "github_main_publication_allowed": false,
+      "workspace_publication_allowed": false,
+      "partial_mission_handoff_allowed": false,
+      "draft_development_allowed": true,
+      "preserve_existing_live_audio_and_progress": true,
+      "unrelated_validated_releases": "Existing incremental policy unchanged for unrelated work; no mission changes included.",
+      "corrected_pichu_candidate_sha": "b67e7efb0a86d0ae7b29dc9734f68f1206bc6172",
+      "candidate_ci_at_policy_record": {"articles": 46274260807, "explorer": 46274260879, "status": "in_progress at observation; not a pass"}
+    },
     "root_revision_reconciled_from": 161,
     "additional_cost_gbp": 0,
     "mission_04": {
@@ -1471,7 +1485,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 175,
+  "revision": 176,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",
