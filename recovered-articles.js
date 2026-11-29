@@ -111,3 +111,8 @@
   if(!header||header.querySelector('a[href="guide.html"]'))return;
   const link=document.createElement("a");link.className="action";link.href="guide.html";link.textContent="Guide directory";header.prepend(link);
 })();
+
+/* Load optional guide playback through the shared, same-origin component. */
+if (typeof document !== "undefined" && document.querySelector?.("main")) {
+  import("./atlas-read-aloud.mjs").catch(error => console.warn("Read Aloud unavailable", error));
+}

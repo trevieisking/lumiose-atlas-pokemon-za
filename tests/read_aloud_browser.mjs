@@ -1,0 +1,271 @@
+import assert from 'node:assert/strict';
+import { spawn, execFileSync } from 'node:child_process';
+import { once } from 'node:events';
+import { chromium, devices } from 'playwright';
+import { writeFileSync } from 'node:fs';
+
+const suppliedURL = process.env.ATLAS_TEST_URL;
+const server = suppliedURL ? null : spawn('python3', ['-u', '-m', 'http.server', '0', '--bind', '127.0.0.1']);
+const address = suppliedURL || 'http://127.0.0.1:' + (await once(server.stdout, 'data'))[0].toString().match(/port (\d+)/)[1];
+let browser;
+const controls = '[data-atlas-speech-controls]';
+const browserBinary = process.env.ATLAS_CHROMIUM || execFileSync('which', ['google-chrome'], { encoding: 'utf8' }).trim();
+
+try {
+  browser = await chromium.launch({ executablePath: browserBinary, ignoreDefaultArgs: ['--mute-audio'] });
+  for (const width of [390, 1366]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, hasTouch: width === 390 });
+    page.setDefaultTimeout(8000);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('https://raw.githubusercontent.com/**', route => route.abort());
+    await page.addInitScript(({ testSentenceFallback }) => {
+      if (testSentenceFallback) Object.defineProperty(Intl, 'Segmenter', { value: undefined });
+      // The headless CI browser has no installed device voice. Capture the actual
+      // utterances and exercise the platform's asynchronous events deterministically.
+      const device = { lang: 'en-GB', localService: true, name: 'Local English' };
+      const remote = { lang: 'en', localService: false, default: true };
+      const speech = window.speechTest = { voices: [], voiceReads: 0, calls: [], utterance: null };
+      const events = new EventTarget();
+      window.SpeechSynthesisUtterance = class {
+        constructor(text) { this.text = text; }
+      };
+      Object.defineProperty(window, 'speechSynthesis', { value: {
+        getVoices: () => { speech.voiceReads++; return speech.voices; },
+        addEventListener: events.addEventListener.bind(events),
+        loadVoices() { speech.voices = [remote, device]; events.dispatchEvent(new Event('voiceschanged')); },
+        speak(utterance) {
+          if (speech.utterance) throw new Error('Overlapping utterances');
+          speech.utterance = utterance;
+          speech.calls.push([utterance.text, utterance.rate, utterance.voice.name]);
+          utterance.onstart();
+        },
+        cancel() {
+          const old = speech.utterance;
+          speech.utterance = null;
+          // Real browsers can report an interrupted utterance after replacement.
+          queueMicrotask(() => old?.onerror?.({ error: 'interrupted' }));
+        },
+      } });
+    }, { testSentenceFallback: width === 390 });
+    const spoken = () => page.evaluate(() => speechTest.calls);
+    const complete = () => page.evaluate(() => {
+      for (let count = 0; count < 300 && speechTest.utterance; count++) {
+        const current = speechTest.utterance;
+        speechTest.utterance = null;
+        current.onend();
+      }
+      if (speechTest.utterance) throw new Error('Speech did not finish');
+      return speechTest.calls.map(([text]) => text).join(' ');
+    });
+
+    await page.goto(address + '/index.html#pokedex');
+    const first = page.locator('.dex-card').filter({ has: page.getByRole('button', { name: /^Weedle, show/ }) });
+    await first.getByRole('button', { name: /^Weedle, show/ }).click();
+    const player = first.locator(controls).first();
+    const play = player.getByRole('button', { name: 'Read Aloud', exact: true });
+    assert.deepEqual(await spoken(), []);
+    assert.ok(await page.evaluate(() => speechTest.voiceReads > 0));
+    await page.evaluate(() => speechSynthesis.loadVoices());
+    assert.deepEqual(await spoken(), []);
+    assert.ok((await play.boundingBox()).height >= 44);
+    const speed = player.getByRole('combobox', { name: 'Speed' });
+    assert.deepEqual(await speed.locator('option').allTextContents(), ['0.75×', '1×', '1.25×', '1.5×']);
+    assert.equal(await speed.inputValue(), '1');
+    if (width === 390) await play.tap();
+    else await play.press('Enter');
+    assert.deepEqual((await spoken())[0], ['Where to get Weedle', 1, 'Local English']);
+    await page.evaluate(() => speechTest.utterance.onboundary({ name: 'word', charIndex: 6 }));
+    await player.getByRole('button', { name: 'Pause', exact: true }).click();
+    assert.equal(await page.evaluate(() => speechTest.utterance), null);
+    await speed.selectOption('0.75');
+    await player.getByRole('button', { name: 'Resume', exact: true }).click();
+    assert.deepEqual((await spoken()).at(-1), ['to get Weedle', 0.75, 'Local English']);
+    await speed.selectOption('1.25');
+    assert.deepEqual((await spoken()).at(-1), ['to get Weedle', 1.25, 'Local English']);
+    await player.getByRole('button', { name: 'Restart', exact: true }).click();
+    assert.deepEqual((await spoken()).at(-1), ['Where to get Weedle', 1.25, 'Local English']);
+    await player.getByRole('button', { name: 'Stop', exact: true }).click();
+    assert.equal(await page.evaluate(() => speechTest.utterance), null);
+    assert.equal(await player.getByRole('status').textContent(), 'Playback stopped.');
+    await speed.selectOption('1.5');
+    await play.click();
+    const second = page.locator('.dex-card').filter({ has: page.getByRole('button', { name: /^Kakuna, show/ }) });
+    await second.getByRole('button', { name: /^Kakuna, show/ }).click();
+    assert.equal(await page.evaluate(() => speechTest.utterance), null);
+    await second.getByRole('button', { name: 'Read Aloud', exact: true }).first().click();
+    assert.deepEqual((await spoken()).at(-1), ['Where to get Kakuna', 1.5, 'Local English']);
+    const dexText = await complete();
+    assert.match(dexText, /Evolve Weedle|Magenta Sector 9/i);
+    assert.doesNotMatch(dexText, /Read Aloud|BASE STAT TOTAL|Open HOME checklist/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+
+    // A future entry mounts automatically, and hidden/private fragments stay silent.
+    await page.evaluate(() => {
+      const entry = document.createElement('article');
+      entry.id = 'new-guide-entry';
+      entry.dataset.atlasReadAloud = '';
+      entry.innerHTML = '<h3>New route.</h3><p>Head north.</p><p hidden>Hidden directions.</p>' +
+        '<p style="display:none">CSS hidden.</p><p data-read-aloud-skip>Private notes.</p>' +
+        '<nav>Navigation labels.</nav><button>Unrelated action.</button>' +
+        '<details><summary>Extra</summary><p>Closed disclosure.</p></details>';
+      document.querySelector('#pokedex').append(entry);
+      speechTest.calls.length = 0;
+    });
+    const newEntry = page.locator('#new-guide-entry');
+    await newEntry.getByRole('button', { name: 'Read Aloud', exact: true }).click();
+    assert.equal(await complete(), 'New route. Head north.');
+    await newEntry.getByRole('button', { name: 'Test Voice', exact: true }).click();
+    assert.match(await complete(), /This is Lumiose Atlas/);
+
+    for (const view of ['rewards', 'battles']) {
+      await page.goto(address + '/index.html#' + view);
+      await page.locator('#' + view + ' ' + controls + ':visible').first().waitFor();
+      assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth + 1), view + ' width');
+    }
+    await page.goto(address + '/walkthrough.html#mission-1');
+    assert.ok(await page.locator('#mission-1').locator(controls).count());
+    await page.goto(address + '/alphas.html');
+    await page.locator('[data-alpha-national]').first().waitFor();
+    assert.ok(await page.locator('[data-alpha-national]').first().locator(controls).isVisible());
+    await page.goto(address + '/atlas-explorer.html');
+    await page.locator('#aeViewport img').first().waitFor();
+    assert.equal(await page.locator('#aeSelected').locator(controls).count(), 0);
+    assert.equal(await page.locator('#aeCollectibleDetail + ' + controls).count(), 0);
+    await page.locator('#aeCollectibleDirectory:not([open]) > summary').click();
+    await page.locator('#aeCollectibleResults button[data-collectible-id]:visible').first().click();
+    await page.locator('#aeCollectibleDetail + ' + controls).getByRole('button', { name: 'Read Aloud', exact: true }).click();
+    assert.doesNotMatch(await complete(), /Original checklist ID|already collected/i);
+    assert.equal(await page.locator('#aeViewport').locator(controls).count(), 0);
+    await page.goto(address + '/journey.html#journey-dlc-14');
+    await page.waitForFunction(() => {
+      const top = document.getElementById('journey-dlc-14')?.getBoundingClientRect().top;
+      return top >= -20 && top < 160;
+    });
+    await page.goto(address + '/feedback.html');
+    assert.equal(await page.locator(controls).count(), 0);
+    assert.deepEqual(errors, []);
+    await page.close();
+    console.log('Read Aloud behavior and guide integration passed at ' + width + 'px.');
+  }
+
+  for (const profile of [{ viewport: { width: 1366, height: 900 } }, devices['Pixel 7']]) {
+    const page = await browser.newPage(profile);
+    page.setDefaultTimeout(18000);
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.route('https://raw.githubusercontent.com/**', route => route.abort());
+    await page.addInitScript(({ interrupted }) => {
+      // Remove the OS voice in one profile and inject a native interruption in
+      // the other. Keep the worker, WASM and Web Audio graph real in both.
+      window.atlasDeviceCalls = 0;
+      if (interrupted) {
+        window.SpeechSynthesisUtterance = class {};
+        const voice = { lang: 'en-GB', localService: true };
+        Object.defineProperty(window, 'speechSynthesis', { value: {
+          getVoices: () => [voice],
+          speak(utterance) {
+            atlasDeviceCalls++;
+            queueMicrotask(() => utterance.onerror({ error: 'interrupted' }));
+          },
+          cancel() {},
+        } });
+      } else {
+        Object.defineProperty(window, 'speechSynthesis', { value: undefined });
+      }
+      window.atlasSound = [];
+      const original = AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start = function (...args) {
+        const analyser = this.context.createAnalyser();
+        this.connect(analyser);
+        const event = {
+          offset: args[1] || 0, rate: this.playbackRate.value, duration: this.buffer.duration,
+          ended: false, peak: 0, buffer: this.buffer,
+        };
+        atlasSound.push(event);
+        const frame = new Float32Array(analyser.fftSize);
+        const timer = setInterval(() => {
+          analyser.getFloatTimeDomainData(frame);
+          for (const value of frame) event.peak = Math.max(event.peak, Math.abs(value));
+        }, 16);
+        this.addEventListener('ended', () => {
+          event.ended = true;
+          clearInterval(timer);
+        }, { once: true });
+        return original.apply(this, args);
+      };
+    }, { interrupted: Boolean(profile.isMobile) });
+
+    await page.goto(address + '/index.html#pokedex');
+    const openCard = async name => {
+      const card = page.locator('.dex-card').filter({ has: page.getByRole('button', { name: new RegExp('^' + name + ', show') }) });
+      await card.getByRole('button', { name: new RegExp('^' + name + ', show') }).click();
+      return card.locator(controls).first();
+    };
+    const first = await openCard('Weedle');
+    assert.equal(await page.evaluate(() => atlasSound.length), 0);
+    await first.getByRole('button', { name: 'Test Voice', exact: true }).click();
+    await page.waitForFunction(() => atlasSound[0]?.peak > 0.008);
+    assert.equal(await page.evaluate(() => atlasDeviceCalls), profile.isMobile ? 1 : 0);
+
+    if (!profile.isMobile && process.env.ATLAS_VOICE_PROOF) {
+      const sample = await page.evaluate(() => {
+        const buffer = atlasSound[0].buffer;
+        const wave = new Uint8Array(44 + buffer.length * 2);
+        const header = new DataView(wave.buffer);
+        for (const [at, label] of [[0, 'RIFF'], [8, 'WAVEfmt '], [36, 'data']]) {
+          wave.set(new TextEncoder().encode(label), at);
+        }
+        for (const [at, value] of [[4, wave.length - 8], [16, 16], [24, buffer.sampleRate], [28, buffer.sampleRate * 2], [40, wave.length - 44]]) {
+          header.setUint32(at, value, true);
+        }
+        for (const [at, value] of [[20, 1], [22, 1], [32, 2], [34, 16]]) header.setUint16(at, value, true);
+        buffer.getChannelData(0).forEach((value, i) => header.setInt16(44 + i * 2, value * 32767, true));
+        return Array.from(wave);
+      });
+      writeFileSync(process.env.ATLAS_VOICE_PROOF, Buffer.from(sample));
+    }
+
+    await first.getByRole('button', { name: 'Pause', exact: true }).click();
+    await page.waitForFunction(() => atlasSound.every(part => part.ended));
+    const pausedCount = await page.evaluate(() => atlasSound.length);
+    await first.getByRole('combobox', { name: 'Speed' }).selectOption('1.25');
+    assert.equal(await page.evaluate(() => atlasSound.length), pausedCount);
+    await first.getByRole('button', { name: 'Resume', exact: true }).click();
+    await page.waitForFunction(() => atlasSound.at(-1)?.rate === 1.25 && atlasSound.at(-1)?.peak > 0.008);
+    assert.ok(await page.evaluate(() => atlasSound.at(-1).offset > 0));
+    await first.getByRole('button', { name: 'Restart', exact: true }).click();
+    await page.waitForFunction(() => atlasSound.at(-1)?.offset === 0 && atlasSound.at(-1)?.peak > 0.008);
+    const second = await openCard('Kakuna');
+    await page.waitForFunction(() => atlasSound.every(part => part.ended));
+
+    const countBeforeGuide = await page.evaluate(() => atlasSound.length);
+    const read = second.getByRole('button', { name: 'Read Aloud', exact: true });
+    if (profile.isMobile) await read.tap();
+    else await read.click();
+    await page.waitForFunction(count => atlasSound.length >= count + 2 && atlasSound[count]?.peak > 0.008 && atlasSound[count + 1]?.peak > 0.008, countBeforeGuide);
+    await second.getByRole('button', { name: 'Stop', exact: true }).click();
+    await page.waitForFunction(() => atlasSound.every(part => part.ended));
+
+    const beforeComplete = await page.evaluate(() => {
+      const entry = document.createElement('article');
+      entry.id = 'audio-completion-test';
+      entry.dataset.atlasReadAloud = '';
+      entry.innerHTML = '<p>Follow the path.</p><p>Look up.</p><p>Cross the bridge.</p><p>Turn left.</p><p>Go north.</p><p>You have arrived.</p>';
+      document.querySelector('#pokedex').prepend(entry);
+      return atlasSound.length;
+    });
+    const endToEnd = page.locator('#audio-completion-test');
+    await endToEnd.getByRole('button', { name: 'Read Aloud', exact: true }).click();
+    await endToEnd.getByText('Finished reading.', { exact: true }).waitFor();
+    const chunks = await page.evaluate(count => atlasSound.slice(count).map(({ peak, ended }) => ({ peak, ended })), beforeComplete);
+    assert.equal(chunks.length, 6);
+    assert.ok(chunks.every(part => part.peak > 0.008 && part.ended));
+    assert.deepEqual(errors, []);
+    await page.close();
+    console.log('Real Flite speech reached the audio graph with playback controls in ' + (profile.isMobile ? 'Android-emulated Chromium.' : 'desktop Chromium.'));
+  }
+} finally {
+  await browser?.close();
+  server?.kill();
+}

@@ -1,4 +1,100 @@
 {
+  "at_349_read_aloud_accessibility": {
+    "id": "AT-349-READ-ALOUD",
+    "manifest_revision": 163,
+    "ledger_revision": 171,
+    "permanent_priority": true,
+    "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/230",
+    "workspace_handoff": "docs/qa/AT349_READ_ALOUD_WORKSPACE.md",
+    "github": {
+      "branch": "atlas/read-aloud-230",
+      "implementation": "repair_candidate_draft_pr231",
+      "baseline_pr229": "9f977360ac717006e1e538e3e25e1f8d98ebf3e2",
+      "validation": "exact_runtime_ci_pass_real_web_audio_desktop_android_emulation_and_owner_android_confirmation",
+      "publication": "draft_pr231_pending_separate_github_release",
+      "validated_runtime_sha": "fc7dc3b4bc798217d569f9e488c1ccbcd5dd1391",
+      "workflow_run_ids": [
+        46248811782,
+        46248811764,
+        46248811780
+      ],
+      "reviewed_mission_source_sha": "fe3947d1cbcd7fdb39186a23adb3c08d33435f7a"
+    },
+    "workspace": {
+      "implementation": "shared_engine_enabled_on_original_guides",
+      "preview_branch": "atlas/read-aloud-preview",
+      "preview_source_sha": "7f98b89596a79c71eacdf9bc1998fa8ea809ddfd",
+      "validation": "owner_heard_hosted_check_on_android_chrome_live_desktop_readback_and_six_preservation_tests_pass",
+      "publication": "live",
+      "live_version": 45,
+      "live_source_sha": "730748b9568bedb70e5803ee3996794a3eb0647f",
+      "prior_rollback_version": 41,
+      "rollback_version": 44,
+      "hosted_phone_check": {
+        "url": "https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/read-aloud-check/",
+        "deployment_id": "appgdep_6b0bf853464c8191999ec34af022c9dd",
+        "scope": "isolated unlisted browser check; includes the exact staged speech engine and two existing guide excerpts",
+        "android_listening": "owner_confirmed_audible_in_chrome"
+      },
+      "live_deployment_id": "appgdep_6b0bfb159ff48191874be5ae1f1a5d8a",
+      "pre_repair_recovery_version": 42,
+      "feature_release": {
+        "version": 44,
+        "source_sha": "333cd4fb4cc0c287e9740dc521bb03b6753afc50",
+        "version_id": "appgprj_6afda588d5948191b4143e40a1f9c291~appgver_ce070695df8c8191abdd6dcc460f7e7e",
+        "deployment_id": "appgdep_6b0bfa0885a88191b47cf6e1fa366f5d"
+      },
+      "fennekin_update": {
+        "version": 45,
+        "version_id": "appgprj_6afda588d5948191b4143e40a1f9c291~appgver_c56da3e960c4819184b8a1705eed5b6e",
+        "guide": "https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/side-missions#quest-8",
+        "source": "Owner playthrough note, corroborated by the validated GitHub route and Thonky"
+      }
+    },
+    "continued_work": [
+      "A1 photographic evidence PR #226",
+      "A2 Pokédex research PR #229"
+    ],
+    "additional_service_budget_gbp": 0,
+    "failure_triage": {
+      "reported_date": "2026-11-29",
+      "status": "repair_live_workspace_owner_android_audio_confirmed",
+      "prior_tested_runtime": "d1e8da16207db9d004abc5a6db4a6534dac9365a",
+      "prior_ci": [
+        46203887196,
+        46203887203,
+        46203887212
+      ],
+      "confirmed_source_gaps": [
+        "empty_voice_list_immediate_refusal",
+        "no_voiceschanged_listener",
+        "generic_native_error_handling"
+      ],
+      "actual_device_root_cause": "unconfirmed",
+      "workspace_source_access": "separate_preview_not_retrievable_from_repository",
+      "procedure": "docs/qa/AT349_READ_ALOUD_FAILURE_2026-11-29.md",
+      "runtime_changed": false,
+      "additional_cost_gbp": 0,
+      "phone_test_delivery": "The Android ChatGPT attachment viewer displayed HTML source. The replacement is a hosted browser page."
+    },
+    "essential_access_requirement": {
+      "priority": "P0_before_visual_index_and_universal_search",
+      "acceptance": "One-tap accessible playback; real audible Android acceptance; understandable failure recovery without technical reading",
+      "interim": "Android Select to Speak where supported; not a substitute",
+      "native_failure_root_cause": "unconfirmed",
+      "runtime_changed": false
+    },
+    "repair_verification": "docs/qa/AT349_READ_ALOUD_REPAIR_2026-11-29.md",
+    "local_voice": {
+      "engine": "Flite 2.2 CMU SLT",
+      "asset_sha256": "af14b2385b22ccd162612b444473da179bfa02b76ccca5de06237ae6eac6c23f",
+      "host": "same-origin static asset"
+    },
+    "voice_choice_follow_up": {
+      "status": "requested",
+      "requirement": "Offer male and female local English voice choices. Keep the current default and confirm both choices on Android Chrome before publishing the follow-up. Added service budget £0."
+    }
+  },
   "at_348_consolidated_guide_completion": {
     "id": "AT-348-CONSOLIDATED-GUIDE-COMPLETION",
     "revision": 157,
@@ -1009,7 +1105,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 157,
+  "revision": 161,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",
