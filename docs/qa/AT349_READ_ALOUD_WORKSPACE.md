@@ -1,5 +1,10 @@
 # AT-349 — Read Aloud release and Workspace handoff
 
+## AT-349 — P0 Read Aloud owner-reported failure (Manifest 159 / Joint Ledger 167)
+
+29 November 2026. Owner reports that Read Aloud does not work. Keep GitHub and Workspace release on HOLD; this supersedes any implication that simulated speech is native audio acceptance. Exact draft runtime `d1e8da16207db9d004abc5a6db4a6534dac9365a` passed CI 46203887196, 46203887203 and 46203887212, but real speech was not demonstrated. Source audit confirms the player immediately refuses an empty or non-local-English voice list, does not observe `voiceschanged`, and collapses speech errors into generic text. These are confirmed diagnostic/robustness gaps, not proof of the owner's device-specific root cause. Workspace preview `e8b35abcc95f8616e83081bc8156426e894d13ef` is separate; its exact source was not retrievable from this repository. Last recorded live v42 and v41 rollback are retained; no new publication inferred. First reproduce on the owner's actual browser and capture non-sensitive error/voice availability; then repair the existing shared component only, validate native audio and preserve maps, images, progress, feedback and Supabase. No paid service, remote voice fallback without local-service verification, autoplay or storage changes. A1/A2 and the owner-approved visual index/universal search planning remain independent. [Defect tracking #230](https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/230) · [Repair and acceptance procedure](AT349_READ_ALOUD_FAILURE_2026-11-29.md).
+
+
 [Owner tracking issue #230](https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/230)
 
 Read Aloud is a permanent accessibility requirement for current and future player-facing guide entries. Keep it available alongside A1 photograph intake and A2 Pokédex research.
