@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-350 — Final base-game side mission pass (Manifest 191 / Joint Ledger 199)
+
+29 November 2026. [Evidence](docs/qa/AT350_SIDE_106_119_AND_BASE_EX.md). Detailed Side 106–119 and the two base-game extra missions. Correct the XL Avalugg route, one-on-one move options, final tournament and official Mystery Gift prerequisites. Continue DLC and remaining disputed facts, exact checks and physical sound. Draft only.
+
 ## AT-350 — Side Mission 091–105 field routes (Manifest 190 / Joint Ledger 198)
 
 29 November 2026. [Evidence](docs/qa/AT350_SIDE_091_105_FIELD_AUDIT.md). Add named Ghost-only, Ice-only and Furfrou-only options, correct the Steel battle levels, and preserve disputed Beldum evidence. Draft only; full validation and physical audio remain open.

@@ -462,3 +462,17 @@ assert.match(forQuest(102),/only Pokémon with Ice.*Avalugg.*TM012 Rock Slide/s)
 assert.match(forQuest(103),/Only Furfrou are allowed.*TM004 Rock Smash/s);
 assert.match(forQuest(104),/Air Slash.*Heracross.*Rock Slide.*after it Mega Evolves/s);
 assert.match(forQuest(105),/return to the Director at night/);
+
+assert.match(forQuest(106),/Hotel Richissime.*Vert Sector 9.*ground sparkle/s);
+assert.match(forQuest(107),/only one Pikachu.*Level 66|only one Pikachu.*level 66/s);
+assert.match(forQuest(107),/₽5,940.*TM028 Dig/s);
+assert.match(forQuest(108),/one regular Raichu.*₽3,072.*Floffy.*TM028 Dig/s);
+assert.match(forQuest(109),/Poison Jab for Clefable.*Flamethrower for Avalugg.*₽5,628/s);
+assert.match(forQuest(110),/Perish Song.*four-times damage on Altaria.*countdown/s);
+assert.match(forQuest(113),/Wild Zone 19.*ice chunk.*Alpha Avalugg.*keep it/s);
+assert.match(forQuest(114),/level 67 Skarmory.*can’t be caught/);
+assert.match(forQuest(116),/only Aurorus.*₽3,600.*Ice Beam.*Dodge Earthquake/s);
+assert.match(forQuest(117),/Seed of Mastery ×10.*two level 65 Alpha Pangoro.*Dazzling Gleam/s);
+assert.match(forQuest(118),/Side Mission 117.*₽4,480.*Galerie de la Lune/s);
+assert.match(forQuest(119),/Luxury Ball ×30.*20 Infinite Z-A Royale Reward Matches.*four rounds.*Thunderbolt/s);
+for(const n of [201,202]) assert.match(forQuest(n),/Complete the main story.*Get via Internet/s);
