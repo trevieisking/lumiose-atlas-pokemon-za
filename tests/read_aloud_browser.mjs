@@ -6,7 +6,12 @@ import { writeFileSync } from 'node:fs';
 
 const suppliedURL = process.env.ATLAS_TEST_URL;
 const server = suppliedURL ? null : spawn('python3', ['-u', '-m', 'http.server', '0', '--bind', '127.0.0.1']);
+// Drain the child server's bounded stderr pipe: HTTP request logs must not block
+// serving additional guide pages as the regression suite grows. Keep a diagnostic tail.
+let serverLog = '';
+server?.stderr.on('data', chunk => { serverLog = (serverLog + chunk.toString()).slice(-16000); });
 const address = suppliedURL || 'http://127.0.0.1:' + (await once(server.stdout, 'data'))[0].toString().match(/port (\d+)/)[1];
+server?.stdout.resume();
 let browser;
 const controls = '[data-atlas-speech-controls]';
 const browserBinary = process.env.ATLAS_CHROMIUM || execFileSync('which', ['google-chrome'], { encoding: 'utf8' }).trim();
@@ -132,6 +137,8 @@ try {
     ]) {
       await page.goto(address + url);
       const mission = page.locator(missionSelector);
+      console.log('Checking mission ' + url + ' at ' + width + 'px');
+      await mission.waitFor({ state: 'visible' });
       if (await mission.locator('button[data-expand="4"][aria-expanded="false"]').isVisible()) {
         await mission.locator('button[data-expand="4"]').click();
       }
@@ -157,6 +164,8 @@ try {
     ]) {
       await page.goto(address + url);
       const mission = page.locator(missionSelector);
+      console.log('Checking mission ' + url + ' at ' + width + 'px');
+      await mission.waitFor({ state: 'visible' });
       if (await mission.locator('button[data-expand="5"][aria-expanded="false"]').isVisible()) {
         await mission.locator('button[data-expand="5"]').click();
       }
@@ -185,6 +194,8 @@ try {
       ]) {
         await page.goto(address + url);
         const mission = page.locator(missionSelector);
+        console.log('Checking mission ' + url + ' at ' + width + 'px');
+        await mission.waitFor({ state: 'visible' });
         const expand = mission.locator('button[data-expand="' + number + '"][aria-expanded="false"]');
         if (await expand.isVisible()) await expand.click();
         const disclosure = mission.locator('details.route-index-details:not([open]) > summary');
@@ -209,6 +220,46 @@ try {
         } else {
           assert.match(transcript, /Fletchinder with Ember against Spinarak.*Fairy Wind for Sableye and Scraggy.*952 Pokédollars.*4,000 Ticket Points.*Ember against Venipede and Roselia.*Bite against Kadabra.*Rock Smash against Furfrou.*1,260 Pokédollars.*Rank W/is);
           assert.match(transcript, /Sources disagree whether Roselia or Kadabra comes out second/is);
+        }
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
+      }
+    }
+
+    // AT-350: check the complete spoken instructions for both promotion and boss encounters.
+    for (const number of [8,9]) {
+      for (const [url, missionSelector] of [
+        ['/index.html#walkthrough:mission-' + number, '#mission-' + number],
+        ['/walkthrough.html#mission-' + number, '#mission-' + number],
+        ['/journey.html#journey-mission-' + number, '#journey-mission-' + number],
+      ]) {
+        await page.goto(address + url);
+        const mission = page.locator(missionSelector);
+        console.log('Checking mission ' + url + ' at ' + width + 'px');
+        await mission.waitFor({ state: 'visible' });
+        const expand = mission.locator('button[data-expand="' + number + '"][aria-expanded="false"]');
+        if (await expand.isVisible()) await expand.click();
+        const disclosure = mission.locator('details.route-index-details:not([open]) > summary');
+        if (await disclosure.isVisible()) await disclosure.click();
+        const playMission = mission.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first();
+        await playMission.waitFor();
+        await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+        const plan = mission.locator('[data-mission-battle="' + number + '"]');
+        assert.ok(await plan.isVisible());
+        assert.equal(await plan.locator('img').count(), number === 8 ? 5 : 3);
+        if (number === 8) {
+          const promotion = mission.locator('[data-mission-battle="8-promotion"]');
+          assert.ok(await promotion.isVisible());
+          assert.equal(await promotion.locator('img').count(), 4);
+        }
+        if (width === 390) await playMission.tap();
+        else await playMission.press('Enter');
+        const transcript = await complete();
+        if (number === 8) {
+          assert.match(transcript, /Thunder Shock against Clauncher.*Rock Throw against Vanillite.*Flaaffy back for Staryu.*1,288 Pokédollars.*5,000 Ticket Points.*Wing Attack or Ember against Simisage.*Thunder Shock against Simipour.*Rock Throw against Simisear.*1,440 Pokédollars.*Rank V/is);
+          assert.match(transcript, /Each opponent can use Plus Protect/is);
+        } else {
+          assert.match(transcript, /AZ’s borrowed Lucario, not your own party.*Aura Sphere and Rock Smash.*Mega Power orbs.*right stick.*Mega Evolve Lucario.*Dark Pulse.*Absolite.*level 30 Absol/is);
+          assert.match(transcript, /Rogue Mega Absol, level 25, Dark.*Borrowed Lucario, Fighting and Steel/is);
         }
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
       }
@@ -355,6 +406,9 @@ try {
     await page.close();
     console.log('Real Flite speech reached the audio graph with playback controls in ' + (profile.isMobile ? 'Android-emulated Chromium.' : 'desktop Chromium.'));
   }
+} catch (error) {
+  if (serverLog) console.error('Local server request log tail:\n' + serverLog);
+  throw error;
 } finally {
   await browser?.close();
   server?.kill();

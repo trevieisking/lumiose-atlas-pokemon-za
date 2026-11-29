@@ -157,3 +157,19 @@ for(const [id,art,quickPlan] of plans67){
   if(id==="7-promotion")assert.match(plan,/Sources disagree whether Roselia or Kadabra comes out second/);
   if(id==="6")assert.match(plan,/3,000 Ticket Points.*up to three Bonus Cards/s);
 }
+
+ // AT-350: keep both Mission 8 battles and the first Rogue Mega encounter at their route steps.
+const plans89=[
+  ["8",[180,688,692,582,120],/Thunder Shock against Clauncher.*Rock Throw against Vanillite.*Flaaffy back for Staryu.*1,288 Pokédollars/s],
+  ["8-promotion",[662,512,516,514],/5,000 Ticket Points.*Wing Attack or Ember against Simisage.*Thunder Shock against Simipour.*Rock Throw against Simisear.*1,440 Pokédollars.*Rank V/s],
+  ["9",[718,359,448],/AZ’s borrowed Lucario, not your own party.*Aura Sphere and Rock Smash.*Mega Power orbs.*right stick.*Mega Evolve Lucario.*Dark Pulse.*Absolite.*level 30 Absol/s],
+];
+for(const [id,art,quickPlan] of plans89){
+  const extract=s=>s.match(new RegExp('<div class="mission-battle-plan" data-mission-battle="'+id+'">([\\s\\S]*?)<\\/div>'))?.[1];
+  const plan=extract(original);assert.ok(plan,id);
+  for(const s of [html,journey,read("index.html")]) assert.equal(extract(s),plan,id);
+  assert.match(plan,quickPlan);
+  assert.deepEqual([...plan.matchAll(/src="dex-art\/(\d+).webp"/g)].map(m=>Number(m[1])),art);
+  if(id==="8-promotion")assert.match(plan,/Each opponent can use Plus Protect/);
+  if(id==="9")assert.match(plan,/Rogue Mega Absol, level 25, Dark.*Borrowed Lucario, Fighting and Steel/s);
+}
