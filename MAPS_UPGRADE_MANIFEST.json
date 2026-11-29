@@ -1,8 +1,8 @@
 {
   "at_350_mission_battle_guides": {
     "id": "AT-350-MISSION-BATTLE-GUIDES",
-    "manifest_revision": 164,
-    "ledger_revision": 172,
+    "manifest_revision": 165,
+    "ledger_revision": 173,
     "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/232",
     "permanent_requirement": true,
     "scope": "all 42 main, 203 side and DLC missions with applicable battles; fixed versus variable encounters; phase-legal counters and moves",
@@ -17,7 +17,7 @@
       "starter_variants": 3,
       "art": "reuse existing dex-art 152, 498, 158",
       "source_review": "Serebii mission roster, Thonky battle order/reward, Bulbapedia opening battle level-up",
-      "validation": "reversible content insertion and regenerated index; exact CI and Workspace audible/visual checks pending"
+      "validation": "parent e093d167b97a0963f7d8b079a792241f2200437b passed both exact GitHub workflows; actual on-device spoken-content verification pending"
     },
     "github": {
       "branch": "atlas/mission-battle-guides-232",
@@ -30,9 +30,26 @@
       "publication": "pending",
       "rollback": 44
     },
-    "remaining": "all other applicable battles not audited in this slice",
+    "remaining": "Main Missions 3–4 drafted. Other applicable battles, broader home and site index work, and Workspace acceptance remain open.",
     "root_revision_reconciled_from": 161,
-    "additional_cost_gbp": 0
+    "additional_cost_gbp": 0,
+    "mission_04": {
+      "parent_sha": "e093d167b97a0963f7d8b079a792241f2200437b",
+      "source_receipt": "docs/qa/AT350_MISSION_04_BATTLE_PLAN.md",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "index.html",
+        "walkthrough.html",
+        "journey.html"
+      ],
+      "tracked_levels_disputed": [
+        "Pidgey 8 or 9"
+      ],
+      "local_unit_tests": 200,
+      "exact_head_ci": "pending",
+      "read_aloud_on_device": "pending",
+      "workspace_changed": false
+    }
   },
   "at_349_read_aloud_accessibility": {
     "id": "AT-349-READ-ALOUD",
@@ -1140,7 +1157,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 164,
+  "revision": 165,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",

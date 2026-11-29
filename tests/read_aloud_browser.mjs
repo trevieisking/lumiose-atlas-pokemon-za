@@ -125,6 +125,31 @@ try {
     }
     await page.goto(address + '/walkthrough.html#mission-1');
     assert.ok(await page.locator('#mission-1').locator(controls).count());
+    for (const [url, missionSelector] of [
+      ['/index.html#walkthrough:mission-4', '#mission-4'],
+      ['/walkthrough.html#mission-4', '#mission-4'],
+      ['/journey.html#journey-mission-4', '#journey-mission-4'],
+    ]) {
+      await page.goto(address + url);
+      const mission = page.locator(missionSelector);
+      if (await mission.locator('button[data-expand="4"][aria-expanded="false"]').isVisible()) {
+        await mission.locator('button[data-expand="4"]').click();
+      }
+      const disclosure = mission.locator('details.route-index-details:not([open]) > summary');
+      if (await disclosure.isVisible()) await disclosure.click();
+      const playMission = mission.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first();
+      await playMission.waitFor();
+      await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+      const plan = mission.locator('[data-mission-battle="4"]');
+      assert.ok(await plan.isVisible());
+      assert.equal(await plan.locator('img').count(), 7);
+      if (width === 390) await playMission.tap();
+      else await playMission.press('Enter');
+      const transcript = await complete();
+      assert.match(transcript, /Thunder Shock against Slowpoke.*again against Pidgey.*After Pidgey faints, switch to Bunnelby.*Mud Shot against Pikachu.*540 Pokédollars.*Rank Y/is);
+      assert.match(transcript, /Zach’s team in order.*Thunder Wave.*Erica.*Daniel.*Jean/is);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
+    }
     await page.goto(address + '/alphas.html');
     await page.locator('[data-alpha-national]').first().waitFor();
     assert.ok(await page.locator('[data-alpha-national]').first().locator(controls).isVisible());

@@ -121,3 +121,13 @@ const journey=read("journey.html");
 const jTitles=[...journey.matchAll(/<article[^>]*id="journey-mission-(\d+)"[^>]*>[\s\S]*?<h3>([\s\S]*?)<\/h3>/g)].map(m=>[Number(m[1]),normalTitle(m[2])]);
 assert.deepEqual(jTitles,expectedTitles.map((title,i)=>[i+1,title]));
 for(let n=1;n<=3;n++){const pattern=new RegExp('<p class="mission-purpose" data-mission-purpose="'+n+'">([^<]+)</p>');const a=original.match(pattern),b=html.match(pattern),c=journey.match(pattern);assert.ok(a&&b&&c);assert.equal(a[1],b[1]);assert.equal(a[1],c[1]);}
+
+// AT-350: the accessible battle plan stays in sync across all mission views.
+const battle4=c=>c.match(/<div class="mission-battle-plan" data-mission-battle="4">([\s\S]*?)<\/div>/)?.[1];
+const plan4=battle4(original);
+assert.ok(plan4);
+for (const source of [html,journey,read("index.html")]) assert.equal(battle4(source),plan4);
+assert.match(plan4,/Thunder Shock against Slowpoke.*again against Pidgey.*After Pidgey faints, switch to Bunnelby.*Mud Shot against Pikachu.*540 Pokédollars.*Rank Y/s);
+assert.match(plan4,/Sources differ on whether it is level 8 or 9/);
+assert.match(plan4,/1,000 Ticket Points.*Erica.*Daniel.*Jean/s);
+assert.deepEqual([...plan4.matchAll(/src="dex-art\/(\d+).webp"/g)].map(m=>Number(m[1])),[79,16,25,69,659,661,13]);
