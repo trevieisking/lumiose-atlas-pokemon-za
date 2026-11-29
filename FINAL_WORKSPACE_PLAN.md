@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-350 — Mega Dimension Side 135–149 field routes (Manifest 193 / Joint Ledger 201)
+
+29 November 2026. [Evidence](docs/qa/AT350_SIDE_135_149_FIELD_AUDIT.md). Correct Foongus handover, both Mega Raichu matchups, scripted capture choices and move prerequisites; preserve confirmed map/directions and remaining unlock discrepancies. Draft only.
+
 ## AT-350 — Mega Dimension Side 120–134 field routes (Manifest 192 / Joint Ledger 200)
 
 29 November 2026. [Evidence](docs/qa/AT350_SIDE_120_134_FIELD_AUDIT.md). Correct the opening DLC route, early Survey gates, separate party slots for Crivain and the required solo parties for Adver and Farfetch’d. Add named move options and preserve the Cyclizoom cash discrepancy. Draft only; remaining DLC review and device playback still gate handoff.

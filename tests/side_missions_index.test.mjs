@@ -373,9 +373,10 @@ assert.equal(new Set(localizedCash.visibly_added_on).size,69);
 for (const n of localizedCash.visibly_added_on) {
   const e=battleEvidence.side_entries[n-1];
   assert.equal(e.localized_cash_receipt.amount,e.independent_index_cash);
-  const tag='<b>Reward:</b> ₽'+e.localized_cash_receipt.amount.toLocaleString('en-US')+', ';
-  assert.ok(forQuest(n).includes(tag),'Wrong DLC completion payout '+n);
-  assert.ok(original[n-1][2].includes(tag),'Wrong authored DLC payout '+n);
+  const tag='<b>Reward:</b> ₽'+e.localized_cash_receipt.amount.toLocaleString('en-US');
+  const matchReward=card=>card.includes(tag+', ') || card.includes(tag+'</p>');
+  assert.ok(matchReward(forQuest(n)),'Wrong DLC completion payout '+n);
+  assert.ok(matchReward(original[n-1][2]),'Wrong authored DLC payout '+n);
 }
 assert.match(forQuest(197),/<b>Reward:<\/b> ₽30,000 and Lucarionite Z/);
 assert.match(forQuest(17),/two ladders.*guaranteed level 11 Shiny Mareep.*Catching it is optional/);
@@ -491,3 +492,14 @@ assert.match(forQuest(131),/female Pyroar.*male Pyroar will not count/);
 assert.match(forQuest(132),/only your chosen evolution.*Shadow Ball.*Shadow Claw.*alternate fights/s);
 assert.match(forQuest(133),/only one Farfetch’d.*Leek.*At night.*all three ambush battles/s);
 assert.match(forQuest(134),/Rowdey.*four squabbling Squawkabilly.*Thunderbolt/s);
+
+assert.match(forQuest(136),/Reward:<\/b> ₽750<\/p>.*loop around Wild Zone 19/s);
+assert.match(forQuest(137),/register your birthday.*Poké Ball ×30.*give it to her.*Do not evolve it into Amoonguss/s);
+assert.match(forQuest(138),/Taunt at level 35.*Equip Octolock and target the requester/s);
+assert.match(forQuest(139),/Passage du Palais.*Drill Run.*pure Electric/s);
+assert.match(forQuest(140),/Important Letter.*Director Moire.*Racine Construction.*Bubble Beam/s);
+assert.match(forQuest(141),/west of Wild Zone 17.*Gardevoir’s level-38 Psychic/s);
+assert.match(forQuest(143),/choose one.*play with.*not receive it.*Rock Smash/s);
+assert.match(forQuest(146),/Hyperspace Mission 6.*Five Sandygast.*Catch or defeat all five/s);
+assert.match(forQuest(148),/exactly one Pokémon.*“Scary!” Then defeat.*Absol.*Night Slash/s);
+assert.match(forQuest(149),/Side Mission 26.*Fire Stone.*Spicy Extract, learned on evolution/s);
