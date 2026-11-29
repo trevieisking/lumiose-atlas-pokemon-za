@@ -1,5 +1,9 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-350 — Main and Hyperspace review (Manifest 197 / Joint Ledger 205)
+
+29 November 2026. [Evidence](docs/qa/AT350_MAIN_AND_HYPERSPACE_FINAL_REVIEW.md). Verify the opening and SBC battles, clarify Froslass and Starmie, and correct the DLC Mega Evolution test and paired rosters. Written audit covers 42 Main, 14 Hyperspace and 203 Side/EX cards. Device audio and exact-head release checks are separate. No live change.
+
 ## AT-350 — Mega Dimension Side 181–200 and EX3 (Manifest 196 / Joint Ledger 204)
 
 29 November 2026. [Evidence](docs/qa/AT350_SIDE_181_200_EX3_FIELD_AUDIT.md). Complete the detailed side and extra content pass, including alternate faction rifts, one-starter trials, endgame catches and the final Hotel Z roster. Keep disputed fields and device acceptance open. No live change.

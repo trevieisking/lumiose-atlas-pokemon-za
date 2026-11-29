@@ -79,3 +79,17 @@ for (let n=1;n<=14;n++) {
 }
 assert.match(source,/Ice is still useful but no longer hits for four times damage/);
 assert.match(source,/Desolate Land blocks Water damage/);
+
+// AT-350: unused move slots must not be displayed or spoken as punctuation.
+for (const i of [2, 8, 9]) {
+ const block=source.match(new RegExp(`data-hyperspace-battle="${i}">([\\s\\S]*?)</div>`))[1];
+ const moves=[...block.matchAll(/Moves: ([^.]+)\./g)];
+ assert.equal(moves.length,6);
+ for (const [, roster] of moves) {
+  assert.equal(roster.split(', ').length,2);
+  assert.doesNotMatch(roster, /(?:,\s*,|,\s*$|,\s*\(Plus\))/);
+ }
+ assert.match(block,/level 69 or 73/);
+ assert.match(block,/is your partner/);
+}
+assert.match(source,/Mega Evolve that Pokémon during Korrina’s fight before you win, or the test starts again/);
