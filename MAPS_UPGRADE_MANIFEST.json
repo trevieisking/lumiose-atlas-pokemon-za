@@ -1,4 +1,20 @@
 {
+  "at_351_contact_report_photo": {
+    "id": "AT-351-CONTACT-REPORT-PHOTO",
+    "manifest_revision": 178,
+    "ledger_revision": 186,
+    "scope": "Optional photo in the existing Atlas contact form and attachment access in the existing owner inbox.",
+    "plan": "docs/qa/AT351_CONTACT_REPORT_PHOTO.md",
+    "github_branch": "atlas/contact-form-photo",
+    "github_rollback_sha": "bdfce92bfa7324517d0a1e2f8db7eec84983eefb",
+    "workspace_rollback_version": 45,
+    "workspace_rollback_sha": "730748b9568bedb70e5803ee3996794a3eb0647f",
+    "storage_bucket": "stream-bandit-profile-gallery",
+    "storage_prefix": "atlas-contact-reports/",
+    "max_upload_bytes": 1048576,
+    "release_evidence": "Track exact-head CI, Pages and Workspace releases in the dedicated contact-form pull request and private checklist.",
+    "mission_release_hold": "PR #233 remains separate."
+  },
   "at_347_content_coverage": {
     "id": "AT-347-COMPLETE-GAME-CONTENT-COVERAGE",
     "planning_manifest_revision": 101,

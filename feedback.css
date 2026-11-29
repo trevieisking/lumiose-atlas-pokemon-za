@@ -24,4 +24,12 @@ button:disabled{cursor:wait;opacity:.65}
 .status.success{color:#166144}.status.error{color:#ad2d45}
 .return{margin:1.5rem 0}.return a{font-weight:700;color:#6548a4}
 .honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.report-photo{min-width:0;margin:1rem 0 0;padding:.7rem .8rem;border:1px solid #ded8f0;border-radius:10px}
+.report-photo legend{padding:0 .25rem;font-weight:700}
+.report-photo small{overflow-wrap:anywhere}
+.report-photo [hidden]{display:none}
+.report-photo-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 0}
+.report-photo button{min-height:44px;margin:0;padding:.45rem .7rem;background:#f3effb;color:#51368d}
+.report-photo .report-photo-camera{display:none}
+@media(any-pointer:coarse){.report-photo .report-photo-camera{display:inline-block}}
 @media(max-width:480px){.topbar{padding:.85rem 1rem}.header-back{font-size:.85rem;padding:.65rem .6rem}main{margin:1.4rem auto 3rem;padding:0 14px}.feedback-card{border-radius:16px}textarea{min-height:150px}}

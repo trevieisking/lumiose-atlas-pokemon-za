@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-351 — Optional Atlas contact report photo (Manifest 178 / Joint Ledger 186)
+
+Implement the owner-approved photo attachment in the Atlas report form. The report can be sent as text alone or with one image, and the existing report page context remains in its submission. Reuse the existing Stream Bandit project and private bucket. [Scope, release gates and rollback](docs/qa/AT351_CONTACT_REPORT_PHOTO.md). Follow the dedicated contact-form pull request for validation and deployment receipts. PR #233 retains its separate mission publication hold.
+
 <!-- AT347_BOUNDED_RELEASE_102_110 -->
 ## AT-346 / AT-347 — bounded consolidated release candidate (Manifest 102 / Ledger 110)
 

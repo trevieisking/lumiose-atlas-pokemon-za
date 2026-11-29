@@ -56,6 +56,19 @@
     message.className = "report-message";
     message.textContent = String(record.details ?? "");
     article.append(heading,meta,message);
+    if (typeof record.photo_url === "string" &&
+        record.photo_url.startsWith(API + "/storage/v1/object/sign/stream-bandit-profile-gallery/atlas-contact-reports/")) {
+      const photo = document.createElement("a");
+      photo.href = record.photo_url;
+      photo.target = "_blank";
+      photo.rel = "noopener noreferrer";
+      photo.textContent = "View attached photo";
+      article.append(photo);
+    } else if (record.photo_url === null) {
+      const photo = document.createElement("p");
+      photo.textContent = "Photo temporarily unavailable. Reload the inbox to try again.";
+      article.append(photo);
+    }
     return article;
   }
   async function loadReports(firstPage=false) {
