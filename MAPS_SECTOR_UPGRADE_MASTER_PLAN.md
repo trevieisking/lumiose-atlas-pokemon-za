@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-350 — Rank A and Zygarde optional setups (Manifest 205 / Joint Ledger 213)
+
+29 November 2026. [Tactics and evidence](docs/qa/AT350_RANK_A_AND_ZYGARDE_FIELD_OPTIONS.md). Main 35 adds a reportedly used Dragonite sequence, with the current Buddy Vidz outcome pending. Main 42 adds Gardevoir's optional Icy Wind, scripted catch advice and the clean-map DLC cutoff. No release changes; use a scoped Preview and keep the Pokédex pilot separately selectable.
+
 ## AT-348 / AT-350 — Starmie field tactic and habitat cards (Manifest 204 / Joint Ledger 212)
 
 29 November 2026. [Scope, evidence and sources](docs/qa/AT348_AT350_STARMIE_AND_HABITAT.md). Owner-tested Victreebel option added in Main 34. The habitat-first presentation now covers eight existing entries, with short catch directions added for Bellsprout and Weepinbell. No guide pages added. Keep the battle text and Pokédex changes separately selectable for Workspace; live v47 and Photo PR #226 stay unchanged.

@@ -362,3 +362,6 @@ assert.match(prepBlock(33), /Start with a Fighting move you already have.*Aura S
 assert.match(prepBlock(34), /Greninja.*Night Slash.*do not need Greninjite/s);
 
 assert.match(prepBlock(34), /Tested Grass option.*Victreebel.*Energy Ball from range.*Hydro Pump to end.*Power Whip while it recovers.*level 44.*TM026 from Aymlis Park/s);
+
+assert.match(prepBlock(35), /45,000 Ticket Points, heal up, then speak to Grisham at Nouveau Café.*Optional Dragonite setup.*Protect.*Fly.*Dragon Rush and follow with Dragon Claw.*Fly is TM043 from Side Mission 46.*Main Mission 32 awards Dragoninite/s);
+assert.match(prepBlock(42), /catch is guaranteed.*save your Master Ball.*Gardevoir.*Moonblast.*Icy Wind.*TM049.*Vert Sector 2.*Ansha and Hoopa rooftop event.*Side Mission 120 untouched/s);
