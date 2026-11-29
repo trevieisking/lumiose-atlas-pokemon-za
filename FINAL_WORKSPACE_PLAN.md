@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-351 — Optional Atlas contact report photo (Manifest 178 / Joint Ledger 186)
+
+Add one optional, compressed photo to the existing report form on both Atlas editions. Players can choose an image or use the camera on supported phones. The existing private Stream Bandit bucket keeps the photo with the report, and the owner inbox provides a temporary viewing link. [Scope, release gates and rollback](docs/qa/AT351_CONTACT_REPORT_PHOTO.md). Follow the dedicated contact-form pull request for validation and deployment receipts. PR #233 retains its separate mission publication hold.
+
 <!-- AT347_BOUNDED_RELEASE_102_110 -->
 ## AT-346 / AT-347 — bounded consolidated release candidate (Manifest 102 / Ledger 110)
 

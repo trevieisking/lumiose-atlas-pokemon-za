@@ -74,7 +74,8 @@ Deno.serve(async function atlasOwnerReports(req) {
       created_at: row.created_at,
       category: row.category,
       page: row.page,
-      details: row.details
+      details: row.details,
+      ...(Object.hasOwn(row, "photo_url") ? {photo_url: row.photo_url} : {})
     }));
     return reply({
       reports,

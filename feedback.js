@@ -31,6 +31,12 @@
   const headerBack = document.getElementById('headerBack');
   const status = document.getElementById('status');
   const button = document.getElementById('send');
+  let photoControls;
+  let photoEndpoint;
+  import('./feedback-photo.mjs').then(module => {
+    photoEndpoint = module.photoEndpoint;
+    photoControls = module.addReportPhoto(form);
+  }).catch(() => {});
   // The public Supabase writer continues to receive a validated section-only
   // URL. Selecting another mission guide changes the destination section, not
   // the URL format, API, database schema, or player's saved progress.
@@ -119,14 +125,20 @@
       return;
     }
     button.disabled = true;
+    const photos = photoControls;
+    if (photos) photos.field.disabled = true;
     status.className = 'status';
     status.textContent = 'Saving your feedback…';
     try {
-      const response = await fetch(ENDPOINT, {
+      const payload = {kind:'report',page:location.page,category,details:location.prefix + details,honey};
+      const photoBody = photos ? await photos.request(payload) : null;
+      const response = await fetch(photoBody ? photoEndpoint : ENDPOINT, {
         method: 'POST',
         mode: 'cors',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({kind:'report',page:location.page,category,details:location.prefix + details,honey})
+        ...(photoBody ? {body: photoBody} : {
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(payload)
+        })
       });
       const data = await response.json().catch(() => null);
       if (response.status !== 201 || data?.saved !== true) {
@@ -135,10 +147,12 @@
       status.className = 'status success';
       status.textContent = 'Thank you! Your feedback was saved privately.';
       detailsField.value = '';
+      photos?.clear();
     } catch (error) {
       status.className = 'status error';
       status.textContent = 'Feedback could not be saved. Please try again. ' + (error instanceof Error ? error.message : '');
     } finally {
+      if (photos) photos.field.disabled = false;
       button.disabled = false;
     }
   });

@@ -1,5 +1,9 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-351 — Optional Atlas contact report photo (Manifest 178 / Joint Ledger 186)
+
+29 November 2026. GitHub baseline `bdfce92bfa7324517d0a1e2f8db7eec84983eefb`. Workspace baseline and rollback v45 (`730748b9568bedb70e5803ee3996794a3eb0647f`). The Atlas report form can attach one compressed photo to the existing owner inbox using private Stream Bandit storage. Page ratings and the guide release keep their existing paths. [Scope, release gates and rollback](docs/qa/AT351_CONTACT_REPORT_PHOTO.md). Follow the dedicated contact-form pull request for validation and deployment receipts. PR #233 retains its separate mission publication hold.
+
 <!-- AT347_BOUNDED_RELEASE_102_110 -->
 ## AT-346 / AT-347 — bounded consolidated release candidate (Manifest 102 / Ledger 110)
 

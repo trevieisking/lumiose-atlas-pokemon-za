@@ -6,10 +6,14 @@ on:
       - feedback.html
       - feedback.css
       - feedback.js
+      - feedback-photo.mjs
       - feedback-owner.html
       - feedback-owner.css
       - feedback-owner.js
       - tests/feedback_public_browser.mjs
+      - tests/feedback_photo_browser.mjs
+      - tests/feedback_photo_api.test.mjs
+      - supabase/functions/lumiose-atlas-feedback/**
       - .github/workflows/validate-feedback-public-browser.yml
   workflow_dispatch:
 
@@ -39,9 +43,10 @@ jobs:
             sleep 1
           done
           ATLAS_FEEDBACK_BROWSER_BASE=http://127.0.0.1:18766 node tests/feedback_public_browser.mjs
+          ATLAS_FEEDBACK_BROWSER_BASE=http://127.0.0.1:18766 node tests/feedback_photo_browser.mjs
       - name: Recheck feedback handlers and existing guide without making requests
         run: |
-          node --test tests/feedback_owner.test.mjs tests/feedback_standalone.test.mjs tests/feedback_proxy.test.mjs
+          node --test tests/feedback_owner.test.mjs tests/feedback_standalone.test.mjs tests/feedback_proxy.test.mjs tests/feedback_photo_api.test.mjs
           python3 tests/validate_static.py
       - name: Attach non-private desktop and phone screenshots
         if: always()
