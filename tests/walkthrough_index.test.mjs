@@ -207,3 +207,21 @@ for(const [id,art,quickPlan] of plans1213){
   if(id==="12-access")assert.match(plan,/exact equipped moves and held items have not been verified/);
   if(id==="13")assert.match(plan,/you do not have to complete Mission 12 before Mission 13/);
 }
+
+
+// AT-350: Mission 14 has four trainer battles with identical guide content.
+const plans14=[
+  ["14",[121,282,168,302,559],/Psybeam against Ariados.*Dazzling Gleam against Sableye and Scraggy.*1,848 Pokédollars.*32,000 Ticket Points/s],
+  ["14-mani",[530,694,587,26],/Bulldoze or Dig against Helioptile.*Rock Slide against Emolga.*Ground attacks against Raichu.*1,680 Pokédollars/s],
+  ["14-tarragon",[121,450,660,530],/Bubble Beam against Hippowdon, Diggersby and Mega Excadrill.*2,368 Pokédollars/s],
+  ["14-promotion",[530,282,695,181,618,604],/Dig or Bulldoze against Heliolisk, Ampharos and Mega Eelektross.*Magical Leaf against Stunfisk.*2,808 Pokédollars.*Rank E.*TM066 Volt Switch.*Autographed Plush/s],
+];
+for(const [id,art,quickPlan] of plans14){
+  const extract=s=>s.match(new RegExp('<div class="mission-battle-plan" data-mission-battle="'+id+'">([\\s\\S]*?)<\\/div>'))?.[1];
+  const plan=extract(original);assert.ok(plan,id);
+  for(const s of [html,journey,read("index.html")]) assert.equal(extract(s),plan,id);
+  assert.match(plan,quickPlan);
+  assert.deepEqual([...plan.matchAll(/src="dex-art\/(\d+).webp"/g)].map(m=>Number(m[1])),art);
+  if(id==="14-mani")assert.match(plan,/Flying type makes them ineffective/);
+  if(id==="14-promotion")assert.match(plan,/Ordinary Levitate is not active.*Ground moves work.*disagree on whether Ampharos or Stunfisk appears second/s);
+}

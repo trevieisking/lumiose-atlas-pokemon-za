@@ -338,6 +338,36 @@ try {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
       }
     }
+
+    // AT-350: Mission 14 — four battles in the spoken route.
+    for (const [url, missionSelector] of [
+      ['/index.html#walkthrough:mission-14', '#mission-14'],
+      ['/walkthrough.html#mission-14', '#mission-14'],
+      ['/journey.html#journey-mission-14', '#journey-mission-14'],
+    ]) {
+      await page.goto(address + url);
+      const mission = page.locator(missionSelector);
+      console.log('Checking mission ' + url + ' at ' + width + 'px');
+      await mission.waitFor({ state: 'visible' });
+      const expand = mission.locator('button[data-expand="14"][aria-expanded="false"]');
+      if (await expand.isVisible()) await expand.click();
+      const disclosure = mission.locator('details.route-index-details:not([open]) > summary');
+      if (await disclosure.isVisible()) await disclosure.click();
+      const playMission = mission.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first();
+      await playMission.waitFor();
+      await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+      for (const [id,count] of [['14',5],['14-mani',4],['14-tarragon',4],['14-promotion',6]]) {
+        const plan = mission.locator('[data-mission-battle="' + id + '"]');
+        assert.ok(await plan.isVisible(), url + ' ' + id);
+        assert.equal(await plan.locator('img').count(), count);
+      }
+      if (width === 390) await playMission.tap();
+      else await playMission.press('Enter');
+      const transcript = await complete();
+      assert.match(transcript, /Psybeam against Ariados.*Dazzling Gleam against Sableye and Scraggy.*1,848 Pokédollars.*32,000 Ticket Points.*Rock Slide against Emolga.*1,680 Pokédollars.*Bubble Beam against Hippowdon, Diggersby and Mega Excadrill.*2,368 Pokédollars.*Dig or Bulldoze against Heliolisk, Ampharos and Mega Eelektross.*2,808 Pokédollars.*TM066 Volt Switch.*Autographed Plush/is);
+      assert.match(transcript, /Ordinary Levitate is not active.*Ground moves work/is);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
+    }
     await page.goto(address + '/alphas.html');
     await page.locator('[data-alpha-national]').first().waitFor();
     assert.ok(await page.locator('[data-alpha-national]').first().locator(controls).isVisible());
