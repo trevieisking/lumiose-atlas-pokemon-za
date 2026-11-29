@@ -394,3 +394,13 @@ assert.match(forQuest(34),/Night Slash.*Reflect.*Rock Throw.*Light Screen/s);
 assert.match(forQuest(35),/indoor stairs to the roof/);
 assert.match(forQuest(36),/Poison Jab at level 36.*Heracross/s);
 assert.match(forQuest(90),/check during Main Mission 30.*start Main Mission 31.*hit the ice chunk/i);
+
+assert.match(forQuest(37),/five Binacle.*cannot be caught.*Grass move/s);
+assert.match(forQuest(38),/Each battle pays ₽1,728 separately.*Wing Attack.*Mud Shot/s);
+assert.match(forQuest(39),/Wild Zone 10.*Spicy.*level 30 Galarian Slowpoke/s);
+assert.match(forQuest(40),/Aim at the lift itself.*Thunder Shock/s);
+assert.match(forQuest(41),/₽1,776 separately.*Bubble Beam.*level 14.*four-times damage.*Mud Shot/s);
+assert.match(forQuest(42),/₽1,728 separately.*Poison Jab at level 36.*Draining Kiss/s);
+assert.match(forQuest(43),/Rindo Berry ×5.*Net Ball.*four arrows/s);
+assert.match(forQuest(44),/Wild Zone 7.*You keep Vanillite/);
+assert.match(forQuest(45),/go southeast.*Fresh Water.*Moomoo Milk/s);

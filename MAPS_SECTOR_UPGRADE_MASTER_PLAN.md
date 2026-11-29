@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-350 — Side Mission 037–045 field routes (Manifest 186 / Joint Ledger 194)
+
+29 November 2026. [Source receipts and validation](docs/qa/AT350_SIDE_037_045_FIELD_AUDIT.md). Review catch rules, evolved move options, trainer versus completion payouts, and Holovator routes. Keep guide, player state, photographs and the existing audio runtime intact on the live site. Full detailed validation remains open.
+
 ## AT-350 — Side Mission 028–036 routes and Froslass (Manifest 185 / Joint Ledger 193)
 
 29 November 2026. [Battle and route evidence](docs/qa/AT350_SIDE_028_036_AND_FROSLASS.md). Add named counters, the free Le Nah course, Arden’s three real Mega Evolution checks, route detail for Kingsley and Paix, and supported Side Mission 90 cash and unlock fallback. Resolve the separate Side 197 payout against the illustrated report. Do not merge or publish; actual device audio and remaining missions still open.
