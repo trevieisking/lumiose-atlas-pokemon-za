@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-350 — Mega Dimension Side 166–180 field routes (Manifest 195 / Joint Ledger 203)
+
+29 November 2026. [Evidence](docs/qa/AT350_SIDE_166_180_FIELD_AUDIT.md). Correct appliance Rotom forms and matchups, Porygon trade direction and Sawk/Throh rules. Write exact move and timed challenge guidance, preserve uncertain rewards. Draft only.
+
 ## AT-350 — Mega Dimension Side 150–165 field routes (Manifest 194 / Joint Ledger 202)
 
 29 November 2026. [Evidence](docs/qa/AT350_SIDE_150_165_FIELD_AUDIT.md). Add legal plans for the five faction battles, correct Frigibax’s zone, expand the museum exercise and identify the kiosk bonus separately from its base reward. Keep outfit and photo details. Draft only.

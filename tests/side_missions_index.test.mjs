@@ -516,3 +516,15 @@ assert.match(forQuest(160),/give it to her, not just show it.*Vert Sector 4 wate
 assert.match(forQuest(161),/Start:<\/b> Wild Zone 10.*Bergmite, Torchic and Zangoose/s);
 assert.match(forQuest(164),/₽49,700.*₽50,000 tip.*₽30,000/s);
 assert.match(forQuest(165),/complete Side Mission 50.*Première, Deuxième and Troisième.*second floor.*Sinnohan outfit/s);
+
+assert.match(forQuest(166),/Amoonguss.*Thievul.*Mr\. Rime.*Air Slash.*Dazzling Gleam.*Flamethrower/s);
+assert.match(forQuest(167),/incoming Porygon.*Upgrade.*Porygon2.*outgoing Pokémon.*Dubious Disc/s);
+assert.match(forQuest(168),/Musharna.*Dream Eater at level 28.*Flamigo with Hypnosis/s);
+for(const type of ["Fire","Water","Grass","Flying","Ice"]) assert.ok(forQuest(170).includes("level 70, Electric and "+type));
+assert.doesNotMatch(forQuest(170),/level 70, Electric and Ghost/);
+assert.match(forQuest(171),/complete Side Mission 85.*northeast corner.*ceiling/s);
+assert.match(forQuest(172),/only a single|Leave either one Sawk or one Throh/);
+assert.match(forQuest(172),/TM059 Zen Headbutt.*Storm Throw/);
+assert.match(forQuest(174),/Nouveau Café Truck No\. 3.*return to Lysandre Café.*Scrafty takes four-times damage/s);
+assert.match(forQuest(178),/northern bridge.*Alpha Dondozo.*Thunderbolt/);
+assert.match(forQuest(179),/within 30 seconds.*Ice Beam.*Shadow Ball.*Torment/s);
