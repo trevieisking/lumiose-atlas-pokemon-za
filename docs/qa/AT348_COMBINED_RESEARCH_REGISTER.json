@@ -1054,5 +1054,56 @@
     "workspace_changed": false,
     "exact_head_ci": "pending",
     "next": "Mission 20 after validation"
+  },
+  "mission_20_rust_syndicate": {
+    "id": "AT-350-MISSION-20",
+    "date": "2026-11-29",
+    "manifest_revision": 177,
+    "ledger_revision": 185,
+    "active_pr": 233,
+    "parent_sha": "71c1c6855c82adb3f6aeb13ff8c88501b4d402d2",
+    "source_receipt": "docs/qa/AT350_MISSION_20_BATTLE_PLANS.md",
+    "trainer_battles": 5,
+    "opponent_entries": 12,
+    "ghost_encounters": 3,
+    "crystals": 27,
+    "blocks": 6,
+    "existing_art_references": 20,
+    "surfaces": [
+      "src/sections/walkthrough.html",
+      "walkthrough.html",
+      "journey.html",
+      "index.html"
+    ],
+    "source_disputes": [
+      "Old Building Haunter versus two Gengar; detailed location/event data agree on two Gengar",
+      "Safety Group levels 48/48/49 versus 47/48/48",
+      "Gastly move list differs between location and event data"
+    ],
+    "parent_ci": [
+      {
+        "id": 46274505822,
+        "conclusion": "success"
+      },
+      {
+        "id": 46274505823,
+        "conclusion": "success"
+      }
+    ],
+    "corrected_pichu_ci": [
+      {
+        "id": 46274260807,
+        "conclusion": "success"
+      },
+      {
+        "id": 46274260879,
+        "conclusion": "success"
+      }
+    ],
+    "exact_head_ci": "pending",
+    "physical_audio_visual": "pending",
+    "private_checklist_sync": "pending",
+    "workspace_changed": false,
+    "live_release_hold": true
   }
 }

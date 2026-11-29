@@ -431,6 +431,34 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
     }
 
+    // AT-350: Mission 20 — five trainer battles and both cleanup tasks, in spoken order.
+    for (const [url, missionSelector] of [
+      ['/index.html#walkthrough:mission-20', '#mission-20'],
+      ['/walkthrough.html#mission-20', '#mission-20'],
+      ['/journey.html#journey-mission-20', '#journey-mission-20'],
+    ]) {
+      await page.goto(address + url);
+      const mission = page.locator(missionSelector);
+      await mission.waitFor({ state: 'visible' });
+      const expand = mission.locator('button[data-expand="20"][aria-expanded="false"]');
+      if (await expand.isVisible()) await expand.click();
+      const disclosure = mission.locator('details.route-index-details:not([open]) > summary');
+      if (await disclosure.isVisible()) await disclosure.click();
+      const playMission = mission.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first();
+      await playMission.waitFor();
+      await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+      for (const [id,count] of [["20-grunt",3],["20-philippe",5],["20-ghosts",3],["20-crystals",0],["20-sbc",6],["20-safety",3]]) {
+        const plan = mission.locator('[data-mission-battle="' + id + '"]');
+        assert.ok(await plan.isVisible(), url + ' ' + id);
+        assert.equal(await plan.locator('img').count(), count);
+      }
+      if (width === 390) await playMission.tap();
+      else await playMission.press('Enter');
+      const transcript = await complete();
+      assert.match(transcript, /Earth Power against Garbodor and Lairon.*2,112 Pokédollars.*Earth Power against Steelix.*3,008 Pokédollars.*Catch them before ending the job.*Two Gengar, level 42 each.*27 Mega Crystals.*TM013 Ice Beam against Gabite and Sliggoo.*without a healing break.*3,196 and 3,264 Pokédollars.*Bubble Beam against Onix.*2,352 Pokédollars.*Rank D remains unchanged/is);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
+    }
+
     // AT-350: the optional Pichu route must be read aloud in all mission views.
     for (const [url, missionSelector] of [
       ['/index.html#walkthrough:mission-3', '#mission-3'],

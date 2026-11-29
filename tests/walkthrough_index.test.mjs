@@ -282,3 +282,17 @@ assert.equal(pichuConditions[0].condition.level,"4–5");
 assert.equal(pichuConditions[0].condition.time,"Day and night");
 assert.match(pichuConditions[0].condition.directions,/Turn right and leave through the zone exit.*Turn left outside the zone.*alleyway/s);
 assert.match(pichuConditions[0].condition.unlock,/Side gate timing disputed.*after Mission 4/s);
+
+
+// AT-350: Mission 20 — all five trainer battles and both errands in the four guide views.
+const plans20=[["20-grunt",[323,569,305]],["20-philippe",[663,181,208,212,227]],["20-ghosts",[359,92,94]],["20-crystals",[]],["20-sbc",[121,530,444,705,683,685]],["20-safety",[127,95,362]]];
+for(const [id,art] of plans20){
+  const extract=s=>s.match(new RegExp('<div class="mission-battle-plan" data-mission-battle="'+id+'">([\\s\\S]*?)<\\/div>'))?.[1];
+  const plan=extract(original);assert.ok(plan,id);
+  for(const s of [html,journey,read("index.html")])assert.equal(extract(s),plan,id);
+  assert.deepEqual([...plan.matchAll(/src="dex-art\/(\d+)\.webp"/g)].map(m=>Number(m[1])),art);
+}
+const mission20=original.match(/id="mission-20"[\s\S]*?<\/article>/)?.[0];
+assert.match(mission20,/Earth Power against Garbodor and Lairon.*2,112 Pokédollars.*Earth Power against Steelix.*3,008 Pokédollars.*Catch them before ending the job.*Two Gengar, level 42 each.*27 Mega Crystals.*TM013 Ice Beam against Gabite and Sliggoo.*without a healing break.*3,196 and 3,264 Pokédollars.*Bubble Beam against Onix.*2,352 Pokédollars.*Rank D remains unchanged/s);
+assert.match(mission20,/Ground cannot hit it.*Skarmorite/s);
+assert.match(mission20,/Rare Candy photographs.*Taunt photographs and interior map/s);
