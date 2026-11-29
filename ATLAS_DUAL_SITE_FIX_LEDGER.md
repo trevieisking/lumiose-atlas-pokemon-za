@@ -1,5 +1,9 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-350 — Side Mission 046–060 field routes (Manifest 187 / Joint Ledger 195)
+
+29 November 2026. [Evidence and limits](docs/qa/AT350_SIDE_046_060_FIELD_AUDIT.md). Correct battle, route and move requirements, give practical examples available at these stages, and distinguish repeated restaurant battle cash from the mission reward. Draft only; live playback and site are untouched.
+
 ## AT-350 — Side Mission 037–045 field routes (Manifest 186 / Joint Ledger 194)
 
 29 November 2026. [Source receipts and validation](docs/qa/AT350_SIDE_037_045_FIELD_AUDIT.md). Review catch rules, evolved move options, trainer versus completion payouts, and Holovator routes. Keep guide, player state, photographs and the existing audio runtime intact on the live site. Full detailed validation remains open.

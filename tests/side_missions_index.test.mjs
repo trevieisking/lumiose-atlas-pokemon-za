@@ -404,3 +404,20 @@ assert.match(forQuest(42),/₽1,728 separately.*Poison Jab at level 36.*Draining
 assert.match(forQuest(43),/Rindo Berry ×5.*Net Ball.*four arrows/s);
 assert.match(forQuest(44),/Wild Zone 7.*You keep Vanillite/);
 assert.match(forQuest(45),/go southeast.*Fresh Water.*Moomoo Milk/s);
+
+assert.match(forQuest(46),/₽2,064 separately.*Ice Beam.*Fly/s);
+assert.match(forQuest(47),/Drilbur.*Slash at level 24.*Substitute doll.*₽500/s);
+assert.match(forQuest(48),/100 base power.*Future Sight.*level 45/s);
+assert.match(forQuest(49),/₽2,112 separately.*Air Slash.*Leech Seed/s);
+assert.match(forQuest(50),/Goomy by the bench.*₽1,920 separately.*Drill Run.*Flamethrower/s);
+assert.match(forQuest(51),/Main Missions 27–29.*none are catch targets/s);
+assert.match(forQuest(52),/Exp\. Candy M ×2.*Heat Wave or Flamethrower.*level 35/s);
+assert.match(forQuest(53),/Drill Run.*Levitate ability is not active/);
+assert.match(forQuest(54),/Foco’s level 44.*Scyther.*₽2,112 separately/s);
+assert.doesNotMatch(forQuest(54),/Roco/);
+assert.match(forQuest(55),/Wild Zone 10.*Carvanha in your party.*perform alone/);
+assert.match(forQuest(56),/TM004 Rock Smash.*Aura Sphere.*does not count/s);
+assert.match(forQuest(57),/₽2,208 separately.*Bubble Beam.*Earthquake/s);
+assert.match(forQuest(58),/Air Slash against all three.*activate Detect/);
+assert.match(forQuest(59),/Café Gallant.*Hawlucha to rematch it at level 45/s);
+assert.match(forQuest(60),/Each win pays ₽2,160.*Ice Beam.*Drill Run.*Night Slash.*Dazzling Gleam/s);
