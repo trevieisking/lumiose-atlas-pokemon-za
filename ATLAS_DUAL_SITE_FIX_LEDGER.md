@@ -1,5 +1,9 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-350 Workspace v47 Preview (Manifest 198 / Joint Ledger 206)
+
+29 November 2026. Workspace v47 is saved for Preview using draft PR #233 source `3c670f547b53428176d769e24e23b70318b625e6`, reviewed as Manifest 197 / Joint Ledger 205. Article workflow 46292537967 and Explorer workflow 46292537972 succeeded at that SHA. The existing Workspace site serves v46, which is also the rollback for AT-350. Hold publication for owner approval and audible playback confirmation on Android Chrome and desktop. [Preview and validation record](docs/qa/AT350_WORKSPACE_V47_PREVIEW.md).
+
 ## AT-350 — Main and Hyperspace review (Manifest 197 / Joint Ledger 205)
 
 29 November 2026. [Evidence](docs/qa/AT350_MAIN_AND_HYPERSPACE_FINAL_REVIEW.md). Verify the opening and SBC battles, clarify Froslass and Starmie, and correct the DLC Mega Evolution test and paired rosters. Written audit covers 42 Main, 14 Hyperspace and 203 Side/EX cards. Device audio and exact-head release checks are separate. No live change.
