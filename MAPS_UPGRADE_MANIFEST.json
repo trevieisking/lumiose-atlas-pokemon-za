@@ -15,8 +15,8 @@
   },
   "at_350_mission_battle_guides": {
     "id": "AT-350-MISSION-BATTLE-GUIDES",
-    "manifest_revision": 179,
-    "ledger_revision": 187,
+    "manifest_revision": 180,
+    "ledger_revision": 188,
     "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/232",
     "permanent_requirement": true,
     "scope": "all 42 main, 203 side and DLC missions with applicable battles; fixed versus variable encounters; phase-legal counters and moves",
@@ -39,12 +39,13 @@
       "publication": "owner_hold_until_full_mission_audit_and_validation"
     },
     "workspace": {
-      "last_recorded_live": 45,
+      "last_recorded_live": 46,
       "owner_confirmed_walkthrough_audio": true,
       "publication": "owner_hold_until_full_mission_audit_and_validation",
-      "rollback": 44
+      "rollback": 45,
+      "last_recorded_release_scope": "Unrelated contact-form photo update; no AT-350 publication"
     },
-    "remaining": "Main Missions 3–25 drafted. Mission 21–23 article workflow failed due to stale Barbaracle boss data; synchronized its one record without changing tests or other cards. Missions 24–25 cover Corbeau and both Team MZ fights with the Hotel Z handoff. Fresh exact-head CI and physical acceptance pending. Full mission publication hold remains. Next Mission 26.",
+    "remaining": "Main 42/42 and Hyperspace 14/14 guidance staged; 203 side identities checked and 104 battle cards updated, exact objective/reward/phase-legal tactics and audio acceptance still open. Owner holds any mission publication until full detailed validation.",
     "missions_24_25": {
       "parent_sha": "b03b44aeb7f6430793b28537542faa91b10798ae",
       "source_receipt": "docs/qa/AT350_MISSIONS_24_25_BATTLE_PLANS.md",
@@ -194,7 +195,11 @@
       "preserve_existing_live_audio_and_progress": true,
       "unrelated_validated_releases": "Existing incremental policy unchanged for unrelated work; no mission changes included.",
       "corrected_pichu_candidate_sha": "b67e7efb0a86d0ae7b29dc9734f68f1206bc6172",
-      "candidate_ci_at_policy_record": {"articles": 46274260807, "explorer": 46274260879, "status": "in_progress at observation; not a pass"}
+      "candidate_ci_at_policy_record": {
+        "articles": 46274260807,
+        "explorer": 46274260879,
+        "status": "in_progress at observation; not a pass"
+      }
     },
     "root_revision_reconciled_from": 161,
     "additional_cost_gbp": 0,
@@ -521,12 +526,34 @@
       "coordinates_added": 0,
       "prior_condition_rows_preserved": 248,
       "prior_candidate_sha": "a7aa6e4b79f62e3d30f7819c8fc83ff574e246d2",
-      "prior_article_workflow": {"id": 46273483287, "conclusion": "success"},
-      "prior_explorer_workflow": {"id": 46273483281, "conclusion": "failure", "job": 141379386085, "cause": "Nintendo Life source host not on shared area allowlist"},
+      "prior_article_workflow": {
+        "id": 46273483287,
+        "conclusion": "success"
+      },
+      "prior_explorer_workflow": {
+        "id": 46273483281,
+        "conclusion": "failure",
+        "job": 141379386085,
+        "cause": "Nintendo Life source host not on shared area allowlist"
+      },
       "citation_fix": "Use allowlisted local evidence receipt containing the original Nintendo Life URL; preserve all conditions, source claims, other rows and runtime checks",
       "exact_head_ci": "pending after data-only citation fix",
       "physical_read_aloud": "pending",
       "private_ledger_sync": "pending",
+      "workspace_changed": false
+    },
+    "all_mission_coverage_checkpoint": {
+      "parent_sha": "a21d2a27467c8620f58a9805401bffaf2b6cb172",
+      "source_receipt": "docs/qa/AT350_MISSIONS_ALL_COVERAGE_2026-11-29.md",
+      "main_guidance": 42,
+      "hyperspace_guidance": 14,
+      "side_card_identity_checks": 203,
+      "side_battle_cards_updated": 104,
+      "structured_side_trainer_rosters": 136,
+      "local_unit_tests": 200,
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
       "workspace_changed": false
     }
   },
@@ -1636,7 +1663,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 179,
+  "revision": 180,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",

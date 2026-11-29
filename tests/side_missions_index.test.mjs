@@ -308,3 +308,15 @@ for (const card of [forQuest(176), original.find(m=>Number(m[1])===176)?.[2]]) {
  assert.match(card,/₽100, Lumiose Galette ×3, Moomoo Milk ×3 and the Discerning Trainer title/);
  assert.match(card,/₽999,900.*?side-missions\.html#quest-200/);
 }
+
+// AT-350: preserve the exact side-card roster and don't promote unverified records to complete.
+const battleEvidence=JSON.parse(read("docs/qa/AT350_SIDE_MISSION_EVIDENCE_INDEX.json"));
+assert.equal(battleEvidence.side_entries.length,203);
+assert.equal(new Set(battleEvidence.side_entries.map(e=>e.card_id)).size,203);
+assert.ok(battleEvidence.side_entries.every(e=>e.title_comparison==="confirmed"&&e.objective_reward_and_phase_check));
+assert.equal(battleEvidence.added_structured_rosters,136);
+const sideBattle=(s)=>[...s.matchAll(/<div class="mission-battle-plan" data-side-battle="(\d+)">([\s\S]*?)<\/div>/g)].map(m=>[m[1],m[2]]);
+const allBattle=sideBattle(read("src/sections/sidequests.html"));
+assert.equal(allBattle.length,104);
+assert.deepEqual(sideBattle(html),allBattle);
+assert.deepEqual(sideBattle(read("index.html")),allBattle);

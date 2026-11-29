@@ -1,5 +1,10 @@
 # Pokémon Atlas final completion plan
 
+## AT-350 — All-mission coverage checkpoint (Manifest 180 / Joint Ledger 188)
+
+29 November 2026. Draft #233, parent `a21d2a27467c8620f58a9805401bffaf2b6cb172`. 42 main and 14 Hyperspace cards have battle or story preparation; compared all 203 side card identities and added 104 side battle blocks. [Research, gaps and checks](docs/qa/AT350_MISSIONS_ALL_COVERAGE_2026-11-29.md). 200 local tests and static QA passed; exact-head browser and on-device audible checks remain pending. Complete all detailed mission checks and open side rewards, prerequisites and phase-legal moves before live changes. Preserve existing Read Aloud: it must read the visible guide across public pages. No player replacement, no costs, no mission publication. Existing Workspace v46 (unrelated form release) and rollback v45 untouched.
+
+
 ## AT-350 — Missions 12–13 access battle and Rogue Mega bosses (Manifest 170 / Joint Ledger 178)
 
 29 November 2026. Existing draft PR #233; recovered exact parent `04f0d2e256677cdf132ebb40f72288c7339a2724` after interrupted ChatGPT response. Both parent workflows passed (46256396700, 46256396724), including the existing browser regression suite. Added the previously omitted required Tony of DYN4MO battle, scaffold access instructions, Lv34 Mega Camerupt and Lv34 Mega Victreebel, phase-legal counters, hazards, Mega Power and rewards; optional Cameruptite strategy does not impose mission order. Tony's exact equipped moves and held items remain unverified. Three matching blocks across all four guide surfaces, eight existing artwork references, original source recoverable by removing insertions. [Research and validation](docs/qa/AT350_MISSIONS_12_13_BATTLE_PLANS.md). Added parity and spoken-order tests; new exact-head CI, physical device acceptance, private checklist sync and scoped Workspace handoff pending. Recorded live v45, rollback v44. No runtime, map, placement, server, storage, user-progress or original-art changes. Next: Mission 14. Additional service spend £0.

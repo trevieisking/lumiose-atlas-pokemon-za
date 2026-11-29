@@ -1,5 +1,10 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-350 — All-mission coverage checkpoint (Manifest 180 / Joint Ledger 188)
+
+29 November 2026. Draft #233, parent `a21d2a27467c8620f58a9805401bffaf2b6cb172`. 42 main and 14 Hyperspace cards have battle or story preparation; compared all 203 side card identities and added 104 side battle blocks. [Research, gaps and checks](docs/qa/AT350_MISSIONS_ALL_COVERAGE_2026-11-29.md). 200 local tests and static QA passed; exact-head browser and on-device audible checks remain pending. Complete all detailed mission checks and open side rewards, prerequisites and phase-legal moves before live changes. Preserve existing Read Aloud: it must read the visible guide across public pages. No player replacement, no costs, no mission publication. Existing Workspace v46 (unrelated form release) and rollback v45 untouched.
+
+
 ## AT-350 — Missions 24–25 and boss data parity repair (Manifest 179 / Joint Ledger 187)
 
 29 November 2026. Draft PR #233, parent `b03b44aeb7f6430793b28537542faa91b10798ae`: article workflow 46280601499 failed (job 141401665170) because boss-guide-data.js still held the historical Barbaracle counter; Explorer 46280601522 in progress at observation. Synchronize the five fields of boss-09 to corrected HTML, preserving other 27 records and all existing tests; original historical PDF transcription remains in Git history, not erased. Missions 24–25: 38,000-point ticket, Corbeau's four Pokémon, correct Bug/Poison Ground neutrality, Rank C/75, TM100, Hotel Z evening scene and morning debt settlement; Lida and Naveen's eight Pokémon with stage-legal move recommendations, battle rewards and healing between separately started matches. Three identical blocks across four guide surfaces; 19 existing art references. Corbeau middle-two order disputed, explicitly qualified. Source-preservation and homepage parity checked. Fresh exact-head CI and physical audible/visual acceptance pending. No live promotion, geometry, map, progress, storage, account or server change. Private checklist sync pending. Next Mission 26. £0 additional cost. [Evidence](docs/qa/AT350_MISSIONS_24_25_BATTLE_PLANS.md).

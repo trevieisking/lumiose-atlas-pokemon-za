@@ -335,3 +335,14 @@ assert.equal(correctedBarbaracle.type,"Rock / Fighting");
 assert.equal(correctedBarbaracle.counter,"Gardevoir");
 assert.equal(correctedBarbaracle.weak,"Fighting · Ground · Steel · Water · Grass · Psychic · Fairy");
 assert.match(correctedBarbaracle.tactic,/Mega Barbaracle twice and summoned Rock\/Water Binacle four times/);
+
+// AT-350: every main mission has a visible battle or story-only preparation block.
+for (const n of [1,2,...Array.from({length:17},(_,i)=>26+i)]) {
+ const re=new RegExp('<div class="mission-battle-plan" data-mission-battle="'+n+'">([\\s\\S]*?)<\\/div>');
+ const text=original.match(re)?.[1];assert.ok(text,n);
+ for(const view of [html,journey,read("index.html")])assert.equal(view.match(re)?.[1],text,n);
+ for (const img of text.matchAll(/src="([^"]+)"/g)) assert.ok(existsSync(new URL("../"+img[1],import.meta.url)),img[1]);
+}
+assert.match(original,/Garchomp, level 53, Dragon and Ground/);
+assert.match(original,/41,000 Ticket Points.*Ice Beam for Zygarde/s);
+assert.match(original,/Nihil Light/);

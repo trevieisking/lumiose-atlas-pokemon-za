@@ -546,6 +546,26 @@ try {
       assert.match(transcript, /once the side gate is open.*exact earliest gate unlock is disputed.*return after Mission 4/is);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
     }
+    // Read the visible guide, not a second speech-only script.
+    for (const [url, card, planSelector, expected] of [
+      ['/walkthrough.html#mission-42', '#mission-42', '[data-mission-battle="42"]', /Beat L and heal.*Ice Beam.*Core Enforcer.*throw a ball/is],
+      ['/mega-dimension.html#hyper-13', '#hyper-13', '[data-hyperspace-battle="13"]', /Omega Old-Fashioned Donut.*switch away from Water.*Desolate Land blocks Water damage/is],
+      ['/side-missions.html#quest-4', '#quest-4', '[data-side-battle="4"]', /Battle preparation.*Sommi.*Moves:/is],
+    ]) {
+      await page.goto(address + url);
+      const entry = page.locator(card);
+      const summary = entry.locator('details:not([open]) > summary').first();
+      if (await summary.isVisible()) await summary.click();
+      const plan = entry.locator(planSelector);
+      await plan.waitFor({state:'visible'});
+      assert.match(await plan.innerText(), expected);
+      const playEntry = entry.locator(controls).getByRole('button', {name:'Read Aloud', exact:true}).first();
+      await playEntry.waitFor();
+      await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+      if (width === 390) await playEntry.tap(); else await playEntry.press('Enter');
+      assert.match(await complete(),expected);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
+    }
     await page.goto(address + '/alphas.html');
     await page.locator('[data-alpha-national]').first().waitFor();
     assert.ok(await page.locator('[data-alpha-national]').first().locator(controls).isVisible());

@@ -70,3 +70,12 @@ console.log("PASS: 14 original DLC missions with source-exact steps and side req
  const substitution="4 Hyper Kasib, 2 Hyper Chilan, 1 Hyper Charti and 1 Hyper Babiri";
  for(const file of ["legendaries.html","side-missions.html"])assert.ok(read(file).includes(substitution));
 }
+
+// AT-350: battle prep/route notes appear in all authored views and the generated index.
+for (let n=1;n<=14;n++) {
+ const pattern=new RegExp('<div class="mission-battle-plan" data-hyperspace-battle="'+n+'">([\\s\\S]*?)<\\/div>');
+ const block=source.match(pattern)?.[1];assert.ok(block,n);
+ for(const view of [html,journey,read("index.html")])assert.equal(view.match(pattern)?.[1],block,n);
+}
+assert.match(source,/Ice is still useful but no longer hits for four times damage/);
+assert.match(source,/Desolate Land blocks Water damage/);
