@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-350 — Mission 5 integrated battles and required requests (Manifest 166 / Joint Ledger 174)
+
+29 November 2026. Existing draft PR #233; parent `b8011b31fee8b9a5359abe8ea99b4602c6ad0287` passed workflows 46254353167 and 46254353141. Added Josée and Emma's teams and moves, phase-legal counters, a recommended trade-first route for requests 001–003, eight existing Pokémon illustrations and speech-order/parity assertions across the current guide surfaces. [Source and acceptance record](docs/qa/AT350_MISSION_05_BATTLE_PLAN.md). Scripted Sableye level/moves, Alpha Bunnelby encounter moves and conflicting Revive quantity remain explicitly open. Fresh exact-head CI, visual and physical audio acceptance pending. Workspace v45 last recorded, rollback v44; private checklist sync pending. No runtime, map, user data or live changes. Next: validate Mission 5, audit Mission 6 and prepare scoped Workspace handoff. £0 additional service spend.
+
 ## AT-350 — Mission 4 battle and ticket route (Manifest 165 / Joint Ledger 173)
 
 29 November 2026. Existing draft PR #233; parent `e093d167b97a0963f7d8b079a792241f2200437b` passed both exact workflows (46252630619 and 46252630636). Added Zach’s move sets and phase-legal Mareep/Bunnelby tactics, the Rank Z ticket route, seven existing images, and a short spoken sequence on all walkthrough surfaces. Pidgey level remains source-disputed. [Source and validation record](docs/qa/AT350_MISSION_04_BATTLE_PLAN.md). Local static checks and 200 tests passed; exact-head CI, visual review and actual audible check remain open. Workspace v45 and rollback v44 unchanged; no extra spend. Next: validate and continue the remaining mission roster audit.

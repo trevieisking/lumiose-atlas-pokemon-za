@@ -150,6 +150,31 @@ try {
       assert.match(transcript, /Zach’s team in order.*Thunder Wave.*Erica.*Daniel.*Jean/is);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
     }
+    for (const [url, missionSelector] of [
+      ['/index.html#walkthrough:mission-5', '#mission-5'],
+      ['/walkthrough.html#mission-5', '#mission-5'],
+      ['/journey.html#journey-mission-5', '#journey-mission-5'],
+    ]) {
+      await page.goto(address + url);
+      const mission = page.locator(missionSelector);
+      if (await mission.locator('button[data-expand="5"][aria-expanded="false"]').isVisible()) {
+        await mission.locator('button[data-expand="5"]').click();
+      }
+      const disclosure = mission.locator('details.route-index-details:not([open]) > summary');
+      if (await disclosure.isVisible()) await disclosure.click();
+      const playMission = mission.locator(controls).getByRole('button', { name: 'Read Aloud', exact: true }).first();
+      await playMission.waitFor();
+      await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+      const plan = mission.locator('[data-mission-battle="5"]');
+      assert.ok(await plan.isVisible());
+      assert.equal(await plan.locator('img').count(), 8);
+      if (width === 390) await playMission.tap();
+      else await playMission.press('Enter');
+      const transcript = await complete();
+      assert.match(transcript, /Fletchling with Peck against Josée.*request 002 first.*Heracross with Rock Smash.*Alpha Bunnelby.*Sableye.*Bunnelby with Mud Shot against Emma’s Mareep/is);
+      assert.match(transcript, /Machop, level 10.*Meditite, level 11.*528 Pokédollars.*Mareep, level 15.*900 Pokédollars/is);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
+    }
     await page.goto(address + '/alphas.html');
     await page.locator('[data-alpha-national]').first().waitFor();
     assert.ok(await page.locator('[data-alpha-national]').first().locator(controls).isVisible());

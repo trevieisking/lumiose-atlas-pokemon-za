@@ -131,3 +131,13 @@ assert.match(plan4,/Thunder Shock against Slowpoke.*again against Pidgey.*After 
 assert.match(plan4,/Sources differ on whether it is level 8 or 9/);
 assert.match(plan4,/1,000 Ticket Points.*Erica.*Daniel.*Jean/s);
 assert.deepEqual([...plan4.matchAll(/src="dex-art\/(\d+).webp"/g)].map(m=>Number(m[1])),[79,16,25,69,659,661,13]);
+
+ // AT-350: Mission 5 battle plan must remain identical in all guide surfaces.
+const battle5=c=>c.match(/<div class="mission-battle-plan" data-mission-battle="5">([\s\S]*?)<\/div>/)?.[1];
+const plan5=battle5(original);
+assert.ok(plan5);
+for(const source of [html,journey,read("index.html")]) assert.equal(battle5(source),plan5);
+assert.match(plan5,/Fletchling with Peck against Josée.*Flabébé for Fairy Wind.*request 002 first.*Heracross with Rock Smash.*Alpha Bunnelby.*Sableye.*Bunnelby with Mud Shot against Emma’s Mareep/s);
+assert.match(plan5,/Machop, level 10.*Meditite, level 11.*528 Pokédollars.*Mareep, level 15.*900 Pokédollars/s);
+assert.match(plan5,/scripted level and moves still need confirmation/);
+assert.deepEqual([...plan5.matchAll(/src="dex-art\/(\d+).webp"/g)].map(m=>Number(m[1])),[661,66,307,214,659,302,669,179]);
