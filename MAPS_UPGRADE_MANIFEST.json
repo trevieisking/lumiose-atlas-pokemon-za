@@ -1,8 +1,8 @@
 {
   "at_350_mission_battle_guides": {
     "id": "AT-350-MISSION-BATTLE-GUIDES",
-    "manifest_revision": 174,
-    "ledger_revision": 182,
+    "manifest_revision": 175,
+    "ledger_revision": 183,
     "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/232",
     "permanent_requirement": true,
     "scope": "all 42 main, 203 side and DLC missions with applicable battles; fixed versus variable encounters; phase-legal counters and moves",
@@ -30,7 +30,7 @@
       "publication": "pending",
       "rollback": 44
     },
-    "remaining": "Main Missions 3–19 drafted; exact combined validation through Mission 19. Owner-reported Pichu alternate route added to Mission 3, Pokédex and shared Wild Zone 1 evidence; validate new head then resume Mission 20. Physical device acceptance and private checklist synchronization open.",
+    "remaining": "Main Missions 3–19 drafted; exact combined validation through Mission 19. Owner-reported Pichu route saved. Pichu candidate article CI passed; Explorer unit rejected the Nintendo Life URL outside the existing source allowlist. Data-only correction routes that citation through the retained local research receipt; fresh exact-head CI required before Mission 20 and scoped release. Physical device acceptance and private checklist synchronization open.",
     "root_revision_reconciled_from": 161,
     "additional_cost_gbp": 0,
     "mission_04": {
@@ -355,7 +355,11 @@
       ],
       "coordinates_added": 0,
       "prior_condition_rows_preserved": 248,
-      "exact_head_ci": "pending",
+      "prior_candidate_sha": "a7aa6e4b79f62e3d30f7819c8fc83ff574e246d2",
+      "prior_article_workflow": {"id": 46273483287, "conclusion": "success"},
+      "prior_explorer_workflow": {"id": 46273483281, "conclusion": "failure", "job": 141379386085, "cause": "Nintendo Life source host not on shared area allowlist"},
+      "citation_fix": "Use allowlisted local evidence receipt containing the original Nintendo Life URL; preserve all conditions, source claims, other rows and runtime checks",
+      "exact_head_ci": "pending after data-only citation fix",
       "physical_read_aloud": "pending",
       "private_ledger_sync": "pending",
       "workspace_changed": false
@@ -1467,7 +1471,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 174,
+  "revision": 175,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",
