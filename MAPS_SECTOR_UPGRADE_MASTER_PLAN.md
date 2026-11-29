@@ -1,5 +1,11 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-349 — Browser phone check (Manifest 162 / Joint Ledger 170)
+
+29 November 2026. The Android app displayed the downloadable test as HTML source. The original Atlas now serves a standalone browser check with two existing guide excerpts and the exact staged speech engine. Workspace v43 published from `c7b0ba0bed3557fa06b55e1f957a05ccf6e25b53` and contains six added files under the check route. The guide, maps, photographs, search, feedback and progress files are byte-identical to v42 at the v43 source. The v42 recovery point and v41 prior rollback are retained. [Open the phone check](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/read-aloud-check/)
+
+Desktop Chrome completed Test Voice and the Chespin entry on the hosted page. The same route passed pause, resume, restart, switching and stop in preview. GitHub repair source `fc7dc3b4bc798217d569f9e488c1ccbcd5dd1391` passed workflows 46248811782, 46248811764, 46248811780 and confirmed real desktop and Android-emulated audio output. Physical Android listening is pending for guide publication. A1 and A2 remain active. Added service cost £0. [Repair verification](docs/qa/AT349_READ_ALOUD_REPAIR_2026-11-29.md)
+
 ## AT-349 — Read Aloud repair candidate (Manifest 161 / Joint Ledger 169)
 
 The shared player now handles delayed voices, starts from the user's tap and recovers from silence, interruption or errors with bundled local speech. Test Voice and playback controls are present on the existing guide entries. Real speech reached the audio output in desktop and Android-emulated Chromium. The original Workspace preview passed playback, map, photographic, search and progress checks. Physical Android listening remains the publication gate. Live v42 is the recovery point, with v41 retained as the prior rollback. A1 and A2 continue independently. Added service cost £0. [Repair verification](docs/qa/AT349_READ_ALOUD_REPAIR_2026-11-29.md)

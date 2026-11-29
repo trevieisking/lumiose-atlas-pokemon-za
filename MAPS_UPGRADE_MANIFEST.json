@@ -1,8 +1,8 @@
 {
   "at_349_read_aloud_accessibility": {
     "id": "AT-349-READ-ALOUD",
-    "manifest_revision": 161,
-    "ledger_revision": 169,
+    "manifest_revision": 162,
+    "ledger_revision": 170,
     "permanent_priority": true,
     "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/230",
     "workspace_handoff": "docs/qa/AT349_READ_ALOUD_WORKSPACE.md",
@@ -10,18 +10,31 @@
       "branch": "atlas/read-aloud-230",
       "implementation": "repair_candidate_draft_pr231",
       "baseline_pr229": "9f977360ac717006e1e538e3e25e1f8d98ebf3e2",
-      "validation": "local_static_200_regressions_real_web_audio_desktop_and_android_emulation_pass_exact_ci_required",
-      "publication": "hold"
+      "validation": "local_200_regressions_and_three_exact_runtime_workflows_pass_real_web_audio_desktop_and_android_emulation_pass",
+      "publication": "hold",
+      "validated_runtime_sha": "fc7dc3b4bc798217d569f9e488c1ccbcd5dd1391",
+      "workflow_run_ids": [
+        46248811782,
+        46248811764,
+        46248811780
+      ]
     },
     "workspace": {
       "implementation": "separate_preview_source",
       "preview_branch": "atlas/read-aloud-preview",
       "preview_source_sha": "7f98b89596a79c71eacdf9bc1998fa8ea809ddfd",
-      "validation": "browser_preview_and_six_preservation_tests_pass_physical_android_listening_pending",
+      "validation": "guide_preview_and_preservation_checks_pass_hosted_phone_check_pass_physical_android_listening_pending",
       "publication": "hold",
-      "live_version": 42,
-      "live_source_sha": "e3cc835196a241f05d6013f7be8519529aeffa58",
-      "prior_rollback_version": 41
+      "live_version": 43,
+      "live_source_sha": "c7b0ba0bed3557fa06b55e1f957a05ccf6e25b53",
+      "prior_rollback_version": 41,
+      "rollback_version": 42,
+      "hosted_phone_check": {
+        "url": "https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/read-aloud-check/",
+        "deployment_id": "appgdep_6b0bf853464c8191999ec34af022c9dd",
+        "scope": "isolated unlisted browser check; includes the exact staged speech engine and two existing guide excerpts",
+        "android_listening": "pending"
+      }
     },
     "continued_work": [
       "A1 photographic evidence PR #226",
@@ -46,7 +59,8 @@
       "workspace_source_access": "separate_preview_not_retrievable_from_repository",
       "procedure": "docs/qa/AT349_READ_ALOUD_FAILURE_2026-11-29.md",
       "runtime_changed": false,
-      "additional_cost_gbp": 0
+      "additional_cost_gbp": 0,
+      "phone_test_delivery": "The Android ChatGPT attachment viewer displayed HTML source. The replacement is a hosted browser page."
     },
     "essential_access_requirement": {
       "priority": "P0_before_visual_index_and_universal_search",

@@ -16,3 +16,11 @@ Workspace v42 at `e3cc835196a241f05d6013f7be8519529aeffa58` is the current live 
 ## Publication
 
 GitHub draft [#231](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/231) and the same-site Workspace preview source are separate. Check the draft actions for the exact head. Physical Android listening is pending under the acceptance requirement. Hold publication and retain v42 as the recovery point. Prior rollback v41 is retained. A1 photo intake and A2 Pokédex research continue. Added service cost £0.
+
+## Hosted handset check
+
+29 November 2026. The downloaded HTML opened as coloured source in the owner's Android ChatGPT app. The device had not run the speech player. The browser check now opens as a normal page served by the original Atlas. It includes the exact engine from the validated repair and excerpts for Chespin and Fennekin. [Phone check](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/read-aloud-check/)
+
+Workspace v43 source `c7b0ba0bed3557fa06b55e1f957a05ccf6e25b53` and deployment `appgdep_6b0bf853464c8191999ec34af022c9dd` contain six additions under `dist/read-aloud-check/`. Every v42 guide file is identical. The v43 check completed Test Voice and the full Chespin sample in desktop Chrome. Preview also passed pause, resume, restart, switching and stop. The v42 recovery point and v41 prior rollback remain available.
+
+GitHub draft #231 runtime `fc7dc3b4bc798217d569f9e488c1ccbcd5dd1391` passed all three workflows (46248811782, 46248811764, 46248811780). GitHub and Workspace guide feature publication are pending the physical Android listening result. Manifest 162 and Joint Ledger 170. Added service cost £0.
