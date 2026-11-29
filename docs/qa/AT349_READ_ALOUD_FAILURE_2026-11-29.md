@@ -1,5 +1,10 @@
 # AT-349 — Priority Read Aloud failure triage
 
+## AT-349 — Essential accessibility acceptance (Manifest 160 / Joint Ledger 168)
+
+29 November 2026. Read Aloud is an essential access requirement, not an optional polish item. P0 repair and actual audible output take precedence over visual index and universal search implementation; ongoing content/evidence intake remains independent. Acceptance requires a clearly labelled one-tap playback control on public guide entries, understandable recovery guidance and demonstrated native Android playback without requiring a user to read technical diagnostics or depend on another person. Offer Android Select to Speak as an interim, device-dependent alternative, not a substitute for Atlas's own working control. Keep existing no-cost, preservation and independent release gates. The device-specific failure remains unconfirmed; no runtime or live change is made by this record. [Repair procedure](https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/230).
+
+
 29 November 2026. Owner reports Read Aloud not working. Open defect; no diagnosis of the actual device failure yet. Do not publish an unverified repair.
 
 ## Evidence

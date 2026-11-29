@@ -1,8 +1,8 @@
 {
   "at_349_read_aloud_accessibility": {
     "id": "AT-349-READ-ALOUD",
-    "manifest_revision": 159,
-    "ledger_revision": 167,
+    "manifest_revision": 160,
+    "ledger_revision": 168,
     "permanent_priority": true,
     "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/230",
     "workspace_handoff": "docs/qa/AT349_READ_ALOUD_WORKSPACE.md",
@@ -47,6 +47,13 @@
       "procedure": "docs/qa/AT349_READ_ALOUD_FAILURE_2026-11-29.md",
       "runtime_changed": false,
       "additional_cost_gbp": 0
+    },
+    "essential_access_requirement": {
+      "priority": "P0_before_visual_index_and_universal_search",
+      "acceptance": "One-tap accessible playback; real audible Android acceptance; understandable failure recovery without technical reading",
+      "interim": "Android Select to Speak where supported; not a substitute",
+      "native_failure_root_cause": "unconfirmed",
+      "runtime_changed": false
     }
   },
   "at_348_consolidated_guide_completion": {
@@ -1059,7 +1066,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 159,
+  "revision": 160,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",
