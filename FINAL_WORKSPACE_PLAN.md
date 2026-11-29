@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-350 — Side Mission 061–075 field routes (Manifest 188 / Joint Ledger 196)
+
+29 November 2026. [Evidence and limits](docs/qa/AT350_SIDE_061_075_FIELD_AUDIT.md). Add the five Sushi High Roller rosters, stage-specific Sky Battle and one-Pokémon options, the late Main 20 follow-up gates, and the Delibird catch and reward details. Draft only; staging and the physical-audio gate remain separate.
+
 ## AT-350 — Side Mission 046–060 field routes (Manifest 187 / Joint Ledger 195)
 
 29 November 2026. [Evidence and limits](docs/qa/AT350_SIDE_046_060_FIELD_AUDIT.md). Correct battle, route and move requirements, give practical examples available at these stages, and distinguish repeated restaurant battle cash from the mission reward. Draft only; live playback and site are untouched.
