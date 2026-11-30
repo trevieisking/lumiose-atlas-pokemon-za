@@ -606,7 +606,7 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
     }
     await page.goto(address + '/index.html#pokedex');
-    for (const [number, cue] of [[116, 'not a fixed spawn'], [117, 'fixed level'], [135, 'Passage Ombrage'], [136, 'stay at least 10 seconds'], [145, 'Restaurant Le Nah'], [146, 'Alpha Dratini'], [147, 'in the rotating pool']]) {
+    for (const [number, cue] of [[87, '20–22'], [89, '62–63'], [90, 'where the Venipede group usually gathers'], [116, 'not a fixed spawn'], [117, 'fixed level'], [135, 'Passage Ombrage'], [136, 'stay at least 10 seconds'], [145, 'Restaurant Le Nah'], [146, 'Alpha Dratini'], [147, 'in the rotating pool']]) {
       const card = page.locator('#dex-base-' + number);
       if ((await card.locator('.dex-toggle').getAttribute('aria-expanded')) === 'false') await card.locator('.dex-toggle').click();
       const habitat = card.locator('.dex-location');
