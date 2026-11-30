@@ -457,7 +457,7 @@ assert.match(forQuest(95),/only Ghost-type.*Dazzling Gleam from Wild Zone 7/s);
 assert.match(forQuest(96),/All six opponents know Self-Destruct or Explosion.*Gengar/s);
 assert.match(forQuest(97),/level 59.*cannot be caught/);
 assert.match(forQuest(99),/scrap metal, not on an Aron.*Trubbish learns it at level 27/);
-assert.match(forQuest(100),/Staryu at night in Wild Zone 2.*Water Stone/);
+assert.match(forQuest(100),/northern fountain in Wild Zone 16 at night.*Staryu at night in Wild Zone 2.*Water Stone.*free stone.*Vert Sector 5.*Return to Cate at night/);
 assert.match(forQuest(101),/level 55 Excadrill, Steelix and Mawile, then level 56 Scizor/);
 assert.match(forQuest(102),/only Pokémon with Ice.*Avalugg.*TM012 Rock Slide/s);
 assert.match(forQuest(103),/Only Furfrou are allowed.*TM004 Rock Smash/s);

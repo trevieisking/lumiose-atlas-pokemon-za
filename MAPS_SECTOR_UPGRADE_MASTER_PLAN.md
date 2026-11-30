@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-348 — Staryu habitat and free Starmie route (Manifest 212 / Joint Ledger 220)
+
+30 November 2026. [Audit and validation](docs/qa/AT348_STARYU_STARMIE_FIELD_EVIDENCE.md). Staryu and Starmie gain verified level bands and a city lead; Side Mission 100 no longer assumes buying a Water Stone. A browser regression now opens Base stats before checking Mankey's existing form note. Photo intake and live guide unchanged.
+
 ## AT-348 — Owner-approved Pokédex completion standard (Manifest 211 / Joint Ledger 219)
 
 30 November 2026. [Completion standard and verification](docs/qa/AT348_POKEDEX_COMPLETION_STANDARD.md). The private phone-tested preview is the standard. Apply its catch-first card to all 232 Lumiose and 132 Hyperspace entries. Keep Alpha as a route catalogue linked to the same species rather than duplicating the data. The uniform layout is separate from the source audit: only mark an entry complete after catch directions, conditions and alternatives are verified. Do not publish the original guide without a checked Workspace Preview and approval.
