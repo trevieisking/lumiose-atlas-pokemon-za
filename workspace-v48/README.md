@@ -27,9 +27,10 @@ GitHub's separate parity PR #238 does not need to be merged to inspect this copy
 - Read Aloud uses the existing browser voices and bundled local fallback.
 - Checkmarks are local to the browser and site address. This source contains no
   actual checkmarks and does not sync or clear anybody's saves. No player sign-in.
-- Feedback uses the existing GitHub report form including photo uploads, and
-  the existing private owner panel. This preview does not send analytics, ratings
-  or background requests to the production report service. It contains no private
+- The Share and Rate / report toolbar opens an in-page report form with optional
+  photo upload. Reports and optional ratings go to the existing private inbox
+  only when submitted; no public scores or background analytics. The same
+  protected owner panel is linked inside the form. It contains no private
   reports, owner session, Workspace hosting configuration, or database dump.
 - `scripts/` and `tests/` are the bounded source tools from v48. Do not run
   builders blindly: some are historic rebuild tools. The public diagnostics

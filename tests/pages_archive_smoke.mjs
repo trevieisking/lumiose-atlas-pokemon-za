@@ -75,8 +75,49 @@ try {
     await photos.locator("a:has(img)").first().click();
     await page.waitForFunction(() => document.querySelector("dialog[open] img")?.naturalWidth > 0);
     await page.locator("dialog[open]").getByRole("button",{name:"Close",exact:true}).click();
-    assert.match(await page.getByRole("link",{name:"Report a problem or send a photo"}).getAttribute("href"),/trevieisking\.github\.io.*feedback\.html/);
-    assert.match(await page.getByRole("link",{name:"Private feedback admin"}).getAttribute("href"),/feedback-owner\.html/);
+
+    const reportRequests = [];
+    const relayPattern = /^https:\/\/xzxqfrvqdgkzwujbkdbk\.supabase\.co\/functions\/v1\/lumiose-atlas-feedback(?:-github)?$/;
+    await page.route(relayPattern, async route => {
+      const req = route.request();
+      const cors = {"access-control-allow-origin":"*","access-control-allow-headers":"content-type","access-control-allow-methods":"POST, OPTIONS"};
+      if (req.method() === "OPTIONS") return route.fulfill({status:204,headers:cors});
+      assert.equal(req.method(),"POST");
+      reportRequests.push({url:req.url(),body:req.postDataBuffer().toString("latin1"),type:req.headers()["content-type"]});
+      return route.fulfill({status:reportRequests.length === 1 ? 502 : 201,headers:cors,
+        json:{saved:reportRequests.length !== 1}});
+    });
+    const review = page.getByRole("button",{name:"Rate / report"});
+    const share = page.getByRole("button",{name:"Share this guide page"});
+    const feedback = page.getByRole("dialog",{name:"Help us improve the guide"});
+    assert.ok(await share.isVisible());
+    assert.ok(await review.isVisible());
+    assert.equal(await feedback.isVisible(),false);
+    await review.click();
+    await feedback.waitFor();
+    assert.match(await feedback.getByRole("link",{name:"Private feedback admin"}).getAttribute("href"),/feedback-owner\.html/);
+    const choose = feedback.getByRole("button",{name:"Choose photo"});
+    await choose.waitFor();
+    assert.equal(reportRequests.length,0,"Opening feedback must not send data");
+    const details = feedback.getByLabel("Where, and what should we check?");
+    const submit = feedback.getByRole("button",{name:"Send report"});
+    await details.fill("QA test report, not submitted to production.");
+    await feedback.getByRole("button",{name:"Rate 4 out of 5"}).click();
+    await submit.click();
+    await feedback.getByText(/Your feedback is still here/).waitFor();
+    assert.match(await details.inputValue(),/QA test report/);
+    assert.equal(reportRequests[0].url.endsWith("-github"),true);
+    assert.match(JSON.parse(reportRequests[0].body).details,/Guide rating: 4\/5/);
+    await feedback.locator("[data-photo-file]").setInputFiles("workspace-v48/dist/favicon.png");
+    await submit.click();
+    await feedback.getByText("Thank you! Your feedback was saved.").waitFor();
+    assert.equal(reportRequests.length,2);
+    assert.equal(reportRequests[1].url.endsWith("-github"),false);
+    assert.match(reportRequests[1].type,/multipart\/form-data/);
+    assert.match(reportRequests[1].body,/filename="report.jpg"/);
+    assert.equal(await details.inputValue(),"");
+    await page.keyboard.press("Escape");
+    assert.equal(await review.getAttribute("aria-expanded"),"false");
     assert.deepEqual([...new Set(failedLocal)], [], "Broken local requests in v48 Pages copy");
     await page.close();
   }

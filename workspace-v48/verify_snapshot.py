@@ -34,8 +34,10 @@ for file in ("index.html", "walkthrough.html", "journey.html", "side-missions.ht
 for name in ("feedback-admin.html", "read-aloud-check", ".openai", "supabase"):
     assert not (DIST / name).exists(), name
 feedback = (DIST / "site-feedback.js").read_text(encoding="utf-8")
-assert "feedback-owner.html" in feedback and "feedback.html" in feedback
-assert not compile(r'\bfetch\s*\(|XMLHttpRequest|sendBeacon', I).search(feedback)
+assert "feedback-owner.html" in feedback and "lumiose-atlas-feedback-github" in feedback
+assert feedback.count("fetch(") == 1 and "report.addEventListener('submit'" in feedback
+assert "method: 'POST'" in feedback
+assert not compile(r'XMLHttpRequest|sendBeacon|lumiose-atlas-signal', I).search(feedback)
 secret = compile(r'gh[pousr]_[a-z0-9]{20,}|github_pat_[a-z0-9_]{20,}|sb_secret_[a-z0-9_-]{10,}|-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----', I)
 for path in ROOT.rglob("*"):
     if path.suffix not in {".html", ".js", ".mjs", ".json", ".py", ".css", ".md", ".txt"} or path == Path(__file__).resolve():
@@ -59,4 +61,4 @@ class LocalLinks(HTMLParser):
 
 for page in DIST.glob("*.html"):
     LocalLinks(page).feed(page.read_text(encoding="utf-8"))
-print(f"PASS: {len(asset_paths)} registered originals, required player pages, no copied admin or live feedback writes.")
+print(f"PASS: {len(asset_paths)} registered originals, required player pages, no copied admin or automatic feedback requests.")
