@@ -22,3 +22,17 @@ test('inline journey answers read canonical public cards; cannot change saved pr
   assert.doesNotMatch(code,/innerHTML|localStorage|sessionStorage|supabase/);
   assert.match(read('journey.js'),/import\("\.\/journey-side-requests\.mjs"\)/);
 });
+
+test('the classic homepage and standalone side guide agree on all 203 answer sequences',()=>{
+  function answerLists(file){
+    return Object.fromEntries([...read(file).matchAll(/<article\b[^>]*\bid="quest-(\d+)"[^>]*>([\s\S]*?)<\/article>/g)]
+      .map(([,id,card])=>[id,card.match(/<ol class="answer-steps">([\s\S]*?)<\/ol>/)?.[1]]));
+  }
+  const side=answerLists('side-missions.html');
+  assert.equal(Object.keys(side).length,203);
+  for(const [id,answer] of Object.entries(side))assert.ok(answer?.includes('<li>'),id);
+  assert.deepEqual(answerLists('src/sections/sidequests.html'),side);
+  assert.deepEqual(answerLists('index.html'),side);
+  assert.match(read('side-missions.html'),/id="quest-203" data-quest-key="EX3"/);
+  assert.match(read('side-missions.html'),/id="quest-EX3"/);
+});

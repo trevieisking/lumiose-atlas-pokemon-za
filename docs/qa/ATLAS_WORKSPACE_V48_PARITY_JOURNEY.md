@@ -16,3 +16,19 @@ For a checked wording correction, update `side-missions.html` (the standalone gu
 Comparison note: the answer lists for source cards 194, 196 and 203 already differ between the homepage fragment and standalone guide. No copy was chosen or overwritten in this editing-desk change; fact-check those three existing differences separately before reconciling them.
 
 Local Chromium verification at 393px and 1366px: all 203 choices loaded, Mission 75 showed both Galarian opponents and copied an exact-ID draft, and the EX3 choice resolved its reader and source IDs. A temporary test sentence added to both inputs appeared on the rebuilt homepage, standalone page and Journey chapter. That sentence was never committed; no guide wording or player data changed.
+
+## Classic homepage answer reconciliation
+
+Synced only the existing answer lists for #194 Volcanion Unleashed, #196 The
+Djinn Unbound and #203 (EX3) Raging Lightning from the older standalone guide
+into the classic homepage fragment and rebuilt `index.html`. The published
+v48 side guide already agrees with those fuller steps; it did not change.
+Existing quest IDs, EX3 alias, unlock and reward fields, artwork and progress
+controls remain intact. A regression check compares all 203 answer lists across
+the editable fragment, generated home and standalone guide. The Journey reads
+these steps from the standalone guide.
+
+The fuller Atlas answers were checked against [the played Volcanion route](https://www.gamerguides.com/pokemon-legends-z-a/guide/mega-dimensions-dlc/legendary-and-mythical-pokemon/how-to-catch-volcanion),
+[the played Hoopa route](https://www.gamerguides.com/pokemon-legends-z-a/guide/mega-dimensions-dlc/legendary-and-mythical-pokemon/how-to-obtain-hoopa),
+[the first Plasma-Glazed Donut recipe](https://www.serebii.net/legendsz-a/sidemissions/raginglightning.shtml)
+and [the alternate recipe](https://www.nintendolife.com/guides/pokemon-legends-z-a-how-to-get-zeraora-in-mega-dimension-dlc).
