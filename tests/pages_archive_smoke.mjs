@@ -223,6 +223,7 @@ try {
     await lift.getByRole("link",{name:"Larvitar in the Pokédex",exact:true}).click();
     const larvitar = page.locator('[data-city-capture-note="206"]');
     await larvitar.waitFor();
+    await larvitar.getByText("Wild Zone levels and conditions",{exact:true}).click();
     assert.match(await larvitar.innerText(), /Roto-Glide.*projectile move.*Earth Power/s);
     assert.equal(await larvitar.getByRole("link",{name:/Earth Power and both Wild Zone 15 roof routes/}).getAttribute("href"),"items.html#zone-15");
     assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-items")),'["1-10","1-1","16-0","16-1","15-4"]');

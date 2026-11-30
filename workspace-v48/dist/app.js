@@ -204,7 +204,7 @@ function captureGuideMarkup(guide, number, wild){
   if(!guide)return '';
   const additional=guide.additional.map(text=>`<p>${escape(text)}</p>`).join('');
   const zones=guide.zones.map(([title, text])=>`<li><strong>${escape(title)}</strong><p>${escape(text)}</p></li>`).join('');
-  const links=guide.links.filter(([target])=>!wild.some(id=>target===`maps.html#zone-${id}`)).map(([target, label])=>target.startsWith('/')
+  const links=guide.links.filter(([target])=>!wild.some(id=>target===`maps.html#zone-${id}`)).map(([target, label])=>(target.startsWith('/')||/^[a-z0-9-]+\.html(?:[?#]|$)/i.test(target))
     ? `<a href="${escape(target)}">${escape(label)}</a>`
     : `<button type="button" data-dex-name="${escape(target)}">${escape(label)}</button>`).join('');
   return `<section class="dex-capture-guide" data-city-capture-note="${number}" aria-label="Capture guide">
