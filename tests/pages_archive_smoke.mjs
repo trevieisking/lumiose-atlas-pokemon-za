@@ -240,6 +240,14 @@ try {
     });
     await page.goto(v48 + "journey.html#mission-42");
     assert.equal(await page.locator("#mission-42").locator('a[href="https://www.youtube.com/watch?v=fuNasrR4ZkQ"]').count(),1);
+    await page.goto(v48 + "walkthrough.html#mission-39");
+    const floette = page.locator("#mission-39");
+    assert.match(await floette.innerText(), /Thunderbolt, Moonblast, Psychic and Shadow Ball.*neutral damage/s);
+    assert.match(await floette.innerText(), /Steel or Poison coverage/);
+    await floette.getByRole("button",{name:"Read Aloud",exact:true}).first().click();
+    await page.waitForFunction(() => window.atlasSpoken.join(" ").includes("pure Fairy Mega Floette for neutral damage"));
+    await page.goto(v48 + "journey.html#mission-39");
+    assert.match(await page.locator("#mission-39").innerText(), /Move clear of Light of Ruin/);
     await page.close();
   }
 } finally { await browser?.close();server.kill(); }

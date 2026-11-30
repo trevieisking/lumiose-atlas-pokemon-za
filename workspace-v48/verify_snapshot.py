@@ -152,6 +152,11 @@ for f in ("walkthrough.html", "journey.html", "atlas-mission-guidance.js"):
     assert "triangular gaps clear of the glowing lines" in content
     assert "The later arena-wide ground eruption is a different attack" in content
     assert "youtube.com/embed" not in content and "youtube-nocookie.com/embed" not in content
+for f in ("walkthrough.html", "journey.html", "atlas-mission-guidance.js"):
+    boss_text = (DIST / f).read_text(encoding="utf-8")
+    assert "Thunderbolt, Moonblast, Psychic and Shadow Ball" in boss_text, f
+    assert "all hit pure Fairy Mega Floette for neutral damage" in boss_text, f
+    assert "If a caught Gardevoir lacks Dazzling Gleam, you can use TM092." in boss_text, f
 feedback = (DIST / "site-feedback.js").read_text(encoding="utf-8")
 assert "feedback-owner.html" in feedback and "lumiose-atlas-feedback-github" in feedback
 assert feedback.count("fetch(") == 1 and "report.addEventListener('submit'" in feedback
