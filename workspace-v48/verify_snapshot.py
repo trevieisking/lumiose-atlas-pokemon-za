@@ -65,7 +65,13 @@ assert tracker_links == [str(n) for n in range(1, 201)] + ["EX1", "EX2", "EX3"]
 items = json.loads((DIST / "zone-items.json").read_text(encoding="utf-8"))
 assert len(items["1"]) == 11 and len(items["2"]) == 6
 assert [r["quantity"] for r in items["1"][:2]] == ["10","10"]
-assert "Fletchling" in items["1"][0]["method"] and "Bunnelby" in items["1"][1]["method"]
+assert "early catching supplies" in items["1"][0]["method"] and "Bunnelby" in items["1"][1]["method"]
+work_up = items["1"][10]
+assert work_up["name"] == "TM103 — Work Up"
+assert "Rock Smash" in work_up["method"] and "small pond" in work_up["method"]
+assert work_up["method"] in fieldbook
+assert work_up["method"] in (DIST / "items.html").read_text(encoding="utf-8")
+assert work_up["method"] in next(e for e in manifest["entries"] if e["id"] == work_up["photoAnchor"])["notes"]
 for row in (items["1"][10], items["2"][0]):
     assert 'id="' + row["photoAnchor"] + '"' in fieldbook
 feedback = (DIST / "site-feedback.js").read_text(encoding="utf-8")

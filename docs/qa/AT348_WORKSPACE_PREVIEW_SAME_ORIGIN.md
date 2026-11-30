@@ -20,8 +20,8 @@ unpublished export experiment and is not the base for this preview.
 2. **Keep the original address.** Apply verified GitHub files to the existing
    native site, not an iframe or redirect to GitHub. For the known v48
    baseline, the minimal overlay is `app.js`, `items.html`,
-   `side-missions.html`, `zone-items.json`, `field-item-search.mjs` and
-   `journey.html`, all under the native `dist/`. Review any newer deltas
+   `side-missions.html`, `zone-items.json`, `field-item-search.mjs`, `collectible-fieldbook.html`,
+   `collectible-photo-register.json` and `journey.html`, all under the native `dist/`. Review any newer deltas
    file-by-file before widening this set. Do not copy the GitHub edition
    banner, its feedback relay/owner route, GitHub host paths, CI, old archives
    or diagnostic pages. Preserve the existing native Rate / report panel,
