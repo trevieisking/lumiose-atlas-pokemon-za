@@ -7,10 +7,10 @@
   "counts": {
     "tm": 22,
     "item": 20,
-    "screw": 22,
+    "screw": 23,
     "access": 1,
-    "collectibleFinds": 64,
-    "photos": 318
+    "collectibleFinds": 65,
+    "photos": 323
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -4142,18 +4142,121 @@
       ],
       "title": "Colorful Screw — Outer side of South Boulevard northeast of Racine Construction and southwest of Restaurant Le Nah",
       "notes": "Collectible find 64. Pickup notification confirms Colorful Screw ×1.\n\nFrom Racine Construction follow South Boulevard toward Restaurant Le Nah. Find the tall blue-edged scaffolding and yellow-marked ladder; climb and navigate toward the purple beam beside the windows.\n\nElevation: Elevated scaffold platform. Calibrated Atlas coordinate and canonical screw ID unverified. No time/weather restriction established. Suggested route; exact traversal and access prerequisites unverified. Red item not identified."
+    },
+    {
+      "id": "magenta-9-wild-zone-18-gate-colorful-screw",
+      "fieldFind": 65,
+      "category": "screw",
+      "name": "Colorful Screw",
+      "title": "Colorful Screw — Magenta Sector 9 rooftop scaffold by the Wild Zone 18 entrance",
+      "location": "Magenta Sector 9 rooftop scaffold by the Wild Zone 18 entrance",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 65,
+          "originalFilename": "1000035477.jpg",
+          "path": "assets/atlas/collectibles/magenta-9-wild-zone-18-gate-colorful-screw/approach.jpg",
+          "sha256": "3adf0166ffce6707f75aa5a822c065794cb6b810aaf6d65be21fb7cb33a44fe2",
+          "gitBlob": "0777f9fcba099ec05921d69550b5b99d9a8d993f",
+          "bytes": 568655,
+          "format": "JPEG",
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "role": "approach",
+          "label": "Approach",
+          "description": "Purple pickup beam on the lower landing beside the short metal steps and blue signs at the roof gate."
+        },
+        {
+          "fieldFind": 65,
+          "originalFilename": "1000035478.jpg",
+          "path": "assets/atlas/collectibles/magenta-9-wild-zone-18-gate-colorful-screw/map-wide.jpg",
+          "sha256": "ec72d29122853749d818b6aa8e884edbc5ca7f233af97e519245796f332a8560",
+          "gitBlob": "4d3e52755d3c13a31512725dc6a924f7e7db1743",
+          "bytes": 486390,
+          "format": "JPEG",
+          "dimensions": [
+            2048,
+            997
+          ],
+          "role": "map",
+          "label": "Map wide",
+          "description": "Northwest Lumiose and Wild Zone 18."
+        },
+        {
+          "fieldFind": 65,
+          "originalFilename": "1000035479.jpg",
+          "path": "assets/atlas/collectibles/magenta-9-wild-zone-18-gate-colorful-screw/map-neighbourhood.jpg",
+          "sha256": "7b18837c0434f61ec50c55d1a79f4f9c5bc0d897e780904f5cd449c7f0ba85d8",
+          "gitBlob": "20bfc97d3997ebddb076d110d8d35dce860447c0",
+          "bytes": 434053,
+          "format": "JPEG",
+          "dimensions": [
+            2048,
+            1056
+          ],
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Magenta Sector 9, Café Triste and Quasartico Inc. alongside Wild Zone 18."
+        },
+        {
+          "fieldFind": 65,
+          "originalFilename": "1000035480.jpg",
+          "path": "assets/atlas/collectibles/magenta-9-wild-zone-18-gate-colorful-screw/map-close.jpg",
+          "sha256": "8ca39676dfcb8b52469739a54e11abcc8d423057267eab6c10d3addd0e19c393",
+          "gitBlob": "9a2cb8aad7affb00d4a83091e0b5638dd593554c",
+          "bytes": 371341,
+          "format": "JPEG",
+          "dimensions": [
+            2048,
+            1031
+          ],
+          "role": "map",
+          "label": "Map close",
+          "description": "Player marker on the inside edge of the rooftop block just below the zone symbol; marker is not an exact item coordinate."
+        },
+        {
+          "fieldFind": 65,
+          "originalFilename": "1000035481.jpg",
+          "path": "assets/atlas/collectibles/magenta-9-wild-zone-18-gate-colorful-screw/pickup-confirmation.jpg",
+          "sha256": "80971b67774bb1cc877d220c55eaa19d1ff0e0b990c7a44e9a715781d6a730e1",
+          "gitBlob": "04349b96574559134515843d898d245998ef9817",
+          "bytes": 572584,
+          "format": "JPEG",
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "Colorful Screw ×1 notification on the landing beside the blue signs."
+        }
+      ],
+      "notes": "Collectible find 65. The final photo confirms Colorful Screw ×1.\n\nStart at the rooftop entrance to Wild Zone 18 in Magenta Sector 9. Face the green 18 gate and look down to the right for the short metal stairs and blue signs. Step down onto the adjacent lower scaffold landing and collect the purple pickup beside the building. If approaching from street level, the central Magenta Sector 9 scaffold ladders are a documented way up to the roof; the photos begin at the gate.\n\nElevation: Lower scaffold landing immediately beside the rooftop entrance. Distinct from finds 55 and 56 on the North Boulevard street scaffold. Night observed; no time, weather or Roto-Glide requirement verified. No calibrated Atlas pin or canonical checklist number assigned.",
+      "research": [
+        {
+          "url": "https://www.gamespot.com/gallery/pokemon-legends-za-colorful-screw-locations/2900-7145/",
+          "note": "Northwest Lumiose cluster #3 distinguishes the platform by the rooftops from the two street scaffolds and another scaffold inside the zone."
+        },
+        {
+          "url": "https://raiderking.com/pokemon-legends-z-a-all-colorful-screws-locations/",
+          "note": "Magenta Sector 9 describes using the central scaffold ladders to reach the roof, then a drop for a neighbouring pickup. This supports a roof approach, not an exact match to its numbered listing."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
-    "sourceImportCommit": "32e79392492b6d26cfce25ecc466fcd6d102377f",
-    "archiveSha256": "b15d262831751b8167e60ae139a1b43878d23fef83824896eddcc3b20fe29d86",
+    "previousHead": "04347376a33d71c11dff232bc3e959952fcda9bc",
     "finds": [
-      51,
-      64
+      65,
+      65
     ],
-    "photos": 68,
-    "verifiedOriginalGitBlobMatches": 68,
+    "photos": 5,
+    "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true
   }
 }

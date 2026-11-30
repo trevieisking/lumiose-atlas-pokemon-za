@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 318 original photographs across 64 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 318 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 323 photographs across 65 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 323 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1330,3 +1330,21 @@ Elevation: Elevated scaffold platform. Calibrated Atlas coordinate and canonical
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-south-boulevard-racine-colorful-screw-ladder-scaffold/map-neighbourhood.webp) | Map neighbourhood — Outer side of South Boulevard northeast of Racine Construction and southwest of Restaurant Le Nah | `1000033252.jpg` | `map-neighbourhood.webp` |
 | [Map close](../../assets/atlas/collectibles/vert-south-boulevard-racine-colorful-screw-ladder-scaffold/map-close.webp) | Map close — Outer side of South Boulevard northeast of Racine Construction and southwest of Restaurant Le Nah | `1000033253.jpg` | `map-close.webp` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-south-boulevard-racine-colorful-screw-ladder-scaffold/pickup-confirmation.webp) | Pickup confirmation — Outer side of South Boulevard northeast of Racine Construction and southwest of Restaurant Le Nah | `1000033254.jpg` | `pickup-confirmation.webp` |
+
+## Colorful Screw — Magenta Sector 9 rooftop scaffold by the Wild Zone 18 entrance
+
+Collectible find 65. The final photo confirms Colorful Screw ×1.
+
+Start at the rooftop entrance to Wild Zone 18 in Magenta Sector 9. Face the green 18 gate and look down to the right for the short metal stairs and blue signs. Step down onto the adjacent lower scaffold landing and collect the purple pickup beside the building. If approaching from street level, the central Magenta Sector 9 scaffold ladders are a documented way up to the roof; the photos begin at the gate.
+
+Elevation: Lower scaffold landing immediately beside the rooftop entrance. Distinct from finds 55 and 56 on the North Boulevard street scaffold. Night observed; no time, weather or Roto-Glide requirement verified. No calibrated Atlas pin or canonical checklist number assigned.
+
+Research: [Northwest Lumiose cluster #3 distinguishes the platform by the rooftops from the two street scaffolds and another scaffold inside the zone.](https://www.gamespot.com/gallery/pokemon-legends-za-colorful-screw-locations/2900-7145/); [Magenta Sector 9 describes using the central scaffold ladders to reach the roof, then a drop for a neighbouring pickup. This supports a roof approach, not an exact match to its numbered listing.](https://raiderking.com/pokemon-legends-z-a-all-colorful-screws-locations/)
+
+| Photo | What to look for | Original filename |
+| --- | --- | --- |
+| [Approach](../../assets/atlas/collectibles/magenta-9-wild-zone-18-gate-colorful-screw/approach.jpg) | Purple pickup beam on the lower landing beside the short metal steps and blue signs at the roof gate. | `1000035477.jpg` |
+| [Map wide](../../assets/atlas/collectibles/magenta-9-wild-zone-18-gate-colorful-screw/map-wide.jpg) | Northwest Lumiose and Wild Zone 18. | `1000035478.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/magenta-9-wild-zone-18-gate-colorful-screw/map-neighbourhood.jpg) | Magenta Sector 9, Café Triste and Quasartico Inc. alongside Wild Zone 18. | `1000035479.jpg` |
+| [Map close](../../assets/atlas/collectibles/magenta-9-wild-zone-18-gate-colorful-screw/map-close.jpg) | Player marker on the inside edge of the rooftop block just below the zone symbol; marker is not an exact item coordinate. | `1000035480.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/magenta-9-wild-zone-18-gate-colorful-screw/pickup-confirmation.jpg) | Colorful Screw ×1 notification on the landing beside the blue signs. | `1000035481.jpg` |
