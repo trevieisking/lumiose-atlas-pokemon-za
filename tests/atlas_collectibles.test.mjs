@@ -295,18 +295,20 @@ test('real collectibles match displayed labels, accents and a bounded Wild Zone 
 });
 
 // AT-348 A3-01: immutable field evidence is additive and never owns progress or pins.
-test('all 65 field groups and 318 exact original photos are retained without assigning map pins or checklist IDs',()=>{
+test('all 66 field groups and 323 photos keep their exact source bytes and do not assign pins',()=>{
   const field=JSON.parse(read('docs/field-guides/collectible-photo-register.json'));
   const review=JSON.parse(read('docs/qa/AT348_A3_01_FIELD_EVIDENCE_CROSSWALK.json'));
   const page=read('collectible-fieldbook.html'),guide=read('docs/field-guides/collectible-locations.md');
-  assert.deepEqual(field.counts,{tm:22,item:20,screw:22,access:1,collectibleFinds:64,photos:318});
-  assert.equal(field.entries.length,65);
-  assert.equal(new Set(field.entries.map(e=>e.id)).size,65);
-  assert.equal((page.match(/<details class="field-find" id="/g)||[]).length,65);
-  assert.equal((page.match(/<img src="assets\/atlas\/(?:collectibles|access)\//g)||[]).length,318);
+  assert.deepEqual(field.counts,{tm:22,item:20,screw:23,access:1,collectibleFinds:65,photos:323});
+  assert.equal(field.entries.length,66);
+  assert.equal(new Set(field.entries.map(e=>e.id)).size,66);
+  assert.equal((page.match(/<details class="field-find" id="/g)||[]).length,66);
+  assert.equal((page.match(/<img src="assets\/atlas\/(?:collectibles|access)\//g)||[]).length,323);
+  const latest=field.entries.find(e=>e.fieldFind===65);
   const paths=field.entries.flatMap(e=>e.photos.map(p=>p.path));
-  assert.equal(new Set(paths).size,318);
-  assert.deepEqual(Object.keys(review.photo_git_blobs).sort(),paths.slice().sort());
+  assert.equal(new Set(paths).size,323);
+  assert.deepEqual(Object.keys(review.photo_git_blobs).sort(),paths.filter(p=>!latest.photos.some(f=>f.path===p)).sort());
+  assert.ok(read('sector-maps.html').includes('href="collectible-fieldbook.html#'+latest.id+'"'));
   for(const e of field.entries){
     assert.equal(e.atlasCoordinate,null);assert.equal(e.canonicalChecklistId,null);
     assert.ok(page.includes('id="'+e.id+'"'),e.id);
@@ -314,9 +316,14 @@ test('all 65 field groups and 318 exact original photos are retained without ass
       assert.ok(page.includes('src="'+p.path+'"')&&page.includes('href="'+p.path+'"'),p.path);
       assert.ok(guide.includes(p.path),p.path);
       const bytes=fs.readFileSync(new URL('../'+p.path,import.meta.url));
-      assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+      if(e===latest){
+        assert.equal(bytes.subarray(0,3).toString('hex'),'ffd8ff');
+        assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),p.sha256);
+      }else{
+        assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+      }
       const blob=crypto.createHash('sha1').update(Buffer.from('blob '+bytes.length+'\0')).update(bytes).digest('hex');
-      assert.equal(blob,review.photo_git_blobs[p.path],p.path+' exact source Git blob');
+      assert.equal(blob,e===latest?p.gitBlob:review.photo_git_blobs[p.path],p.path+' exact source Git blob');
     }
   }
   assert.match(page,/No collection progress is changed/);

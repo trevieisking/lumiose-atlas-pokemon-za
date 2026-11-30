@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-348 — Place all registered photo evidence before Workspace handoff (Manifest 215 / Joint Ledger 223)
+
+[GitHub-only release gate](docs/qa/AT348_GITHUB_ONLY_RELEASE_CANDIDATE.md). Verify all 323 registered photos on GitHub main and in the fieldbook before the next Workspace release prompt. Keep #226 open; preserve original game checklists and do not infer exact pins.
+
 ## AT-348 — Rooftop and park catch routes (Manifest 214 / Joint Ledger 222)
 
 30 November 2026. [Evidence and next checks](docs/qa/AT348_ROOFTOP_AND_PARK_ROUTES.md). Hawlucha gains a second rooftop route and sector-specific ordinary and chance-Alpha levels. Skiddo and Gogoat gain precise search areas, and the Gogoat card links the XL requirement and offline evolution option. Preserve the shared card layout, Read Aloud and saved progress. The remaining habitat, Hyperspace and Alpha route audit is still open. Photo PR #226 and live Workspace v47 are unchanged.
