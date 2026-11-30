@@ -49,15 +49,24 @@ function zoneRoster(z){const names=zoneRosters[z.id]||[];return `<details class=
 function accessNotes(z){const rows=accessRoutes.filter(r=>r.zone===z.id);return rows.length?`<div class="access-notes route-directions"><b>Follow this close-up</b>${rows.map(r=>`<div class="route-head"><span class="route-symbol type-${r.type}">${r.type}</span><div><strong>${escape(r.label)}</strong><small>Start: ${escape(r.start)}</small></div></div><ol>${r.steps.map(step=>`<li>${escape(step)}</li>`).join('')}</ol><p class="route-target"><b>Look for:</b> ${escape(r.target)}${r.screws?.length?` · Screw ${r.screws.map(n=>'#'+n).join(', ')}`:''}</p><p class="route-unlock"><b>When:</b> ${escape(r.unlock)}</p>`).join('')}<small>The pin locates a search area on a flat city map. The building entrance and roof level must be checked in the game; R is a roof target without a verified entry pin.</small></div>`:`<div class="access-notes route-directions"><b>How to use this close-up</b><ol><li>Start at the numbered Wild Zone emblem and orient the streets to the enlarged map above.</li><li>Tap a Poké Ball pin to see the item name and level clue. Ground and roof pickups can overlap on a flat map.</li><li>No specific ladder, scaffold or Holovator entrance has been verified for this zone clip. Use the nearby sector map for other roof landmarks rather than treating a generic item pin as an access point.</li></ol><a href="sector-maps.html">Check numbered sector routes</a></div>`}
 function bindAccess(scope){scope.querySelectorAll('[data-access-zone],[data-screw-lead]').forEach(b=>b.addEventListener('click',()=>{const r=accessRoutes.find(a=>a.zone===Number(b.dataset.accessZone||b.dataset.screwLead));const host=b.closest('.zone-close-card');const info=host?.querySelector('.mapped-item-info');if(info&&r)info.innerHTML=`<span class="access-info-symbol">${b.dataset.screwLead?'✣':r.type}</span><span><b>${escape(r.label)} · start: ${escape(r.start)}</b><small>${escape(r.steps[0])} Target: ${escape(r.target)}. Full directions below the map.</small></span>`}))}
 
+function sideTarget(hash){
+  return /^#sidequests:quest-([1-9]|[1-9]\d|1\d\d|200|EX[1-3])$/.exec(hash)?.[1] || '';
+}
+function showLocation(initial=false){
+  const quest=sideTarget(location.hash);
+  setView(initial&&location.search.includes('pokemon=')?'pokedex':location.hash.slice(1).split(':')[0]||'home',{sideQuest:quest});
+}
 function setView(name,options={}){
   if(!views.includes(name))name='home';
   if(name!=='pokedex'&&location.search.includes('pokemon=')){const u=new URL(location.href);u.searchParams.delete('pokemon');history.replaceState(null,'',u.pathname+u.search+u.hash)}
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===name));
   document.querySelectorAll('#sideNav a').forEach(el=>el.classList.toggle('active',el.dataset.view===name));
-  if(location.hash!==`#${name}`)history.replaceState(null,'',`#${name}`);
+  const hash=name==='sidequests'&&options.sideQuest?`#sidequests:quest-${options.sideQuest}`:`#${name}`;
+  if(location.hash!==hash)history.replaceState(null,'',hash);
   if(name==='walkthrough'&&options.mission){state.missionFilter='All';$('#missionSearch').value='';renderMissions()}
   window.scrollTo({top:0,behavior:'instant'});
   if(options.mission){const target=document.querySelector(`#mission-${options.mission}`);if(target){target.classList.add('open');target.scrollIntoView({behavior:'smooth',block:'center'})}}
+  if(name==='sidequests'&&options.sideQuest)revealSideQuest(options.sideQuest);
   document.title=`${name==='home'?'Free Online Player’s Guide':name[0].toUpperCase()+name.slice(1)+' · Free Online Player’s Guide'} | Pokémon Legends: Z-A`;
 }
 document.addEventListener('click',e=>{
@@ -67,7 +76,7 @@ document.addEventListener('click',e=>{
   const mapGo=e.target.closest('[data-open-zone]');if(mapGo){state.district='All';state.zoneSelected=Number(mapGo.dataset.openZone);renderMap();setView('maps');$('#mapZoneDetail').scrollIntoView({behavior:'smooth',block:'center'});return}
   const itemGo=e.target.closest('[data-items-zone]');if(itemGo){state.itemZone=String(itemGo.dataset.itemsZone);renderItems();setView('items');return}
 });
-window.addEventListener('hashchange',()=>setView(location.hash.slice(1)));
+window.addEventListener('hashchange',()=>showLocation());
 
 function makeTabs(el,labels,current,onClick){el.innerHTML=labels.map(label=>`<button type="button" class="${current===label?'active':''}" data-filter="${escape(label)}" aria-pressed="${current===label}">${escape(label)}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>onClick(b.dataset.filter)))}
 function updateProgress(){const n=state.completed.size,p=Math.round(n/42*100);$('#sideProgress').textContent=`${n} / 42 missions`;$('#sidePercent').textContent=p+'%';$('#sideMeter').style.width=p+'%';$('#progressText').textContent=`${n} of 42 missions complete`;$('#trackerMeter').style.width=p+'%'}
@@ -78,7 +87,12 @@ function missionPickupRows(m){
   if(!groups.length)return '<p class="mission-no-pickups">No fixed Wild Zone opens in this mission. Follow the active in-game objective marker and collect any glowing item balls along your route.</p>';
   return groups.map(zone=>{const rows=zoneItems[zone]||[];return `<div class="mission-pickup-group"><div class="mission-pickup-head"><b>Wild Zone ${pad(zone)} · ${escape(zoneById(zone)?.district||'Lumiose')}</b><button type="button" data-items-zone="${zone}">All pickups ↗</button></div><div class="mission-pickup-list">${rows.length?rows.map((r,i)=>pickupHTML(zone,i,r,true)).join(''):'<span class="muted">Loading zone item list…</span>'}</div></div>`}).join('');
 }
-function pickupHTML(zone,index,r,compact=false){const key=`${zone}-${index}`,checked=state.itemsDone.has(key),method=r.method||'Listed in this Wild Zone; compare the written clue and existing game landmarks';return `<label class="pickup ${compact?'compact':''} ${checked?'checked':''}"><input type="checkbox" data-pickup="${key}" ${checked?'checked':''} aria-label="Mark ${escape(r.name)} pickup ${index+1} in Wild Zone ${zone} collected"><span class="item-icon"><img loading="lazy" src="${escape(itemIcon(r.icon))}" alt="" onerror="this.style.display='none'"></span><span class="pickup-copy"><b>${escape(r.name)}${r.quantity?' × '+escape(r.quantity):''}</b><small>${escape(method)}</small></span></label>`}
+function pickupHTML(zone,index,r,compact=false){
+ const key=`${zone}-${index}`,checked=state.itemsDone.has(key),method=r.method||'Listed in this Wild Zone; compare the written clue and existing game landmarks';
+ const photo=/^[a-z0-9-]+$/.test(r.photoAnchor||'')?`<a style="display:block" href="collectible-fieldbook.html#${r.photoAnchor}">Photo directions ↗</a>`:'';
+ const tag=photo?'div':'label';
+ return `<${tag} class="pickup ${compact?'compact':''} ${checked?'checked':''}"><input type="checkbox" data-pickup="${key}" ${checked?'checked':''} aria-label="Mark ${escape(r.name)} pickup ${index+1} in Wild Zone ${zone} collected"><span class="item-icon"><img loading="lazy" src="${escape(itemIcon(r.icon))}" alt="" onerror="this.style.display='none'"></span><span class="pickup-copy"><b>${escape(r.name)}${r.quantity?' × '+escape(r.quantity):''}</b><small>${escape(method)}</small>${photo}</span></${tag}>`;
+}
 const routeWindows=[[5,1,3],[6,4,9],[7,10,16],[8,17,22],[10,23,29],[14,30,40],[15,41,43],[19,44,55],[20,56,69],[24,70,73],[26,74,85],[30,86,90],[31,91,94],[35,95,106],[38,107,116],[39,117,119]];
 const hyperWindows=[[1,121,130],[3,131,146],[6,147,150],[8,151,165],[9,166,174],[11,175,187],[14,188,200]];
 function routeRequests(range, limit=8){
@@ -111,11 +125,22 @@ $('#missionSearch').addEventListener('input',renderMissions);
 $('#clearProgress').addEventListener('click',()=>{if(!state.completed.size)return;if(confirm('Clear all 42 mission checkmarks on this device?')){state.completed.clear();persistProgress();renderMissions()}});
 
 let sideQuests=[];
+function revealSideQuest(id){
+  if(!sideQuests.some(s=>s.number===id))return;
+  state.sideFilter='All';
+  $('#sideSearch').value='';
+  renderSideQuests();
+  const target=document.getElementById('tracker-quest-'+id);
+  if(!target)return;
+  target.querySelector('details').open=true;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'center'});
+}
 function renderSideQuests(){
   makeTabs($('#sideTabs'),['All','Base game','Mega Dimension','EX'],state.sideFilter,v=>{state.sideFilter=v;renderSideQuests()});
   const q=$('#sideSearch').value.trim().toLowerCase();
   let rows=sideQuests.filter(s=>{let n=Number(s.number);let category=s.number.startsWith('EX')?'EX':n<=119?'Base game':'Mega Dimension';return (state.sideFilter==='All'||state.sideFilter===category)&&(!q||`${s.number} ${s.name}`.toLowerCase().includes(q))});
-  $('#sideList').innerHTML=rows.length?rows.map(s=>`<article class="side-quest ${state.sideCompleted.has(s.number)?'done':''}"><input type="checkbox" data-side-check="${escape(s.number)}" aria-label="Mark side mission ${escape(s.number)} complete" ${state.sideCompleted.has(s.number)?'checked':''}><span class="side-quest-number">#${escape(s.number)}</span><strong>${escape(s.name)}</strong><details class="side-route"><summary>Field notes ↓</summary><div>${sideGuidance[s.number]}<a href="side-missions.html#quest-${escape(s.number)}">Read this quest on our guide ↗</a></div></details></article>`).join(''):'<div class="empty">No side missions match that search.</div>';
+  $('#sideList').innerHTML=rows.length?rows.map(s=>`<article id="tracker-quest-${escape(s.number)}" tabindex="-1" class="side-quest ${state.sideCompleted.has(s.number)?'done':''}"><input type="checkbox" data-side-check="${escape(s.number)}" aria-label="Mark side mission ${escape(s.number)} complete" ${state.sideCompleted.has(s.number)?'checked':''}><span class="side-quest-number">#${escape(s.number)}</span><strong>${escape(s.name)}</strong><details class="side-route"><summary>Field notes ↓</summary><div>${sideGuidance[s.number]}<a href="side-missions.html#quest-${escape(s.number)}">Read this quest on our guide ↗</a></div></details></article>`).join(''):'<div class="empty">No side missions match that search.</div>';
   $('#sideList').querySelectorAll('[data-side-check]').forEach(box=>box.addEventListener('change',()=>{const id=box.dataset.sideCheck;box.checked?state.sideCompleted.add(id):state.sideCompleted.delete(id);box.closest('.side-quest').classList.toggle('done',box.checked);try{localStorage.setItem('lumiose-atlas-side-progress',JSON.stringify([...state.sideCompleted]))}catch{}updateSideProgress()}));
   for (const [index, quest] of rows.entries()) {
     const card = $('#sideList').children[index];
@@ -125,7 +150,7 @@ function renderSideQuests(){
 }
 function updateSideProgress(){let n=state.sideCompleted.size;$('#sideQuestProgress').textContent=`${n} of 203 complete`;$('#sideQuestMeter').style.width=Math.round(n/203*100)+'%'}
 $('#sideSearch').addEventListener('input',renderSideQuests);
-fetch('side-guide.json').then(r=>{if(!r.ok)throw Error('Side mission index unavailable');return r.json()}).then(rows=>{sideQuests=rows;renderSideQuests();renderMissions();renderHyperRows()}).catch(()=>{$('#sideList').innerHTML='<div class="empty">The side mission index could not be loaded. Refresh to retry.</div>'});
+fetch('side-guide.json').then(r=>{if(!r.ok)throw Error('Side mission index unavailable');return r.json()}).then(rows=>{sideQuests=rows;renderSideQuests();const target=sideTarget(location.hash);if(target)revealSideQuest(target);renderMissions();renderHyperRows()}).catch(()=>{$('#sideList').innerHTML='<div class="empty">The side mission index could not be loaded. Refresh to retry.</div>'});
 
 let hyperRows=[];
 function renderHyperRows(){if(!hyperRows.length)return;$('#hyperMissions').innerHTML=hyperRows.map(m=>`<article class="hyper-card"><div class="hyper-top"><span class="hyper-number">${String(m.number).padStart(2,'0')}</span><h3>${escape(m.name)}</h3></div>${hyperspaceGuidance[m.number]}<div class="journey-inline">${routeRequests(hyperWindows.find(r=>r[0]===m.number))}<a href="journey.html#hyper-${m.number}">Next steps in the complete DLC route</a> · <a href="hyperspace-maps.html">Hyperspace maps</a></div><button type="button" data-go="berries">Plan a Hyperspace donut ↗</button></article>`).join('')}
@@ -246,7 +271,7 @@ $('#mapAll').addEventListener('click',()=>{state.district='All';state.zoneSelect
 function renderItems(){
   $('#itemZoneTabs').innerHTML=['All',...zones.map(z=>z.id)].map(z=>`<button type="button" class="${String(state.itemZone)===String(z)?'active':''}" data-item-zone="${z}">${z==='All'?'All zones':pad(z)}</button>`).join('');
   $('#itemZoneTabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state.itemZone=b.dataset.itemZone;renderItems()}));
-  const q=$('#itemSearch').value.trim().toLowerCase();let total=0;
+  const q=$('#itemSearch').value.trim().toLowerCase().replace(/\btm\s+(?=\d)/g,'tm');let total=0;
   $('#itemResults').innerHTML=zones.filter(z=>state.itemZone==='All'||String(z.id)===String(state.itemZone)).map(z=>{const rows=(zoneItems[z.id]||[]).map((r,i)=>({r,i})).filter(({r})=>!q||`${r.name} ${r.method} ${z.id} ${z.district}`.toLowerCase().includes(q));if(!rows.length)return '';total+=rows.length;return `<article class="item-zone"><div class="item-zone-head"><div><span class="zone-badge">${pad(z.id)}</span><div><span class="kicker">WILD ZONE ${pad(z.id)} · ${escape(z.district)}</span><h3>${rows.length} pickup${rows.length===1?'':'s'} to check</h3></div></div><button type="button" data-open-zone="${z.id}">Show on map ↗</button></div><div class="item-pickup-grid">${rows.map(({r,i})=>pickupHTML(z.id,i,r)).join('')}</div><button type="button" class="zone-source" data-open-zone="${z.id}">See its mapped pickups ↗</button></article>`}).join('')||'<div class="empty">No listed item matches your search.</div>';
   bindPickups($('#itemResults'));updateItemProgress();
 }
@@ -272,7 +297,7 @@ initDonuts();
 fetch('zone-items.json').then(r=>{if(!r.ok)throw Error('Item atlas unavailable');return r.json()}).then(data=>{zoneItems=data;renderItems();renderMap();renderMissions()}).catch(()=>{$('#itemResults').innerHTML='<div class="empty">Item data could not be loaded. Refresh to retry.</div>'});
 Promise.all(['zone-rosters.json','map-access.json','screw-areas.json'].map(path=>fetch(path).then(r=>{if(!r.ok)throw Error(path);return r.json()}))).then(([rosters,access,screwList])=>{zoneRosters=rosters;accessRoutes=access;screwAreas=screwList;renderMap();renderMissions();renderDex();renderScrews()}).catch(()=>{$('#screwList').textContent='The roof fieldbook could not load. Refresh to retry.'});
 
-renderMissions();renderBosses();renderAlphas();renderBerries();renderMap();renderScrews();renderLegends();updateProgress();setView(location.search.includes('pokemon=')?'pokedex':location.hash.slice(1)||'home');
+renderMissions();renderBosses();renderAlphas();renderBerries();renderMap();renderScrews();renderLegends();updateProgress();showLocation(true);
 
 installAreaSurface({surface:'main',onSelection:({selection})=>{
   const zone=/^wz-(\d{2})$/.exec(selection.areaId||'');

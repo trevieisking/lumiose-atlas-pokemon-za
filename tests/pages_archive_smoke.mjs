@@ -119,6 +119,38 @@ try {
     await page.keyboard.press("Escape");
     assert.equal(await review.getAttribute("aria-expanded"),"false");
     assert.deepEqual([...new Set(failedLocal)], [], "Broken local requests in v48 Pages copy");
+    await page.goto(v48 + "items.html#zone-1");
+    const fieldSearch = page.locator("#field-item-search");
+    for (const [query, anchor] of [["Work Up","wild-zone-1-work-up-rooftop-terrace"],
+      ["TM103","wild-zone-1-work-up-rooftop-terrace"],["Swift","wild-zone-2-swift-central-island"],
+      ["TM 027","wild-zone-2-swift-central-island"]]) {
+      await fieldSearch.fill(query);
+      const link = page.getByRole("link",{name:/Photo directions/});
+      assert.equal(await link.count(),1);
+      assert.equal(await link.getAttribute("href"),"collectible-fieldbook.html#"+anchor);
+    }
+    await page.getByRole("link",{name:/Photo directions/}).click();
+    assert.equal(new URL(page.url()).hash, "#wild-zone-2-swift-central-island");
+    await page.evaluate(() => {
+      localStorage.setItem("lumiose-atlas-side-progress",'["23","EX3"]');
+      localStorage.setItem("lumiose-atlas-items",'["1-10","1-1"]');
+    });
+    await page.goto(v48 + "index.html#items");
+    await page.locator("#itemSearch").fill("Work Up");
+    const workUp = page.locator('#itemResults [data-pickup="1-10"]');
+    await workUp.waitFor();
+    assert.equal(await workUp.isChecked(),true);
+    for (const id of ["17","23","120","EX3"]) {
+      await page.goto(v48 + "side-missions.html#quest-" + id);
+      await page.locator("#quest-"+id).getByRole("link",{name:/Track this request/}).click();
+      assert.equal(new URL(page.url()).hash,"#sidequests:quest-"+id);
+      const card = page.locator("#tracker-quest-"+id);
+      await card.locator("details[open]").waitFor();
+      assert.equal(await card.evaluate(el => el === document.activeElement),true);
+      assert.equal(await card.locator("input").isChecked(),["23","EX3"].includes(id));
+    }
+    assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-side-progress")),'["23","EX3"]');
+    assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-items")),'["1-10","1-1"]');
     await page.close();
   }
 } finally { await browser?.close();server.kill(); }
