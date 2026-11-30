@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-350 — Eternal Flower Floette fight and Gardevoir preparation
+
+30 November 2026. [Boss strategy evidence](docs/qa/AT350_FLOETTE_GARDEVOIR_BOSS_PLAN.md): separate a winning contributor moveset from real weaknesses and give each player a timing cue. Add a short move-preparation route for the earlier Zygarde strategy.
+
 ## AT-350 — Optional Gardevoir strategy for Main Mission 42
 
 30 November 2026. [Evidence and release scope](docs/qa/AT350_ZYGARDE_GARDEVOIR_PLAYER_ROUTE.md): Trev’s written first-win route and a single optional outbound video link on the Mission 42 surfaces. No video embed, dependency, or changes to the original site.

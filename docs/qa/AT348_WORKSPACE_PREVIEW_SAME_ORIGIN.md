@@ -43,7 +43,7 @@ unpublished export experiment and is not the base for this preview.
    Do not add player accounts. Existing GitHub saves live at a different
    address and are not automatically imported. Do not claim a preview on a
    different origin can see real live saves. Use synthetic saves instead.
-4. Compare before and after in an isolated browser. Open Main 03, Main 42’s written Zygarde strategy and optional outbound link, the two
+4. Compare before and after in an isolated browser. Open Main 03, Main 39’s Floette battle plan, Main 42’s written Zygarde strategy and optional outbound link, the two
    Wild Zone 1 gifts, Work Up and Swift photos, exact side trackers #17,
    #23, #120 and EX3, the regular and Hyperspace walkthroughs, the maps,
    the Zone 15 Earth Power and Larvitar routes, Side Mission 80’s lift,
