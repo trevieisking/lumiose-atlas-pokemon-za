@@ -47,3 +47,11 @@
 .atlas-article .journey-card[hidden],.atlas-article .journey-chapter[hidden],.atlas-article .journey-empty[hidden]{display:none!important}
 @media(max-width:760px){.atlas-article .journey-card{padding:15px 14px}.atlas-article .journey-zone-grid{grid-template-columns:1fr}.atlas-article .journey-dlc-intro{padding:17px}.atlas-article .journey-ex-grid{grid-template-columns:1fr}.atlas-article .journey-filters{gap:5px}.atlas-article .journey-filters button{font-size:12px;padding:8px 10px}.atlas-article .journey-steps>li{padding-left:35px}.atlas-article .journey-footer{align-items:flex-start}.atlas-article .journey-toolbar{padding:13px}}
 @media(prefers-reduced-motion:reduce){.atlas-article .journey-card{scroll-behavior:auto}}
+
+/* The chapter side index reads the canonical side-mission cards. */
+.atlas-article .journey-side-restored summary{cursor:pointer;font-weight:700}
+.atlas-article .journey-side-restored li{margin:.45rem 0}
+.atlas-article .journey-side-restored p{margin:.4rem 0}
+.atlas-article .journey-side-restored .route-answer{border:1px solid #e3d6b5;border-radius:.45rem;padding:.4rem .65rem}
+.atlas-article .journey-side-list{padding-inline-start:1.25rem}
+.atlas-article .journey-side-list a{font-weight:700}
