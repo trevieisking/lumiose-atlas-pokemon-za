@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-348 — Wild Zone 19 item directions
+
+30 November 2026. [Source comparison and checklist rules](docs/qa/AT348_WILD_ZONE_19_ITEMS.md): give practical directions for eight existing Jaune Sector 8 item rows, including TM079 Hurricane behind the brambles. Keep the disputed potion row and existing progress IDs. Document the separately reported Max Revive without changing totals or adding an exact pin.
+
 ## AT-348 — Wild Zone 18 street and rooftop alignment
 
 30 November 2026. The [Zone 18 evidence and acceptance notes](docs/qa/AT348_WILD_ZONE_18_ROUTE.md) keep the map, Pokédex, Alpha fieldbook and Journey aligned. Separate the road and rooftop encounters, give the ladder approach and day/night split, and place the visit after Rank B. No new pin, photo, save ID or native release. See the [same-address Preview handoff](docs/qa/AT348_WORKSPACE_PREVIEW_SAME_ORIGIN.md).
