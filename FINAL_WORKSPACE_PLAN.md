@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-348 — Photo-led catch directions (Manifest 213 / Joint Ledger 221)
+
+30 November 2026. [Sources and scope](docs/qa/AT348_HABITAT_PHOTO_FOLLOWUP.md). Five existing catch cards gain readable route, weather or time guidance. The 128 original photos remain private. The full route audit continues; the live Workspace and photo PR #226 are unchanged.
+
 ## AT-348 — Staryu habitat and free Starmie route (Manifest 212 / Joint Ledger 220)
 
 30 November 2026. [Audit and validation](docs/qa/AT348_STARYU_STARMIE_FIELD_EVIDENCE.md). Staryu and Starmie gain verified level bands and a city lead; Side Mission 100 no longer assumes buying a Water Stone. A browser regression now opens Base stats before checking Mankey's existing form note. Photo intake and live guide unchanged.

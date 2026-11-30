@@ -606,7 +606,7 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), url + ' width');
     }
     await page.goto(address + '/index.html#pokedex');
-    for (const [number, cue] of [[87, '20–22'], [89, '62–63'], [90, 'where the Venipede group usually gathers'], [116, 'not a fixed spawn'], [117, 'fixed level'], [135, 'Passage Ombrage'], [136, 'stay at least 10 seconds'], [145, 'Restaurant Le Nah'], [146, 'Alpha Dratini'], [147, 'in the rotating pool'], [209, 'central stone plinth'], [210, 'Alpha status carries over'], [211, 'Infinite Z-A Royale do not award it']]) {
+    for (const [number, cue] of [[87, '20–22'], [89, '62–63'], [90, 'where the Venipede group usually gathers'], [116, 'not a fixed spawn'], [117, 'fixed level'], [134, 'drop right onto the lower roof'], [135, 'Passage Ombrage'], [136, 'stay at least 10 seconds'], [145, 'Restaurant Le Nah'], [146, 'Alpha Dratini'], [147, 'in the rotating pool'], [202, 'sandy patches around the edge'], [204, 'for Jumbo Variety go at night'], [209, 'central stone plinth'], [210, 'Alpha status carries over'], [211, 'Infinite Z-A Royale do not award it'], [216, 'return after the weather clears'], [224, 'central pavilion in Wild Zone 19']]) {
       const card = page.locator('#dex-base-' + number);
       if ((await card.locator('.dex-toggle').getAttribute('aria-expanded')) === 'false') await card.locator('.dex-toggle').click();
       const habitat = card.locator('.dex-location');
