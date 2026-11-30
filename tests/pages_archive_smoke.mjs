@@ -179,6 +179,32 @@ try {
     assert.equal(await starmieTracker.locator("input").isChecked(),false);
     assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-side-progress")),'["23","EX3"]');
     assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-items")),'["1-10","1-1","16-0","16-1"]');
+    await page.goto(v48 + "side-missions.html#quest-4");
+    const sommi = page.locator("#quest-4");
+    await sommi.getByRole("button",{name:"Read Aloud",exact:true}).first().click();
+    await page.waitForFunction(() => window.atlasSpoken.join(" ").includes("Roar by the chimney"));
+    assert.match(await sommi.innerText(), /₽1,200, Exp. Candy S ×3, Fresh Water ×1/);
+    const stops = [
+      ["TM005 Roar photos","rouge-plaza-cafe-pokemon-amie-roar-rooftop",5],
+      ["Lower blue-sign scaffold","rouge-plaza-west-lower-blue-sign-scaffold-colorful-screw",5],
+      ["Higher scaffold below the web bridge","rouge-plaza-west-upper-web-bridge-scaffold-colorful-screw",5]
+    ];
+    for (const [name,slug,count] of stops) {
+      await page.goto(v48 + "side-missions.html#quest-4");
+      await sommi.getByRole("link",{name,exact:true}).click();
+      assert.equal(new URL(page.url()).hash,"#"+slug);
+      const gallery = page.locator("#"+slug);
+      assert.equal(await gallery.locator("img").count(),count);
+      if (!(await gallery.evaluate(el => el.open))) await gallery.locator("summary").click();
+      await gallery.locator("a:has(img)").last().click();
+      await page.waitForFunction(() => document.querySelector("dialog[open] img")?.naturalWidth > 0);
+      await page.locator("dialog[open]").getByRole("button",{name:"Close",exact:true}).click();
+    }
+    await page.goto(v48 + "sector-maps.html#magenta-2");
+    await page.locator("#magenta-2").getByRole("link",{name:"See the courtyard scaffold photos"}).click();
+    const courtyard = page.locator("#magenta-2-lysandre-cafe-courtyard-colorful-screw");
+    assert.equal(await courtyard.locator("img").count(),4);
+    assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-side-progress")),'["23","EX3"]');
     await page.close();
   }
 } finally { await browser?.close();server.kill(); }

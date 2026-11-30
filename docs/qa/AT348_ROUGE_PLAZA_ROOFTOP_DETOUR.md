@@ -1,0 +1,7 @@
+# AT-348: Three Screw galleries and the west Rouge Plaza rooftop detour
+
+Intake PR #226, exact head `7f817fe4b5e642cc8424dfd8fef47efb6a6436a3`: 14 original JPEGs. This release reuses the same blob IDs in the GitHub Pages guide and brings the public register to 337 photos. The 323 earlier asset paths and their bytes remain unchanged.
+
+Side Mission 4 identifies Sommi and the [west plaza Holovator](https://www.thonky.com/pokemon-legends-z-a/side-mission-004-a-break-time-battle). Trev’s close maps for finds 39, 67 and 68 show the same building across Autumnal Avenue from Café Pokémon-Amie. [The played TM guide](https://raiderking.com/pokemon-legends-z-a-all-tms-locations/) corroborates TM005 Roar by the roof chimney. [The played Screw guide](https://raiderking.com/pokemon-legends-z-a-all-colorful-screws-locations/) corroborates two separate scaffold pickups reached from this roof. Pick up Roar first, then check the two levels separately. The exact drop angle, a direct route between the two levels and any Roto-Glide requirement are not established. The three pickups are not Sommi’s mission rewards.
+
+The photographed courtyard in find 66 matches the existing Magenta Sector 2 scaffold clue, so the existing sector card links to the photos. The likely matches of finds 67/68 to Screw #25/#26 remain research notes only. No checklist rows, IDs, map coordinates or saved data change. Photo intake remains open. Original Workspace v48 is unchanged.

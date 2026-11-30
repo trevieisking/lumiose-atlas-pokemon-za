@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-348 — Three new Screw galleries and Sommi’s rooftop route
+
+30 November 2026. [Photo and route release evidence](docs/qa/AT348_ROUGE_PLAZA_ROOFTOP_DETOUR.md): reuse 14 intact photographs for finds 66–68; link the two west Rouge Plaza platforms and TM005 Roar from Side Mission 4. Leave map coordinates and saves alone.
+
 ## AT-348 — Wild Zone 16 pickup routes and Side Mission 100
 
 30 November 2026. [Evidence and preservation checks](docs/qa/AT348_WILD_ZONE_16_ITEMS.md): fill nine existing pickup routes, name Liquidation, and connect the separate post-quest Moon Stone to all Side Mission 100 answers. Leave saved IDs, reward amounts, map geometry and photographs unchanged.

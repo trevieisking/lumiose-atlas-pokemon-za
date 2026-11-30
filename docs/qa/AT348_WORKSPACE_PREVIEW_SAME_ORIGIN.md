@@ -21,13 +21,16 @@ unpublished export experiment and is not the base for this preview.
    native site, not an iframe or redirect to GitHub. For the known v48
    baseline, the minimal overlay is `app.js`, `items.html`,
    `side-missions.html`, `side-guide.json`, `atlas-mission-guidance.js`, `zone-items.json`, `field-item-search.mjs`, `collectible-fieldbook.html`,
-   `collectible-photo-register.json`, `journey.html`, `maps.html`,
+   `collectible-photo-register.json`, `journey.html`, `maps.html`, `sector-maps.html`,
    `wild-zone-fieldbook.mjs`, `atlas-article-links.js` and
    `atlas-area-evidence.json`, all under the native `dist/`. Review any newer deltas
    file-by-file before widening this set. Do not copy the GitHub edition
    banner, its feedback relay/owner route, GitHub host paths, CI, old archives
    or diagnostic pages. Preserve the existing native Rate / report panel,
-   photo upload and private owner page. No existing originals need re-upload.
+   photo upload and private owner page. Retain all 323 existing originals. For
+   the 337-photo release, copy only the 14 missing original JPEGs from the
+   three find 66–68 folders named in the register, matching their SHA-256
+   digests. The photos are already in GitHub; do not ask Trev to upload them.
 3. Retain these six browser storage keys, value types and ID meanings, without
    migration, clearing, server copies or automatic rewrites:
    - `lumiose-atlas-progress`: numeric main mission IDs.
@@ -47,8 +50,8 @@ unpublished export experiment and is not the base for this preview.
    the Zone 17 pickup notes and searchable TM062 Flamethrower,
    the Zone 18 ladder route, day/night Pokédex entries and searchable TM065
    Stone Edge route, Zone 19’s item
-   directions and searchable TM079 Hurricane with existing checkmarks, the 323-photo
-   register and the existing photo-report panel. Check public
+   directions and searchable TM079 Hurricane with existing checkmarks, the 337-photo
+   register, the three new galleries, and the optional Side Mission 4 Roar and two-screw route and the existing photo-report panel. Check public
    navigation with no login, admin protection without reading real reports,
    audible Read Aloud on Android and desktop, and phone/desktop layout.
    Use mocks for report submissions; don't create production test reports.
