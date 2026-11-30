@@ -3,7 +3,7 @@ import {
   appendGuidePanel, appendMissionLinks, appendSideMissionLinks,
   sectorLinks, zoneLinks
 } from "./atlas-guide-links.mjs";
-import {wildZoneFieldbookMarkup} from "./wild-zone-fieldbook.mjs";
+import {wildZoneFieldbookMarkup,wildZone18RouteMarkup} from "./wild-zone-fieldbook.mjs";
 
 // Sites serves the same article from its canonical extensionless route.
 const page = location.pathname.split("/").filter(Boolean).at(-1)?.replace(/\.html$/i, "") + ".html";
@@ -14,6 +14,7 @@ if (zonePages.includes(page)) {
   for (let number = 1; number <= 20; number++) {
     const card = byId("zone-" + number);
     if (page === "maps.html") card?.insertAdjacentHTML("beforeend", wildZoneFieldbookMarkup(number));
+    if (page === "alphas.html" && number === 18) card?.insertAdjacentHTML("beforeend", wildZone18RouteMarkup(true));
     appendGuidePanel(card, "Maps, photographs and written notes", zoneLinks(number, page));
   }
 }

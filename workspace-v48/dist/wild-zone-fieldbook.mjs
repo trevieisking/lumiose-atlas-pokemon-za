@@ -871,6 +871,79 @@ export const wildZoneRecords = [
   }
 ];
 function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+
+const zone18Unlock = "After reaching Rank B (finish Main Mission 30; available at the start of Main Mission 31).";
+const zone18Climb = "From the street gate, take the alley beside Alpha Salamence to the scaffolding where Alpha Lopunny patrols. Climb the ladder by the scaffolding to reach the upper gate.";
+const zone18Encounters = {
+  "Bagon": [
+    "Ground",
+    "Day or night",
+    "44–45",
+    "Check the grass just off the main road, past Alpha Salamence."
+  ],
+  "Swablu": [
+    "Rooftop",
+    "Day only",
+    "44–45",
+    "Look on the roof inside the upper gate."
+  ],
+  "Altaria": [
+    "Rooftop",
+    "Day only",
+    "46–47",
+    "Look on the roof inside the upper gate."
+  ],
+  "Noibat": [
+    "Rooftop",
+    "Night only",
+    "44–45",
+    "At night, check the same rooftop used by Swablu and Altaria during the day."
+  ],
+  "Noivern": [
+    "Rooftop",
+    "Night only",
+    "48–49",
+    "At night, check the same rooftop used by Swablu and Altaria during the day."
+  ],
+  "Fennekin": [
+    "Higher rooftop",
+    "Day or night",
+    "20–25",
+    "Look on the higher roof opposite the Swablu and Noibat roof. Use the chimney for cover when you approach; Fennekin can flee if it spots you."
+  ],
+  "Salamence": [
+    "Ground · Fixed Alpha",
+    "Day or night",
+    "61–62",
+    "Check the main road near the street gate."
+  ],
+  "Lopunny": [
+    "Ground · Fixed Alpha",
+    "Day or night",
+    "55–56",
+    "Follow the alley beside Alpha Salamence to the scaffolding."
+  ]
+};
+export function wildZone18UnlockMarkup(){
+ return '<p data-wz18-unlock><strong>Unlock:</strong> '+escapeHtml(zone18Unlock)+'</p>';
+}
+const zone18Facts = ([floor,time,levels]) => [floor,time,'Lv. '+levels].join(' · ');
+export function wildZone18DexMarkup(name){
+ if(!Object.hasOwn(zone18Encounters,name))return '';
+ const row=zone18Encounters[name];
+ const climb=row[0].toLowerCase().includes('rooftop')?zone18Climb+' ':'';
+ return '<section class="dex-capture-guide" data-wz18-dex><b>Wild Zone 18 · Magenta Sector 9 / North Boulevard</b>'+wildZone18UnlockMarkup()+
+ '<p><strong>'+escapeHtml(zone18Facts(row))+'</strong></p><p>'+escapeHtml(climb+row[3])+'</p>'+
+ '<a href="maps.html#zone-18">Walk to the street and rooftop gates</a></section>';
+}
+export function wildZone18RouteMarkup(alphaOnly=false){
+ const entries=Object.entries(zone18Encounters).filter(([,row])=>!alphaOnly||row[0].includes('Fixed Alpha'));
+ return '<section class="access-notes" data-wz18-routes><h4>'+(alphaOnly?'How to find both fixed Alphas':'How to reach the street and rooftop encounters')+'</h4>'+
+ (alphaOnly?wildZone18UnlockMarkup():'<p><strong>Rooftop gate:</strong> '+escapeHtml(zone18Climb)+'</p>')+
+ '<ul>'+entries.map(([name,row])=>'<li><strong>'+escapeHtml(name)+'</strong> · '+escapeHtml(zone18Facts(row))+'. '+escapeHtml(row[3])+'</li>').join('')+'</ul>'+
+ (alphaOnly?'':'<p>These written directions do not mark exact spawn coordinates or specify a weather requirement.</p>')+'</section>';
+}
+
 export function wildZoneRecord(n){const number=Number(n);return Number.isInteger(number)&&number>=1&&number<=20?wildZoneRecords[number-1]:null;}
 export function zoneSearchText(n){const z=wildZoneRecord(n);return z?[z.area,z.district,...z.species,...z.rotatingAlphas].join(" "):"";}
 export function wildZoneFieldbookMarkup(n){
@@ -888,5 +961,5 @@ export function wildZoneFieldbookMarkup(n){
  const alphaPanel=z.number===20?
   '<details class="wz-alpha-pool"><summary>67 possible rotating Alpha Pokémon</summary><p>Two rotating Alpha encounters from the saved pool; individual species are not guaranteed on each visit (Lv. 63–65).</p><ul class="wz-species">'+z.rotatingAlphas.map(s=>'<li>'+habitat(s)+'</li>').join("")+'</ul></details>':
   '<h4>Recorded fixed Alpha encounters</h4><ul class="wz-fixed-alphas">'+fixed+'</ul><p>Listed Alpha locations and times are preserved from the existing Alpha fieldbook; other eligible wild spawns may become Alpha after the zone survey.</p>';
- return '<section class="wz-fieldbook" data-wz-fieldbook="'+z.number+'" aria-label="'+e(label+" original maps and preserved encounter records")+'"><div class="wz-fieldbook-title"><h3>'+e(label+" · "+z.area)+'</h3><p>'+e(z.district+" district · original owner map photographs")+'</p></div><div class="wz-photo-pair">'+photos+'</div><h4>'+ (z.number===20?"15 recorded ordinary species":"Preserved species records · incomplete roster")+'</h4><ul class="wz-species" aria-label="Preserved species records">'+names+'</ul><p class="wz-roster-status">'+ (z.number===20?"These recorded ordinary species are separate from the rotating Alpha pool. The roster is not comprehensive; check the current evidence notes for availability and conditions.":"These names come from the saved fieldbook. The roster is incomplete, and some entries are disputed or have unresolved encounter classes. Check the current evidence notes for ordinary, Alpha and other encounter conditions.")+' <a data-wz-current-evidence="'+z.number+'" href="'+e(evidenceLink)+'">Current encounter evidence for '+e(label)+'</a></p>'+alphaPanel+'<p class="wz-evidence">Original photos show the owner’s captured game session, not the reader’s saved progress or permanent distortion locations. They are orientation references, not exact pickup pins. <a href="alphas.html#zone-'+z.number+'">Full Alpha fieldbook ↗</a></p></section>';
+ return '<section class="wz-fieldbook" data-wz-fieldbook="'+z.number+'" aria-label="'+e(label+" original maps and preserved encounter records")+'"><div class="wz-fieldbook-title"><h3>'+e(label+" · "+z.area)+'</h3><p>'+e(z.district+" district · original owner map photographs")+'</p></div>'+(z.number===18?wildZone18RouteMarkup():'')+'<div class="wz-photo-pair">'+photos+'</div><h4>'+ (z.number===20?"15 recorded ordinary species":"Preserved species records · incomplete roster")+'</h4><ul class="wz-species" aria-label="Preserved species records">'+names+'</ul><p class="wz-roster-status">'+ (z.number===20?"These recorded ordinary species are separate from the rotating Alpha pool. The roster is not comprehensive; check the current evidence notes for availability and conditions.":"These names come from the saved fieldbook. The roster is incomplete, and some entries are disputed or have unresolved encounter classes. Check the current evidence notes for ordinary, Alpha and other encounter conditions.")+' <a data-wz-current-evidence="'+z.number+'" href="'+e(evidenceLink)+'">Current encounter evidence for '+e(label)+'</a></p>'+alphaPanel+'<p class="wz-evidence">Original photos show the owner’s captured game session, not the reader’s saved progress or permanent distortion locations. They are orientation references, not exact pickup pins. <a href="alphas.html#zone-'+z.number+'">Full Alpha fieldbook ↗</a></p></section>';
 }

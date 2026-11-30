@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-348 — Wild Zone 18 street and rooftop alignment
+
+30 November 2026. The [Zone 18 evidence and acceptance notes](docs/qa/AT348_WILD_ZONE_18_ROUTE.md) keep the map, Pokédex, Alpha fieldbook and Journey aligned. Separate the road and rooftop encounters, give the ladder approach and day/night split, and place the visit after Rank B. No new pin, photo, save ID or native release. See the [same-address Preview handoff](docs/qa/AT348_WORKSPACE_PREVIEW_SAME_ORIGIN.md).
+
 ## AT-348 — GitHub v48 playthrough review follow-up
 
 30 November 2026. [Verified findings and acceptance checks](docs/qa/AT348_V48_PLAYTHROUGH_REVIEW_INTAKE.md). First make Work Up and Swift searchable by number and name and link their existing photo directions. Next preserve the exact side request when opening the tracker. Keep the apparent Wild Zone 1 gift duplicates and unclear Revive rows separate while evidence is reconciled. Explain uncertain routes beside the affected clues; no inferred map pins. This is a planning entry, not a release or a new manifest revision.
