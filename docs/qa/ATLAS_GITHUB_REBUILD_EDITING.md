@@ -1,0 +1,7 @@
+# Atlas GitHub rebuild: editing and the photo viewer
+- GitHub baseline: PR #235. Compare the exact published Workspace v48 source (6e3ff70d672efee8aa810e0a646412ffcbca9ec4), not the public page filenames alone.
+- Main and article Read Aloud already load indirectly from `app.js` and `recovered-articles.js`; keep the current visible-guide-only component unchanged. A direct HTML script tag is not required.
+- Confirmed gap: Workspace v48 opens collectible and sector images in a fitted viewer with Actual size/Close; GitHub fieldbook links opened the original as a separate resource. Reuse the proven viewer, with a public-page and same-origin guard. Preserve the original image link/filename and all 323 assets.
+- The editing desk is a GitHub-native entry point, not a second content database or an unauthenticated publishing endpoint. It reads all 42 current Main Mission route cards from the public same-origin walkthrough. It offers precise source links for eight common editing topics and prepares a copyable plain-text proposal. GitHub sign-in and branch review remain the gate for direct edits.
+- In case of deployment problems, revert this PR; neither the Workspace rollout nor player storage is involved. Keep photo intake PR #226 open. Progress transfer is separate PR #236 and Workspace v49 unpublished. No changes to DNS, feedback backend, pins, photos or the existing Workspace.
+- Full page-by-page and feature parity is a separate outstanding task; these changes are not a claim of parity.
