@@ -205,6 +205,28 @@ try {
     const courtyard = page.locator("#magenta-2-lysandre-cafe-courtyard-colorful-screw");
     assert.equal(await courtyard.locator("img").count(),4);
     assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-side-progress")),'["23","EX3"]');
+    await page.goto(v48 + "items.html#zone-15");
+    for (const q of ["Earth Power","TM052","TM 052"]) {
+      await fieldSearch.fill(q);
+      assert.match(await page.locator("#zone-15 li:visible").innerText(), /Café Action!.*Roto-Glide.*Hibernal Avenue Holovator/);
+    }
+    await page.evaluate(() => localStorage.setItem("lumiose-atlas-items", '["1-10","1-1","16-0","16-1","15-4"]'));
+    await page.goto(v48 + "index.html#items");
+    await page.locator("#itemSearch").fill("Earth Power");
+    const earthPower = page.locator('#itemResults [data-pickup="15-4"]');
+    await earthPower.waitFor();
+    assert.equal(await earthPower.isChecked(),true);
+    await page.goto(v48 + "side-missions.html#quest-80");
+    const lift = page.locator("#quest-80");
+    await lift.getByRole("button",{name:"Read Aloud",exact:true}).first().click();
+    await page.waitForFunction(() => window.atlasSpoken.join(" ").includes("Earth Power is near Larvitar"));
+    await lift.getByRole("link",{name:"Larvitar in the Pokédex",exact:true}).click();
+    const larvitar = page.locator('[data-city-capture-note="206"]');
+    await larvitar.waitFor();
+    await larvitar.getByText("Wild Zone levels and conditions",{exact:true}).click();
+    assert.match(await larvitar.innerText(), /Roto-Glide.*projectile move.*Earth Power/s);
+    assert.equal(await larvitar.getByRole("link",{name:/Earth Power and both Wild Zone 15 roof routes/}).getAttribute("href"),"items.html#zone-15");
+    assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-items")),'["1-10","1-1","16-0","16-1","15-4"]');
     await page.close();
   }
 } finally { await browser?.close();server.kill(); }

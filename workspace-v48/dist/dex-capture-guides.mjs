@@ -1323,7 +1323,7 @@ export const captureGuides = {
     "zones": [
       [
         "Wild Zone 15 · Ordinary · Lv. 40–43",
-        "Ride the Hibernal Avenue Holovator by the Pokémon Center. Use a Fire-type move on the rooftop web to make a bridge, cross it, then go through the elevated Wild Zone 15 gate to the grass. Time: Day and night. Access: Wild Zone 15 opens after Main Mission 19. For this separate roof, defeat Lebanne in Main Mission 26 and finish Side Mission 80 to activate the Hibernal Avenue Holovator. After the Wild Zone survey, the same route can yield a chance Alpha at Lv. 50–53."
+        "After Main Mission 20, climb the scaffold south of Café Action! in Jaune Sector 8, then use Roto-Glide along the roofs to the upper Wild Zone 15 gate. After Side Mission 80, take the Hibernal Avenue Holovator and use a projectile move to unfurl the rooftop web into a bridge. Cross to the upper gate. TM052 Earth Power is near Larvitar on the Café Ultimo rooftop. Time: Day and night. After the Wild Zone survey, the same roof can yield a chance Alpha at Lv. 50–53."
       ]
     ],
     "links": [
@@ -1338,6 +1338,14 @@ export const captureGuides = {
       [
         "alphas.html#alpha-more-city-chances",
         "Chance Alpha routes"
+      ],
+      [
+        "items.html#zone-15",
+        "Earth Power and both Wild Zone 15 roof routes"
+      ],
+      [
+        "side-missions.html#quest-80",
+        "Hibernal Avenue Holovator (Side Mission 80)"
       ],
       [
         "sector-maps.html#vert-2",
