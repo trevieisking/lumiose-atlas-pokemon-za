@@ -74,6 +74,16 @@ assert work_up["method"] in (DIST / "items.html").read_text(encoding="utf-8")
 assert work_up["method"] in next(e for e in manifest["entries"] if e["id"] == work_up["photoAnchor"])["notes"]
 for row in (items["1"][10], items["2"][0]):
     assert 'id="' + row["photoAnchor"] + '"' in fieldbook
+zone18 = items["18"]
+assert [row["name"] for row in zone18] == [
+    "Burn Heal", "Timer Ball", "Big Nugget", "Hyper Potion", "Seed of Mastery Z-A",
+    "Quick Ball", "Rare Candy", "TM065 — Stone Edge", "Iron", "Carbos",
+]
+zone18_article = (DIST / "items.html").read_text(encoding="utf-8").split('id="zone-18"', 1)[1].split("</article>", 1)[0]
+assert all(row["method"] and row["method"] in zone18_article for row in zone18)
+assert "not verified" in zone18[1]["method"] and "Repeat Ball" in zone18[1]["method"]
+assert all(cue in zone18[7]["method"] for cue in ("Fennekin", "scaffold", "Dodge-roll", "Roto-Glide"))
+assert "drop" in zone18[4]["method"] and "Roto-Glide" not in zone18[4]["method"]
 zone19 = items["19"]
 assert [row["name"] for row in zone19] == [
     "Full Heal", "Ultra Ball", "Nugget", "Quick Ball", "Repeat Ball",
