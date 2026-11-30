@@ -1,0 +1,56 @@
+.atlas-photo-viewer {
+  box-sizing: border-box;
+  width: min(96vw, 90rem);
+  height: min(94dvh, 70rem);
+  max-width: calc(100% - 12px);
+  max-height: calc(100% - 12px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #615a70;
+  border-radius: 12px;
+  background: #181524;
+  color: #fff;
+}
+
+.atlas-photo-viewer[open] { display: flex; flex-direction: column; }
+.atlas-photo-viewer::backdrop { background: rgb(10 8 16 / 84%); }
+html:has(.atlas-photo-viewer[open]) { overflow: hidden; }
+
+.atlas-photo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #4f485d;
+}
+.atlas-photo-toolbar h2 { margin: 0 auto 0 0; color: inherit; font: 700 1rem system-ui, sans-serif; }
+.atlas-photo-toolbar form { margin: 0; }
+.atlas-photo-toolbar button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #776c8b;
+  border-radius: 7px;
+  background: #302742;
+  color: inherit;
+  cursor: pointer;
+  font: 600 .875rem system-ui, sans-serif;
+}
+.atlas-photo-toolbar button:focus-visible { outline: 2px solid #d6bfef; outline-offset: 2px; }
+.atlas-photo-toolbar button:disabled { opacity: .65; cursor: default; }
+
+.atlas-photo-frame { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.atlas-photo-frame img:not([hidden]) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+.atlas-photo-frame.is-actual-size img {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+}
+.atlas-photo-status { margin: 0; padding: 10px 14px; color: inherit; }

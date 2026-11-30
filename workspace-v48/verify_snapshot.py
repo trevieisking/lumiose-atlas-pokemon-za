@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Check this static source snapshot without a network connection."""
+import json
+from hashlib import sha256
+from html.parser import HTMLParser
+from urllib.parse import unquote, urlsplit
+from pathlib import Path
+from re import compile, I
+
+ROOT = Path(__file__).resolve().parent
+DIST = ROOT / "dist"
+asset_paths = set()
+manifest = json.loads((DIST / "collectible-photo-register.json").read_text(encoding="utf-8"))
+assert manifest["counts"]["photos"] == 323 and len(manifest["entries"]) == 66
+fieldbook = (DIST / "collectible-fieldbook.html").read_text(encoding="utf-8")
+for entry in manifest["entries"]:
+    assert entry.get("atlasCoordinate") is None
+    for image in entry["photos"]:
+        path = image["path"]
+        assert path.startswith(("assets/atlas/collectibles/", "assets/atlas/access/bleu-6-western-scaffold/")) and ".." not in Path(path).parts
+        assert (DIST / path).is_file() and path in fieldbook
+        assert path not in asset_paths, path
+        asset_paths.add(path)
+assert len(asset_paths) == 323
+baseline_assets = ROOT.parent / "assets/atlas/collectibles"
+if baseline_assets.is_dir():
+    for path in asset_paths:
+        assert (ROOT.parent / path).is_file() and (DIST / path).read_bytes() == (ROOT.parent / path).read_bytes(), path
+# Keep the exact tested accessibility engine; content edits do not require changing it.
+assert sha256((DIST / "atlas-read-aloud.mjs").read_bytes()).hexdigest() == "5ca17486beec8f7c298664b1e3f799567eb63c5c4530e6541c1d85a96540add9"
+for file in ("index.html", "walkthrough.html", "journey.html", "side-missions.html",
+             "atlas-explorer.html", "sector-maps.html", "collectible-fieldbook.html", "atlas-read-aloud.mjs"):
+    assert (DIST / file).is_file(), file
+for name in ("feedback-admin.html", "read-aloud-check", ".openai", "supabase"):
+    assert not (DIST / name).exists(), name
+feedback = (DIST / "site-feedback.js").read_text(encoding="utf-8")
+assert "feedback-owner.html" in feedback and "feedback.html" in feedback
+assert not compile(r'\bfetch\s*\(|XMLHttpRequest|sendBeacon', I).search(feedback)
+secret = compile(r'gh[pousr]_[a-z0-9]{20,}|github_pat_[a-z0-9_]{20,}|sb_secret_[a-z0-9_-]{10,}|-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----', I)
+for path in ROOT.rglob("*"):
+    if path.suffix not in {".html", ".js", ".mjs", ".json", ".py", ".css", ".md", ".txt"} or path == Path(__file__).resolve():
+        continue
+    assert not secret.search(path.read_text(encoding="utf-8")), path
+class LocalLinks(HTMLParser):
+    def __init__(self, page):
+        super().__init__()
+        self.page = page
+
+    def handle_starttag(self, tag, attrs):
+        for name, value in attrs:
+            if name not in {"href", "src", "poster"} or not value:
+                continue
+            url = urlsplit(value)
+            if url.scheme or url.netloc or not url.path:
+                continue
+            path = unquote(url.path)
+            local = (DIST if path.startswith("/") else self.page.parent) / path.lstrip("/")
+            assert local.is_relative_to(DIST) and local.exists(), (self.page.name, path)
+
+for page in DIST.glob("*.html"):
+    LocalLinks(page).feed(page.read_text(encoding="utf-8"))
+print(f"PASS: {len(asset_paths)} registered originals, required player pages, no copied admin or live feedback writes.")

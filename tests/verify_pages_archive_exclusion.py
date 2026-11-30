@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 
 dist = Path(sys.argv[1])
+assert not (dist / "workspace-v48").exists(), "Editable snapshot must not replace or mirror the published guide"
 # The live guide contents must be copied unchanged by the hosting config.
 pages = (
     "index.html", "walkthrough.html", "side-missions.html", "maps.html",
