@@ -12,6 +12,73 @@ for (const viewport of [{width:390,height:844},{width:1366,height:900}]) {
  await page.goto(base+"/index.html#pokedex");
  await page.locator("#dexCount").waitFor({state:"visible"});
  assert.equal(await page.locator("#dexGrid .dex-card:visible").count(),232);
+
+ // Field view: previously detailed cards, responsive habitat, same search/sort/player.
+ const search=page.locator('#dexSearch');
+ for (const [name,number,habitat] of [
+  ['Staryu',36,'Check the water around the island'],
+  ['Starmie',37,'northern fountain'],
+  ['Bellsprout',74,'fixed level 24–25 encounter'],
+  ['Weepinbell',75,'fixed level 46–47 Alpha'],
+  ['Victreebel',76,'Stone Emporium'],
+  ['Ralts',87,'Magenta Sector 7'],
+  ['Kirlia',88,'Lv. 20 or higher'],
+  ['Gardevoir',89,'Lv. 30 or higher'],
+  ['Gallade',90,'where the Venipede group usually gathers'],
+  ['Numel',116,'not a fixed spawn'],
+  ['Camerupt',117,'fixed level 39–40 Camerupt'],
+  ['Riolu',135,'Passage Ombrage'],
+  ['Lucario',136,'stay at least 10 seconds'],
+  ['Dratini',145,'Restaurant Le Nah in Vert Sector 6'],
+  ['Dragonair',146,'Time, weather'],
+  ['Dragonite',147,'in the rotating pool, not a fixed spawn'],
+  ['Froakie',209,'central stone plinth'],
+  ['Frogadier',210,'Alpha status carries over'],
+  ['Greninja',211,'Infinite Z-A Royale do not award it'],
+ ]) {
+  await search.fill(name);
+  const card=page.locator('#dex-base-'+number);
+  assert.ok(await card.isVisible());
+  await card.locator('.dex-toggle').click();
+  const directions=card.locator('.dex-location');
+  assert.ok(await directions.isVisible());
+  assert.ok((await directions.innerText()).includes(habitat),name);
+  await directions.getByRole('button',{name:'Read Aloud',exact:true}).waitFor();
+  const art=await card.locator('.dex-head img').boundingBox();
+  const box=await directions.boundingBox();
+  assert.ok(art.width>=100,name);
+  assert.ok(viewport.width<660 ? box.y>art.y : box.x>art.x,name);
+  const stats=card.locator('details.dex-field-stats');
+  assert.equal(await stats.getAttribute('open'),null);
+  await stats.getByText('Base stats',{exact:true}).click();
+  assert.equal(await stats.locator('.stat-row:visible').count(),6,name);
+  await stats.getByText('Base stats',{exact:true}).click();
+  await search.fill('Chikorita');
+  assert.equal(await card.isVisible(),false,name+' respects filters while open');
+  await search.fill(name);
+  await card.locator('.dex-toggle').click();
+ }
+ await search.clear();
+ assert.equal(await page.locator('#dexGrid [data-dex-field-preview]').count(),232);
+ assert.equal(await page.locator('#dexGrid .dex-card:visible').count(),232);
+
+ const catchRoutes = [[36,/night.*8 pm to 4 am/],[37,/northern fountain/],[111,/central plaza/],[112,/west garden/],[158,/exact start time is unconfirmed/],[182,/narrow northern path/],[183,/unconfirmed alternative/],[190,/upper roofs at night/]];
+ for (const [dexIndex, expected] of catchRoutes) {
+  const card = page.locator('#dex-base-'+dexIndex);
+  await card.locator('.dex-toggle').click();
+  const note = card.locator('[data-atlas-catch-brief="'+dexIndex+'"]');
+  assert.ok(await note.isVisible());
+  const copy = await note.innerText();
+  assert.match(copy, expected);
+  assert.match(copy, /No special weather requirement is documented/);
+  if (dexIndex === 37) {
+   const link = card.getByRole("link", {name:"Side Mission 100: Starmie on High"});
+   assert.ok(await link.isVisible());
+   assert.equal(await link.getAttribute("href"),"side-missions.html#quest-100");
+  }
+  await card.locator('.dex-toggle').click();
+ }
+
  await page.locator("#dexSort").selectOption("speed");
  await page.getByRole("button",{name:"Hyperspace · 132"}).click();
  assert.equal(await page.locator("#dexCount").innerText(),"132 of 132 Hyperspace entries");
@@ -26,6 +93,8 @@ for (const viewport of [{width:390,height:844},{width:1366,height:900}]) {
  await page.locator("#dexSort").selectOption("number");
  assert.equal(await page.locator("#dexGrid .dex-card:visible").first().getAttribute("id"),"dex-hyperspace-1");
  assert.equal(await page.locator('#dexGrid [data-dex-region="Hyperspace"] .stat-row').count(),792);
+ assert.equal(await page.locator('#dexGrid [data-dex-region="Hyperspace"][data-dex-field-preview] .dex-field-stats').count(),132);
+ assert.equal(await page.locator('#dexGrid [data-dex-field-preview]').count(),364);
  const fieldbookLinks=page.locator('#dexGrid [data-dex-region="Hyperspace"] a[href^="legendaries.html#legend-"]');
  assert.equal(await fieldbookLinks.count(),20);
  for(const [dexIndex,slug] of [[113,"heatran"],[115,"cobalion"],[120,"genesect"],[125,"darkrai"],[126,"latias"],[127,"latios"],[131,"magearna"]]){
@@ -37,7 +106,26 @@ for (const viewport of [{width:390,height:844},{width:1366,height:900}]) {
   assert.ok((await card.innerText()).includes(method),method);
   await card.locator('button.dex-toggle').click();
  }
+ for(const [dexIndex,phrase] of [[1,"Mankey can evolve into Primeape from Lv. 28"],[2,"A Lv. 37–39 Alpha Primeape can already equip Rage Fist"],[3,"misses count in Z-A"]]){
+  const card=page.locator('#dex-hyperspace-'+dexIndex);
+  await card.locator('button.dex-toggle').click();
+  assert.ok((await card.innerText()).includes(phrase),phrase);
+  assert.equal(await card.locator('a[href="alphas.html#alpha-rosebud-mission-180"]').count(),1);
+  await card.locator('button.dex-toggle').click();
+ }
  assert.equal(await page.locator('#dexGrid [data-atlas-portal-route]').count(),202);
+ assert.equal(await page.locator('#dexGrid [data-atlas-evolution-form]').count(),14);
+ for(const [dexIndex,nationalId,expected,quest] of [[4,52,"Choose the regional form before evolving: Kantonian Meowth becomes Kantonian Persian at Lv. 28; raise Alolan Meowth's friendship for Alolan Persian; Galarian Meowth becomes Perrserker at Lv. 28.",null],[5,53,"Alternative acquisition: Evolve Kantonian Meowth at Lv. 28 for Kantonian Persian, or raise Alolan Meowth's friendship for Alolan Persian. Galarian Meowth becomes Perrserker instead.",null],[7,83,"Evolution: Only Galarian Farfetch’d can become Sirfetch’d. Land three critical hits in a single battle, then choose Evolve after the battle. The Leek from Side Mission 133 can help.",133],[11,137,"Trade Porygon holding an Upgrade to obtain Porygon2. During Side Mission 167, unlocked in Hyperspace Mission 9's survey, take a Porygon to Trian in Bleu Sector 6. His traded Porygon holds an Upgrade and evolves upon receipt. Keep a separate Porygon if you want to retain one.",167],[37,211,"Evolution: Only Hisuian Qwilfish evolves into Overqwil. Equip Barb Barrage, land 20 hits with it, then choose Evolve. This is the Z-A hit requirement, not the Strong Style requirement from Legends: Arceus. Johtonian Qwilfish does not evolve.",null],[12,233,"Alternative acquisition: Trade Porygon holding an Upgrade or use Trian's one-time trade in Side Mission 167. Afterwards, visit Trian in the related Old House Hyperspace portal for a Dubious Disc. Trade Porygon2 holding that disc to obtain Porygon-Z; arrange a trade-back if keeping your own Pokémon.",167],[13,474,"Alternative acquisition: Have Porygon2 hold a Dubious Disc and trade it with a trusted player. Trian gives the disc in the Old House Hyperspace follow-up to Side Mission 167. This is a held-item trade evolution, not a bag-use evolution.",167],[22,479,"Form change: Rotom does not evolve. After the survey begins in Hyperspace Mission 9, find Lyons on the Magenta Sector 9 rooftop for Side Mission 170. Defeat his five appliance forms to earn the Rotom Catalog. With Rotom in your party, use the Catalog from Key Items to choose ordinary (Electric/Ghost), Heat (Electric/Fire), Wash (Electric/Water), Frost (Electric/Ice), Fan (Electric/Flying) or Mow (Electric/Grass).",170],[59,562,"Choose the regional form: Unovan Yamask evolves into Cofagrigus at Lv. 34. For Galarian Yamask, keep it conscious with at least 49 HP missing (aim for 50 or more); without healing, take it beneath the Coulant Waterway bridge between Wild Zones 11 and 17, then choose Evolve to obtain Runerigus.",null],[60,563,"Alternative acquisition: Raise Unovan Yamask (Ghost type) to Lv. 34 and choose Evolve. Galarian Yamask uses a different damage-and-location requirement to become Runerigus.",null],[102,848,"Evolution: Toxel evolves at Lv. 30. Its original nature determines the result. Amped: Hardy, Brave, Adamant, Naughty, Docile, Impish, Lax, Hasty, Jolly, Naive, Rash, Sassy, Quirky. Low Key: Lonely, Bold, Relaxed, Timid, Serious, Modest, Mild, Quiet, Bashful, Calm, Gentle, Careful. Check nature before evolving, or catch the desired form directly in a 4★ Electric portal.",null],[103,849,"Alternative acquisition: Raise Toxel to Lv. 30. Its original nature determines the form: Amped (Hardy, Brave, Adamant, Naughty, Docile, Impish, Lax, Hasty, Jolly, Naive, Rash, Sassy, Quirky); Low Key (Lonely, Bold, Relaxed, Timid, Serious, Modest, Mild, Quiet, Bashful, Calm, Gentle, Careful). Both forms have direct 4★ Electric capture routes above.",null],[6,863,"Alternative acquisition: Raise Galarian Meowth (Steel type) to Lv. 28 and choose Evolve. Kantonian and Alolan Meowth produce Persian instead.",null],[38,904,"Alternative acquisition: Catch Hisuian Qwilfish, equip Barb Barrage, land 20 hits with it, then choose Evolve. Johtonian Qwilfish cannot become Overqwil.",null]]){
+  const card=page.locator('#dex-hyperspace-'+dexIndex);
+  await card.locator('button.dex-toggle').click();
+  const note=card.locator('[data-atlas-evolution-form="'+nationalId+'"]');
+  assert.equal(await note.textContent(),expected);
+  assert.ok(await note.isVisible());
+  assert.ok(await card.locator('[data-atlas-portal-route]').count()>0);
+  if(quest)assert.ok(await card.locator('a[href="side-missions.html#quest-'+quest+'"]').isVisible());
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1);
+  await card.locator('button.dex-toggle').click();
+ }
  for(const [dexIndex,route] of [[1,"1★ Fighting — catch Lv. 16–18; Alpha Lv. 25–27"],[2,"3★ Fighting — catch Lv. 28–30; Alpha Lv. 37–39"],[16,"2★ Steel — catch Lv. 18–20; Alpha Lv. 27–29"],[18,"4★ Fairy — catch Lv. 41–43; Alpha Lv. 50–52"],[35,"5★ Ghost — catch Lv. 62–64; Alpha Lv. 71–73"],[57,"3★ Fighting — catch Lv. 26–28; Alpha Lv. 35–37"],[58,"3★ Fighting — catch Lv. 26–28; Alpha Lv. 35–37"],[88,"4★ Ice — catch Lv. 38–40; Alpha Lv. 47–49"]]){
   const card=page.locator('#dex-hyperspace-'+dexIndex);
   await card.locator('button.dex-toggle').click();

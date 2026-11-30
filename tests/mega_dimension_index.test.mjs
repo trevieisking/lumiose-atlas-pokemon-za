@@ -70,3 +70,26 @@ console.log("PASS: 14 original DLC missions with source-exact steps and side req
  const substitution="4 Hyper Kasib, 2 Hyper Chilan, 1 Hyper Charti and 1 Hyper Babiri";
  for(const file of ["legendaries.html","side-missions.html"])assert.ok(read(file).includes(substitution));
 }
+
+// AT-350: battle prep/route notes appear in all authored views and the generated index.
+for (let n=1;n<=14;n++) {
+ const pattern=new RegExp('<div class="mission-battle-plan" data-hyperspace-battle="'+n+'">([\\s\\S]*?)<\\/div>');
+ const block=source.match(pattern)?.[1];assert.ok(block,n);
+ for(const view of [html,journey,read("index.html")])assert.equal(view.match(pattern)?.[1],block,n);
+}
+assert.match(source,/Ice is still useful but no longer hits for four times damage/);
+assert.match(source,/Desolate Land blocks Water damage/);
+
+// AT-350: unused move slots must not be displayed or spoken as punctuation.
+for (const i of [2, 8, 9]) {
+ const block=source.match(new RegExp(`data-hyperspace-battle="${i}">([\\s\\S]*?)</div>`))[1];
+ const moves=[...block.matchAll(/Moves: ([^.]+)\./g)];
+ assert.equal(moves.length,6);
+ for (const [, roster] of moves) {
+  assert.equal(roster.split(', ').length,2);
+  assert.doesNotMatch(roster, /(?:,\s*,|,\s*$|,\s*\(Plus\))/);
+ }
+ assert.match(block,/level 69 or 73/);
+ assert.match(block,/is your partner/);
+}
+assert.match(source,/Mega Evolve that Pokémon during Korrina’s fight before you win, or the test starts again/);

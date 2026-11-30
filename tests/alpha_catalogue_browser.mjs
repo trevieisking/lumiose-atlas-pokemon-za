@@ -51,7 +51,11 @@ try{
   await mankey.locator("button.dex-toggle").click();
   assert.equal(await mankey.locator(".dex-total b").innerText(),"305");
   assert.deepEqual((await mankey.locator(".stat-row span:last-child").allTextContents()).map(Number),[40,80,35,35,45,70]);
-  assert.match(await mankey.innerText(),/default non-Mega form/);
+  const stats=mankey.locator("details.dex-field-stats");
+  assert.equal(await stats.getAttribute("open"),null);
+  await stats.getByText("Base stats",{exact:true}).click();
+  assert.equal(await stats.locator(".stat-row:visible").count(),6);
+  assert.match(await stats.innerText(),/default non-Mega form/);
   await mankey.screenshot({path:output+"/hyperspace-stats-"+device+".png"});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth<=1));
   assert.deepEqual(errors,[]);

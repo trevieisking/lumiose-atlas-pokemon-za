@@ -2,6 +2,9 @@ name: Validate recovered Atlas article pages
 on:
   pull_request:
     paths:
+      - atlas-read-aloud.mjs
+      - atlas-read-aloud.css
+      - tests/read_aloud_browser.mjs
       - mable-research.html
       - journey.html
       - royale-guide.html
@@ -226,6 +229,8 @@ jobs:
         run: npm install --no-save --package-lock=false playwright@1.56.1
       - name: Check system Chrome
         run: command -v google-chrome || command -v google-chrome-stable
+      - name: Verify Read Aloud playback, visibility and card switching
+        run: node tests/read_aloud_browser.mjs
       - name: Verify fashion guide phone and desktop layout and feedback navigation
         run: node tests/fashion_guides_browser.mjs
       - name: Verify Alpha catalogue phone and desktop search, filters and no progress writes
