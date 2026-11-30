@@ -1,5 +1,9 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-348 — Froakie family and ranked Mega Stone (Manifest 210 / Joint Ledger 218)
+
+30 November 2026. [Routes, evidence and scope](docs/qa/AT348_POKEDEX_FROAKIE_GRENINJA.md). The three existing Froakie family cards now distinguish the early quest gift, the Wild Zone 16 Alpha route, offline evolution, optional Hyperspace catches and the online-only Greninjite reward. Nineteen habitat-first cards overall. No new pages or live changes.
+
 ## AT-348 — Ralts family and Gallade field cards (Manifest 209 / Joint Ledger 217)
 
 30 November 2026. [Routes, evidence and scope](docs/qa/AT348_POKEDEX_RALTS_GALLADE.md). Added the four Ralts level bands, the two Kirlia evolution choices, Gardevoir's three Zone 20 bands and Gallade's free Dawn Stone, Mission 40 and fallback routes. Sixteen habitat-first cards overall. No new pages or live changes. Froakie, Frogadier and Greninja remain the next planned family.
