@@ -1,0 +1,7 @@
+# AT-350: Zygarde field strategy from Trev’s playthrough
+
+Trev reported his first-attempt win on this run with a level 94 Gardevoir: Moonblast, Dazzling Gleam up close, Draining Kiss to recover in a safe opening, and Energy Ball as a secondary move. Xerneas, Florges, and, if available, Diancie are his suggestions for teammates, not prerequisites. Levels 75–80 are his suggested starting target, not a verified winning threshold.
+
+[Thonky’s played guide](https://www.thonky.com/pokemon-legends-z-a/main-mission-42-to-keep-the-world-in-balance) corroborates the repeated attacks in 50% Forme, the separate Core Enforcer drawn lines, and using Y to cross the ground eruption in Complete Forme. [The played fight walkthrough](https://bulbapedia.bulbagarden.net/wiki/Walkthrough:Pok%C3%A9mon_Legends:_Z-A/Part_29) also distinguishes the line pattern and inward rings. Use the contributor’s reported side gaps and timing; no frame-perfect timing or guaranteed win is claimed. Keep the existing general strategy, rewards, and catch directions.
+
+Trev’s submitted video is a single optional external link wherever the same Main Mission 42 strategy is rendered. Trev explicitly approved this one link, not embeds or general video rollout. The page opens; playback did not start in our cloud browser, so the tactical write-up relies on Trev’s firsthand description and the independent written routes. Read Aloud uses the existing shared engine and the directions are visible in the guide without watching. The original Workspace site is unchanged.

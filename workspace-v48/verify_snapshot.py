@@ -143,6 +143,15 @@ quest80 = next(q for q in json.loads((DIST / "side-guide.json").read_text(encodi
 assert quest80["reward"] == ["₽3,500, Quick Ball ×4, Lumiose Galette ×1"]
 for f in ("side-missions.html", "journey.html", "atlas-mission-guidance.js"):
     assert (DIST / f).read_text(encoding="utf-8").count(quest80["solution"][-1]) == 1, f
+zygarde_url = "https://www.youtube.com/watch?v=fuNasrR4ZkQ"
+for f in ("walkthrough.html", "journey.html", "atlas-mission-guidance.js"):
+    content = (DIST / f).read_text(encoding="utf-8")
+    assert content.count(zygarde_url) == 1, f
+    assert "first attempt on this run with a level 94 Gardevoir" in content
+    assert "If the opening is too short, skip it." in content
+    assert "triangular gaps clear of the glowing lines" in content
+    assert "The later arena-wide ground eruption is a different attack" in content
+    assert "youtube.com/embed" not in content and "youtube-nocookie.com/embed" not in content
 feedback = (DIST / "site-feedback.js").read_text(encoding="utf-8")
 assert "feedback-owner.html" in feedback and "lumiose-atlas-feedback-github" in feedback
 assert feedback.count("fetch(") == 1 and "report.addEventListener('submit'" in feedback

@@ -227,6 +227,19 @@ try {
     assert.match(await larvitar.innerText(), /Roto-Glide.*projectile move.*Earth Power/s);
     assert.equal(await larvitar.getByRole("link",{name:/Earth Power and both Wild Zone 15 roof routes/}).getAttribute("href"),"items.html#zone-15");
     assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-items")),'["1-10","1-1","16-0","16-1","15-4"]');
+    await page.goto(v48 + "walkthrough.html#mission-42");
+    const zygarde = page.locator("#mission-42");
+    const battleVideo = zygarde.getByRole("link", {name:/Watch Trev.*Zygarde fight/});
+    assert.equal(await battleVideo.count(),1);
+    assert.equal(await battleVideo.getAttribute("href"),"https://www.youtube.com/watch?v=fuNasrR4ZkQ");
+    assert.equal(await zygarde.locator("iframe").count(),0);
+    await zygarde.getByRole("button",{name:"Read Aloud",exact:true}).first().click();
+    await page.waitForFunction(() => {
+      const spoken = window.atlasSpoken.join(" ");
+      return spoken.includes("Draining Kiss") && spoken.includes("triangular gaps");
+    });
+    await page.goto(v48 + "journey.html#mission-42");
+    assert.equal(await page.locator("#mission-42").locator('a[href="https://www.youtube.com/watch?v=fuNasrR4ZkQ"]').count(),1);
     await page.close();
   }
 } finally { await browser?.close();server.kill(); }

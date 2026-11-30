@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-350 — Optional Gardevoir strategy for Main Mission 42
+
+30 November 2026. [Evidence and release scope](docs/qa/AT350_ZYGARDE_GARDEVOIR_PLAYER_ROUTE.md): Trev’s written first-win route and a single optional outbound video link on the Mission 42 surfaces. No video embed, dependency, or changes to the original site.
+
 ## AT-348 — Wild Zone 15: Earth Power and rooftop Larvitar
 
 30 November 2026. [Source comparison and preservation checks](docs/qa/AT348_WILD_ZONE_15_ITEMS.md): document the early Café Action! scaffold and later Side Mission 80 lift, show four corroborated directions, and retain three unresolved pickups and all seven checkmark IDs.
