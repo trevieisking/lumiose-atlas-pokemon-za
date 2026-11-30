@@ -74,6 +74,15 @@ assert work_up["method"] in (DIST / "items.html").read_text(encoding="utf-8")
 assert work_up["method"] in next(e for e in manifest["entries"] if e["id"] == work_up["photoAnchor"])["notes"]
 for row in (items["1"][10], items["2"][0]):
     assert 'id="' + row["photoAnchor"] + '"' in fieldbook
+zone19 = items["19"]
+assert [row["name"] for row in zone19] == [
+    "Full Heal", "Ultra Ball", "Nugget", "Quick Ball", "Repeat Ball",
+    "Luxury Ball", "Rare Candy", "Super Potion", "TM079 — Hurricane",
+]
+zone19_article = (DIST / "items.html").read_text(encoding="utf-8").split('id="zone-19"', 1)[1].split("</article>", 1)[0]
+assert all(row["method"] and row["method"] in zone19_article for row in zone19)
+assert "not verified" in zone19[7]["method"] and "Hyper Potion" in zone19[7]["method"]
+assert "northern path" in zone19[8]["method"] and "Ember" in zone19[8]["method"]
 feedback = (DIST / "site-feedback.js").read_text(encoding="utf-8")
 assert "feedback-owner.html" in feedback and "lumiose-atlas-feedback-github" in feedback
 assert feedback.count("fetch(") == 1 and "report.addEventListener('submit'" in feedback

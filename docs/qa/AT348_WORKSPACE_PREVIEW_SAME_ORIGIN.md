@@ -43,7 +43,8 @@ unpublished export experiment and is not the base for this preview.
 4. Compare before and after in an isolated browser. Open Main 03, the two
    Wild Zone 1 gifts, Work Up and Swift photos, exact side trackers #17,
    #23, #120 and EX3, the regular and Hyperspace walkthroughs, the maps,
-   the Zone 18 ladder route and day/night Pokédex entries, the 323-photo
+   the Zone 18 ladder route and day/night Pokédex entries, Zone 19’s item
+   directions and searchable TM079 Hurricane with existing checkmarks, the 323-photo
    register and the existing photo-report panel. Check public
    navigation with no login, admin protection without reading real reports,
    audible Read Aloud on Android and desktop, and phone/desktop layout.
