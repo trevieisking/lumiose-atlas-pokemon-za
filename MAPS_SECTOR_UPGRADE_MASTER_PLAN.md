@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-348 — Wild Zone 17 pickup routes
+
+30 November 2026. [Source comparison and preservation checks](docs/qa/AT348_WILD_ZONE_17_ITEMS.md): add six directions, including Flamethrower on the Alpha Mawile roof. Keep the unlocated Potion, seven saved checkmark identities, and existing approximate pins. No new photo association.
+
 ## AT-348 — Wild Zone 18 pickup routes
 
 30 November 2026. [Source comparison and preservation checks](docs/qa/AT348_WILD_ZONE_18_ITEMS.md): connect Stone Edge to the upper gate and scaffold glide, distinguish the Seed of Mastery drop, and add the corroborated nearby pickup directions. Keep the Timer Ball identity and existing tracking keys. No new pin or change to the photo intake.
