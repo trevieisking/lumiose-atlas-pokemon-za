@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 323 photographs across 65 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 323 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 337 photographs across 68 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 337 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1348,3 +1348,61 @@ Research: [Northwest Lumiose cluster #3 distinguishes the platform by the roofto
 | [Map neighbourhood](../../assets/atlas/collectibles/magenta-9-wild-zone-18-gate-colorful-screw/map-neighbourhood.jpg) | Magenta Sector 9, Café Triste and Quasartico Inc. alongside Wild Zone 18. | `1000035479.jpg` |
 | [Map close](../../assets/atlas/collectibles/magenta-9-wild-zone-18-gate-colorful-screw/map-close.jpg) | Player marker on the inside edge of the rooftop block just below the zone symbol; marker is not an exact item coordinate. | `1000035480.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/magenta-9-wild-zone-18-gate-colorful-screw/pickup-confirmation.jpg) | Colorful Screw ×1 notification on the landing beside the blue signs. | `1000035481.jpg` |
+
+
+### 30 November photo intake: finds 66–68
+
+These are evidence entries in open photograph PR #226. Each has a collection screenshot. The two Rouge Plaza entries are distinct nearby pickups, not new checklist rows or calibrated pins.
+
+## Colorful Screw — Magenta Sector 2 courtyard scaffold near Lysandre Café
+
+Collectible find 66. The final photograph confirms Colorful Screw ×1.
+
+From Lysandre Café, find the Magenta Sector 2 courtyard on the north side of Saison Canal, just off Autumnal Avenue. Look for the blue-edged scaffolding in the gap between the buildings. Climb the scaffold course, roll across the gap to the opposite platform, and work upward to the purple pickup. The confirmation photo shows the screw collected on an elevated landing against the pale wall. Do not follow the unrelated red beam lower down.
+
+The photos show the in-game player position for orientation, not a calibrated pickup pin. No canonical checklist number assigned; do not change existing totals or player checkmarks.
+
+Research: [Magenta District, Sector 2: photographed courtyard route describes climbing and rolling across the gap.](https://raiderking.com/pokemon-legends-z-a-all-colorful-screws-locations/); [Separate field survey places the screw on the scaffold west of the eastern building complex in Magenta Sector 2.](https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/colorful-screws.html)
+
+| Photo | What to look for | Original filename |
+| --- | --- | --- |
+| [Approach](../../assets/atlas/collectibles/magenta-2-lysandre-cafe-courtyard-colorful-screw/approach.jpg) | Scaffold course in the courtyard; purple screw beam above the lower red pickup. | `1000035599.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/magenta-2-lysandre-cafe-courtyard-colorful-screw/map-neighbourhood.jpg) | The courtyard lies east of Magenta Plaza between Lysandre Café and Autumnal Avenue. | `1000035600.jpg` |
+| [Map close](../../assets/atlas/collectibles/magenta-2-lysandre-cafe-courtyard-colorful-screw/map-close.jpg) | Close player-map position in Magenta Sector 2 north of Saison Canal. | `1000035601.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/magenta-2-lysandre-cafe-courtyard-colorful-screw/pickup-confirmation.jpg) | Colorful Screw ×1 on the landing by the pale wall. | `1000035602.jpg` |
+
+## Colorful Screw — Rouge Plaza west, lower blue-sign scaffold across from Café Pokémon-Amie
+
+Collectible find 67. The final photograph confirms Colorful Screw ×1.
+
+Start on the roof reached by the Holovator west of Rouge Plaza (Wild Zone 3); if the lift is still inactive, complete Sommi’s Side Mission 4, A Break Time Battle. On the Autumnal Avenue side, look down over the tree-lined street across from Café Pokémon-Amie. Drop toward the lower scaffold landing with bright blue signs to collect this screw. The precise drop angle is not shown. The nearby higher platform by the web bridge is a separate pickup (find 68).
+
+The photos show the in-game player position for orientation, not a calibrated pickup pin. No canonical checklist number assigned; do not change existing totals or player checkmarks.
+
+Research: [Rouge District, Sector 1: the photographed street course has two separate screws and can be reached by dropping from the roof.](https://raiderking.com/pokemon-legends-z-a-all-colorful-screws-locations/); [Lists the two plaza-side scaffold screws separately; the survey labels these under Rouge Sector 3, so the title uses an unambiguous landmark.](https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/colorful-screws.html); [Sommi’s battle opens the west Rouge Plaza Holovator. This is an access step, not a reward from Sommi.](https://www.serebii.net/legendsz-a/sidemissions/abreaktimebattle.shtml)
+
+| Photo | What to look for | Original filename |
+| --- | --- | --- |
+| [Approach](../../assets/atlas/collectibles/rouge-plaza-west-lower-blue-sign-scaffold-colorful-screw/approach.jpg) | Street-level view of two purple beams at different heights on the scaffold course. | `1000035603.jpg` |
+| [Map wide](../../assets/atlas/collectibles/rouge-plaza-west-lower-blue-sign-scaffold-colorful-screw/map-wide.jpg) | City overview placing both nearby scaffolds west of Rouge Plaza. | `1000035604.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/rouge-plaza-west-lower-blue-sign-scaffold-colorful-screw/map-neighbourhood.jpg) | Café Pokémon-Amie and the building block west of Wild Zone 3. | `1000035605.jpg` |
+| [Map close](../../assets/atlas/collectibles/rouge-plaza-west-lower-blue-sign-scaffold-colorful-screw/map-close.jpg) | Player position at the southwest end of the scaffold block, above Autumnal Avenue. | `1000035606.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/rouge-plaza-west-lower-blue-sign-scaffold-colorful-screw/pickup-confirmation.jpg) | Colorful Screw ×1 on the lower terrace enclosed by blue signs above the trees. | `1000035607.jpg` |
+
+## Colorful Screw — Rouge Plaza west, upper scaffold below the web bridge
+
+Collectible find 68. The final photograph confirms Colorful Screw ×1.
+
+Use the same west Rouge Plaza Holovator as find 67, unlocked by Sommi’s Side Mission 4. From the roof, look down just to the left of the white web bridge for the higher blue-edged platform beside the ornate windows. Aim for the purple beam on that platform, not the lower blue-sign terrace. The last photo confirms the pickup on the platform beside the facade. The photos do not establish the exact take-off point or whether Roto-Glide is required.
+
+The photos show the in-game player position for orientation, not a calibrated pickup pin. No canonical checklist number assigned; do not change existing totals or player checkmarks.
+
+Research: [Independently shows a pair of pickups on the street-side scaffold course accessible from the west Rouge Plaza roof.](https://raiderking.com/pokemon-legends-z-a-all-colorful-screws-locations/); [Independently catalogs two scaffold pickups beside the northern Rouge Sector 1 building block; map landmarks and photo height distinguish this one.](https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/colorful-screws.html); [Sommi’s battle enables the roof access Holovator.](https://www.serebii.net/legendsz-a/sidemissions/abreaktimebattle.shtml)
+
+| Photo | What to look for | Original filename |
+| --- | --- | --- |
+| [Approach](../../assets/atlas/collectibles/rouge-plaza-west-upper-web-bridge-scaffold-colorful-screw/approach.jpg) | Purple beam on the higher blue-edged landing below and left of the rooftop web bridge. | `1000035608.jpg` |
+| [Map wide](../../assets/atlas/collectibles/rouge-plaza-west-upper-web-bridge-scaffold-colorful-screw/map-wide.jpg) | City overview placing the building west of Rouge Plaza. | `1000035609.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/rouge-plaza-west-upper-web-bridge-scaffold-colorful-screw/map-neighbourhood.jpg) | Building immediately east of Café Pokémon-Amie and west of Wild Zone 3. | `1000035610.jpg` |
+| [Map close](../../assets/atlas/collectibles/rouge-plaza-west-upper-web-bridge-scaffold-colorful-screw/map-close.jpg) | Player map position farther north along the same avenue-facing wall than find 67. | `1000035611.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/rouge-plaza-west-upper-web-bridge-scaffold-colorful-screw/pickup-confirmation.jpg) | Colorful Screw ×1 on the elevated platform beside ornate windows and railings. | `1000035612.jpg` |
