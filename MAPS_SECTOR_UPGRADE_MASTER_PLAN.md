@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-348 — Wild Zone 15: Earth Power and rooftop Larvitar
+
+30 November 2026. [Source comparison and preservation checks](docs/qa/AT348_WILD_ZONE_15_ITEMS.md): document the early Café Action! scaffold and later Side Mission 80 lift, show four corroborated directions, and retain three unresolved pickups and all seven checkmark IDs.
+
 ## AT-348 — Three new Screw galleries and Sommi’s rooftop route
 
 30 November 2026. [Photo and route release evidence](docs/qa/AT348_ROUGE_PLAZA_ROOFTOP_DETOUR.md): reuse 14 intact photographs for finds 66–68; link the two west Rouge Plaza platforms and TM005 Roar from Side Mission 4. Leave map coordinates and saves alone.

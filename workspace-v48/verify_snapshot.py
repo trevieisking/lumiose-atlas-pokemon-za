@@ -133,6 +133,16 @@ for entry in manifest["entries"][-3:]:
         assert ('collectible-fieldbook.html#' + slug) in (DIST / "side-missions.html").read_text(encoding="utf-8")
     else:
         assert ('collectible-fieldbook.html#' + slug) in (DIST / "sector-maps.html").read_text(encoding="utf-8")
+zone15 = json.loads((DIST / "zone-items.json").read_text(encoding="utf-8"))["15"]
+assert [q["name"] for q in zone15] == ["Ultra Ball", "Nugget", "Super Potion", "Timer Ball", "TM052 — Earth Power", "Burn Heal", "Dusk Ball"]
+zone15_items = (DIST / "items.html").read_text(encoding="utf-8").split('id="zone-15"', 1)[1].split("</article>", 1)[0]
+assert all(q["method"] in zone15_items for q in zone15)
+assert all("verified" in zone15[i]["method"] for i in (2, 3, 5))
+assert all(clue in zone15[4]["method"] for clue in ("Main Mission 20", "Café Action!", "Roto-Glide", "Side Mission 80", "projectile move", "Larvitar"))
+quest80 = next(q for q in json.loads((DIST / "side-guide.json").read_text(encoding="utf-8")) if q["number"] == "80")
+assert quest80["reward"] == ["₽3,500, Quick Ball ×4, Lumiose Galette ×1"]
+for f in ("side-missions.html", "journey.html", "atlas-mission-guidance.js"):
+    assert (DIST / f).read_text(encoding="utf-8").count(quest80["solution"][-1]) == 1, f
 feedback = (DIST / "site-feedback.js").read_text(encoding="utf-8")
 assert "feedback-owner.html" in feedback and "lumiose-atlas-feedback-github" in feedback
 assert feedback.count("fetch(") == 1 and "report.addEventListener('submit'" in feedback
