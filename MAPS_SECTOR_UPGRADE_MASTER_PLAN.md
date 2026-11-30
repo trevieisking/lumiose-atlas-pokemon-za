@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-348 — Riolu and Lucario field cards (Manifest 208 / Joint Ledger 216)
+
+30 November 2026. [Routes, encounter evidence and scope](docs/qa/AT348_POKEDEX_RIOLU_LUCARIO.md). Documented four Riolu roof level bands, an offline trade option, a free friendship method and separate wild, gift and Mega Stone routes for Lucario. Fifteen improved habitat cards overall. No new pages, no live-site or photo intake change. Next: Froakie, Frogadier and Greninja, distinguishing offline catches from the ranked Mega Stone.
+
 ## AT-348 — Pokédex battle matchups (Manifest 207 / Joint Ledger 215)
 
 30 November 2026. [Scope and verification](docs/qa/AT348_POKEDEX_MATCHUPS.md). Both numbered Pokédexes show weaknesses, resistances, immunities and same-type attack strengths inside existing fields next to catch information and base stats. Read Aloud uses the visible matchup text. Exact-head checks and Workspace Preview gate release; no live-site or photo intake changes.
