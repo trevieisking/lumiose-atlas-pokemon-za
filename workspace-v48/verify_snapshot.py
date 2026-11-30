@@ -5,7 +5,7 @@ from hashlib import sha256
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 from pathlib import Path
-from re import compile, I
+from re import compile, findall, I
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
@@ -33,6 +33,15 @@ for file in ("index.html", "walkthrough.html", "journey.html", "side-missions.ht
     assert (DIST / file).is_file(), file
 for name in ("feedback-admin.html", "read-aloud-check", ".openai", "supabase"):
     assert not (DIST / name).exists(), name
+side_page = (DIST / "side-missions.html").read_text(encoding="utf-8")
+tracker_links = findall(r'href="index\.html#sidequests:quest-([^"]+)"[^>]*>Track this request', side_page)
+assert tracker_links == [str(n) for n in range(1, 201)] + ["EX1", "EX2", "EX3"]
+items = json.loads((DIST / "zone-items.json").read_text(encoding="utf-8"))
+assert len(items["1"]) == 11 and len(items["2"]) == 6
+assert [r["quantity"] for r in items["1"][:2]] == ["10","10"]
+assert "Fletchling" in items["1"][0]["method"] and "Bunnelby" in items["1"][1]["method"]
+for row in (items["1"][10], items["2"][0]):
+    assert 'id="' + row["photoAnchor"] + '"' in fieldbook
 feedback = (DIST / "site-feedback.js").read_text(encoding="utf-8")
 assert "feedback-owner.html" in feedback and "lumiose-atlas-feedback-github" in feedback
 assert feedback.count("fetch(") == 1 and "report.addEventListener('submit'" in feedback

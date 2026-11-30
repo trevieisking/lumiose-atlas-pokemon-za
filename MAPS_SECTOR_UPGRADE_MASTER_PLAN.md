@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-348 — GitHub v48 playthrough review follow-up
+
+30 November 2026. [Verified findings and acceptance checks](docs/qa/AT348_V48_PLAYTHROUGH_REVIEW_INTAKE.md). First make Work Up and Swift searchable by number and name and link their existing photo directions. Next preserve the exact side request when opening the tracker. Keep the apparent Wild Zone 1 gift duplicates and unclear Revive rows separate while evidence is reconciled. Explain uncertain routes beside the affected clues; no inferred map pins. This is a planning entry, not a release or a new manifest revision.
+
 ## AT-348 — Place all registered photo evidence before Workspace handoff (Manifest 215 / Joint Ledger 223)
 
 [GitHub-only release gate](docs/qa/AT348_GITHUB_ONLY_RELEASE_CANDIDATE.md). Verify all 323 registered photos on GitHub main and in the fieldbook before the next Workspace release prompt. Keep #226 open; preserve original game checklists and do not infer exact pins.
