@@ -1,6 +1,6 @@
 export default [
   {id:'mission',label:'Main missions',view:'walkthrough.html',edit:'src/sections/walkthrough.html',related:['walkthrough.html','journey.html']},
-  {id:'side',label:'Side and EX missions',view:'side-missions.html',edit:'src/sections/sidequests.html',related:['side-missions.html']},
+  {id:'side',label:'Side and EX missions',view:'side-missions.html',edit:'side-missions.html',related:['src/sections/sidequests.html']},
   {id:'dex',label:'Pokédex and catch routes',view:'index.html#pokedex',edit:'src/sections/pokedex.html',related:['dex-matchups.js']},
   {id:'maps',label:'Sector maps and access',view:'sector-maps.html',edit:'sector-maps.html',related:['atlas-area-evidence.json']},
   {id:'items',label:'Items and Colorful Screws',view:'items.html',edit:'items-data.js',related:['src/sections/items.html']},
