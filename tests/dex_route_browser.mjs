@@ -13,7 +13,7 @@ for (const viewport of [{width:390,height:844},{width:1366,height:900}]) {
  await page.locator("#dexCount").waitFor({state:"visible"});
  assert.equal(await page.locator("#dexGrid .dex-card:visible").count(),232);
 
- // Field view: existing nineteen cards, responsive habitat, same search/sort/player.
+ // Field view: previously detailed cards, responsive habitat, same search/sort/player.
  const search=page.locator('#dexSearch');
  for (const [name,number,habitat] of [
   ['Staryu',36,'Check the water around the island'],
@@ -59,7 +59,7 @@ for (const viewport of [{width:390,height:844},{width:1366,height:900}]) {
   await card.locator('.dex-toggle').click();
  }
  await search.clear();
- assert.equal(await page.locator('#dexGrid [data-dex-field-preview]').count(),19);
+ assert.equal(await page.locator('#dexGrid [data-dex-field-preview]').count(),232);
  assert.equal(await page.locator('#dexGrid .dex-card:visible').count(),232);
 
  const catchRoutes = [[36,/night.*8 pm to 4 am/],[37,/northern fountain/],[111,/central plaza/],[112,/west garden/],[158,/exact start time is unconfirmed/],[182,/narrow northern path/],[183,/unconfirmed alternative/],[190,/upper roofs at night/]];
@@ -93,6 +93,8 @@ for (const viewport of [{width:390,height:844},{width:1366,height:900}]) {
  await page.locator("#dexSort").selectOption("number");
  assert.equal(await page.locator("#dexGrid .dex-card:visible").first().getAttribute("id"),"dex-hyperspace-1");
  assert.equal(await page.locator('#dexGrid [data-dex-region="Hyperspace"] .stat-row').count(),792);
+ assert.equal(await page.locator('#dexGrid [data-dex-region="Hyperspace"][data-dex-field-preview] .dex-field-stats').count(),132);
+ assert.equal(await page.locator('#dexGrid [data-dex-field-preview]').count(),364);
  const fieldbookLinks=page.locator('#dexGrid [data-dex-region="Hyperspace"] a[href^="legendaries.html#legend-"]');
  assert.equal(await fieldbookLinks.count(),20);
  for(const [dexIndex,slug] of [[113,"heatran"],[115,"cobalion"],[120,"genesect"],[125,"darkrai"],[126,"latias"],[127,"latios"],[131,"magearna"]]){

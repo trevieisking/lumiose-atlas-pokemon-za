@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-348 — Owner-approved Pokédex completion standard (Manifest 211 / Joint Ledger 219)
+
+30 November 2026. [Completion standard and verification](docs/qa/AT348_POKEDEX_COMPLETION_STANDARD.md). The private phone-tested preview is the standard. Apply its catch-first card to all 232 Lumiose and 132 Hyperspace entries. Keep Alpha as a route catalogue linked to the same species rather than duplicating the data. The uniform layout is separate from the source audit: only mark an entry complete after catch directions, conditions and alternatives are verified. Do not publish the original guide without a checked Workspace Preview and approval.
+
 ## AT-348 — Froakie family and ranked Mega Stone (Manifest 210 / Joint Ledger 218)
 
 30 November 2026. [Routes, evidence and scope](docs/qa/AT348_POKEDEX_FROAKIE_GRENINJA.md). The three existing Froakie family cards now distinguish the early quest gift, the Wild Zone 16 Alpha route, offline evolution, optional Hyperspace catches and the online-only Greninjite reward. Nineteen habitat-first cards overall. No new pages or live changes.

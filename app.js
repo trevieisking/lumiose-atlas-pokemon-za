@@ -282,6 +282,7 @@
       card.className='dex-card';
       card.id='dex-hyperspace-'+r.dexIndex;
       card.dataset.dexRegion='Hyperspace';
+      card.dataset.dexFieldPreview='';
       card.hidden=true;
       const button=document.createElement('button');
       button.type='button';button.className='dex-toggle';
@@ -311,19 +312,22 @@
       }
       hint.textContent='Stats and catalogue links ↓';button.append(hint);
       const details=document.createElement('div');details.className='dex-stats';
+      const statPanel=document.createElement('details');statPanel.className='dex-field-stats';
+      const statsLabel=document.createElement('summary');statsLabel.textContent='Base stats';statPanel.append(statsLabel);
       if(hasStats){
         const formNote=document.createElement('p');formNote.className='dex-stat-source';
         formNote.textContent='Base stats: '+(hyperspaceStatForms[r.number]||'default non-Mega form')+'. Z-A-specific source values; other forms may differ.';
-        details.append(formNote);
+        statPanel.append(formNote);
         ['HP','Atk','Def','SpA','SpD','Spe'].forEach((name,i)=>{
           const stat=document.createElement('div');stat.className='stat-row';stat.dataset.dexStat=String(i);
           const nameEl=document.createElement('span');nameEl.textContent=name;
           const bar=document.createElement('span');bar.className='stat-bar';
           const fill=document.createElement('i');fill.style.width=Math.min(100,values[i]/2)+'%';bar.append(fill);
-          const number=document.createElement('span');number.textContent=String(values[i]);stat.append(nameEl,bar,number);details.append(stat);
+          const number=document.createElement('span');number.textContent=String(values[i]);stat.append(nameEl,bar,number);statPanel.append(stat);
         });
       }
       const links=document.createElement('div');links.className='dex-location';
+      const where=document.createElement('b');where.textContent='Where to get '+r.name;links.append(where);
       const home=document.createElement('a');home.href='home-connection.html#home-species-'+r.number;
       home.textContent='Open HOME checklist entry';
       const route=fieldbookRoutes[r.number];
@@ -390,7 +394,7 @@
           const a=document.createElement('a');a.href='side-missions.html#quest-'+extraEvolution.quest;a.textContent='Related Side Mission '+extraEvolution.quest;links.append(a,document.createElement('br'));
         }
       }
-      links.append(home);details.append(links);card.append(button,details);
+      links.append(home);details.append(links);if(hasStats)details.append(statPanel);card.append(button,details);
       origDexOrder.set(card,r.dexIndex);
       fragment.append(card);
     }

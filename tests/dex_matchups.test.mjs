@@ -46,3 +46,14 @@ test('every existing Lumiose and Hyperspace entry uses a supported typing', () =
     assert.match(doc, /src="type-chart-data.js"><\/script><script defer src="dex-matchups.js"/);
   }
 });
+
+test('all 232 authored cards use the approved habitat-first layout and six retained stats', () => {
+  const source = read('src/sections/pokedex.html');
+  const cards = [...source.matchAll(/<article class="dex-card" id="dex-base-(\d+)" data-dex-field-preview>[\s\S]*?<\/article>/g)];
+  assert.equal(cards.length, 232);
+  for (const [, id] of cards) assert.ok(+id >= 1 && +id <= 232, id);
+  for (const [card, id] of cards) {
+    assert.match(card, /class="dex-location"[\s\S]*class="dex-field-stats"/, id);
+    assert.equal((card.match(/class="stat-row"/g) || []).length, 6, id);
+  }
+});
