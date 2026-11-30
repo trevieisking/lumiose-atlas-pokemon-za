@@ -101,6 +101,21 @@ zone19_article = (DIST / "items.html").read_text(encoding="utf-8").split('id="zo
 assert all(row["method"] and row["method"] in zone19_article for row in zone19)
 assert "not verified" in zone19[7]["method"] and "Hyper Potion" in zone19[7]["method"]
 assert "northern path" in zone19[8]["method"] and "Ember" in zone19[8]["method"]
+zone16 = json.loads((DIST / "zone-items.json").read_text(encoding="utf-8"))["16"]
+assert [row["name"] for row in zone16] == [
+    "Moon Stone", "TM076 — Liquidation", "Luxury Ball", "Dusk Ball", "Quick Ball",
+    "Rare Candy", "Heal Ball", "Big Pearl", "Ultra Ball",
+]
+zone16_items = (DIST / "items.html").read_text(encoding="utf-8").split('id="zone-16"', 1)[1].split("</article>", 1)[0]
+assert all(row["method"] and row["method"] in zone16_items for row in zone16)
+quest100 = next(row for row in json.loads((DIST / "side-guide.json").read_text(encoding="utf-8")) if row["number"] == "100")
+assert quest100["reward"] == ["₽2,800, Eviolite, Big Pearl"]
+assert len(quest100["solution"]) == 4 and "Optional after finishing" in quest100["solution"][-1]
+for filename in ["side-missions.html", "journey.html", "atlas-mission-guidance.js"]:
+    content = (DIST / filename).read_text(encoding="utf-8")
+    for step in quest100["solution"]:
+        assert content.count("<li>" + step + "</li>") == 1, filename
+    assert "See the Wild Zone 16 pickup checklist</a>" in content, filename
 feedback = (DIST / "site-feedback.js").read_text(encoding="utf-8")
 assert "feedback-owner.html" in feedback and "lumiose-atlas-feedback-github" in feedback
 assert feedback.count("fetch(") == 1 and "report.addEventListener('submit'" in feedback

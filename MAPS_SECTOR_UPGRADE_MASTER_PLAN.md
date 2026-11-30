@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-348 — Wild Zone 16 pickup routes and Side Mission 100
+
+30 November 2026. [Evidence and preservation checks](docs/qa/AT348_WILD_ZONE_16_ITEMS.md): fill nine existing pickup routes, name Liquidation, and connect the separate post-quest Moon Stone to all Side Mission 100 answers. Leave saved IDs, reward amounts, map geometry and photographs unchanged.
+
 ## AT-348 — Wild Zone 17 pickup routes
 
 30 November 2026. [Source comparison and preservation checks](docs/qa/AT348_WILD_ZONE_17_ITEMS.md): add six directions, including Flamethrower on the Alpha Mawile roof. Keep the unlocated Potion, seven saved checkmark identities, and existing approximate pins. No new photo association.

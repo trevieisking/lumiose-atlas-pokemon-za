@@ -151,6 +151,34 @@ try {
     }
     assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-side-progress")),'["23","EX3"]');
     assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-items")),'["1-10","1-1"]');
+    await page.goto(v48 + "items.html#zone-16");
+    for (const query of ["Liquidation", "TM076", "TM 076"]) {
+      await fieldSearch.fill(query);
+      assert.match(await page.locator("#zone-16 .item-list > li:visible").innerText(), /behind the northern fountain.*Alpha Ampharos/);
+    }
+    await page.evaluate(() => localStorage.setItem("lumiose-atlas-items", '["1-10","1-1","16-0","16-1"]'));
+    await page.goto(v48 + "index.html#items");
+    await page.locator("#itemSearch").fill("Liquidation");
+    const liquidation = page.locator('#itemResults [data-pickup="16-1"]');
+    await liquidation.waitFor();
+    assert.equal(await liquidation.isChecked(), true);
+    await page.locator("#itemSearch").fill("Moon Stone");
+    const moonStone = page.locator('#itemResults [data-pickup="16-0"]');
+    await moonStone.waitFor();
+    assert.equal(await moonStone.isChecked(), true);
+    await page.goto(v48 + "side-missions.html#quest-100");
+    const starmie = page.locator("#quest-100");
+    await starmie.getByRole("button", {name:"Read Aloud",exact:true}).first().click();
+    await page.waitForFunction(() => window.atlasSpoken.join(" ").includes("Moon Stone"));
+    assert.match(await starmie.innerText(), /₽2,800, Eviolite, Big Pearl/);
+    assert.equal(await starmie.getByRole("link",{name:/Wild Zone 16 pickup checklist/}).getAttribute("href"),"items.html#zone-16");
+    await starmie.getByRole("link",{name:/Track this request/}).click();
+    const starmieTracker = page.locator("#tracker-quest-100");
+    await starmieTracker.locator("details[open]").waitFor();
+    assert.match(await starmieTracker.innerText(), /Moon Stone from the glow in front of the northern fountain/);
+    assert.equal(await starmieTracker.locator("input").isChecked(),false);
+    assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-side-progress")),'["23","EX3"]');
+    assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-items")),'["1-10","1-1","16-0","16-1"]');
     await page.close();
   }
 } finally { await browser?.close();server.kill(); }

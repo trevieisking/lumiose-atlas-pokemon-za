@@ -20,7 +20,7 @@ unpublished export experiment and is not the base for this preview.
 2. **Keep the original address.** Apply verified GitHub files to the existing
    native site, not an iframe or redirect to GitHub. For the known v48
    baseline, the minimal overlay is `app.js`, `items.html`,
-   `side-missions.html`, `zone-items.json`, `field-item-search.mjs`, `collectible-fieldbook.html`,
+   `side-missions.html`, `side-guide.json`, `atlas-mission-guidance.js`, `zone-items.json`, `field-item-search.mjs`, `collectible-fieldbook.html`,
    `collectible-photo-register.json`, `journey.html`, `maps.html`,
    `wild-zone-fieldbook.mjs`, `atlas-article-links.js` and
    `atlas-area-evidence.json`, all under the native `dist/`. Review any newer deltas
@@ -43,6 +43,7 @@ unpublished export experiment and is not the base for this preview.
 4. Compare before and after in an isolated browser. Open Main 03, the two
    Wild Zone 1 gifts, Work Up and Swift photos, exact side trackers #17,
    #23, #120 and EX3, the regular and Hyperspace walkthroughs, the maps,
+   the Zone 16 TM076 Liquidation route and Side Mission 100’s separate Moon Stone pickup,
    the Zone 17 pickup notes and searchable TM062 Flamethrower,
    the Zone 18 ladder route, day/night Pokédex entries and searchable TM065
    Stone Edge route, Zone 19’s item
