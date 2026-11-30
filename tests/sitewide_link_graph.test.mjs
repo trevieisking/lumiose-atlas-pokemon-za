@@ -147,3 +147,5 @@ test("AT-348: task directory reaches all public guide routes and all original vi
   for(const name of ["home","walkthrough","sidequests","dimension","bosses","alphas","maps","items","legends","berries","starters","pokedex","essentials","secrets","rewards","battles","sources"])assert.ok(links.has("index.html#"+name),"Missing existing view: "+name);
   assert.match(source,/href="guide\.html"/);assert.match(home,/href="guide\.html"/);
 });
+
+import "./atlas_editing_desk.test.mjs";

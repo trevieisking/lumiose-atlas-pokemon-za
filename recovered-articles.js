@@ -116,3 +116,10 @@
 if (typeof document !== "undefined" && document.querySelector?.("main")) {
   import("./atlas-read-aloud.mjs").catch(error => console.warn("Read Aloud unavailable", error));
 }
+
+/* Reuse the published v48 photo viewer on the public photo and sector pages.
+   The original image href still works without JavaScript or via Open in new tab. */
+if (typeof document !== "undefined" && document.querySelector?.("main")
+    && /\/(?:collectible-fieldbook|sector-maps)\.html$/.test(location.pathname)) {
+  import("./atlas-photo-viewer.js").catch(error => console.warn("Photo viewer unavailable", error));
+}
