@@ -1,0 +1,7 @@
+# AT-348 · Pokédex field-view pilot
+
+Trev's in-game reference shows a prominent species portrait with number/type and a convenient habitat view. The existing Atlas Pokédex now has a small in-place proof on Ralts (#087), Kirlia (#088) and Gardevoir (#089). Opening one of these entries shows large existing art and puts its practical habitat or evolution instructions first. Desktop puts them side by side; narrow screens stack them. Base stats are still available in an expandable section. Ralts's existing courtyard route now precedes the source-level discussion; facts, warnings and maps are unchanged.
+
+No new guide pages. Existing card IDs, map/evolution links, search/filter/sort, regional rosters, encounter dataset, Alpha and HOME links, and the Read Aloud implementation remain unchanged. No new image assets: gameplay screenshots were private design references, not publication inputs. Do not use an approximate or randomly generated habitat as an exact pin.
+
+Validation: offline static build and 200 Node tests passed; the focused Playwright flow opens the three cards at 390 and 1366 pixels, checks heritage route text and Read Aloud control, expands stats, and verifies filtering. Real Android audible playback, a Workspace Preview, and owner review of the look are not yet claimed. Field view is lower priority than verifying content. Apply a single reusable view when ready rather than generating species pages; keep this three-entry pilot separate from the validated mission and catch-brief Workspace scopes.

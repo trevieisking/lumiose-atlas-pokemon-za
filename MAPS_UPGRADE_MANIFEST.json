@@ -1,4 +1,1040 @@
 {
+  "at_348_rooftop_and_park_routes": {"manifest_revision":214,"ledger_revision":222,"entries":[41,42,181],"full_route_audit_complete":false,"draft_pr":233,"photo_pr_unchanged":226,"workspace_live":47,"workspace_published_by_this_change":false,"evidence":"docs/qa/AT348_ROOFTOP_AND_PARK_ROUTES.md"},
+  "at_348_photo_led_habitat": {"manifest_revision":213,"ledger_revision":221,"entries":[134,202,204,216,224],"private_habitat_photos_reviewed":128,"full_route_audit_complete":false,"photo_pr_unchanged":226,"workspace_published_by_this_change":false,"evidence":"docs/qa/AT348_HABITAT_PHOTO_FOLLOWUP.md"},
+  "at_348_staryu_starmie_audit": {"manifest_revision":212,"ledger_revision":220,"entries":[36,37],"side_mission":100,"photo_originals_published":false,"evidence":"docs/qa/AT348_STARYU_STARMIE_FIELD_EVIDENCE.md","workspace_published_by_this_change":false},
+  "at_348_pokedex_completion_standard": {"manifest_revision":211,"ledger_revision":219,"lumiose_layout_cards":232,"hyperspace_layout_cards":132,"detailed_habitat_pilot_count":19,"source_audit_complete":false,"evidence":"docs/qa/AT348_POKEDEX_COMPLETION_STANDARD.md","draft_pr":233,"workspace_published_by_this_change":false},
+  "at_348_froakie_greninja": {"manifest_revision":210,"ledger_revision":218,"entries":[209,210,211],"total_habitat_cards":19,"new_guide_pages":0,"evidence":"docs/qa/AT348_POKEDEX_FROAKIE_GRENINJA.md","draft_pr":233,"photo_pr_unchanged":226,"workspace_published_by_this_change":false},
+  "at_348_ralts_gallade": {"manifest_revision":209,"ledger_revision":217,"entries":[87,88,89,90],"total_habitat_cards":16,"new_guide_pages":0,"evidence":"docs/qa/AT348_POKEDEX_RALTS_GALLADE.md","draft_pr":233,"photo_pr_unchanged":226,"workspace_published_by_this_change":false},
+  "at_348_riolu_lucario": {"manifest_revision":208,"ledger_revision":216,"entries":[135,136],"total_habitat_cards":15,"new_guide_pages":0,"evidence":"docs/qa/AT348_POKEDEX_RIOLU_LUCARIO.md","draft_pr":233,"photo_pr_unchanged":226,"workspace_published_by_this_change":false},
+  "at_348_dex_matchups": {"manifest_revision":207,"ledger_revision":215,"lumiose_count":232,"hyperspace_count":132,"new_guide_pages":0,"evidence":"docs/qa/AT348_POKEDEX_MATCHUPS.md","draft_pr":233,"photo_pr_unchanged":226,"workspace_published_by_this_change":false},
+  "at_348_dragon_and_wz8_field_cards": {"manifest_revision":206,"ledger_revision":214,"entries":[116,117,145,146,147],"total_habitat_cards":13,"new_guide_pages":0,"evidence":"docs/qa/AT348_POKEDEX_FIELD_VIEW_DRAGON_AND_WZ8.md","workspace_live":47,"draft_pr":233,"photo_pr_unchanged":226,"test_only_mission_42":true},
+  "at_350_rank_a_zygarde_field_options": {"manifest_revision":205,"ledger_revision":213,"missions":[35,42],"owner_current_battle_verified":false,"evidence":"docs/qa/AT350_RANK_A_AND_ZYGARDE_FIELD_OPTIONS.md","workspace_live":47},
+  "at_348_at_350_starmie_habitat": {"manifest_revision":204,"ledger_revision":212,"new_habitat_cards":[36,37,74,75,76],"total_habitat_preview_cards":8,"new_catch_briefs":[74,75],"mission":34,"new_guide_pages":0,"evidence":"docs/qa/AT348_AT350_STARMIE_AND_HABITAT.md","workspace_live":47},
+  "at_348_pokedex_field_view_pilot": {"manifest_revision":203,"ledger_revision":211,"entries":[87,88,89],"new_guide_pages":0,"evidence":"docs/qa/AT348_POKEDEX_FIELD_VIEW_PILOT.md","workspace_live":47,"scope":"Presentation only; retains encounter and progress data"},
+  "at_351_contact_form_test_cleanup_2026_11_29": {
+    "date": "2026-11-29",
+    "scope": "AT-351 contact-form test record cleanup only",
+    "table": "public.atlas_reports",
+    "deleted_test_report_count": 3,
+    "remaining_target_test_count": 0,
+    "prior_reports_preserved": 5,
+    "known_genuine_reports_preserved": 3,
+    "deleted_rows_had_photo_references": true,
+    "storage_images_deleted": false,
+    "form_or_schema_changed": false,
+    "workspace_changed_by_cleanup": false,
+    "verification": "Previous turn DELETE RETURNING and separate readback confirmed count; no private submission text or images published."
+  },
+  "at_350_mission_battle_guides": {
+    "id": "AT-350-MISSION-BATTLE-GUIDES",
+    "manifest_revision": 181,
+    "ledger_revision": 189,
+    "tracking_issue": "https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/232",
+    "permanent_requirement": true,
+    "scope": "all 42 main, 203 side and DLC missions with applicable battles; fixed versus variable encounters; phase-legal counters and moves",
+    "pilot": {
+      "mission": 3,
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "index.html",
+        "walkthrough.html",
+        "journey.html"
+      ],
+      "starter_variants": 3,
+      "art": "reuse existing dex-art 152, 498, 158",
+      "source_review": "Serebii mission roster, Thonky battle order/reward, Bulbapedia opening battle level-up",
+      "validation": "parent e093d167b97a0963f7d8b079a792241f2200437b passed both exact GitHub workflows; actual on-device spoken-content verification pending"
+    },
+    "github": {
+      "branch": "atlas/mission-battle-guides-232",
+      "base_pr231": "41c9be6eeaa5496aad1a87bd8f99948fa4b6abbf",
+      "publication": "owner_hold_until_full_mission_audit_and_validation"
+    },
+    "workspace": {
+      "last_recorded_live": 46,
+      "owner_confirmed_walkthrough_audio": true,
+      "publication": "owner_hold_until_full_mission_audit_and_validation",
+      "rollback": 45,
+      "last_recorded_release_scope": "Unrelated contact-form photo update; no AT-350 publication"
+    },
+    "remaining": "All 42 main and 14 Hyperspace guidance staged; two-source index pass for all 203 side and EX entries; some exact named stage-legal moves, rare conflicts, independent visual checks and actual Android audio remain open. Hold all mission publication.",
+    "missions_24_25": {
+      "parent_sha": "b03b44aeb7f6430793b28537542faa91b10798ae",
+      "source_receipt": "docs/qa/AT350_MISSIONS_24_25_BATTLE_PLANS.md",
+      "missions": [
+        24,
+        25
+      ],
+      "trainer_battles": 3,
+      "opponent_entries": 12,
+      "blocks": 3,
+      "existing_art_references": 19,
+      "rank_c_ticket_points": 38000,
+      "rewards_pokedollars": [
+        3744,
+        2688,
+        2800
+      ],
+      "guide_surfaces": [
+        "src/sections/walkthrough.html",
+        "walkthrough.html",
+        "journey.html",
+        "index.html"
+      ],
+      "parent_ci": [
+        {
+          "id": 46280601499,
+          "conclusion": "failure",
+          "job": 141401665170,
+          "failed_assertion": "PDF transcription missing Barbaracle / counter"
+        },
+        {
+          "id": 46280601522,
+          "conclusion": null,
+          "status": "in_progress at observation"
+        }
+      ],
+      "boss_data_fix": "Synchronize only boss-09's five corrected fields to approved corrected HTML; preserve other 27 records and existing regression tests",
+      "source_dispute": "Corbeau middle two opponents are reversed in Thonky compared with Serebii/StrategyWiki; use counter to actual opponent",
+      "exact_head_ci": "pending",
+      "physical_audio_visual": "pending",
+      "private_checklist_sync": "pending",
+      "workspace_changed": false,
+      "live_release_hold": true
+    },
+    "missions_21_23": {
+      "parent_sha": "0b745e91a165a316c6b120c05b4fc2feb0eb36a3",
+      "source_receipt": "docs/qa/AT350_MISSIONS_21_23_BATTLE_PLANS.md",
+      "missions": [
+        21,
+        22,
+        23
+      ],
+      "boss_levels": [
+        48,
+        48,
+        48
+      ],
+      "mandatory_trainer_battles": 1,
+      "trainer_opponents": 4,
+      "summoned_binacle_level": 23,
+      "blocks": 4,
+      "existing_art_references": 14,
+      "guide_surfaces": [
+        "src/sections/walkthrough.html",
+        "walkthrough.html",
+        "journey.html",
+        "index.html"
+      ],
+      "corrected_boss_surfaces": [
+        "src/sections/bosses.html",
+        "boss-guide.html",
+        "index.html"
+      ],
+      "parent_ci": [
+        {
+          "id": 46276629672,
+          "conclusion": "success"
+        },
+        {
+          "id": 46276629675,
+          "conclusion": "success"
+        }
+      ],
+      "barbaracle_correction": "Rock/Fighting Mega; Grass x2, Electric neutral, Rock/Water Binacle Grass x4",
+      "source_dispute": "Thonky calls summons Barbaracles; Serebii and Bleu Sector 5 encounter data identify Binacle, level 23; exact timing of Mawile Swords Dance and Ampharos Charge not established",
+      "exact_head_ci": "pending",
+      "physical_audio_visual": "pending",
+      "private_checklist_sync": "pending",
+      "workspace_changed": false,
+      "live_release_hold": true
+    },
+    "mission_20": {
+      "parent_sha": "71c1c6855c82adb3f6aeb13ff8c88501b4d402d2",
+      "source_receipt": "docs/qa/AT350_MISSION_20_BATTLE_PLANS.md",
+      "trainer_battles": 5,
+      "opponent_entries": 12,
+      "ghost_encounters": 3,
+      "crystals": 27,
+      "blocks": 6,
+      "existing_art_references": 20,
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "walkthrough.html",
+        "journey.html",
+        "index.html"
+      ],
+      "source_disputes": [
+        "Old Building Haunter versus two Gengar; detailed location/event data agree on two Gengar",
+        "Safety Group levels 48/48/49 versus 47/48/48",
+        "Gastly move list differs between location and event data"
+      ],
+      "parent_ci": [
+        {
+          "id": 46274505822,
+          "conclusion": "success"
+        },
+        {
+          "id": 46274505823,
+          "conclusion": "success"
+        }
+      ],
+      "corrected_pichu_ci": [
+        {
+          "id": 46274260807,
+          "conclusion": "success"
+        },
+        {
+          "id": 46274260879,
+          "conclusion": "success"
+        }
+      ],
+      "exact_head_ci": "pending",
+      "physical_audio_visual": "pending",
+      "private_checklist_sync": "pending",
+      "workspace_changed": false,
+      "live_release_hold": true
+    },
+    "owner_mission_release_hold": {
+      "date": "2026-11-29",
+      "scope": "AT-350 mission corrections and battle-guide changes, including related Pokédex and habitat corrections in PR 233",
+      "owner_instruction": "No live-site mission corrections until every mission is complete; owner continues listening to existing playback.",
+      "release_gate": "Complete the existing AT-350 scope: all 42 main missions, 203 side missions and DLC mission review; cover applicable battles, routes and owner corrections; exact-head checks and independent mobile/desktop and audible acceptance must pass before release.",
+      "github_main_publication_allowed": false,
+      "workspace_publication_allowed": false,
+      "partial_mission_handoff_allowed": false,
+      "draft_development_allowed": true,
+      "preserve_existing_live_audio_and_progress": true,
+      "unrelated_validated_releases": "Existing incremental policy unchanged for unrelated work; no mission changes included.",
+      "corrected_pichu_candidate_sha": "b67e7efb0a86d0ae7b29dc9734f68f1206bc6172",
+      "candidate_ci_at_policy_record": {
+        "articles": 46274260807,
+        "explorer": 46274260879,
+        "status": "in_progress at observation; not a pass"
+      }
+    },
+    "root_revision_reconciled_from": 161,
+    "additional_cost_gbp": 0,
+    "mission_04": {
+      "parent_sha": "e093d167b97a0963f7d8b079a792241f2200437b",
+      "source_receipt": "docs/qa/AT350_MISSION_04_BATTLE_PLAN.md",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "index.html",
+        "walkthrough.html",
+        "journey.html"
+      ],
+      "tracked_levels_disputed": [
+        "Pidgey 8 or 9"
+      ],
+      "local_unit_tests": 200,
+      "exact_head_ci": "passed at b8011b31fee8b9a5359abe8ea99b4602c6ad0287 (46254353167, 46254353141)",
+      "read_aloud_on_device": "pending",
+      "workspace_changed": false
+    },
+    "mission_05": {
+      "parent_sha": "b8011b31fee8b9a5359abe8ea99b4602c6ad0287",
+      "source_receipt": "docs/qa/AT350_MISSION_05_BATTLE_PLAN.md",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "index.html",
+        "walkthrough.html",
+        "journey.html"
+      ],
+      "source_review": "Josée, Emma, required side requests 001–003, phase-legal moves and recommended order",
+      "unverified": [
+        "Scripted Sableye level/moves",
+        "Alpha Bunnelby encounter moves",
+        "Revive reward quantity"
+      ],
+      "exact_head_ci": "article/static success; mobile speech integration passed; desktop map navigation timed out twice in workflow 46255387896; full CI not passed",
+      "read_aloud_on_device": "pending",
+      "workspace_changed": false,
+      "private_ledger_sync": "pending"
+    },
+    "missions_06_07": {
+      "parent_sha": "544cdb6a5366daed8a7c3e9b2d875ea9b97d11be",
+      "source_receipt": "docs/qa/AT350_MISSIONS_06_07_BATTLE_PLANS.md",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "index.html",
+        "walkthrough.html",
+        "journey.html"
+      ],
+      "art_references": 16,
+      "mission_06": {
+        "opponent": "Yvon",
+        "ticket_points": 3000,
+        "reward": 960
+      },
+      "mission_07": {
+        "opponents": [
+          "Naveen",
+          "Xavi"
+        ],
+        "ticket_points": 4000,
+        "rewards": [
+          952,
+          1260
+        ],
+        "unverified": "Xavi middle-two order: Roselia/Kadabra"
+      },
+      "test_repair": "single map navigation full-load timeout 8s to 30s; positive decoded image check added; no previous assertions removed",
+      "exact_head_ci": "recovered-articles/static success; 390px speech integration passed; desktop Mission 4 Read Aloud visibility timed out in 46255758412; full CI not passed",
+      "read_aloud_on_device": "pending",
+      "workspace_changed": false,
+      "private_ledger_sync": "pending"
+    },
+    "missions_08_09": {
+      "parent_sha": "86a2e09dba218922c0b21375c62d532ec4377370",
+      "source_receipt": "docs/qa/AT350_MISSIONS_08_09_BATTLE_PLANS.md",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "index.html",
+        "walkthrough.html",
+        "journey.html"
+      ],
+      "art_references": 12,
+      "mission_08": {
+        "opponents": [
+          "Lida",
+          "Rintaro"
+        ],
+        "ticket_points": 5000,
+        "rewards": [
+          1288,
+          1440
+        ],
+        "level_discrepancy": "Rintaro Lv24 corroborated by Serebii, Thonky and Game8; Bulbapedia prose says Lv26; recommended party Lv24–26"
+      },
+      "mission_09": {
+        "boss": "Rogue Mega Absol",
+        "boss_level": 25,
+        "forced_pokemon": "AZ's Lucario",
+        "reward": "Absolite and level 30 Absol"
+      },
+      "test_repair": "drain previously unconsumed child HTTP server log pipes; bounded failure tail, visible-card readiness and route logging; no previous assertions removed; root cause not yet confirmed",
+      "exact_head_ci": "committed cafcab91084ee343ed335390de9621dfd67c1db2; workflows 46256133904 and 46256133897 running at preflight",
+      "read_aloud_on_device": "pending",
+      "workspace_changed": false,
+      "private_ledger_sync": "pending"
+    },
+    "missions_10_11": {
+      "parent_sha": "cafcab91084ee343ed335390de9621dfd67c1db2",
+      "source_receipt": "docs/qa/AT350_MISSIONS_10_11_BATTLE_PLANS.md",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "index.html",
+        "walkthrough.html",
+        "journey.html"
+      ],
+      "art_references": 16,
+      "mission_10": {
+        "rival_variants": 3,
+        "security": "2 level 30 Dedenne",
+        "ticket_points": 6000,
+        "rewards": [
+          1560,
+          2048
+        ],
+        "promotion": "Rank F",
+        "zygarde": "10% Forme, Lv33 after Missions 11–13, not catchable",
+        "unverified": "Dedenne guard held items"
+      },
+      "mission_11": {
+        "boss": "Rogue Mega Slowbro",
+        "boss_level": 34,
+        "reward": "Slowbronite",
+        "counter": "stage-legal special Bug Buzz on Heracross at Lv30, Electric/Grass alternatives, carry existing Mega equipment"
+      },
+      "exact_head_ci": "passed at 04f0d2e256677cdf132ebb40f72288c7339a2724; workflows 46256396700 and 46256396724",
+      "read_aloud_on_device": "pending",
+      "workspace_changed": false,
+      "private_ledger_sync": "pending"
+    },
+    "missions_12_13": {
+      "parent_sha": "04f0d2e256677cdf132ebb40f72288c7339a2724",
+      "source_receipt": "docs/qa/AT350_MISSIONS_12_13_BATTLE_PLANS.md",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "index.html",
+        "walkthrough.html",
+        "journey.html"
+      ],
+      "art_references": 8,
+      "mission_12": {
+        "access": "Tony of DYN4MO: Tynamo/Numel Lv32, 1536 Pokédollars, Tarragon heal",
+        "unverified": "Tony equipped moves and held items",
+        "boss": "Rogue Mega Camerupt Lv34",
+        "counter": "Staryu Bubble Beam Lv20; Diggersby Mud Shot Lv7 for Tynamo",
+        "reward": "Cameruptite"
+      },
+      "mission_13": {
+        "boss": "Rogue Mega Victreebel Lv34",
+        "counter": "Fletchinder Ember/Wing Attack/Flame Wheel; optional Camerupt with Lava Plume after Mission 12",
+        "reward": "Victreebelite",
+        "order": "any order among Missions 11–13"
+      },
+      "exact_head_ci": "passed at dd5fada7e4af4f22cba2a48dd054578b90362242; article workflow 46258140532 and Explorer workflow 46258140516",
+      "read_aloud_on_device": "pending",
+      "workspace_changed": false,
+      "private_ledger_sync": "pending"
+    },
+    "mission_14": {
+      "parent_sha": "dd5fada7e4af4f22cba2a48dd054578b90362242",
+      "source_receipt": "docs/qa/AT350_MISSION_14_BATTLE_PLANS.md",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "index.html",
+        "walkthrough.html",
+        "journey.html"
+      ],
+      "art_references": 19,
+      "opponents": [
+        "Naveen",
+        "Mani",
+        "Tarragon",
+        "Canari"
+      ],
+      "opponent_pokemon": 13,
+      "ticket_points": 32000,
+      "rewards_pokedollars": [
+        1848,
+        1680,
+        2368,
+        2808
+      ],
+      "promotion": "Rank E, TM066 Volt Switch, Autographed Plush, catch obedience Lv65",
+      "counters": [
+        "Starmie",
+        "Gardevoir",
+        "Excadrill"
+      ],
+      "source_discrepancy": "Ampharos versus Stunfisk second; advise reacting to opponent actually sent out",
+      "exact_head_ci": "passed at b0156c940faac1c554fd8a0d7a8ef98674c44072; articles 46261921622 and Explorer 46261921541",
+      "read_aloud_on_device": "pending",
+      "workspace_changed": false,
+      "private_ledger_sync": "pending"
+    },
+    "missions_15_18": {
+      "parent_sha": "b0156c940faac1c554fd8a0d7a8ef98674c44072",
+      "source_receipt": "docs/qa/AT350_MISSIONS_15_18_BATTLE_PLANS.md",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "walkthrough.html",
+        "journey.html",
+        "index.html"
+      ],
+      "art_references": 14,
+      "mission_15": {
+        "kind": "preparation, not independent battle",
+        "unlocks": "Wild Zones 11–13, Roto-Glide and three Rogue Mega cases",
+        "preparation": "Talonflame, Ampharos, Absol, Vanillite at Lv35 for Ice Beam in Mission 19"
+      },
+      "mission_16": {
+        "boss": "Rogue Mega Beedrill Lv41",
+        "route": "Vert Sector 5 courtyard ladder and web bridges",
+        "adds": "Kakuna Lv7; Lunge and Pin Missile",
+        "counter": "Talonflame and Mega Camerupt with already earned Cameruptite",
+        "reward": "Beedrillite"
+      },
+      "mission_17": {
+        "boss": "Rogue Mega Hawlucha Lv41",
+        "route": "Magenta Sector 3 Holovator/scaffold",
+        "counter": "Ampharos Thunderbolt Lv36; Gardevoir; Mega Slowbro using already earned Slowbronite",
+        "constraint": "Ampharosite not available until Mission 23",
+        "reward": "Hawluchanite"
+      },
+      "mission_18": {
+        "boss": "Rogue Mega Banette Lv41",
+        "route": "Jaune Sector 9",
+        "counter": "gift Absol and Absolite; real boss lacks small overhead health bar; Night Slash",
+        "reward": "Banettite"
+      },
+      "order": "complete 16–18 in any order after unlock; no boss catch rewards",
+      "exact_head_ci": "passed at 8d72a97e6f79bbabecb524b38e54097f45232c42; articles 46262347739 and Explorer 46262347780",
+      "read_aloud_on_device": "pending",
+      "workspace_changed": false,
+      "private_ledger_sync": "pending"
+    },
+    "mission_19": {
+      "parent_sha": "8d72a97e6f79bbabecb524b38e54097f45232c42",
+      "source_receipt": "docs/qa/AT350_MISSION_19_BATTLE_PLANS.md",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "index.html",
+        "walkthrough.html",
+        "journey.html"
+      ],
+      "art_references": 22,
+      "ticket_points": 35000,
+      "battles": [
+        {
+          "trainer": "Josée",
+          "team": [
+            "Machoke Lv43",
+            "Medicham Lv43"
+          ],
+          "reward": "Seed of Mastery; cash discrepancy 2064/2374"
+        },
+        {
+          "trainer": "Canari",
+          "team": [
+            "Heliolisk Lv42",
+            "Ampharos Lv43",
+            "Stunfisk Lv43",
+            "Mega Eelektross Lv44"
+          ],
+          "reward": 3168
+        },
+        {
+          "trainer": "Gwynn",
+          "team": [
+            "Banette Lv43",
+            "Gourgeist Lv44",
+            "Mega Chandelure Lv45"
+          ],
+          "reward": 2880
+        },
+        {
+          "trainer": "Ivor",
+          "team": [
+            "Heracross Lv45 (one source Lv44)",
+            "Medicham Lv46",
+            "Machamp Lv46",
+            "Mega Falinks Lv47"
+          ],
+          "reward": 3384
+        }
+      ],
+      "fountain": "natural Lv35 Vanillite or TM013 Ice Beam; journey parity correction",
+      "capture": "mandatory Klefki; 10 Ultra Balls; event table Lv40 but independent level confirmation pending",
+      "promotion": "Rank D, catch obedience Lv70, TM011 Bulk Up, next morning Performance Sneakers",
+      "royale_correction": "Medicham weak to Flying/Fairy; Psychic neutral; phase-legal Gardevoir and Talonflame",
+      "exact_head_ci": "passed at 75ff79ab470dc6dc6f4b7cefdb92b881fba91e65; articles 46263533557 and Explorer 46263533570",
+      "read_aloud_on_device": "pending",
+      "workspace_changed": false,
+      "private_ledger_sync": "pending"
+    },
+    "owner_wz01_pichu_route": {
+      "parent_sha": "75ff79ab470dc6dc6f4b7cefdb92b881fba91e65",
+      "source_receipt": "docs/qa/AT350_OWNER_WZ01_PICHU_ALLEY_ROUTE.md",
+      "record_id": "g3-evidence-wz-01-pichu-ordinary",
+      "observed_catch_level": 5,
+      "observed_time": "dawn transition",
+      "video_duration_seconds": 51.5,
+      "video_sha256": "bf9c3864a2a6089c7c592ca9e8d9225a72b2417cfa346cbf3c69092797535b56",
+      "video_published": false,
+      "earliest_gate_unlock": "disputed; not confirmed before Mable's reward; after Mission 4 documented",
+      "no_rock_smash_route": "owner field confirmed once gate open",
+      "surfaces": [
+        "src/sections/walkthrough.html",
+        "walkthrough.html",
+        "journey.html",
+        "src/sections/pokedex.html",
+        "index.html",
+        "atlas-area-condition-evidence.json"
+      ],
+      "coordinates_added": 0,
+      "prior_condition_rows_preserved": 248,
+      "prior_candidate_sha": "a7aa6e4b79f62e3d30f7819c8fc83ff574e246d2",
+      "prior_article_workflow": {
+        "id": 46273483287,
+        "conclusion": "success"
+      },
+      "prior_explorer_workflow": {
+        "id": 46273483281,
+        "conclusion": "failure",
+        "job": 141379386085,
+        "cause": "Nintendo Life source host not on shared area allowlist"
+      },
+      "citation_fix": "Use allowlisted local evidence receipt containing the original Nintendo Life URL; preserve all conditions, source claims, other rows and runtime checks",
+      "exact_head_ci": "pending after data-only citation fix",
+      "physical_read_aloud": "pending",
+      "private_ledger_sync": "pending",
+      "workspace_changed": false
+    },
+    "all_mission_coverage_checkpoint": {
+      "parent_sha": "a21d2a27467c8620f58a9805401bffaf2b6cb172",
+      "source_receipt": "docs/qa/AT350_MISSIONS_ALL_COVERAGE_2026-11-29.md",
+      "main_guidance": 42,
+      "hyperspace_guidance": 14,
+      "side_card_identity_checks": 203,
+      "side_battle_cards_updated": 104,
+      "structured_side_trainer_rosters": 136,
+      "local_unit_tests": 200,
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    },
+    "side_mission_reconciliation": {
+      "parent_sha": "845bea13a1da9a37445eb7f6fa16bab41e9f1db8",
+      "source_receipt": "docs/qa/AT350_SIDE_MISSION_REWARD_RECONCILIATION.md",
+      "side_and_ex_ids": 203,
+      "title_wording_conflicts": [
+        101,
+        168
+      ],
+      "two_source_item_count_cards": 172,
+      "additional_reward_notes": 141,
+      "side_battle_cards": 107,
+      "structured_side_rosters": 137,
+      "local_unit_tests": 200,
+      "workspace_handoff": "docs/qa/AT350_WORKSPACE_MISSION_HANDOFF_GATES.md",
+      "workspace_changed": false,
+      "photo_intake_pr": 226,
+      "photo_intake_permanent_non_blocking": true
+    },
+    "early_side_field_audit": {
+      "parent_sha": "363d17b23b3354c3110b6bb1045e58f91b473d9e",
+      "source_receipt": "docs/qa/AT350_SIDE_001_006_FIELD_AUDIT.md",
+      "manifest_revision": 182,
+      "ledger_revision": 190,
+      "side_missions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "linked_main_mission": 5,
+      "parent_article_workflow_success": 46283569292,
+      "parent_explorer_workflow_success": 46283569304,
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    },
+    "phase_and_cash_checkpoint": {
+      "parent_sha": "a0211002db8a25ad5df0390858fb0f8a39182d6e",
+      "source_receipt": "docs/qa/AT350_SIDE_007_015_AND_BASE_CASH.md",
+      "manifest_revision": 183,
+      "ledger_revision": 191,
+      "detailed_side_missions": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "base_cash_additions": 91,
+      "distinct_cash_already_in_routes": [],
+      "roto_glide_gate": 16,
+      "unresolved_cash_90": true,
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    },
+    "side_16_27_dlc_cash_checkpoint": {
+      "parent_sha": "076e123123cf21cde3256257e16f3e01ffff6408",
+      "source_receipt": "docs/qa/AT350_SIDE_016_027_AND_DLC_CASH.md",
+      "manifest_revision": 184,
+      "ledger_revision": 192,
+      "detailed_side_missions": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "dlc_cash_additions": 69,
+      "unresolved_cash_197": true,
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    },
+    "side_28_36_froslass_checkpoint": {
+      "parent_sha": "ec4d5a2aae92abefa5da8ff30ea5a4ac7cc788a3",
+      "source_receipt": "docs/qa/AT350_SIDE_028_036_AND_FROSLASS.md",
+      "manifest_revision": 185,
+      "ledger_revision": 193,
+      "detailed_side_missions": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "side90_cash": 400,
+      "side90_earliest_unlock_disputed": true,
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false,
+      "side197_cash": 30000
+    },
+    "side_37_45_checkpoint": {
+      "parent_sha": "ed57e4bb868d947f5e7e092e52adf432843b160b",
+      "source_receipt": "docs/qa/AT350_SIDE_037_045_FIELD_AUDIT.md",
+      "manifest_revision": 186,
+      "ledger_revision": 194,
+      "detailed_side_missions": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    },
+    "side_46_60_checkpoint": {
+      "parent_sha": "f40bd6daa93a9f610d78b2867bbe43c2dd7895ef",
+      "source_receipt": "docs/qa/AT350_SIDE_046_060_FIELD_AUDIT.md",
+      "manifest_revision": 187,
+      "ledger_revision": 195,
+      "detailed_side_missions": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    },
+    "side_61_75_checkpoint": {
+      "parent_sha": "f176cb90b70cad946bed5e8eab65c3fa6c9980d6",
+      "source_receipt": "docs/qa/AT350_SIDE_061_075_FIELD_AUDIT.md",
+      "manifest_revision": 188,
+      "ledger_revision": 196,
+      "detailed_side_missions": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    },
+    "side_76_89_checkpoint": {
+      "parent_sha": "b415d500145e3e7d86797d0630160925fb5a3a1a",
+      "source_receipt": "docs/qa/AT350_SIDE_076_089_FIELD_AUDIT.md",
+      "manifest_revision": 189,
+      "ledger_revision": 197,
+      "detailed_side_missions": [
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    },
+    "side_91_105_checkpoint": {
+      "parent_sha": "a21bd7d18f33d5061c497dd4da86fa492cc0cd2a",
+      "source_receipt": "docs/qa/AT350_SIDE_091_105_FIELD_AUDIT.md",
+      "manifest_revision": 190,
+      "ledger_revision": 198,
+      "detailed_side_missions": [
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    },
+    "side_106_119_base_ex_checkpoint": {
+      "parent_sha": "395efdab66823701d60cb48993710b9e29ef8bbd",
+      "source_receipt": "docs/qa/AT350_SIDE_106_119_AND_BASE_EX.md",
+      "manifest_revision": 191,
+      "ledger_revision": 199,
+      "detailed_side_missions": [
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "extra_base_missions": [
+        "EX1",
+        "EX2"
+      ],
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    },
+    "side_120_134_checkpoint": {
+      "parent_sha": "8942eb9ccfaf8c93740a824c626fba75f0c8ba4a",
+      "source_receipt": "docs/qa/AT350_SIDE_120_134_FIELD_AUDIT.md",
+      "manifest_revision": 192,
+      "ledger_revision": 200,
+      "detailed_side_missions": [
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134
+      ],
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    },
+    "side_135_149_checkpoint": {
+      "parent_sha": "b567f7c7206bf68d4dc6e20c3df0b58a72e774be",
+      "source_receipt": "docs/qa/AT350_SIDE_135_149_FIELD_AUDIT.md",
+      "manifest_revision": 193,
+      "ledger_revision": 201,
+      "detailed_side_missions": [
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149
+      ],
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    },
+    "side_150_165_checkpoint": {
+      "parent_sha": "9972875672bcc4b1f5fa6518792ee98107708d16",
+      "source_receipt": "docs/qa/AT350_SIDE_150_165_FIELD_AUDIT.md",
+      "manifest_revision": 194,
+      "ledger_revision": 202,
+      "detailed_side_missions": [
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165
+      ],
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    },
+    "side_166_180_checkpoint": {
+      "parent_sha": "6bc1c49e2a932ce042a38cf914188e54dea43c62",
+      "source_receipt": "docs/qa/AT350_SIDE_166_180_FIELD_AUDIT.md",
+      "manifest_revision": 195,
+      "ledger_revision": 203,
+      "detailed_side_missions": [
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180
+      ],
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    },
+    "use_your_team_first": {"manifest_revision":202,"ledger_revision":210,"scope":"Main 31–34 preparation and optional access","evidence":"docs/qa/AT350_USE_YOUR_TEAM_FIRST.md","workspace_live":47,"shared_read_aloud_unchanged":true,"photo_pr":226},
+    "buddy_vidz_base_game_survey": {"manifest_revision":201,"ledger_revision":209,"scope":"Main Mission 33 and owner base-game survey","evidence":"docs/qa/AT350_BASE_GAME_SWEEP_AND_TYRANITAR.md","workspace_live":47,"photo_pr":226,"atlas_only_replay_minimum_accounted_percent":99,"photos_do_not_block_written_releases":true},
+    "fresh_save_opening_route_check": {
+      "manifest_revision": 200,
+      "ledger_revision": 208,
+      "evidence": "docs/qa/AT350_FRESH_SAVE_OPENING_CHECK.md",
+      "main_missions": [
+        3,
+        4
+      ],
+      "physical_playthrough": "not run",
+      "workspace": "v47 unchanged; no import",
+      "read_aloud_runtime_changed": false
+    },
+    "a2_26_lumiose_catch_briefs": {
+      "manifest_revision": 199,
+      "ledger_revision": 207,
+      "evidence": "docs/qa/AT348_A2_26_LUMIOSE_CATCH_BRIEFS.md",
+      "region": "Lumiose",
+      "card_ids": [
+        36,
+        37,
+        111,
+        112,
+        158,
+        182,
+        183,
+        190
+      ],
+      "workspace": "v47 remains live; this batch not imported",
+      "read_aloud_runtime_changed": false
+    },
+    "workspace_v47_owner_read_aloud_acceptance": {
+      "manifest_revision": 198,
+      "ledger_revision": 206,
+      "github_content_sha": "3c670f547b53428176d769e24e23b70318b625e6",
+      "workspace_live_version": 47,
+      "workspace_rollback_version": 46,
+      "workspace_published_at": "2026-11-29T18:52:55.661661+00:00",
+      "read_aloud_acceptance": "Owner confirmed actual live guide playback and reported Workspace browser playback; not an independent all-device audio audit.",
+      "next_update_policy": "Content-only in-place changes from one canonical entry at an exact checked commit; preserve existing IDs, shared Read Aloud and player state. No photo dependency; PR 226 stays open."
+    },
+    "main_hyperspace_final_review": {
+      "manifest_revision": 197,
+      "ledger_revision": 205,
+      "evidence": "docs/qa/AT350_MAIN_AND_HYPERSPACE_FINAL_REVIEW.md",
+      "main_routes_reviewed": 42,
+      "hyperspace_routes_reviewed": 14,
+      "side_and_extra_routes_reviewed_prior_checkpoint": 203,
+      "physical_audio_acceptance": "pending",
+      "workspace": "hold; original site unchanged"
+    },
+    "side_181_200_ex3_checkpoint": {
+      "parent_sha": "0a1607b686ca61516ecb46c6c23e85f3d41872f4",
+      "source_receipt": "docs/qa/AT350_SIDE_181_200_EX3_FIELD_AUDIT.md",
+      "manifest_revision": 196,
+      "ledger_revision": 204,
+      "detailed_side_missions": [
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200
+      ],
+      "extra_dlc_mission": "EX3",
+      "exact_head_ci": "pending",
+      "physical_audio": "pending",
+      "read_aloud_runtime_changed": false,
+      "workspace_changed": false
+    }
+  },
   "at_349_read_aloud_accessibility": {
     "id": "AT-349-READ-ALOUD",
     "manifest_revision": 163,
@@ -1105,7 +2141,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 161,
+  "revision": 212,
   "title": "Lumiose Atlas 48-sector and 20-Wild-Zone map system upgrade",
   "created_at": "2026-11-21",
   "status": "workspace_v42_photo_enlargement_live_verified_full_guide_open",

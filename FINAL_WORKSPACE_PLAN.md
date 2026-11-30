@@ -1,5 +1,181 @@
 # Pokémon Atlas final completion plan
 
+## AT-348 — Rooftop and park catch routes (Manifest 214 / Joint Ledger 222)
+
+30 November 2026. [Evidence and next checks](docs/qa/AT348_ROOFTOP_AND_PARK_ROUTES.md). Hawlucha gains a second rooftop route and sector-specific ordinary and chance-Alpha levels. Skiddo and Gogoat gain precise search areas, and the Gogoat card links the XL requirement and offline evolution option. Preserve the shared card layout, Read Aloud and saved progress. The remaining habitat, Hyperspace and Alpha route audit is still open. Photo PR #226 and live Workspace v47 are unchanged.
+
+## AT-348 — Photo-led catch directions (Manifest 213 / Joint Ledger 221)
+
+30 November 2026. [Sources and scope](docs/qa/AT348_HABITAT_PHOTO_FOLLOWUP.md). Five existing catch cards gain readable route, weather or time guidance. The 128 original photos remain private. The full route audit continues; the live Workspace and photo PR #226 are unchanged.
+
+## AT-348 — Staryu habitat and free Starmie route (Manifest 212 / Joint Ledger 220)
+
+30 November 2026. [Audit and validation](docs/qa/AT348_STARYU_STARMIE_FIELD_EVIDENCE.md). Staryu and Starmie gain verified level bands and a city lead; Side Mission 100 no longer assumes buying a Water Stone. A browser regression now opens Base stats before checking Mankey's existing form note. Photo intake and live guide unchanged.
+
+## AT-348 — Owner-approved Pokédex completion standard (Manifest 211 / Joint Ledger 219)
+
+30 November 2026. [Completion standard and verification](docs/qa/AT348_POKEDEX_COMPLETION_STANDARD.md). The private phone-tested preview is the standard. Apply its catch-first card to all 232 Lumiose and 132 Hyperspace entries. Keep Alpha as a route catalogue linked to the same species rather than duplicating the data. The uniform layout is separate from the source audit: only mark an entry complete after catch directions, conditions and alternatives are verified. Do not publish the original guide without a checked Workspace Preview and approval.
+
+## AT-348 — Froakie family and ranked Mega Stone (Manifest 210 / Joint Ledger 218)
+
+30 November 2026. [Routes, evidence and scope](docs/qa/AT348_POKEDEX_FROAKIE_GRENINJA.md). The three existing Froakie family cards now distinguish the early quest gift, the Wild Zone 16 Alpha route, offline evolution, optional Hyperspace catches and the online-only Greninjite reward. Nineteen habitat-first cards overall. No new pages or live changes.
+
+## AT-348 — Ralts family and Gallade field cards (Manifest 209 / Joint Ledger 217)
+
+30 November 2026. [Routes, evidence and scope](docs/qa/AT348_POKEDEX_RALTS_GALLADE.md). Added the four Ralts level bands, the two Kirlia evolution choices, Gardevoir's three Zone 20 bands and Gallade's free Dawn Stone, Mission 40 and fallback routes. Sixteen habitat-first cards overall. No new pages or live changes. Froakie, Frogadier and Greninja remain the next planned family.
+
+## AT-348 — Riolu and Lucario field cards (Manifest 208 / Joint Ledger 216)
+
+30 November 2026. [Routes, encounter evidence and scope](docs/qa/AT348_POKEDEX_RIOLU_LUCARIO.md). Documented four Riolu roof level bands, an offline trade option, a free friendship method and separate wild, gift and Mega Stone routes for Lucario. Fifteen improved habitat cards overall. No new pages, no live-site or photo intake change. Next: Froakie, Frogadier and Greninja, distinguishing offline catches from the ranked Mega Stone.
+
+## AT-348 — Pokédex battle matchups (Manifest 207 / Joint Ledger 215)
+
+30 November 2026. [Scope and verification](docs/qa/AT348_POKEDEX_MATCHUPS.md). Both numbered Pokédexes show weaknesses, resistances, immunities and same-type attack strengths inside existing fields next to catch information and base stats. Read Aloud uses the visible matchup text. Exact-head checks and Workspace Preview gate release; no live-site or photo intake changes.
+
+## AT-348 — Dragonite line and Wild Zone 8 habitat cards (Manifest 206 / Joint Ledger 214)
+
+29 November 2026. [Scope, encounter evidence and Preview gate](docs/qa/AT348_POKEDEX_FIELD_VIEW_DRAGON_AND_WZ8.md). Five existing cards now lead with playable catch routes and distinguish fixed from chance Alphas; the field-view style covers thirteen entries without adding a page. Existing maps, search, progress and shared Read Aloud stay in place. Workspace v47 and photo PR #226 are unchanged. Preview only after exact-head checks; the next field-view batch is Riolu/Lucario and the Froakie line.
+
+## AT-350 — Rank A and Zygarde optional setups (Manifest 205 / Joint Ledger 213)
+
+29 November 2026. [Tactics and evidence](docs/qa/AT350_RANK_A_AND_ZYGARDE_FIELD_OPTIONS.md). Main 35 adds a reportedly used Dragonite sequence, with the current Buddy Vidz outcome pending. Main 42 adds Gardevoir's optional Icy Wind, scripted catch advice and the clean-map DLC cutoff. No release changes; use a scoped Preview and keep the Pokédex pilot separately selectable.
+
+## AT-348 / AT-350 — Starmie field tactic and habitat cards (Manifest 204 / Joint Ledger 212)
+
+29 November 2026. [Scope, evidence and sources](docs/qa/AT348_AT350_STARMIE_AND_HABITAT.md). Owner-tested Victreebel option added in Main 34. The habitat-first presentation now covers eight existing entries, with short catch directions added for Bellsprout and Weepinbell. No guide pages added. Keep the battle text and Pokédex changes separately selectable for Workspace; live v47 and Photo PR #226 stay unchanged.
+
+## AT-348 — Pokédex field-view pilot (Manifest 203 / Joint Ledger 211)
+
+29 November 2026. [Pilot and guardrails](docs/qa/AT348_POKEDEX_FIELD_VIEW_PILOT.md). Ralts, Kirlia and Gardevoir open into a habitat-first view on the existing Pokédex page. Reuse the existing cards, art, routes, links and shared Read Aloud player; no species pages or published reference screenshots. Preview-only candidate, separately scoped from active walkthrough and catch-brief work. Workspace v47 and photo PR #226 stay unchanged.
+
+## AT-350 — Use your team first (Manifest 202 / Joint Ledger 210)
+
+29 November 2026. [Scope and sources](docs/qa/AT350_USE_YOUR_TEAM_FIRST.md). Existing Main 31–34 cards lead with useful move types on the player's current team, then optional base-game catches or Alpha choices. Ranked-only stones are labelled explicitly; a catchable Pokémon does not imply its stone is offline. The guide and its shared Read Aloud player stay together. This changes neither the latest v47 live record nor the permanent photo intake.
+
+## AT-350 — Base-game survey and Tyranitar (Manifest 201 / Joint Ledger 209)
+
+29 November 2026. [Survey rules, evidence snapshot and Main 33 check](docs/qa/AT350_BASE_GAME_SWEEP_AND_TYRANITAR.md). Buddy Vidz is the no-DLC survey save: unlock the base-game map, clear the white and blue side missions, then record fixed items, TMs and Screws. Track written routes and photo proof separately. The later Atlas-only replay is gated on at least 99% accounted for in the agreed pickup scope, not on releasing verified text. Main 33 now gives a legal Wild Zone 13 Heracross route, move levels, dodge cues and the next objective. Preserve open photo PR #226, live v47 and the shared Read Aloud player. No publish or merge.
+
+## AT-350 — Fresh-save route check: Main 03–04 (Manifest 200 / Joint Ledger 208)
+
+29 November 2026. [Fresh-save checkpoint and evidence](docs/qa/AT350_FRESH_SAVE_OPENING_CHECK.md). Clarify the five-species count, Rock Smash return to Hotel Z and Zach’s level 9 Pidgey on the existing mission cards. Preserve optional Pichu qualifications and the live guide. A2-26 keeps its separate checked Preview scope. No publish or merge. Use the first missions for the new playthrough check; continue verifying later handoffs and outstanding catch details.
+
+## AT-348 A2-26 — Eight Lumiose catch routes in place (Manifest 199 / Joint Ledger 207)
+
+29 November 2026. [Source and release scope](docs/qa/AT348_A2_26_LUMIOSE_CATCH_BRIEFS.md). Add eight missing readable route summaries inside the existing Pokédex cards rather than a new guide page. Keep the old card IDs, links, evolution notes, data and shared Read Aloud player. Workspace v47 remains live; transfer only the checked eight-card content and one existing Side Mission 100 link after exact-head validation and audible Preview. Future images are not a dependency. Continue with the remaining thin Lumiose cards and reconcile Hyperspace/Alpha conditions without inventing missing details.
+
+## AT-350 — Workspace v47 live; one guide, updated in place (Manifest 198 / Joint Ledger 206)
+
+29 November 2026. [Lumiose Atlas](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site) is live on Workspace **v47**; **v46** is the rollback. The published content baseline is [GitHub `3c670f547b53428176d769e24e23b70318b625e6`](https://github.com/trevieisking/lumiose-atlas-pokemon-za/commit/3c670f547b53428176d769e24e23b70318b625e6): 42 Main, 14 Hyperspace and 203 Side/EX mission cards. GitHub and Workspace remain separate release surfaces. This record doesn't merge GitHub or change production.
+
+**Read Aloud is a release requirement.** Trev confirmed that the live guide reads its content aloud and reported playback in the Workspace browser too. This is owner acceptance, not an independent all-page/all-device audio audit. Keep the existing shared player. It must read the actual visible guide text in order, including new directions and battle details, without a separate narration script. For each revision, listen to at least one changed entry in Preview on Android Chrome and desktop where available; record what was actually tested. Preserve existing playback controls and do not replace the speech engine for content-only changes.
+
+**Upgrade the entry, not the site.** Use the current live Workspace version as the baseline. Verify each correction against sources or player evidence, write it once in the canonical GitHub entry, regenerate any existing views that show it, and check the exact commit. Workspace applies only the reviewed changes into the same pages, mission cards and Pokédex entries, preserving their IDs and links, saved progress, images, maps, search and report form. Link between missions and Pokédex entries instead of duplicating long text or creating parallel guides. Preview the full in-place result and keep a rollback before publication. Start with one small batch of verified gaps: Pokédex place, time, weather and unlock conditions; if a mission needs that detail to proceed, add the short instruction to its existing card. Label unresolved details rather than guessing. Keep [photo intake PR #226](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/226) open; written updates never wait for photos.
+
+## AT-350 — Main and Hyperspace review (Manifest 197 / Joint Ledger 205)
+
+29 November 2026. [Evidence](docs/qa/AT350_MAIN_AND_HYPERSPACE_FINAL_REVIEW.md). Verify the opening and SBC battles, clarify Froslass and Starmie, and correct the DLC Mega Evolution test and paired rosters. Written audit covers 42 Main, 14 Hyperspace and 203 Side/EX cards. Device audio and exact-head release checks are separate. No live change.
+
+## AT-350 — Mega Dimension Side 181–200 and EX3 (Manifest 196 / Joint Ledger 204)
+
+29 November 2026. [Evidence](docs/qa/AT350_SIDE_181_200_EX3_FIELD_AUDIT.md). Complete the detailed side and extra content pass, including alternate faction rifts, one-starter trials, endgame catches and the final Hotel Z roster. Keep disputed fields and device acceptance open. No live change.
+
+## AT-350 — Mega Dimension Side 166–180 field routes (Manifest 195 / Joint Ledger 203)
+
+29 November 2026. [Evidence](docs/qa/AT350_SIDE_166_180_FIELD_AUDIT.md). Correct appliance Rotom forms and matchups, Porygon trade direction and Sawk/Throh rules. Write exact move and timed challenge guidance, preserve uncertain rewards. Draft only.
+
+## AT-350 — Mega Dimension Side 150–165 field routes (Manifest 194 / Joint Ledger 202)
+
+29 November 2026. [Evidence](docs/qa/AT350_SIDE_150_165_FIELD_AUDIT.md). Add legal plans for the five faction battles, correct Frigibax’s zone, expand the museum exercise and identify the kiosk bonus separately from its base reward. Keep outfit and photo details. Draft only.
+
+## AT-350 — Mega Dimension Side 135–149 field routes (Manifest 193 / Joint Ledger 201)
+
+29 November 2026. [Evidence](docs/qa/AT350_SIDE_135_149_FIELD_AUDIT.md). Correct Foongus handover, both Mega Raichu matchups, scripted capture choices and move prerequisites; preserve confirmed map/directions and remaining unlock discrepancies. Draft only.
+
+## AT-350 — Mega Dimension Side 120–134 field routes (Manifest 192 / Joint Ledger 200)
+
+29 November 2026. [Evidence](docs/qa/AT350_SIDE_120_134_FIELD_AUDIT.md). Correct the opening DLC route, early Survey gates, separate party slots for Crivain and the required solo parties for Adver and Farfetch’d. Add named move options and preserve the Cyclizoom cash discrepancy. Draft only; remaining DLC review and device playback still gate handoff.
+
+## AT-350 — Final base-game side mission pass (Manifest 191 / Joint Ledger 199)
+
+29 November 2026. [Evidence](docs/qa/AT350_SIDE_106_119_AND_BASE_EX.md). Detailed Side 106–119 and the two base-game extra missions. Correct the XL Avalugg route, one-on-one move options, final tournament and official Mystery Gift prerequisites. Continue DLC and remaining disputed facts, exact checks and physical sound. Draft only.
+
+## AT-350 — Side Mission 091–105 field routes (Manifest 190 / Joint Ledger 198)
+
+29 November 2026. [Evidence](docs/qa/AT350_SIDE_091_105_FIELD_AUDIT.md). Add named Ghost-only, Ice-only and Furfrou-only options, correct the Steel battle levels, and preserve disputed Beldum evidence. Draft only; full validation and physical audio remain open.
+
+## AT-350 — Side Mission 076–089 field routes (Manifest 189 / Joint Ledger 197)
+
+29 November 2026. [Source receipts](docs/qa/AT350_SIDE_076_089_FIELD_AUDIT.md). Correct the rooftop Mawile, level-53 Honedge and required Pupitar-only strategy. Add exact move and challenge routes, paid battle separation, and scripted catch restrictions. Draft only. Full validation and device audio still required before Workspace.
+
+## AT-350 — Side Mission 061–075 field routes (Manifest 188 / Joint Ledger 196)
+
+29 November 2026. [Evidence and limits](docs/qa/AT350_SIDE_061_075_FIELD_AUDIT.md). Add the five Sushi High Roller rosters, stage-specific Sky Battle and one-Pokémon options, the late Main 20 follow-up gates, and the Delibird catch and reward details. Draft only; staging and the physical-audio gate remain separate.
+
+## AT-350 — Side Mission 046–060 field routes (Manifest 187 / Joint Ledger 195)
+
+29 November 2026. [Evidence and limits](docs/qa/AT350_SIDE_046_060_FIELD_AUDIT.md). Correct battle, route and move requirements, give practical examples available at these stages, and distinguish repeated restaurant battle cash from the mission reward. Draft only; live playback and site are untouched.
+
+## AT-350 — Side Mission 037–045 field routes (Manifest 186 / Joint Ledger 194)
+
+29 November 2026. [Source receipts and validation](docs/qa/AT350_SIDE_037_045_FIELD_AUDIT.md). Review catch rules, evolved move options, trainer versus completion payouts, and Holovator routes. Keep guide, player state, photographs and the existing audio runtime intact on the live site. Full detailed validation remains open.
+
+## AT-350 — Side Mission 028–036 routes and Froslass (Manifest 185 / Joint Ledger 193)
+
+29 November 2026. [Battle and route evidence](docs/qa/AT350_SIDE_028_036_AND_FROSLASS.md). Add named counters, the free Le Nah course, Arden’s three real Mega Evolution checks, route detail for Kingsley and Paix, and supported Side Mission 90 cash and unlock fallback. Resolve the separate Side 197 payout against the illustrated report. Do not merge or publish; actual device audio and remaining missions still open.
+
+## AT-350 — Side Mission 016–027 routes and DLC cash (Manifest 184 / Joint Ledger 192)
+
+29 November 2026. [Field evidence and remaining work](docs/qa/AT350_SIDE_016_027_AND_DLC_CASH.md). Specify all twelve Spewpa searches, the Diggersby catch option, Armie’s full roster and phase-legal moves for the status and berry battles. Add 69 matching cash amounts from two guides for DLC requests. Keep under-evidenced fields, on-device audio and full mission review open. No live change, playback rewrite or photo intake change.
+
+## AT-350 — Early field routes and base-game reward cash (Manifest 183 / Joint Ledger 191)
+
+29 November 2026. [Source receipts](docs/qa/AT350_SIDE_007_015_AND_BASE_CASH.md). Verify Side Missions 007–015, including the Roto-Glide gate in Side 009 and phase-legal recommendations for Chespin, Montée and Hea. Add missing cash figures to 91 base-game cards after comparing direct-play payouts with the independent index. Keep disputed field data open. No live change, playback rewrite or photo intake change; full walkthrough detail and physical audio remain release gates.
+
+## AT-350 — Early side mission field audit (Manifest 182 / Joint Ledger 190)
+
+29 November 2026. [Audit of Side Missions 001–006 and matching Main Mission 5 guidance](docs/qa/AT350_SIDE_001_006_FIELD_AUDIT.md). Clarify capture opportunities, equip named moves obtainable at each unlock, separate battle payouts from mission rewards, and reconcile the trade and cemetery reward. Parent draft passed exact article workflow 46283569292 and Explorer workflow 46283569304. Other phase-specific moves and actual device playback are still open. No live change, Read Aloud rewrite or photo intake change.
+
+## AT-350 — Side-mission reward and objective reconciliation (Manifest 181 / Joint Ledger 189)
+
+29 November 2026. Check all 203 side and EX IDs in two public indexes; add 141 corroborated item-quantity notes, three fixed battle encounters and Soignée’s roster. Preserve disputed names and payout evidence. All 42 main and 14 Hyperspace battle or story blocks remain staged. [Audit and limits](docs/qa/AT350_SIDE_MISSION_REWARD_RECONCILIATION.md) · [Workspace handoff checklist](docs/qa/AT350_WORKSPACE_MISSION_HANDOFF_GATES.md). Do not publish the mission changes before full detailed verification and actual audio acceptance. Preserve the existing Read Aloud and verify it reads visible text. No original Site change. Photo PR #226 remains permanently open and draft for new original sets, item labels, written routes and corroborating sources. Future or unreviewed images never block written implementation or otherwise validated releases.
+
+
+## AT-350 — All-mission coverage checkpoint (Manifest 180 / Joint Ledger 188)
+
+29 November 2026. Draft #233, parent `a21d2a27467c8620f58a9805401bffaf2b6cb172`. 42 main and 14 Hyperspace cards have battle or story preparation; compared all 203 side card identities and added 104 side battle blocks. [Research, gaps and checks](docs/qa/AT350_MISSIONS_ALL_COVERAGE_2026-11-29.md). 200 local tests and static QA passed; exact-head browser and on-device audible checks remain pending. Complete all detailed mission checks and open side rewards, prerequisites and phase-legal moves before live changes. Preserve existing Read Aloud: it must read the visible guide across public pages. No player replacement, no costs, no mission publication. Existing Workspace v46 (unrelated form release) and rollback v45 untouched.
+
+
+## AT-350 — Missions 12–13 access battle and Rogue Mega bosses (Manifest 170 / Joint Ledger 178)
+
+29 November 2026. Existing draft PR #233; recovered exact parent `04f0d2e256677cdf132ebb40f72288c7339a2724` after interrupted ChatGPT response. Both parent workflows passed (46256396700, 46256396724), including the existing browser regression suite. Added the previously omitted required Tony of DYN4MO battle, scaffold access instructions, Lv34 Mega Camerupt and Lv34 Mega Victreebel, phase-legal counters, hazards, Mega Power and rewards; optional Cameruptite strategy does not impose mission order. Tony's exact equipped moves and held items remain unverified. Three matching blocks across all four guide surfaces, eight existing artwork references, original source recoverable by removing insertions. [Research and validation](docs/qa/AT350_MISSIONS_12_13_BATTLE_PLANS.md). Added parity and spoken-order tests; new exact-head CI, physical device acceptance, private checklist sync and scoped Workspace handoff pending. Recorded live v45, rollback v44. No runtime, map, placement, server, storage, user-progress or original-art changes. Next: Mission 14. Additional service spend £0.
+
+## AT-350 — Missions 10–11 integrated battles and Mega Slowbro (Manifest 169 / Joint Ledger 177)
+
+29 November 2026. Existing draft PR #233, parent `cafcab91084ee343ed335390de9621dfd67c1db2`. Recovered the previously interrupted but successfully committed Missions 8–9 checkpoint rather than repeating it. Both parent workflows 46256133904 and 46256133897 were still running at preflight; no full CI pass claimed. Mission 10 adds the three starter-dependent rival teams, Mega Manectric, both Dedenne guards, the 6,000-point Rank F promotion against Vinnie and the post-three-cases level 33 Zygarde fight. Mission 11 adds the level 34 Mega Slowbro boss, stage-legal special attackers, existing Mega Evolution equipment, approach directions and dodge/recovery advice. Five identical battle blocks on four guide surfaces, sixteen existing artwork references, reversible source insertions and new parity/spoken-order assertions. [Research and validation](docs/qa/AT350_MISSIONS_10_11_BATTLE_PLANS.md). No public runtime, layout, maps, coordinates, user data, storage or server edits. Exact new head CI, on-device audible/visual acceptance, private checklist synchronization and Workspace handoff remain pending; recorded live v45, rollback v44. Next: review checks and audit Missions 12–13. Additional service spend £0.
+
+## AT-350 — Missions 8–9 integrated battles and first Rogue Mega boss (Manifest 168 / Joint Ledger 176)
+
+29 November 2026. Existing draft PR #233; parent `86a2e09dba218922c0b21375c62d532ec4377370`. Mission 6–7 recovered-articles/static job passed; 390px browser suite passed; desktop Read Aloud visibility for an earlier Mission 4 route timed out in 46255758412. Full CI not passed. Identified an undrained Python HTTP-server stderr pipe in the browser test (possible cause of accumulating stalls); drain it, preserve a bounded failure log, and explicitly wait for visible mission cards with route diagnostics. This is test-only, not proof of a live-site fault or a confirmed repair. No assertions removed. Mission 8 adds Lida/Rintaro teams, 5,000-ticket requirement, legal counters and Plus Protect tactics. Mission 9 adds the scripted borrowed-Lucario Mega Absol fight, orb gauge, defensive tactics and reward. Twelve existing artwork references, three identical blocks across four guide surfaces. [Research and validation](docs/qa/AT350_MISSIONS_08_09_BATTLE_PLANS.md). Fresh exact-head CI, visual/on-device audible acceptance and private checklist sync pending. Live Workspace v45 last recorded, rollback v44; no deployment, user data, server, map or placement edits. Next: validate and audit Mission 10. Additional service spend £0.
+
+## AT-350 — Missions 6–7 integrated battles (Manifest 167 / Joint Ledger 175)
+
+29 November 2026. Existing draft PR #233; parent `544cdb6a5366daed8a7c3e9b2d875ea9b97d11be`. Mission 5 article/static tests passed and 390px Read Aloud browser integration passed, but desktop map navigation timed out at 8 seconds in both initial and failed-job retry of 46255387896. No claim of complete prior CI. Only the test's map navigation timeout is bounded to 30s, with an added decoded-image check; all previous assertions retained, no runtime or map edits. Mission 6 adds Yvon and 3,000-point ticket preparation; Mission 7 adds Naveen and Xavi at their separate route steps, 4,000-point ticket preparation, legal early counters and 16 existing artwork references. Xavi's middle-two order remains source-disputed; tactics cover either order. [Sources and validation](docs/qa/AT350_MISSIONS_06_07_BATTLE_PLANS.md). Four matching guide surfaces, reversible insertions, new static and browser speech assertions. Fresh exact-head CI, visual/on-device audible acceptance and private checklist sync pending. Live Workspace v45 last recorded, rollback v44; no deployment, user-data, server, map or placement changes. Next: validate and audit Mission 8. Additional service spend £0.
+
+## AT-350 — Mission 5 integrated battles and required requests (Manifest 166 / Joint Ledger 174)
+
+29 November 2026. Existing draft PR #233; parent `b8011b31fee8b9a5359abe8ea99b4602c6ad0287` passed workflows 46254353167 and 46254353141. Added Josée and Emma's teams and moves, phase-legal counters, a recommended trade-first route for requests 001–003, eight existing Pokémon illustrations and speech-order/parity assertions across the current guide surfaces. [Source and acceptance record](docs/qa/AT350_MISSION_05_BATTLE_PLAN.md). Scripted Sableye level/moves, Alpha Bunnelby encounter moves and conflicting Revive quantity remain explicitly open. Fresh exact-head CI, visual and physical audio acceptance pending. Workspace v45 last recorded, rollback v44; private checklist sync pending. No runtime, map, user data or live changes. Next: validate Mission 5, audit Mission 6 and prepare scoped Workspace handoff. £0 additional service spend.
+
+## AT-350 — Mission 4 battle and ticket route (Manifest 165 / Joint Ledger 173)
+
+29 November 2026. Existing draft PR #233; parent `e093d167b97a0963f7d8b079a792241f2200437b` passed both exact workflows (46252630619 and 46252630636). Added Zach’s move sets and phase-legal Mareep/Bunnelby tactics, the Rank Z ticket route, seven existing images, and a short spoken sequence on all walkthrough surfaces. Pidgey level remains source-disputed. [Source and validation record](docs/qa/AT350_MISSION_04_BATTLE_PLAN.md). Local static checks and 200 tests passed; exact-head CI, visual review and actual audible check remain open. Workspace v45 and rollback v44 unchanged; no extra spend. Next: validate and continue the remaining mission roster audit.
+
+
+## AT-350 — Battle-ready mission guides (Manifest 164 / Joint Ledger 172)
+
+29 November 2026. Owner confirms Read Aloud on the walkthrough and requests named trainer teams, Pokémon artwork and recommended obtainable moves for each battle. Permanent guide standard: audit all main, side and DLC missions, promotion fights and bosses. Record enemy species, levels, types, verified moves and held items, battle order, starter/version-dependent alternatives, practical counters available before that battle, legal move acquisition, strategy, reward and uncertainties. Distinguish randomized pools from fixed rosters; never invent opponents or recommend late-game moves for early battles. All applicable guide surfaces must match and keep existing Read Aloud. Mission 3 pilot adds the rival's three starter-dependent plans to the interactive walkthrough, standalone mission index and journey; existing local Pokémon art reused, no new images or runtime changes. [Source evidence](docs/qa/AT350_MISSION_03_BATTLE_PLAN.md). Exact-head CI and independent Workspace preview pending; not published. Workspace v45 remains last recorded release, with owner confirmation that walkthrough audio now works. PR #229, PR #231 and A1 photo intake #226 preserved. [Tracking #232](https://github.com/trevieisking/lumiose-atlas-pokemon-za/issues/232). Further battle audit remains open; £0 additional service cost.
+
+
 ## AT-349 — Read Aloud live in Workspace (Manifest 163 / Joint Ledger 171)
 
 29 November 2026. The owner heard the hosted playback check on a physical Android phone in Chrome. Workspace v44 enabled Read Aloud on the original guides from `333cd4fb4cc0c287e9740dc521bb03b6753afc50`. Test Voice, playback, pause, resume, restart and stop passed on the live Side Mission 8 page. v45 added the full Wild Zone 5 route to the fieldbook, journey and interactive mission guide. The mission now covers the sludge, Alpha Whirlipede, four glowing twigs and the ladder to the Revitalizing Twig. The v45 preview and six preservation tests passed. Live desktop Chrome showed the updated four-step route and started speech. [Get Well, Fennekin](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/side-missions#quest-8)

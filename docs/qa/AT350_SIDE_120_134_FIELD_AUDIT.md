@@ -1,0 +1,12 @@
+# AT-350: Mega Dimension Side Missions 120–134
+
+29 November 2026. Draft #233, exact parent `8942eb9ccfaf8c93740a824c626fba75f0c8ba4a`. Manifest 192 / Joint Ledger 200. No runtime, game-progress, map asset or live Workspace changes.
+
+- **120–122:** Tell the player to return with Lumiosian Butter, check the Saison Canal rift and reunite with Ansha. Side 121 follows 120, uses a six-Pokémon trainer roster and rewards five Seeds and five Level Balls. Side 122 follows the first completed Hyperspace outing. Thelo gives Gimmighoul and 413 coins; 586 more are needed if starting with no other coins. Showing Gholdengo suffices.
+- **123–127:** Identify the charged fighter as Galarian Farfetch’d, give Condinu’s rooftop north of the Wild Zone 12 battle court, and name attacks available to established teams. Preserve 885 for Cyclizoom in the English sources; Pokébip reports 884. Keep Mime Jr.’s line-of-sight route and exact group of two Sandile and one Krokorok.
+- **128–131:** Crivain requires distinct party slots for each condition, so give complete examples rather than doubling requirements on one Pokémon. Leave and recheck for follow-up markers; the localized guide places the second and third quests later in Hyperspace Mission 3. Confirm the utility-cover answer is explicitly female Pyroar and give a route to Couver.
+- **132–134:** Bring only the selected Charcadet evolution; the opponent roster depends on that choice. Armarouge can use Shadow Ball and Ceruledge learns Shadow Claw on evolution. In the night ambush, keep one Farfetch’d holding the Leek, not a separate counter Pokémon. Rowdey’s four rooftop Squawkabilly are a scripted group; Ampharos’s Thunderbolt works against all four.
+
+Sources: [English mission requirements and objectives](https://bulbapedia.bulbagarden.net/wiki/Mission_(Legends:_Z-A)#Side_missions), [English exact variants and rosters](https://www.serebii.net/legendsz-a/sidemissions.shtml), [independent French mission guide](https://www.pokebip.com/page/jeux-video/legendes-pokemon-z-a/contenu-additionnel/missions-secondaires), [independent English Hyperspace overview](https://clarkequay.uk/all-hyperspace-side-missions-in-pokemon-legends-za-mega-dimension/), [Armarouge](https://rotomlabs.net/dex/legends-z-a/armarouge), [Ceruledge](https://rotomlabs.net/dex/legends-z-a/ceruledge). Per-card details in [evidence index](AT350_SIDE_MISSION_EVIDENCE_INDEX.json).
+
+Continue from Side 135. Full detailed mission review and actual-device Read Aloud are still required for the handoff.

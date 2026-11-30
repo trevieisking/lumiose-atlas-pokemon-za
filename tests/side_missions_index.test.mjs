@@ -308,3 +308,236 @@ for (const card of [forQuest(176), original.find(m=>Number(m[1])===176)?.[2]]) {
  assert.match(card,/₽100, Lumiose Galette ×3, Moomoo Milk ×3 and the Discerning Trainer title/);
  assert.match(card,/₽999,900.*?side-missions\.html#quest-200/);
 }
+
+// AT-350: preserve the exact side-card roster and don't promote unverified records to complete.
+const battleEvidence=JSON.parse(read("docs/qa/AT350_SIDE_MISSION_EVIDENCE_INDEX.json"));
+assert.equal(battleEvidence.side_entries.length,203);
+assert.equal(new Set(battleEvidence.side_entries.map(e=>e.card_id)).size,203);
+assert.ok(battleEvidence.side_entries.every(e=>e.title_comparison==="confirmed"&&e.objective_reward_and_phase_check));
+assert.equal(battleEvidence.added_structured_rosters,137);
+const sideBattle=(s)=>[...s.matchAll(/<div class="mission-battle-plan" data-side-battle="(\d+)">([\s\S]*?)<\/div>/g)].map(m=>[m[1],m[2]]);
+const allBattle=sideBattle(read("src/sections/sidequests.html"));
+assert.equal(allBattle.length,108);
+assert.deepEqual(sideBattle(html),allBattle);
+assert.deepEqual(sideBattle(read("index.html")),allBattle);
+assert.equal(battleEvidence.side_titles_cross_checked_independently,203);
+assert.equal(battleEvidence.with_two_source_item_counts,177);
+assert.deepEqual(battleEvidence.cash_conflict_review_cards,[8]);
+assert.equal((html.match(/data-side-verified-reward="/g)||[]).length,battleEvidence.player_facing_item_quantity_addenda);
+assert.doesNotMatch(html,/Moves:[^<]*,\s*,|Moves:\s*\./);
+assert.match(html,/Champion Soignée at Café Woof.*five at level 59 and one shiny Furfrou at level 60/s);
+
+// AT-350 early pass: preserve usable moves and rewards on every existing side-mission surface.
+const earlySide = {
+  1: [/TM004 Rock Smash/, /level 12 Heracross/, /throw promptly once it falls/],
+  2: [/ordinary level 6–8 Pikachu in Wild Zone 3/, /₽800, Poké Ball ×5, Potion ×3/],
+  3: [/northeast corner of Dormez Bien Cemetery/, /Fairy Wind once it is level 6/, /Great Ball ready/, /₽4,000, Revive ×2/],
+  4: [/₽480 separately/, /₽1,200, Exp\. Candy S ×3/, /Thunder Shock/, /Rock Throw/, /Ground attacks cannot hit Emolga/],
+  5: [/first trip through the cemetery/, /You keep the Pokémon/, /₽500, Pecha Berry ×3/],
+  6: [/₽1,088 separately/, /₽1,000, Nugget ×1/, /starting Absorb/, /Leafage from level 6/, /Peck against Skiddo/],
+};
+for (const [n, signals] of Object.entries(earlySide)) {
+  const authored = original.find(m=>m[1]===n)[2];
+  const built = read('index.html').match(new RegExp('<article class="side-quest" id="quest-'+n+'">([\\s\\S]*?)</article>'))?.[1];
+  assert.equal(authored,built,'Early side mission must match the built home card '+n);
+  for (const card of [authored,forQuest(Number(n))]) {
+    for (const signal of signals) assert.match(card,signal);
+  }
+}
+
+// Reviewed cash must be on both views, and unverified payouts do not get promoted.
+const payoutBatch = battleEvidence.base_mission_cash_crosscheck;
+assert.equal(payoutBatch.visibly_added_on.length,91);
+assert.equal(new Set(payoutBatch.visibly_added_on).size,91);
+for (const n of payoutBatch.visibly_added_on) {
+  const e=battleEvidence.side_entries[n-1];
+  assert.equal(e.mission_cash_receipt.amount,e.independent_index_cash);
+  assert.ok(e.mission_cash_receipt.direct_play.includes('/side-mission-'));
+  const tag='<b>Reward:</b> ₽'+e.mission_cash_receipt.amount.toLocaleString('en-US')+', ';
+  assert.ok(forQuest(n).includes(tag),'Wrong visible mission reward '+n);
+  assert.ok(original[n-1][2].includes(tag),'Wrong authored mission reward '+n);
+}
+for (const card of [forQuest(9),original[8][2]]) {
+  assert.match(card,/Roto-Glide from Main Mission 16/);
+  assert.match(card,/30-second.*40 seconds.*50 seconds/s);
+  assert.match(card,/₽1,800, Exp\. Candy XS ×3/);
+}
+assert.match(forQuest(7),/Wing Attack if you have evolved it into Fletchinder/);
+assert.match(forQuest(11),/₽440 separately.*?Ember from a Wild Zone 6 Houndour/s);
+assert.match(forQuest(15),/₽960 separately.*?Rock Smash.*?Zen Headbutt/s);
+assert.match(forQuest(90),/<b>Reward:<\/b> ₽400, Dawn Stone ×1/);
+
+const localizedCash = battleEvidence.dlc_localized_cash_crosscheck;
+assert.equal(localizedCash.visibly_added_on.length,69);
+assert.equal(new Set(localizedCash.visibly_added_on).size,69);
+for (const n of localizedCash.visibly_added_on) {
+  const e=battleEvidence.side_entries[n-1];
+  assert.equal(e.localized_cash_receipt.amount,e.independent_index_cash);
+  const tag='<b>Reward:</b> ₽'+e.localized_cash_receipt.amount.toLocaleString('en-US');
+  const matchReward=card=>card.includes(tag+', ') || card.includes(tag+'</p>');
+  assert.ok(matchReward(forQuest(n)),'Wrong DLC completion payout '+n);
+  assert.ok(matchReward(original[n-1][2]),'Wrong authored DLC payout '+n);
+}
+assert.match(forQuest(197),/<b>Reward:<\/b> ₽30,000 and Lucarionite Z/);
+assert.match(forQuest(17),/two ladders.*guaranteed level 11 Shiny Mareep.*Catching it is optional/);
+assert.match(forQuest(19),/₽1,088.*₽768.*Mud Shot.*Houndour/s);
+assert.match(forQuest(20),/₽1,056 separately.*Rock Throw.*Fletchinder with Wing Attack/s);
+assert.match(forQuest(21),/stair rail.*Poké Ball display table.*red-headdress mannequin.*Dia[l]ga and Palkia.*Riolu statue.*Marine Pattern/s);
+assert.match(forQuest(23),/Catch or defeat the level 28 Diggersby.*Water Gun/s);
+assert.match(forQuest(26),/level 30 Litleo, Houndoom and Numel.*Water Gun.*Numel for four-times damage/s);
+assert.match(forQuest(28),/₽1,440 separately.*Rock Smash.*Super Fang/s);
+assert.match(forQuest(29),/first course is free.*₽1,440.*Occa Berries.*Rindo Berries.*Passho Berries/s);
+assert.match(forQuest(30),/level 33.*Cameruptite from Main Mission 12.*Sharpedo’s Aqua Jet/s);
+assert.match(forQuest(31),/180 Mega Shards.*Dazzling Gleam/s);
+assert.match(forQuest(32),/during the day.*level 37.*₽50,000.*Mega Evolve Medicham/s);
+assert.match(forQuest(33),/north edge.*shallow water.*Rock Smash.*Alpha Magikarp/s);
+assert.match(forQuest(34),/Night Slash.*Reflect.*Rock Throw.*Light Screen/s);
+assert.match(forQuest(35),/indoor stairs to the roof/);
+assert.match(forQuest(36),/Poison Jab at level 36.*Heracross/s);
+assert.match(forQuest(90),/check during Main Mission 30.*start Main Mission 31.*hit the ice chunk/i);
+
+assert.match(forQuest(37),/five Binacle.*cannot be caught.*Grass move/s);
+assert.match(forQuest(38),/Each battle pays ₽1,728 separately.*Wing Attack.*Mud Shot/s);
+assert.match(forQuest(39),/Wild Zone 10.*Spicy.*level 30 Galarian Slowpoke/s);
+assert.match(forQuest(40),/Aim at the lift itself.*Thunder Shock/s);
+assert.match(forQuest(41),/₽1,776 separately.*Bubble Beam.*level 14.*four-times damage.*Mud Shot/s);
+assert.match(forQuest(42),/₽1,728 separately.*Poison Jab at level 36.*Draining Kiss/s);
+assert.match(forQuest(43),/Rindo Berry ×5.*Net Ball.*four arrows/s);
+assert.match(forQuest(44),/Wild Zone 7.*You keep Vanillite/);
+assert.match(forQuest(45),/go southeast.*Fresh Water.*Moomoo Milk/s);
+
+assert.match(forQuest(46),/₽2,064 separately.*Ice Beam.*Fly/s);
+assert.match(forQuest(47),/Drilbur.*Slash at level 24.*Substitute doll.*₽500/s);
+assert.match(forQuest(48),/100 base power.*Future Sight.*level 45/s);
+assert.match(forQuest(49),/₽2,112 separately.*Air Slash.*Leech Seed/s);
+assert.match(forQuest(50),/Goomy by the bench.*₽1,920 separately.*Drill Run.*Flamethrower/s);
+assert.match(forQuest(51),/Main Missions 27–29.*none are catch targets/s);
+assert.match(forQuest(52),/Exp\. Candy M ×2.*Heat Wave or Flamethrower.*level 35/s);
+assert.match(forQuest(53),/Drill Run.*Levitate ability is not active/);
+assert.match(forQuest(54),/Foco’s level 44.*Scyther.*₽2,112 separately/s);
+assert.doesNotMatch(forQuest(54),/Roco/);
+assert.match(forQuest(55),/Wild Zone 10.*Carvanha in your party.*perform alone/);
+assert.match(forQuest(56),/TM004 Rock Smash.*Aura Sphere.*does not count/s);
+assert.match(forQuest(57),/₽2,208 separately.*Bubble Beam.*Earthquake/s);
+assert.match(forQuest(58),/Air Slash against all three.*activate Detect/);
+assert.match(forQuest(59),/Café Gallant.*Hawlucha to rematch it at level 45/s);
+assert.match(forQuest(60),/Each win pays ₽2,160.*Ice Beam.*Drill Run.*Night Slash.*Dazzling Gleam/s);
+
+assert.match(forQuest(61),/₽2,208 separately.*Drill Run.*Air Slash/s);
+assert.match(forQuest(62),/Bellsprout.*Razor Leaf at level 10.*use the Plus version/s);
+assert.match(forQuest(63),/XL Gogoat to hand over.*Alpha Skiddo.*level 32/s);
+assert.match(forQuest(64),/wait for rain.*₽2,208 separately.*Grass move is only neutral against Skrelp/s);
+assert.match(forQuest(65),/level 45 Dedenne; you cannot catch it.*Drill Run/);
+for(const n of [66,67,68,69]) assert.match(forQuest(n),/Rogue Mega Mawile, Barbaracle and Ampharos missions/);
+assert.match(forQuest(69),/only Pokémon with Flying.*Aerodactyl.*Rock Slide \(level 20\)/s);
+assert.match(forQuest(70),/exactly one Pokémon.*Drill Run.*Metal Claw/s);
+assert.match(forQuest(72),/southwest riverbank.*Pick Up/);
+assert.match(forQuest(73),/three level 50 Pokémon together.*Round one: Ariados.*Round two: Emolga.*Round three: Lucario.*Round four: Trevenant.*Round five: Jolteon/s);
+assert.match(forQuest(74),/Seed of Mastery ×5.*Aspear Berry.*Roto-Glide.*Catch or defeat the level 50 Garbodor/s);
+assert.match(forQuest(75),/₽3,000 separately.*Galarica Cuff.*Galarian Slowbro.*Wreath for Galarian Slowking.*Night Slash/s);
+
+assert.match(forQuest(76),/Jondre.*Mega Stones.*Eelektrossite.*Plus Moves.*Mega Ampharos/s);
+assert.match(forQuest(77),/southwest of Wild Zone 14.*scaffold.*throw an Ultra Ball promptly/s);
+assert.match(forQuest(79),/₽4,368 separately.*Poison Jab.*Metronome/s);
+assert.match(forQuest(81),/Racine Construction.*₽3,744 separately.*Drill Run.*Bubble Beam.*Flamethrower/s);
+assert.match(forQuest(82),/circle the building clockwise.*use Water Gun specifically.*Bubble Beam is not a substitute/s);
+assert.match(forQuest(83),/leave only Pupitar.*level 53 Honedge.*Crunch.*Earthquake.*Iron Head/s);
+assert.doesNotMatch(forQuest(83),/level 52 Honedge/);
+assert.match(forQuest(84),/₽4,452 separately.*Thunderbolt.*four-times damage.*Drill Run/s);
+assert.match(forQuest(86),/level 54 Drilbur, which cannot be caught/);
+assert.match(forQuest(87),/Psycho Cut at level 20.*Substitute doll/);
+assert.match(forQuest(88),/Swift Feather ×10.*Ice Beam.*Rock Smash.*₽3,888 separately/s);
+assert.match(forQuest(89),/Roto-Glide.*catch or defeat level 53 Emolga/s);
+
+assert.match(forQuest(91),/₽4,998 separately.*Ice Beam.*Gabite.*Iron Head/s);
+assert.match(forQuest(92),/cannot be caught.*level-46 Earthquake/);
+assert.match(forQuest(93),/Café Gallant.*food stalls.*long ladder/);
+assert.match(forQuest(94),/Mega Tyranitar stays Rock and Dark.*four-times Fighting damage/);
+assert.match(forQuest(95),/only Ghost-type.*Dazzling Gleam from Wild Zone 7/s);
+assert.match(forQuest(96),/All six opponents know Self-Destruct or Explosion.*Gengar/s);
+assert.match(forQuest(97),/level 59.*cannot be caught/);
+assert.match(forQuest(99),/scrap metal, not on an Aron.*Trubbish learns it at level 27/);
+assert.match(forQuest(100),/northern fountain in Wild Zone 16 at night.*Staryu at night in Wild Zone 2.*Water Stone.*free stone.*Vert Sector 5.*Return to Cate at night/);
+assert.match(forQuest(101),/level 55 Excadrill, Steelix and Mawile, then level 56 Scizor/);
+assert.match(forQuest(102),/only Pokémon with Ice.*Avalugg.*TM012 Rock Slide/s);
+assert.match(forQuest(103),/Only Furfrou are allowed.*TM004 Rock Smash/s);
+assert.match(forQuest(104),/Air Slash.*Heracross.*Rock Slide.*after it Mega Evolves/s);
+assert.match(forQuest(105),/return to the Director at night/);
+
+assert.match(forQuest(106),/Hotel Richissime.*Vert Sector 9.*ground sparkle/s);
+assert.match(forQuest(107),/only one Pikachu.*Level 66|only one Pikachu.*level 66/s);
+assert.match(forQuest(107),/₽5,940.*TM028 Dig/s);
+assert.match(forQuest(108),/one regular Raichu.*₽3,072.*Floffy.*TM028 Dig/s);
+assert.match(forQuest(109),/Poison Jab for Clefable.*Flamethrower for Avalugg.*₽5,628/s);
+assert.match(forQuest(110),/Perish Song.*four-times damage on Altaria.*countdown/s);
+assert.match(forQuest(113),/Wild Zone 19.*ice chunk.*Alpha Avalugg.*keep it/s);
+assert.match(forQuest(114),/level 67 Skarmory.*can’t be caught/);
+assert.match(forQuest(116),/only Aurorus.*₽3,600.*Ice Beam.*Dodge Earthquake/s);
+assert.match(forQuest(117),/Seed of Mastery ×10.*two level 65 Alpha Pangoro.*Dazzling Gleam/s);
+assert.match(forQuest(118),/Side Mission 117.*₽4,480.*Galerie de la Lune/s);
+assert.match(forQuest(119),/Luxury Ball ×30.*20 Infinite Z-A Royale Reward Matches.*four rounds.*Thunderbolt/s);
+for(const n of [201,202]) assert.match(forQuest(n),/Complete the main story.*Get via Internet/s);
+
+assert.match(forQuest(120),/Lumiosian Butter.*Saison Canal.*defeat the wild Primeape/s);
+assert.match(forQuest(121),/Complete Side Mission 120.*Seed of Mastery ×5.*level 78 Bunnelby.*Drill Run/s);
+assert.match(forQuest(122),/413 coins.*586 more.*999.*decline to hand it over/s);
+assert.match(forQuest(123),/Complete one Hyperspace Lumiose outing.*Galarian Farfetch.*TM146 Skull Bash/s);
+assert.match(forQuest(124),/roof north of the Wild Zone 12 battle court.*Triple Axel/);
+assert.match(forQuest(126),/all three level 81 Cyclizar.*Flame Charge.*Ice Beam/s);
+assert.match(forQuest(127),/two Sandile and one Krokorok/);
+assert.match(forQuest(128),/three different Pokémon.*Flamethrower equipped.*holding a Mega Stone/);
+assert.match(forQuest(129),/four different Pokémon.*Fairy.*Dragon.*two separate Alphas/);
+assert.match(forQuest(130),/five different Pokémon.*Normal, Dark, Fighting.*Teleport equipped/);
+assert.match(forQuest(131),/female Pyroar.*male Pyroar will not count/);
+assert.match(forQuest(132),/only your chosen evolution.*Shadow Ball.*Shadow Claw.*alternate fights/s);
+assert.match(forQuest(133),/only one Farfetch’d.*Leek.*At night.*all three ambush battles/s);
+assert.match(forQuest(134),/Rowdey.*four squabbling Squawkabilly.*Thunderbolt/s);
+
+assert.match(forQuest(136),/Reward:<\/b> ₽750<\/p>.*loop around Wild Zone 19/s);
+assert.match(forQuest(137),/register your birthday.*Poké Ball ×30.*give it to her.*Do not evolve it into Amoonguss/s);
+assert.match(forQuest(138),/Taunt at level 35.*Equip Octolock and target the requester/s);
+assert.match(forQuest(139),/Passage du Palais.*Drill Run.*pure Electric/s);
+assert.match(forQuest(140),/Important Letter.*Director Moire.*Racine Construction.*Bubble Beam/s);
+assert.match(forQuest(141),/west of Wild Zone 17.*Gardevoir’s level-38 Psychic/s);
+assert.match(forQuest(143),/choose one.*play with.*not receive it.*Rock Smash/s);
+assert.match(forQuest(146),/Hyperspace Mission 6.*Five Sandygast.*Catch or defeat all five/s);
+assert.match(forQuest(148),/exactly one Pokémon.*“Scary!” Then defeat.*Absol.*Night Slash/s);
+assert.match(forQuest(149),/Side Mission 26.*Fire Stone.*Spicy Extract, learned on evolution/s);
+
+assert.match(forQuest(150),/Dirty Scarf.*Asami at Boutique Couture.*Destin at Académie Étoile/s);
+assert.match(forQuest(151),/Naveen.*Canari and Tarragon.*Drill Run.*Mega Eelektross/s);
+assert.match(forQuest(152),/Korrina.*Ivor and Gwynn.*Air Slash.*Mega Falinks/s);
+assert.match(forQuest(153),/Corbeau and Philippe.*Thunderbolt.*Mega Skarmory.*don’t try Ground/s);
+assert.match(forQuest(154),/Join Lida.*Metal Claw.*Ice Beam.*Clefable Mega Evolves/s);
+assert.match(forQuest(155),/Emma.*Grisham and Griselle.*Rock Slide.*Charizard Mega Evolves into X/s);
+assert.match(forQuest(157),/Land Bubble Beam.*before finishing.*Do not knock out Wigglytuff/s);
+assert.match(forQuest(159),/shopping arcade.*Catch it, rather than just defeating it/);
+assert.match(forQuest(160),/give it to her, not just show it.*Vert Sector 4 waterway/s);
+assert.match(forQuest(161),/Start:<\/b> Wild Zone 10.*Bergmite, Torchic and Zangoose/s);
+assert.match(forQuest(164),/₽49,700.*₽50,000 tip.*₽30,000/s);
+assert.match(forQuest(165),/complete Side Mission 50.*Première, Deuxième and Troisième.*second floor.*Sinnohan outfit/s);
+
+assert.match(forQuest(166),/Amoonguss.*Thievul.*Mr\. Rime.*Air Slash.*Dazzling Gleam.*Flamethrower/s);
+assert.match(forQuest(167),/incoming Porygon.*Upgrade.*Porygon2.*outgoing Pokémon.*Dubious Disc/s);
+assert.match(forQuest(168),/Musharna.*Dream Eater at level 28.*Flamigo with Hypnosis/s);
+for(const type of ["Fire","Water","Grass","Flying","Ice"]) assert.ok(forQuest(170).includes("level 70, Electric and "+type));
+assert.doesNotMatch(forQuest(170),/level 70, Electric and Ghost/);
+assert.match(forQuest(171),/complete Side Mission 85.*northeast corner.*ceiling/s);
+assert.match(forQuest(172),/only a single|Leave either one Sawk or one Throh/);
+assert.match(forQuest(172),/TM059 Zen Headbutt.*Storm Throw/);
+assert.match(forQuest(174),/Nouveau Café Truck No\. 3.*return to Lysandre Café.*Scrafty takes four-times damage/s);
+assert.match(forQuest(178),/northern bridge.*Alpha Dondozo.*Thunderbolt/);
+assert.match(forQuest(179),/within 30 seconds.*Ice Beam.*Shadow Ball.*Torment/s);
+
+assert.match(forQuest(181),/Wild Zone 14.*Gwynn.*Excadrill’s Drill Run.*both Stunfisk/s);
+assert.doesNotMatch(forQuest(181),/, \(Plus\)\./);
+assert.match(forQuest(182),/Lebanne.*level 60 rematch.*Air Slash.*Mega Chandelure/s);
+assert.match(forQuest(184),/near Hotel Z.*Team up with Jacinthe.*Mega Clefable/s);
+assert.match(forQuest(186),/TM158 Blast Burn.*only Meganium.*only Emboar.*only Feraligatr.*Ancient Power.*Solar Blade.*Ice Fang/s);
+assert.match(forQuest(187),/Seed of Mastery ×5.*Station Front|Seed of Mastery ×5.*Gare de Lumiose/s);
+assert.match(forQuest(190),/Hyperspace Mission 12 and Main Mission 42.*give it to him/s);
+assert.match(forQuest(193),/Bank of Kalos.*catch the Meltan.*bank wall.*receive Melmetal/s);
+assert.match(forQuest(195),/999 Mega Shards and hand them over.*story gift/s);
+assert.match(forQuest(197),/only Lucario.*Aura Sphere.*Fighting and Steel Mega Lucario Z/s);
+assert.match(forQuest(200),/Seed of Mastery ×10.*Gp58JatW.*Hotel Z roof.*starter choice/s);
+assert.match(forQuest(203),/Popping Candy.*400 Sour.*level 200 Rogue Mega Zeraora.*level 85 Zeraora/s);

@@ -1,0 +1,7 @@
+# AT-350 — Workspace mission handoff readiness (not yet a release prompt)
+
+Keep the mission changes staged on GitHub. Give Trevor one copy-ready prompt only when all open main, Hyperspace, side and EX mission facts and phase-legal move recommendations are reviewed, the exact GitHub candidate passes applicable tests, the three walkthrough entry points are checked visually, and the actual existing Read Aloud reads the full public content on Android and desktop.
+
+The future prompt must pin the tested SHA and targeted file diff; verify the current original Workspace version when promoted; keep the existing Lumiose Atlas project, URL, progress, maps, Supabase, report uploads and latest rollback. Import only the checked mission content. Verify that the on-screen instructions are what the existing player reads across public guide pages, with no audio-runtime replacement or separate script. Independently preview and listen before publishing. Record the resulting GitHub and Workspace evidence separately in the master plan, manifest and private ledger.
+
+Permanent A1 policy: photo intake PR #226 stays open and draft. Log each new original set (usually five photographs plus the item, TM or Colorful Screw name), practical access directions, source links and uncertainty in that existing PR. Add verified examples to the guide as they arrive. Do not wait for unsubmitted or unreviewed images to validate, implement, or hand off otherwise checked written material. Still check every image actually referenced by a release. No new service or cost.

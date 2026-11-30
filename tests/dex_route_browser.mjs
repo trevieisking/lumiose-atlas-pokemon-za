@@ -12,6 +12,73 @@ for (const viewport of [{width:390,height:844},{width:1366,height:900}]) {
  await page.goto(base+"/index.html#pokedex");
  await page.locator("#dexCount").waitFor({state:"visible"});
  assert.equal(await page.locator("#dexGrid .dex-card:visible").count(),232);
+
+ // Field view: previously detailed cards, responsive habitat, same search/sort/player.
+ const search=page.locator('#dexSearch');
+ for (const [name,number,habitat] of [
+  ['Staryu',36,'Check the water around the island'],
+  ['Starmie',37,'northern fountain'],
+  ['Bellsprout',74,'fixed level 24–25 encounter'],
+  ['Weepinbell',75,'fixed level 46–47 Alpha'],
+  ['Victreebel',76,'Stone Emporium'],
+  ['Ralts',87,'Magenta Sector 7'],
+  ['Kirlia',88,'Lv. 20 or higher'],
+  ['Gardevoir',89,'Lv. 30 or higher'],
+  ['Gallade',90,'where the Venipede group usually gathers'],
+  ['Numel',116,'not a fixed spawn'],
+  ['Camerupt',117,'fixed level 39–40 Camerupt'],
+  ['Riolu',135,'Passage Ombrage'],
+  ['Lucario',136,'stay at least 10 seconds'],
+  ['Dratini',145,'Restaurant Le Nah in Vert Sector 6'],
+  ['Dragonair',146,'Time, weather'],
+  ['Dragonite',147,'in the rotating pool, not a fixed spawn'],
+  ['Froakie',209,'central stone plinth'],
+  ['Frogadier',210,'Alpha status carries over'],
+  ['Greninja',211,'Infinite Z-A Royale do not award it'],
+ ]) {
+  await search.fill(name);
+  const card=page.locator('#dex-base-'+number);
+  assert.ok(await card.isVisible());
+  await card.locator('.dex-toggle').click();
+  const directions=card.locator('.dex-location');
+  assert.ok(await directions.isVisible());
+  assert.ok((await directions.innerText()).includes(habitat),name);
+  await directions.getByRole('button',{name:'Read Aloud',exact:true}).waitFor();
+  const art=await card.locator('.dex-head img').boundingBox();
+  const box=await directions.boundingBox();
+  assert.ok(art.width>=100,name);
+  assert.ok(viewport.width<660 ? box.y>art.y : box.x>art.x,name);
+  const stats=card.locator('details.dex-field-stats');
+  assert.equal(await stats.getAttribute('open'),null);
+  await stats.getByText('Base stats',{exact:true}).click();
+  assert.equal(await stats.locator('.stat-row:visible').count(),6,name);
+  await stats.getByText('Base stats',{exact:true}).click();
+  await search.fill('Chikorita');
+  assert.equal(await card.isVisible(),false,name+' respects filters while open');
+  await search.fill(name);
+  await card.locator('.dex-toggle').click();
+ }
+ await search.clear();
+ assert.equal(await page.locator('#dexGrid [data-dex-field-preview]').count(),232);
+ assert.equal(await page.locator('#dexGrid .dex-card:visible').count(),232);
+
+ const catchRoutes = [[36,/night.*8 pm to 4 am/],[37,/northern fountain/],[111,/central plaza/],[112,/west garden/],[158,/exact start time is unconfirmed/],[182,/narrow northern path/],[183,/unconfirmed alternative/],[190,/upper roofs at night/]];
+ for (const [dexIndex, expected] of catchRoutes) {
+  const card = page.locator('#dex-base-'+dexIndex);
+  await card.locator('.dex-toggle').click();
+  const note = card.locator('[data-atlas-catch-brief="'+dexIndex+'"]');
+  assert.ok(await note.isVisible());
+  const copy = await note.innerText();
+  assert.match(copy, expected);
+  assert.match(copy, /No special weather requirement is documented/);
+  if (dexIndex === 37) {
+   const link = card.getByRole("link", {name:"Side Mission 100: Starmie on High"});
+   assert.ok(await link.isVisible());
+   assert.equal(await link.getAttribute("href"),"side-missions.html#quest-100");
+  }
+  await card.locator('.dex-toggle').click();
+ }
+
  await page.locator("#dexSort").selectOption("speed");
  await page.getByRole("button",{name:"Hyperspace · 132"}).click();
  assert.equal(await page.locator("#dexCount").innerText(),"132 of 132 Hyperspace entries");
@@ -26,6 +93,8 @@ for (const viewport of [{width:390,height:844},{width:1366,height:900}]) {
  await page.locator("#dexSort").selectOption("number");
  assert.equal(await page.locator("#dexGrid .dex-card:visible").first().getAttribute("id"),"dex-hyperspace-1");
  assert.equal(await page.locator('#dexGrid [data-dex-region="Hyperspace"] .stat-row').count(),792);
+ assert.equal(await page.locator('#dexGrid [data-dex-region="Hyperspace"][data-dex-field-preview] .dex-field-stats').count(),132);
+ assert.equal(await page.locator('#dexGrid [data-dex-field-preview]').count(),364);
  const fieldbookLinks=page.locator('#dexGrid [data-dex-region="Hyperspace"] a[href^="legendaries.html#legend-"]');
  assert.equal(await fieldbookLinks.count(),20);
  for(const [dexIndex,slug] of [[113,"heatran"],[115,"cobalion"],[120,"genesect"],[125,"darkrai"],[126,"latias"],[127,"latios"],[131,"magearna"]]){

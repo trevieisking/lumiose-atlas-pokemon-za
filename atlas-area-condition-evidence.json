@@ -155,8 +155,8 @@
         "time": "Day and night",
         "weather": "No special weather restriction reported; not individually field-tested in every weather",
         "floor": "Ground",
-        "unlock": "During Main Mission 03, catching tutorial",
-        "directions": "Go beyond the pond towards the rear of the zone. Approach from behind without alerting it.",
+        "unlock": "Wild Zone 1 opens during Main Mission 03. Side gate timing disputed: a Mission 3 guide uses it after Mable's reward; another says after Mission 4. Once open, no Rock Smash move is needed. If blocked, use the rooftop route after TM004 or return after Mission 4.",
+        "directions": "From the main entrance, head towards the centre of Wild Zone 1. Turn right and leave through the zone exit. Turn left outside the zone, follow the alleyway and enter through the next green Wild Zone 1 gate. This leads to Pichu's small fenced grassy courtyard on the western side. Crouch in the tall grass, wait for Pichu to face away and aim with ZL; throw a Poké Ball with ZR. Avoid alerting it because Pichu may flee.",
         "respawn": "Change the day/night period at a bench to refresh nearby spawns. Exact individual respawn interval is not verified."
       },
       "sources": [
@@ -187,9 +187,24 @@
         {
           "url": "https://www.videogameschronicle.com/guide/pokemon-legends-z-a-wild-zone-1/",
           "claim": "Local search directions."
+        },
+        {
+          "url": "https://www.thonky.com/pokemon-legends-z-a/main-mission-03-a-new-life-in-lumiose-city",
+          "claim": "Alternative north exit and westward re-entry in Mission 3, after Mable awards Rock Smash."
+        },
+        {
+          "path": "docs/qa/AT350_OWNER_WZ01_PICHU_ALLEY_ROUTE.md",
+          "claim": "Alternative alley entrance requires no Rock Smash; source says gate opens after Mission 4."
+        },
+        {
+          "url": "https://www.gamerguides.com/pokemon-legends-z-a/database/pokedex/pokemon/pichu",
+          "claim": "Northwest entrance or drop from the roof reaches the western Pichu courtyard."
         }
       ],
-      "notes": []
+      "notes": [
+        "Owner field recording confirms the alleyway route and a successful level 5 Pichu catch at dawn; this recording is from a later save, so it does not establish that the gate is open before Mable's reward.",
+        "Earliest story availability remains a separate open question; no change to the level, time, weather, elevation, respawn or encounter-class records."
+      ]
     },
     {
       "id": "g3-evidence-wz-01-pidgey-ordinary",

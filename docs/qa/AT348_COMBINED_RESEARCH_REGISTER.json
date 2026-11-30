@@ -1023,5 +1023,188 @@
     "additional_cost_gbp": 0,
     "full_guide_open": true,
     "next_slice": "Validate the exact current candidate, then independently preview a scoped written-only Workspace batch of 3 Weedle, 3 Mankey-family and 14 regional/form cards. Continue Hyperspace and Alpha acquisition audits in parallel with permanent photo intake; no unrelated publication."
+  },
+  "owner_wz01_pichu_route_2026_11_29": {
+    "id": "AT-350-OWNER-WZ01-PICHU-ALLEY",
+    "date": "2026-11-29",
+    "manifest_revision": 174,
+    "ledger_revision": 182,
+    "active_pr": 233,
+    "reviewed_parent": "75ff79ab470dc6dc6f4b7cefdb92b881fba91e65",
+    "record_id": "g3-evidence-wz-01-pichu-ordinary",
+    "receipt": "docs/qa/AT350_OWNER_WZ01_PICHU_ALLEY_ROUTE.md",
+    "owner_source": "Private owner video, 51.5 seconds; route and successful Lv5 catch reviewed",
+    "external_sources": [
+      {
+        "url": "https://www.thonky.com/pokemon-legends-z-a/main-mission-03-a-new-life-in-lumiose-city",
+        "claim": "Alternative exit and re-entry after Mable's reward."
+      },
+      {
+        "url": "https://www.nintendolife.com/guides/pokemon-legends-z-a-where-to-catch-pichu",
+        "claim": "Alternative entrance; reported unlock after Mission 4."
+      },
+      {
+        "url": "https://www.gamerguides.com/pokemon-legends-z-a/database/pokedex/pokemon/pichu",
+        "claim": "Northwest entrance or rooftop drop."
+      }
+    ],
+    "limitations": "Earliest side gate unlock not established by later save; published guide timing differs; no weather or coordinate inference",
+    "prior_at348_snapshot_preserved": true,
+    "source_video_published": false,
+    "workspace_changed": false,
+    "exact_head_ci": "pending",
+    "next": "Mission 20 after validation"
+  },
+  "mission_20_rust_syndicate": {
+    "id": "AT-350-MISSION-20",
+    "date": "2026-11-29",
+    "manifest_revision": 177,
+    "ledger_revision": 185,
+    "active_pr": 233,
+    "parent_sha": "71c1c6855c82adb3f6aeb13ff8c88501b4d402d2",
+    "source_receipt": "docs/qa/AT350_MISSION_20_BATTLE_PLANS.md",
+    "trainer_battles": 5,
+    "opponent_entries": 12,
+    "ghost_encounters": 3,
+    "crystals": 27,
+    "blocks": 6,
+    "existing_art_references": 20,
+    "surfaces": [
+      "src/sections/walkthrough.html",
+      "walkthrough.html",
+      "journey.html",
+      "index.html"
+    ],
+    "source_disputes": [
+      "Old Building Haunter versus two Gengar; detailed location/event data agree on two Gengar",
+      "Safety Group levels 48/48/49 versus 47/48/48",
+      "Gastly move list differs between location and event data"
+    ],
+    "parent_ci": [
+      {
+        "id": 46274505822,
+        "conclusion": "success"
+      },
+      {
+        "id": 46274505823,
+        "conclusion": "success"
+      }
+    ],
+    "corrected_pichu_ci": [
+      {
+        "id": 46274260807,
+        "conclusion": "success"
+      },
+      {
+        "id": 46274260879,
+        "conclusion": "success"
+      }
+    ],
+    "exact_head_ci": "pending",
+    "physical_audio_visual": "pending",
+    "private_checklist_sync": "pending",
+    "workspace_changed": false,
+    "live_release_hold": true
+  },
+  "missions_21_23_rogue_mega": {
+    "id": "AT-350-MISSIONS-21-23",
+    "date": "2026-11-29",
+    "manifest_revision": 178,
+    "ledger_revision": 186,
+    "active_pr": 233,
+    "parent_sha": "0b745e91a165a316c6b120c05b4fc2feb0eb36a3",
+    "source_receipt": "docs/qa/AT350_MISSIONS_21_23_BATTLE_PLANS.md",
+    "missions": [
+      21,
+      22,
+      23
+    ],
+    "boss_levels": [
+      48,
+      48,
+      48
+    ],
+    "mandatory_trainer_battles": 1,
+    "trainer_opponents": 4,
+    "summoned_binacle_level": 23,
+    "blocks": 4,
+    "existing_art_references": 14,
+    "guide_surfaces": [
+      "src/sections/walkthrough.html",
+      "walkthrough.html",
+      "journey.html",
+      "index.html"
+    ],
+    "corrected_boss_surfaces": [
+      "src/sections/bosses.html",
+      "boss-guide.html",
+      "index.html"
+    ],
+    "parent_ci": [
+      {
+        "id": 46276629672,
+        "conclusion": "success"
+      },
+      {
+        "id": 46276629675,
+        "conclusion": "success"
+      }
+    ],
+    "barbaracle_correction": "Rock/Fighting Mega; Grass x2, Electric neutral, Rock/Water Binacle Grass x4",
+    "source_dispute": "Thonky calls summons Barbaracles; Serebii and Bleu Sector 5 encounter data identify Binacle, level 23; exact timing of Mawile Swords Dance and Ampharos Charge not established",
+    "exact_head_ci": "pending",
+    "physical_audio_visual": "pending",
+    "private_checklist_sync": "pending",
+    "workspace_changed": false,
+    "live_release_hold": true
+  },
+  "missions_24_25_rank_c_team_mz": {
+    "id": "AT-350-MISSIONS-24-25",
+    "date": "2026-11-29",
+    "manifest_revision": 179,
+    "ledger_revision": 187,
+    "active_pr": 233,
+    "parent_sha": "b03b44aeb7f6430793b28537542faa91b10798ae",
+    "source_receipt": "docs/qa/AT350_MISSIONS_24_25_BATTLE_PLANS.md",
+    "missions": [
+      24,
+      25
+    ],
+    "trainer_battles": 3,
+    "opponent_entries": 12,
+    "blocks": 3,
+    "existing_art_references": 19,
+    "rank_c_ticket_points": 38000,
+    "rewards_pokedollars": [
+      3744,
+      2688,
+      2800
+    ],
+    "guide_surfaces": [
+      "src/sections/walkthrough.html",
+      "walkthrough.html",
+      "journey.html",
+      "index.html"
+    ],
+    "parent_ci": [
+      {
+        "id": 46280601499,
+        "conclusion": "failure",
+        "job": 141401665170,
+        "failed_assertion": "PDF transcription missing Barbaracle / counter"
+      },
+      {
+        "id": 46280601522,
+        "conclusion": null,
+        "status": "in_progress at observation"
+      }
+    ],
+    "boss_data_fix": "Synchronize only boss-09's five corrected fields to approved corrected HTML; preserve other 27 records and existing regression tests",
+    "source_dispute": "Corbeau middle two opponents are reversed in Thonky compared with Serebii/StrategyWiki; use counter to actual opponent",
+    "exact_head_ci": "pending",
+    "physical_audio_visual": "pending",
+    "private_checklist_sync": "pending",
+    "workspace_changed": false,
+    "live_release_hold": true
   }
 }
