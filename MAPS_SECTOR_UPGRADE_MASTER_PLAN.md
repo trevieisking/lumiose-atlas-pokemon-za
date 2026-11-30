@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-348 — Pokédex battle matchups (Manifest 207 / Joint Ledger 215)
+
+30 November 2026. [Scope and verification](docs/qa/AT348_POKEDEX_MATCHUPS.md). Both numbered Pokédexes show weaknesses, resistances, immunities and same-type attack strengths inside existing fields next to catch information and base stats. Read Aloud uses the visible matchup text. Exact-head checks and Workspace Preview gate release; no live-site or photo intake changes.
+
 ## AT-348 — Dragonite line and Wild Zone 8 habitat cards (Manifest 206 / Joint Ledger 214)
 
 29 November 2026. [Scope, encounter evidence and Preview gate](docs/qa/AT348_POKEDEX_FIELD_VIEW_DRAGON_AND_WZ8.md). Five existing cards now lead with playable catch routes and distinguish fixed from chance Alphas; the field-view style covers thirteen entries without adding a page. Existing maps, search, progress and shared Read Aloud stay in place. Workspace v47 and photo PR #226 are unchanged. Preview only after exact-head checks; the next field-view batch is Riolu/Lucario and the Froakie line.

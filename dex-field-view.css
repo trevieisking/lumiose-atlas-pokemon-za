@@ -76,3 +76,20 @@
 @media (max-width: 660px) {
   #dexGrid > .dex-card[data-dex-field-preview].open:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Matchups live with the catch text so the existing player can read both. */
+#dexGrid .dex-matchups {
+  margin-top: 1rem;
+  padding-top: .85rem;
+  border-top: 1px solid currentColor;
+  overflow-wrap: anywhere;
+}
+#dexGrid .dex-matchups h3 {
+  margin: 0 0 .55rem;
+  font-size: 1.1rem;
+}
+#dexGrid .dex-matchups p { margin: .4em 0; }
+#dexGrid .dex-matchups .dex-matchup-note { margin-top: .8em; }
+#dexGrid .dex-matchups a { display: inline-block; padding: .4em 0; }
+
+#dexGrid .dex-matchups p strong { display: inline; white-space: normal; }

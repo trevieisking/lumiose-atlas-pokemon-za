@@ -614,9 +614,35 @@ try {
       const play = habitat.locator(controls).getByRole('button', {name:'Read Aloud', exact:true});
       await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
       if (width === 390) await play.tap(); else await play.press('Enter');
-      assert.ok((await complete()).toLowerCase().includes(cue.toLowerCase()), 'Spoken habitat for ' + number);
+      const transcript = await complete();
+      assert.ok(transcript.toLowerCase().includes(cue.toLowerCase()), 'Spoken habitat for ' + number);
+      const matchup = habitat.locator('[data-dex-matchups]');
+      await matchup.waitFor();
+      assert.match(transcript, /Battle matchups/i);
+      if (number === 117 || number === 147) {
+        const expected = number === 117 ? /four times damage: Water/is : /four times damage: Ice/is;
+        assert.match(await matchup.innerText(), expected);
+        assert.match(transcript, expected);
+        assert.match(transcript, number === 117 ? /Fire moves are strong against: Grass/is : /Immune to: Ground/is);
+      }
       await card.locator('.dex-toggle').click();
     }
+    await page.locator('[data-dex-source="Hyperspace"]').click();
+    const meowth = page.locator('#dex-hyperspace-4');
+    await meowth.locator('.dex-toggle').click();
+    const hyperHabitat = meowth.locator('.dex-location');
+    const hyperMatchup = hyperHabitat.locator('[data-dex-matchups]');
+    await hyperMatchup.waitFor();
+    assert.match(await hyperMatchup.innerText(), /double damage:\s+Fighting.*Immune to:\s+Ghost/is);
+    assert.equal(await meowth.locator('.stat-row').count(), 6);
+    assert.match(await hyperHabitat.innerText(), /Alolan Meowth/);
+    await page.evaluate(() => { speechSynthesis.loadVoices(); speechTest.calls.length = 0; });
+    await hyperHabitat.locator(controls).getByRole('button', {name:'Read Aloud', exact:true}).click();
+    assert.match(await complete(), /Battle matchups.*Immune to: Ghost.*non-Mega typing shown/is);
+    await meowth.locator('.dex-toggle').click();
+    await meowth.locator('.dex-toggle').click();
+    assert.equal(await hyperMatchup.count(), 1);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await page.goto(address + '/alphas.html');
     await page.locator('[data-alpha-national]').first().waitFor();
     assert.ok(await page.locator('[data-alpha-national]').first().locator(controls).isVisible());
