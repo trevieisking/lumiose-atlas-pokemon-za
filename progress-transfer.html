@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move or back up progress | Lumiose Atlas</title>
+<link rel="stylesheet" href="progress-transfer.css">
+<script type="module" src="atlas-progress-transfer.mjs"></script>
+</head>
+<body data-edition="github">
+<main>
+<a href="index.html">Back to Lumiose Atlas</a>
+<h1>Move or back up your progress</h1>
+<p>Atlas saves checkmarks in your browser. They stay at the website address you earned them on until you move them with a backup file.</p>
+<h2>1. Download from the Atlas you used</h2>
+<p>Use the same browser and device where your checkmarks are saved. The backup includes missions, side missions, Wild Zone pickups, Colorful Screws, legendary Pokémon and manual Pokémon HOME checkmarks. On GitHub it also includes Mable’s reward checklist.</p>
+<button id="progress-export" type="button">Download progress backup</button>
+<section id="progress-import" hidden>
+<h2>2. Import on the GitHub edition</h2>
+<p>Choose your Atlas backup, then select Add checkmarks. Import keeps checkmarks already on this site. It doesn’t change your old site or upload your file.</p>
+<label for="progress-file">Choose Atlas backup file</label>
+<input type="file" id="progress-file" accept=".json,application/json">
+<button type="button" id="progress-apply" disabled>Add checkmarks</button>
+</section>
+<p id="progress-status" role="status" aria-live="polite"></p>
+<noscript><p>Enable JavaScript in your browser to use progress backups.</p></noscript>
+</main>
+</body>
+</html>
