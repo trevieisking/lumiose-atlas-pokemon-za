@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-348 — Wild Zone 18 pickup routes
+
+30 November 2026. [Source comparison and preservation checks](docs/qa/AT348_WILD_ZONE_18_ITEMS.md): connect Stone Edge to the upper gate and scaffold glide, distinguish the Seed of Mastery drop, and add the corroborated nearby pickup directions. Keep the Timer Ball identity and existing tracking keys. No new pin or change to the photo intake.
+
 ## AT-348 — Wild Zone 19 item directions
 
 30 November 2026. [Source comparison and checklist rules](docs/qa/AT348_WILD_ZONE_19_ITEMS.md): give practical directions for eight existing Jaune Sector 8 item rows, including TM079 Hurricane behind the brambles. Keep the disputed potion row and existing progress IDs. Document the separately reported Max Revive without changing totals or adding an exact pin.
