@@ -20,35 +20,35 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#vert-1",
+        "sector-maps.html#vert-1",
         "Vert Sector 1 map"
       ],
       [
-        "/sector-maps.html#vert-3",
+        "sector-maps.html#vert-3",
         "Vert Sector 3 map"
       ],
       [
-        "/sector-maps.html#magenta-7",
+        "sector-maps.html#magenta-7",
         "Magenta Sector 7 map"
       ],
       [
-        "/sector-maps.html#rouge-3",
+        "sector-maps.html#rouge-3",
         "Rouge Sector 3 map"
       ],
       [
-        "/sector-maps.html#jaune-3",
+        "sector-maps.html#jaune-3",
         "Jaune Sector 3 map"
       ],
       [
-        "/maps.html#zone-1",
+        "maps.html#zone-1",
         "Wild Zone 1 map"
       ],
       [
-        "/maps.html#zone-3",
+        "maps.html#zone-3",
         "Wild Zone 3 map"
       ],
       [
-        "/maps.html#zone-5",
+        "maps.html#zone-5",
         "Wild Zone 5 map"
       ]
     ]
@@ -69,19 +69,19 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#vert-3",
+        "sector-maps.html#vert-3",
         "Vert Sector 3 map"
       ],
       [
-        "/sector-maps.html#vert-4",
+        "sector-maps.html#vert-4",
         "Vert Sector 4 map"
       ],
       [
-        "/sector-maps.html#magenta-1",
+        "sector-maps.html#magenta-1",
         "Magenta Sector 1 map"
       ],
       [
-        "/index.html#essentials",
+        "index.html#essentials",
         "Evolution instructions"
       ],
       [
@@ -89,7 +89,7 @@ export const captureGuides = {
         "Find Fletchinder first"
       ],
       [
-        "/maps.html#zone-20",
+        "maps.html#zone-20",
         "Wild Zone 20 map"
       ]
     ]
@@ -114,67 +114,67 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#vert-4",
+        "sector-maps.html#vert-4",
         "Vert Sector 4 map"
       ],
       [
-        "/sector-maps.html#vert-6",
+        "sector-maps.html#vert-6",
         "Vert Sector 6 map"
       ],
       [
-        "/sector-maps.html#vert-8",
+        "sector-maps.html#vert-8",
         "Vert Sector 8 map"
       ],
       [
-        "/sector-maps.html#bleu-3",
+        "sector-maps.html#bleu-3",
         "Bleu Sector 3 map"
       ],
       [
-        "/sector-maps.html#bleu-6",
+        "sector-maps.html#bleu-6",
         "Bleu Sector 6 map"
       ],
       [
-        "/sector-maps.html#bleu-8",
+        "sector-maps.html#bleu-8",
         "Bleu Sector 8 map"
       ],
       [
-        "/sector-maps.html#magenta-7",
+        "sector-maps.html#magenta-7",
         "Magenta Sector 7 map"
       ],
       [
-        "/sector-maps.html#magenta-8",
+        "sector-maps.html#magenta-8",
         "Magenta Sector 8 map"
       ],
       [
-        "/sector-maps.html#rouge-2",
+        "sector-maps.html#rouge-2",
         "Rouge Sector 2 map"
       ],
       [
-        "/sector-maps.html#rouge-8",
+        "sector-maps.html#rouge-8",
         "Rouge Sector 8 map"
       ],
       [
-        "/sector-maps.html#jaune-6",
+        "sector-maps.html#jaune-6",
         "Jaune Sector 6 map"
       ],
       [
-        "/sector-maps.html#jaune-7",
+        "sector-maps.html#jaune-7",
         "Jaune Sector 7 map"
       ],
       [
-        "/sector-maps.html#jaune-11",
+        "sector-maps.html#jaune-11",
         "Jaune Sector 11 map"
       ],
       [
-        "/side-missions.html#quest-1",
+        "side-missions.html#quest-1",
         "Side Mission 1 · A Big Ol’ Bunnelby"
       ],
       [
-        "/maps.html#zone-1",
+        "maps.html#zone-1",
         "Wild Zone 1 map"
       ],
       [
-        "/maps.html#zone-5",
+        "maps.html#zone-5",
         "Wild Zone 5 map"
       ]
     ]
@@ -195,59 +195,59 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#vert-6",
+        "sector-maps.html#vert-6",
         "Vert Sector 6 map"
       ],
       [
-        "/sector-maps.html#vert-8",
+        "sector-maps.html#vert-8",
         "Vert Sector 8 map"
       ],
       [
-        "/sector-maps.html#vert-9",
+        "sector-maps.html#vert-9",
         "Vert Sector 9 map"
       ],
       [
-        "/sector-maps.html#bleu-4",
+        "sector-maps.html#bleu-4",
         "Bleu Sector 4 map"
       ],
       [
-        "/sector-maps.html#bleu-7",
+        "sector-maps.html#bleu-7",
         "Bleu Sector 7 map"
       ],
       [
-        "/sector-maps.html#magenta-6",
+        "sector-maps.html#magenta-6",
         "Magenta Sector 6 map"
       ],
       [
-        "/sector-maps.html#rouge-1",
+        "sector-maps.html#rouge-1",
         "Rouge Sector 1 map"
       ],
       [
-        "/sector-maps.html#rouge-8",
+        "sector-maps.html#rouge-8",
         "Rouge Sector 8 map"
       ],
       [
-        "/sector-maps.html#jaune-5",
+        "sector-maps.html#jaune-5",
         "Jaune Sector 5 map"
       ],
       [
-        "/sector-maps.html#jaune-9",
+        "sector-maps.html#jaune-9",
         "Jaune Sector 9 map"
       ],
       [
-        "/sector-maps.html#jaune-12",
+        "sector-maps.html#jaune-12",
         "Jaune Sector 12 map"
       ],
       [
-        "/side-missions.html#quest-4",
+        "side-missions.html#quest-4",
         "Side Mission 4 · Repair the Holovator"
       ],
       [
-        "/side-missions.html#quest-21",
+        "side-missions.html#quest-21",
         "Side Mission 21 · Spewpa in the Museum"
       ],
       [
-        "/maps.html#zone-1",
+        "maps.html#zone-1",
         "Wild Zone 1 map"
       ]
     ]
@@ -276,31 +276,31 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#vert-8",
+        "sector-maps.html#vert-8",
         "Vert Sector 8 map"
       ],
       [
-        "/sector-maps.html#bleu-3",
+        "sector-maps.html#bleu-3",
         "Bleu Sector 3 map"
       ],
       [
-        "/sector-maps.html#magenta-1",
+        "sector-maps.html#magenta-1",
         "Magenta Sector 1 map"
       ],
       [
-        "/sector-maps.html#rouge-3",
+        "sector-maps.html#rouge-3",
         "Rouge Sector 3 map"
       ],
       [
-        "/sector-maps.html#jaune-4",
+        "sector-maps.html#jaune-4",
         "Jaune Sector 4 map"
       ],
       [
-        "/maps.html#zone-1",
+        "maps.html#zone-1",
         "Wild Zone 1 map"
       ],
       [
-        "/maps.html#zone-5",
+        "maps.html#zone-5",
         "Wild Zone 5 map"
       ]
     ]
@@ -322,31 +322,31 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#rouge-2",
+        "sector-maps.html#rouge-2",
         "Rouge Sector 2 map"
       ],
       [
-        "/sector-maps.html#rouge-3",
+        "sector-maps.html#rouge-3",
         "Rouge Sector 3 map"
       ],
       [
-        "/sector-maps.html#rouge-5",
+        "sector-maps.html#rouge-5",
         "Rouge Sector 5 map"
       ],
       [
-        "/sector-maps.html#bleu-7",
+        "sector-maps.html#bleu-7",
         "Bleu Sector 7 map"
       ],
       [
-        "/sector-maps.html#jaune-4",
+        "sector-maps.html#jaune-4",
         "Jaune Sector 4 map"
       ],
       [
-        "/sector-maps.html#vert-2",
+        "sector-maps.html#vert-2",
         "Vert Sector 2 map"
       ],
       [
-        "/index.html#essentials",
+        "index.html#essentials",
         "Evolution instructions"
       ],
       [
@@ -354,7 +354,7 @@ export const captureGuides = {
         "Find Pidgey first"
       ],
       [
-        "/maps.html#zone-5",
+        "maps.html#zone-5",
         "Wild Zone 5 map"
       ]
     ]
@@ -371,19 +371,19 @@ export const captureGuides = {
     "zones": [],
     "links": [
       [
-        "/sector-maps.html#jaune-4",
+        "sector-maps.html#jaune-4",
         "Jaune Sector 4 map"
       ],
       [
-        "/alphas.html#city",
+        "alphas.html#city",
         "Fixed city Alpha guide"
       ],
       [
-        "/sector-maps.html#bleu-5",
+        "sector-maps.html#bleu-5",
         "Bleu Sector 5 map"
       ],
       [
-        "/sector-maps.html#rouge-4",
+        "sector-maps.html#rouge-4",
         "Rouge Sector 4 map"
       ]
     ]
@@ -412,39 +412,39 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#vert-4",
+        "sector-maps.html#vert-4",
         "Vert Sector 4 map"
       ],
       [
-        "/sector-maps.html#vert-6",
+        "sector-maps.html#vert-6",
         "Vert Sector 6 map"
       ],
       [
-        "/sector-maps.html#vert-9",
+        "sector-maps.html#vert-9",
         "Vert Sector 9 map"
       ],
       [
-        "/sector-maps.html#bleu-5",
+        "sector-maps.html#bleu-5",
         "Bleu Sector 5 map"
       ],
       [
-        "/sector-maps.html#bleu-7",
+        "sector-maps.html#bleu-7",
         "Bleu Sector 7 map"
       ],
       [
-        "/sector-maps.html#jaune-10",
+        "sector-maps.html#jaune-10",
         "Jaune Sector 10 map"
       ],
       [
-        "/side-missions.html#quest-33",
+        "side-missions.html#quest-33",
         "Side Mission 33 · Bigger Magikarp"
       ],
       [
-        "/maps.html#zone-2",
+        "maps.html#zone-2",
         "Wild Zone 2 map"
       ],
       [
-        "/maps.html#zone-6",
+        "maps.html#zone-6",
         "Wild Zone 6 map"
       ]
     ]
@@ -470,15 +470,15 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/alphas.html#zone-11",
+        "alphas.html#zone-11",
         "Wild Zone 11 Alpha guide"
       ],
       [
-        "/alphas.html#zone-20",
+        "alphas.html#zone-20",
         "Wild Zone 20 Alpha pool"
       ],
       [
-        "/index.html#essentials",
+        "index.html#essentials",
         "Evolution instructions"
       ],
       [
@@ -486,11 +486,11 @@ export const captureGuides = {
         "Find Magikarp first"
       ],
       [
-        "/maps.html#zone-11",
+        "maps.html#zone-11",
         "Wild Zone 11 map"
       ],
       [
-        "/maps.html#zone-20",
+        "maps.html#zone-20",
         "Wild Zone 20 map"
       ]
     ]
@@ -512,43 +512,43 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/side-missions.html#quest-12",
+        "side-missions.html#quest-12",
         "The Many Flowers of Flabébé"
       ],
       [
-        "/hair-beauty-guide.html#flabebe-route",
+        "hair-beauty-guide.html#flabebe-route",
         "All five ordinary colour routes"
       ],
       [
-        "/sector-maps.html#vert-3",
+        "sector-maps.html#vert-3",
         "Vert Sector 3 map"
       ],
       [
-        "/sector-maps.html#vert-6",
+        "sector-maps.html#vert-6",
         "Vert Sector 6 map"
       ],
       [
-        "/sector-maps.html#magenta-4",
+        "sector-maps.html#magenta-4",
         "Magenta Sector 4 map"
       ],
       [
-        "/sector-maps.html#bleu-4",
+        "sector-maps.html#bleu-4",
         "Bleu Sector 4 map"
       ],
       [
-        "/sector-maps.html#bleu-7",
+        "sector-maps.html#bleu-7",
         "Bleu Sector 7 map"
       ],
       [
-        "/sector-maps.html#bleu-8",
+        "sector-maps.html#bleu-8",
         "Bleu Sector 8 map"
       ],
       [
-        "/alphas.html#alpha-flabebe-colours",
+        "alphas.html#alpha-flabebe-colours",
         "All five Alpha colours"
       ],
       [
-        "/maps.html#zone-3",
+        "maps.html#zone-3",
         "Wild Zone 3 map"
       ]
     ]
@@ -563,27 +563,27 @@ export const captureGuides = {
     "zones": [],
     "links": [
       [
-        "/sector-maps.html#vert-6",
+        "sector-maps.html#vert-6",
         "Vert Sector 6 map"
       ],
       [
-        "/sector-maps.html#bleu-3",
+        "sector-maps.html#bleu-3",
         "Bleu Sector 3 map"
       ],
       [
-        "/sector-maps.html#rouge-6",
+        "sector-maps.html#rouge-6",
         "Rouge Sector 6 map"
       ],
       [
-        "/sector-maps.html#jaune-5",
+        "sector-maps.html#jaune-5",
         "Jaune Sector 5 map"
       ],
       [
-        "/sector-maps.html#jaune-7",
+        "sector-maps.html#jaune-7",
         "Jaune Sector 7 map"
       ],
       [
-        "/alphas.html#city",
+        "alphas.html#city",
         "Fixed city Alpha guide"
       ]
     ]
@@ -610,27 +610,27 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#jaune-5",
+        "sector-maps.html#jaune-5",
         "Jaune Sector 5 map"
       ],
       [
-        "/sector-maps.html#jaune-7",
+        "sector-maps.html#jaune-7",
         "Jaune Sector 7 map"
       ],
       [
-        "/sector-maps.html#vert-8",
+        "sector-maps.html#vert-8",
         "Vert Sector 8 map"
       ],
       [
-        "/sector-maps.html#vert-9",
+        "sector-maps.html#vert-9",
         "Vert Sector 9 map"
       ],
       [
-        "/side-missions.html#quest-74",
+        "side-missions.html#quest-74",
         "Side Mission 74"
       ],
       [
-        "/index.html#essentials",
+        "index.html#essentials",
         "Evolution instructions"
       ],
       [
@@ -638,7 +638,7 @@ export const captureGuides = {
         "Find Trubbish first"
       ],
       [
-        "/maps.html#zone-20",
+        "maps.html#zone-20",
         "Wild Zone 20 map"
       ]
     ]
@@ -659,27 +659,27 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#magenta-7",
+        "sector-maps.html#magenta-7",
         "Magenta Sector 7 map"
       ],
       [
-        "/sector-maps.html#magenta-6",
+        "sector-maps.html#magenta-6",
         "Magenta Sector 6 map"
       ],
       [
-        "/sector-maps.html#magenta-9",
+        "sector-maps.html#magenta-9",
         "Magenta Sector 9 map"
       ],
       [
-        "/sector-maps.html#jaune-11",
+        "sector-maps.html#jaune-11",
         "Jaune Sector 11 map"
       ],
       [
-        "/alphas.html#alpha-more-city-chances",
+        "alphas.html#alpha-more-city-chances",
         "Chance Alpha roof guide"
       ],
       [
-        "/maps.html#zone-20",
+        "maps.html#zone-20",
         "Wild Zone 20 map"
       ]
     ]
@@ -705,15 +705,15 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#vert-8",
+        "sector-maps.html#vert-8",
         "Vert Sector 8 map"
       ],
       [
-        "/alphas.html#zone-6",
+        "alphas.html#zone-6",
         "Wild Zone 6 Alpha guide"
       ],
       [
-        "/index.html#essentials",
+        "index.html#essentials",
         "Evolution and trade instructions"
       ],
       [
@@ -721,11 +721,11 @@ export const captureGuides = {
         "Find Pichu first"
       ],
       [
-        "/maps.html#zone-3",
+        "maps.html#zone-3",
         "Wild Zone 3 map"
       ],
       [
-        "/maps.html#zone-6",
+        "maps.html#zone-6",
         "Wild Zone 6 map"
       ]
     ]
@@ -745,27 +745,27 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#rouge-5",
+        "sector-maps.html#rouge-5",
         "Rouge Sector 5 map"
       ],
       [
-        "/sector-maps.html#magenta-1",
+        "sector-maps.html#magenta-1",
         "Magenta Sector 1 map"
       ],
       [
-        "/sector-maps.html#vert-3",
+        "sector-maps.html#vert-3",
         "Vert Sector 3 map"
       ],
       [
-        "/sector-maps.html#bleu-4",
+        "sector-maps.html#bleu-4",
         "Bleu Sector 4 map"
       ],
       [
-        "/sector-maps.html#jaune-11",
+        "sector-maps.html#jaune-11",
         "Jaune Sector 11 map"
       ],
       [
-        "/maps.html#zone-19",
+        "maps.html#zone-19",
         "Wild Zone 19 map"
       ]
     ]
@@ -785,35 +785,35 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#magenta-6",
+        "sector-maps.html#magenta-6",
         "Magenta Sector 6 map"
       ],
       [
-        "/sector-maps.html#rouge-6",
+        "sector-maps.html#rouge-6",
         "Rouge Sector 6 map"
       ],
       [
-        "/sector-maps.html#vert-8",
+        "sector-maps.html#vert-8",
         "Vert Sector 8 map"
       ],
       [
-        "/sector-maps.html#magenta-7",
+        "sector-maps.html#magenta-7",
         "Magenta Sector 7 map"
       ],
       [
-        "/sector-maps.html#rouge-8",
+        "sector-maps.html#rouge-8",
         "Rouge Sector 8 map"
       ],
       [
-        "/sector-maps.html#jaune-5",
+        "sector-maps.html#jaune-5",
         "Jaune Sector 5 map"
       ],
       [
-        "/alphas.html#zone-5",
+        "alphas.html#zone-5",
         "Wild Zone 5 Alpha guide"
       ],
       [
-        "/maps.html#zone-5",
+        "maps.html#zone-5",
         "Wild Zone 5 map"
       ]
     ]
@@ -830,31 +830,31 @@ export const captureGuides = {
     "zones": [],
     "links": [
       [
-        "/sector-maps.html#bleu-7",
+        "sector-maps.html#bleu-7",
         "Bleu Sector 7 map"
       ],
       [
-        "/sector-maps.html#jaune-4",
+        "sector-maps.html#jaune-4",
         "Jaune Sector 4 map"
       ],
       [
-        "/sector-maps.html#magenta-7",
+        "sector-maps.html#magenta-7",
         "Magenta Sector 7 map"
       ],
       [
-        "/sector-maps.html#rouge-6",
+        "sector-maps.html#rouge-6",
         "Rouge Sector 6 map"
       ],
       [
-        "/sector-maps.html#bleu-6",
+        "sector-maps.html#bleu-6",
         "Bleu Sector 6 map"
       ],
       [
-        "/side-missions.html#quest-18",
+        "side-missions.html#quest-18",
         "A Pan-tastic Pot of Tea"
       ],
       [
-        "/alphas.html#city",
+        "alphas.html#city",
         "Fixed city Alpha guide"
       ]
     ]
@@ -871,35 +871,35 @@ export const captureGuides = {
     "zones": [],
     "links": [
       [
-        "/sector-maps.html#bleu-7",
+        "sector-maps.html#bleu-7",
         "Bleu Sector 7 map"
       ],
       [
-        "/sector-maps.html#jaune-4",
+        "sector-maps.html#jaune-4",
         "Jaune Sector 4 map"
       ],
       [
-        "/sector-maps.html#magenta-7",
+        "sector-maps.html#magenta-7",
         "Magenta Sector 7 map"
       ],
       [
-        "/sector-maps.html#rouge-6",
+        "sector-maps.html#rouge-6",
         "Rouge Sector 6 map"
       ],
       [
-        "/sector-maps.html#bleu-6",
+        "sector-maps.html#bleu-6",
         "Bleu Sector 6 map"
       ],
       [
-        "/side-missions.html#quest-18",
+        "side-missions.html#quest-18",
         "A Pan-tastic Pot of Tea"
       ],
       [
-        "/alphas.html#city",
+        "alphas.html#city",
         "Fixed city Alpha guide"
       ],
       [
-        "/sector-maps.html#jaune-5",
+        "sector-maps.html#jaune-5",
         "Jaune Sector 5 map"
       ]
     ]
@@ -916,35 +916,35 @@ export const captureGuides = {
     "zones": [],
     "links": [
       [
-        "/sector-maps.html#bleu-7",
+        "sector-maps.html#bleu-7",
         "Bleu Sector 7 map"
       ],
       [
-        "/sector-maps.html#jaune-4",
+        "sector-maps.html#jaune-4",
         "Jaune Sector 4 map"
       ],
       [
-        "/sector-maps.html#magenta-7",
+        "sector-maps.html#magenta-7",
         "Magenta Sector 7 map"
       ],
       [
-        "/sector-maps.html#rouge-6",
+        "sector-maps.html#rouge-6",
         "Rouge Sector 6 map"
       ],
       [
-        "/sector-maps.html#bleu-6",
+        "sector-maps.html#bleu-6",
         "Bleu Sector 6 map"
       ],
       [
-        "/side-missions.html#quest-18",
+        "side-missions.html#quest-18",
         "A Pan-tastic Pot of Tea"
       ],
       [
-        "/alphas.html#city",
+        "alphas.html#city",
         "Fixed city Alpha guide"
       ],
       [
-        "/sector-maps.html#jaune-6",
+        "sector-maps.html#jaune-6",
         "Jaune Sector 6 map"
       ]
     ]
@@ -960,27 +960,27 @@ export const captureGuides = {
     "zones": [],
     "links": [
       [
-        "/sector-maps.html#magenta-7",
+        "sector-maps.html#magenta-7",
         "Magenta Sector 7 map"
       ],
       [
-        "/sector-maps.html#vert-4",
+        "sector-maps.html#vert-4",
         "Vert Sector 4 map"
       ],
       [
-        "/sector-maps.html#bleu-7",
+        "sector-maps.html#bleu-7",
         "Bleu Sector 7 map"
       ],
       [
-        "/sector-maps.html#rouge-2",
+        "sector-maps.html#rouge-2",
         "Rouge Sector 2 map"
       ],
       [
-        "/alphas.html#alpha-more-city-chances",
+        "alphas.html#alpha-more-city-chances",
         "Chance Alpha and courtyard guide"
       ],
       [
-        "/maps.html#zone-2",
+        "maps.html#zone-2",
         "Wild Zone 2 map"
       ]
     ]
@@ -997,11 +997,11 @@ export const captureGuides = {
     "zones": [],
     "links": [
       [
-        "/sector-maps.html#bleu-5",
+        "sector-maps.html#bleu-5",
         "Bleu Sector 5 map"
       ],
       [
-        "/alphas.html#city",
+        "alphas.html#city",
         "Fixed city Alpha guide"
       ]
     ]
@@ -1018,11 +1018,11 @@ export const captureGuides = {
     "zones": [],
     "links": [
       [
-        "/sector-maps.html#bleu-5",
+        "sector-maps.html#bleu-5",
         "Bleu Sector 5 map"
       ],
       [
-        "/alphas.html#city",
+        "alphas.html#city",
         "Fixed city Alpha guide"
       ]
     ]
@@ -1043,35 +1043,35 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#magenta-9",
+        "sector-maps.html#magenta-9",
         "Magenta Sector 9 map"
       ],
       [
-        "/sector-maps.html#vert-8",
+        "sector-maps.html#vert-8",
         "Vert Sector 8 map"
       ],
       [
-        "/sector-maps.html#vert-9",
+        "sector-maps.html#vert-9",
         "Vert Sector 9 map"
       ],
       [
-        "/sector-maps.html#bleu-7",
+        "sector-maps.html#bleu-7",
         "Bleu Sector 7 map"
       ],
       [
-        "/sector-maps.html#magenta-7",
+        "sector-maps.html#magenta-7",
         "Magenta Sector 7 map"
       ],
       [
-        "/sector-maps.html#rouge-8",
+        "sector-maps.html#rouge-8",
         "Rouge Sector 8 map"
       ],
       [
-        "/sector-maps.html#jaune-7",
+        "sector-maps.html#jaune-7",
         "Jaune Sector 7 map"
       ],
       [
-        "/maps.html#zone-19",
+        "maps.html#zone-19",
         "Wild Zone 19 map"
       ]
     ]
@@ -1088,31 +1088,31 @@ export const captureGuides = {
     "zones": [],
     "links": [
       [
-        "/sector-maps.html#magenta-9",
+        "sector-maps.html#magenta-9",
         "Magenta Sector 9 map"
       ],
       [
-        "/sector-maps.html#rouge-4",
+        "sector-maps.html#rouge-4",
         "Rouge Sector 4 map"
       ],
       [
-        "/sector-maps.html#vert-8",
+        "sector-maps.html#vert-8",
         "Vert Sector 8 map"
       ],
       [
-        "/sector-maps.html#bleu-5",
+        "sector-maps.html#bleu-5",
         "Bleu Sector 5 map"
       ],
       [
-        "/alphas.html#alpha-riolu-rooftops",
+        "alphas.html#alpha-riolu-rooftops",
         "Full Riolu roof directions"
       ],
       [
-        "/side-missions.html#quest-24",
+        "side-missions.html#quest-24",
         "Open Side Mission 24"
       ],
       [
-        "/maps.html#zone-17",
+        "maps.html#zone-17",
         "Wild Zone 17 map"
       ]
     ]
@@ -1129,35 +1129,35 @@ export const captureGuides = {
     "zones": [],
     "links": [
       [
-        "/sector-maps.html#vert-6",
+        "sector-maps.html#vert-6",
         "Vert Sector 6 map"
       ],
       [
-        "/sector-maps.html#bleu-9",
+        "sector-maps.html#bleu-9",
         "Bleu Sector 9 map"
       ],
       [
-        "/sector-maps.html#magenta-8",
+        "sector-maps.html#magenta-8",
         "Magenta Sector 8 map"
       ],
       [
-        "/sector-maps.html#rouge-8",
+        "sector-maps.html#rouge-8",
         "Rouge Sector 8 map"
       ],
       [
-        "/sector-maps.html#jaune-3",
+        "sector-maps.html#jaune-3",
         "Jaune Sector 3 map"
       ],
       [
-        "/sector-maps.html#jaune-5",
+        "sector-maps.html#jaune-5",
         "Jaune Sector 5 map"
       ],
       [
-        "/alphas.html#alpha-dratini-rooftops",
+        "alphas.html#alpha-dratini-rooftops",
         "Full Dratini and Alpha roof directions"
       ],
       [
-        "/maps.html#zone-10",
+        "maps.html#zone-10",
         "Wild Zone 10 map"
       ]
     ]
@@ -1173,27 +1173,27 @@ export const captureGuides = {
     "zones": [],
     "links": [
       [
-        "/sector-maps.html#vert-6",
+        "sector-maps.html#vert-6",
         "Vert Sector 6 map"
       ],
       [
-        "/sector-maps.html#bleu-9",
+        "sector-maps.html#bleu-9",
         "Bleu Sector 9 map"
       ],
       [
-        "/sector-maps.html#magenta-8",
+        "sector-maps.html#magenta-8",
         "Magenta Sector 8 map"
       ],
       [
-        "/sector-maps.html#rouge-8",
+        "sector-maps.html#rouge-8",
         "Rouge Sector 8 map"
       ],
       [
-        "/sector-maps.html#jaune-3",
+        "sector-maps.html#jaune-3",
         "Jaune Sector 3 map"
       ],
       [
-        "/alphas.html#alpha-dragonair-rooftop",
+        "alphas.html#alpha-dragonair-rooftop",
         "Dragonair roof and Alpha details"
       ]
     ]
@@ -1210,19 +1210,19 @@ export const captureGuides = {
     "zones": [],
     "links": [
       [
-        "/sector-maps.html#jaune-2",
+        "sector-maps.html#jaune-2",
         "Jaune Sector 2 map"
       ],
       [
-        "/alphas.html#alpha-goomy-sliggoo-canal",
+        "alphas.html#alpha-goomy-sliggoo-canal",
         "Rain and Alpha access routes"
       ],
       [
-        "/side-missions.html#quest-4",
+        "side-missions.html#quest-4",
         "Repair the Rouge Plaza Holovator"
       ],
       [
-        "/walkthrough.html#mission-19",
+        "walkthrough.html#mission-19",
         "Main Mission 19 · Sewer route"
       ]
     ]
@@ -1239,11 +1239,11 @@ export const captureGuides = {
     "zones": [],
     "links": [
       [
-        "/sector-maps.html#jaune-2",
+        "sector-maps.html#jaune-2",
         "Jaune Sector 2 map"
       ],
       [
-        "/alphas.html#alpha-goomy-sliggoo-canal",
+        "alphas.html#alpha-goomy-sliggoo-canal",
         "Rain and Alpha access routes"
       ]
     ]
@@ -1264,27 +1264,27 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#rouge-1",
+        "sector-maps.html#rouge-1",
         "Rouge Sector 1 map"
       ],
       [
-        "/side-missions.html#quest-4",
+        "side-missions.html#quest-4",
         "Repair the Rouge Plaza Holovator"
       ],
       [
-        "/sector-maps.html#magenta-7",
+        "sector-maps.html#magenta-7",
         "Magenta Sector 7 map"
       ],
       [
-        "/sector-maps.html#magenta-8",
+        "sector-maps.html#magenta-8",
         "Magenta Sector 8 map"
       ],
       [
-        "/side-missions.html#quest-89",
+        "side-missions.html#quest-89",
         "Emolga chase mission"
       ],
       [
-        "/maps.html#zone-14",
+        "maps.html#zone-14",
         "Wild Zone 14 map"
       ]
     ]
@@ -1304,11 +1304,11 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#vert-9",
+        "sector-maps.html#vert-9",
         "Vert Sector 9 map"
       ],
       [
-        "/maps.html#zone-20",
+        "maps.html#zone-20",
         "Wild Zone 20 map"
       ]
     ]
@@ -1328,39 +1328,39 @@ export const captureGuides = {
     ],
     "links": [
       [
-        "/sector-maps.html#bleu-7",
+        "sector-maps.html#bleu-7",
         "Bleu Sector 7 map"
       ],
       [
-        "/side-missions.html#quest-45",
+        "side-missions.html#quest-45",
         "Repair the Bleu 7 Holovator"
       ],
       [
-        "/alphas.html#alpha-more-city-chances",
+        "alphas.html#alpha-more-city-chances",
         "Chance Alpha routes"
       ],
       [
-        "/sector-maps.html#vert-2",
+        "sector-maps.html#vert-2",
         "Vert Sector 2 map"
       ],
       [
-        "/sector-maps.html#magenta-2",
+        "sector-maps.html#magenta-2",
         "Magenta Sector 2 map"
       ],
       [
-        "/sector-maps.html#rouge-7",
+        "sector-maps.html#rouge-7",
         "Rouge Sector 7 map"
       ],
       [
-        "/sector-maps.html#jaune-6",
+        "sector-maps.html#jaune-6",
         "Jaune Sector 6 map"
       ],
       [
-        "/side-missions.html#quest-80",
+        "side-missions.html#quest-80",
         "Side Mission 80 · Restore the Zone 15 roof route"
       ],
       [
-        "/maps.html#zone-15",
+        "maps.html#zone-15",
         "Wild Zone 15 map"
       ]
     ]

@@ -64,8 +64,8 @@ export function appendMissionLinks(host, number, location, zones = []) {
     ...zones.map(n => internal("maps.html#zone-" + n, "Wild Zone " + n + " map")),
   ];
   if (!links.length) links.push(internal("maps.html", "Lumiose city map"), internal("sector-maps.html", "Browse all 48 sector maps"));
-  if (!location || !/hyperspace/i.test(location)) links.push(internal("/atlas-explorer.html", "Interactive Lumiose map"));
-  if (!/^\/journey(?:\.html)?\/?$/.test(host?.ownerDocument.location.pathname ?? "")) links.push(internal("/journey.html#mission-" + number, "Complete journey checkpoint"));
+  if (!location || !/hyperspace/i.test(location)) links.push(internal("atlas-explorer.html", "Interactive Lumiose map"));
+  if (!/\/journey(?:\.html)?\/?$/.test(host?.ownerDocument.location.pathname ?? "")) links.push(internal("journey.html#mission-" + number, "Complete journey checkpoint"));
   appendGuidePanel(host, "Route map references", links,
     "Use the named area to get your bearings, then follow the active mission marker.");
 }
@@ -73,7 +73,7 @@ export function appendMissionLinks(host, number, location, zones = []) {
 export function appendSideMissionLinks(host, id, location) {
   const number = Number(id);
   const links = locationLinks(location);
-  if (number === 61) links.push(internal("/atlas-explorer.html?place=bleu3-fav", "Five Holovator photographs and written directions"));
+  if (number === 61) links.push(internal("atlas-explorer.html?place=bleu3-fav", "Five Holovator photographs and written directions"));
   appendGuidePanel(host, "Map and written directions", links,
     "Use the map for area orientation. Follow the active in-game marker for changing locations.");
 }

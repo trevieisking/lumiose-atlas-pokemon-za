@@ -12,17 +12,17 @@ export function hyperspaceStatNote(number){
 }
 
 export function hyperspaceRoute(number, escape){
-  const home = `<a href="/home-connection.html#home-species-${number}">Open HOME checklist entry</a>`;
+  const home = `<a href="home-connection.html#home-species-${number}">Open HOME checklist entry</a>`;
   const legendary = fieldbookRoutes[number];
   const evolution = evolutionRoutes[number];
   const encounters = reviewedPortalRoutes[number];
   let content = '';
   if (legendary) {
     const label = verifiedCatchRoutes.has(number) ? 'Open verified catch guide' : 'Open Legendary Fieldbook guide';
-    content = `<p><a href="/legendaries.html#legend-${legendary}">${label}</a></p>`;
+    content = `<p><a href="legendaries.html#legend-${legendary}">${label}</a></p>`;
   } else if (evolution) {
     content = `<p>${escape(evolution.note)}</p>`;
-    if (evolution.quest) content += `<p><a href="/side-missions.html#quest-${evolution.quest}">Related Side Mission ${evolution.quest}</a></p>`;
+    if (evolution.quest) content += `<p><a href="side-missions.html#quest-${evolution.quest}">Related Side Mission ${evolution.quest}</a></p>`;
   } else if (encounters) {
     const title = number === 999 ? 'Chest Form — 5★ Ghost Special Scan candidate.' : 'Reviewed Hyperspace Wild Zone routes:';
     const routes = encounters.map(({rank, type, form, catch: capture, alpha}) => {
@@ -31,10 +31,10 @@ export function hyperspaceRoute(number, escape){
     }).join('');
     content = `<p>${title}</p><ul>${routes}</ul><p>Look for the matching portal and preview Pokémon. These possible generated encounters are not guaranteed. Levels are capture levels.</p>`;
     if (encounters.some(({rank}) => rank === 5)) {
-      content += '<p><a href="/side-missions.html#quest-188">Unlock Special Scans</a> after the Rayquaza story. Each random scan costs 25,000 Hyperspace Survey Points.</p>';
+      content += '<p><a href="side-missions.html#quest-188">Unlock Special Scans</a> after the Rayquaza story. Each random scan costs 25,000 Hyperspace Survey Points.</p>';
     }
-    if (number === 999) content += '<p><a href="/side-missions.html#quest-122">Separate Gimmighoul mission route</a></p>';
-    content += '<p><a href="/mega-dimension.html#portal-prep">Portal ranks and donut preparation</a></p>';
+    if (number === 999) content += '<p><a href="side-missions.html#quest-122">Separate Gimmighoul mission route</a></p>';
+    content += '<p><a href="mega-dimension.html#portal-prep">Portal ranks and donut preparation</a></p>';
   }
   return content + home;
 }

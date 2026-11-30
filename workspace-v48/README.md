@@ -1,17 +1,21 @@
 # Lumiose Atlas: editable Workspace v48 source
 
-This is the player-site source snapshot from the published Workspace v48 commit
+This is the player-site source from the published Workspace v48 commit
 `6e3ff70d672efee8aa810e0a646412ffcbca9ec4`. It is separate from the original
-ChatGPT Site and does not replace the GitHub Pages guide. GitHub baseline:
+ChatGPT Site. It runs beside the existing GitHub Pages guide. GitHub baseline:
 `724d9dcbf9c73794a2d60814dbd0b81aa7b4b2ac`. Atlas release records:
 Manifest 215 / Joint Ledger 223 (content reference PR #235).
 
 ## Open and edit
 
-From this directory, run `python3 -m http.server 8765 --bind 127.0.0.1 --directory dist`
-and open `http://127.0.0.1:8765/`. Serve `dist` at the preview root so absolute
-guide links stay inside the copy. Do not deploy it as a Pages subdirectory.
-The existing guide and Pages deployment are not changed by this snapshot.
+Public GitHub Pages: [Open Atlas v48](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/).
+It is also in the existing GitHub guide directory. Old links and checkmarks
+in the existing edition keep working. The two editions keep their own
+checkmarks; the original ChatGPT Site uses a separate browser origin.
+
+To preview locally from this folder, run
+`python3 -m http.server 8765 --bind 127.0.0.1 --directory dist`
+and open `http://127.0.0.1:8765/`. Relative guide links work in both locations.
 GitHub's separate parity PR #238 does not need to be merged to inspect this copy.
 
 - Walkthrough, Complete Journey, side missions: `dist/walkthrough.html`,

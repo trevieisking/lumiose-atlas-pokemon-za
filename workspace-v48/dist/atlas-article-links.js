@@ -42,22 +42,22 @@ if (page === "side-missions.html") {
 
 if (page === "items.html") {
   appendGuidePanel(document.querySelector(".mast"), "Colorful Screw locations", [
-    { href: "/sector-maps.html", label: "Sector photographs and written clues" },
-    { href: "/atlas-explorer.html", label: "Find items and Colorful Screws in the Atlas" }
+    { href: "sector-maps.html", label: "Sector photographs and written clues" },
+    { href: "atlas-explorer.html", label: "Find items and Colorful Screws in the Atlas" }
   ]);
 }
 
 if (page === "shiny-hunting.html") {
   appendGuidePanel(document.querySelector("main"), "Wild Zone and Mega Dimension hunting locations", [
-    { href: "/maps.html", label: "Every Wild Zone map" },
-    { href: "/hyperspace-maps.html", label: "Hyperspace maps and written directions" }
+    { href: "maps.html", label: "Every Wild Zone map" },
+    { href: "hyperspace-maps.html", label: "Hyperspace maps and written directions" }
   ]);
 }
 
 if (page === "hyperspace-maps.html" || page === "mega-dimension.html") {
   const companion = page === "mega-dimension.html" ?
-    { href: "/hyperspace-maps.html", label: "Hyperspace maps and written directions" } :
-    { href: "/mega-dimension.html", label: "Mega Dimension mission guide" };
+    { href: "hyperspace-maps.html", label: "Hyperspace maps and written directions" } :
+    { href: "mega-dimension.html", label: "Mega Dimension mission guide" };
   appendGuidePanel(document.querySelector(".mast"), "Mega Dimension field guides", [
     companion
   ], "Distortion locations move. Follow the portal shown in your current game.");
