@@ -1,0 +1,10 @@
+:root{color-scheme:dark;background:#101524;color:#f4f5ff;font:1.0625rem/1.6 system-ui,sans-serif}
+body{margin:0}
+main{max-width:42rem;margin:auto;padding:clamp(1rem,5vw,3rem)}
+a{color:#bacbff}
+button,input{font:inherit}
+button{display:block;border:1px solid #bbc9ff;border-radius:.55rem;color:#101524;background:#d9e1ff;padding:.65rem 1rem;min-height:44px;margin:.75rem 0;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+input{display:block;max-width:100%;padding:.5rem 0}
+:focus-visible{outline:3px solid #f7d083;outline-offset:4px}
+#progress-status{min-height:2em}

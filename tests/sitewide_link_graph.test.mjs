@@ -1,3 +1,4 @@
+import './atlas_progress_transfer.test.mjs';
 import assert from "node:assert/strict";
 import {readFileSync,readdirSync,existsSync} from "node:fs";
 import {fileURLToPath} from "node:url";
