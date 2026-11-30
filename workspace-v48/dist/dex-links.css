@@ -1,0 +1,11 @@
+.roster-grid button{display:inline-flex;align-items:center;gap:5px;background:white;border:1px solid #d4e4dc;padding:5px 9px 5px 5px;border-radius:7px;font:700 13px 'Space Grotesk',sans-serif;color:#294e50;cursor:pointer}
+.roster-grid button:hover,.roster-grid button:focus-visible{border-color:#6a57b4;background:#f3effb;outline:2px solid #7d69bc;outline-offset:1px}
+.roster-grid button img{width:27px;height:27px;object-fit:contain;image-rendering:pixelated}
+.dex-card .dex-toggle{display:block;width:100%;border:0;background:none;text-align:left;padding:0;color:inherit;cursor:pointer}
+.dex-card .dex-toggle:focus-visible{outline:2px solid #765db4;outline-offset:5px;border-radius:5px}
+.dex-location{margin-top:14px;padding-top:12px;border-top:1px solid #e9e6f1;color:#343047;line-height:1.45;font-size:13px}
+.dex-location b{display:block;font-size:14px}.dex-location p{font-size:13px;margin:8px 0}
+.dex-location-links{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.dex-location-links button,.dex-location-links a{background:#eee9fa;border:1px solid #d9cbef;border-radius:6px;padding:7px 9px;color:#513987;font:700 12px 'Space Grotesk',sans-serif;cursor:pointer;text-decoration:none}
+.dex-location-links button:hover,.dex-location-links a:hover,.dex-location-links button:focus-visible,.dex-location-links a:focus-visible{background:#dfd2f7;outline:2px solid #765db4}
+.dex-inline-link{display:block;margin-top:8px;border:0;background:#efeafb;color:#574191;border-radius:6px;padding:7px 9px;font:700 12px 'Space Grotesk',sans-serif;cursor:pointer}

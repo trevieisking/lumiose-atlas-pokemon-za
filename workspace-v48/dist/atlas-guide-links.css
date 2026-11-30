@@ -1,0 +1,36 @@
+.atlas-guide-links {
+  display: block;
+  min-width: 0;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #d9cdea;
+  border-radius: 10px;
+  background: #f4effb;
+  color: #342752;
+}
+.atlas-guide-links strong {
+  display: block;
+  margin-bottom: 8px;
+}
+.atlas-guide-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.atlas-guide-link-row a {
+  max-width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  border: 1px solid #d9cdea;
+  border-radius: 7px;
+  background: #fff;
+  color: #483575;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.atlas-guide-links p {
+  margin: 8px 0 0;
+  font-size: 0.8125rem;
+}

@@ -1,0 +1,66 @@
+[data-atlas-speech-controls] {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-block: .35rem .65rem;
+  color: #221a37;
+}
+
+.atlas-speech-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: center;
+}
+
+.atlas-speech-actions button,
+.atlas-speech-actions select {
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0;
+  padding: .4rem .7rem;
+  border: 1px solid #6a5293;
+  border-radius: .55rem;
+  background: #f5f0ff;
+  color: #221a37;
+  font: 600 .9rem/1.2 system-ui, sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+  cursor: pointer;
+}
+
+.atlas-speech-actions > button:first-child {
+  background: #4d3578;
+  color: #fff;
+}
+
+.atlas-speech-actions button:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+.atlas-speech-actions button[hidden] {
+  display: none;
+}
+
+.atlas-speech-actions label {
+  display: inline-flex;
+  gap: .35rem;
+  align-items: center;
+  color: inherit;
+  font: 600 .875rem/1.2 system-ui, sans-serif;
+}
+
+.atlas-speech-actions :focus-visible {
+  outline: 3px solid #8964dc;
+  outline-offset: 2px;
+}
+
+.atlas-speech-status {
+  display: inline-block;
+  max-width: 60ch;
+  color: inherit;
+  font: .875rem/1.45 system-ui, sans-serif;
+}

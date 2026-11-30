@@ -7,6 +7,17 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 
 dist = Path(sys.argv[1])
+snapshot = Path("workspace-v48")
+published = dist / snapshot
+for path in ("scripts", "tests", "README.md", "verify_snapshot.py", "dist/robots.txt", "dist/sitemap.xml",
+             "dist/feedback-admin.html", "dist/read-aloud-check"):
+    assert not (published / path).exists(), path
+for source in (snapshot / "dist").rglob("*"):
+    if not source.is_file() or source.name in ("robots.txt", "sitemap.xml"):
+        continue
+    built = dist / source
+    assert built.is_file() and built.read_bytes() == source.read_bytes(), source
+assert (dist / "guide.html").read_bytes() == Path("guide.html").read_bytes()
 # The live guide contents must be copied unchanged by the hosting config.
 pages = (
     "index.html", "walkthrough.html", "side-missions.html", "maps.html",

@@ -1,8 +1,10 @@
-name: Validate photo-only GitHub Pages output
+name: Validate Atlas GitHub Pages output
 on:
   pull_request:
     paths:
       - _config.yml
+      - guide.html
+      - workspace-v48/**
       - '.github/workflows/atlas-pages-archive.yml'
       - 'tests/verify_pages_archive_exclusion.py'
       - 'tests/pages_archive_smoke.mjs'
@@ -18,8 +20,10 @@ jobs:
         with:
           source: ./
           destination: ./_site
-      - name: Confirm archival media links are not hosted in the Pages preview
+      - name: Verify player pages and exclude archival material
         run: python3 tests/verify_pages_archive_exclusion.py _site
+      - name: Verify the editable Workspace snapshot separately
+        run: python3 workspace-v48/verify_snapshot.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
