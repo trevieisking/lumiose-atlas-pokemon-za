@@ -2,10 +2,11 @@
 """Check this static source snapshot without a network connection."""
 import json
 from hashlib import sha256
+from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 from pathlib import Path
-from re import compile, findall, I
+from re import compile, findall, sub, I
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
@@ -33,6 +34,31 @@ for file in ("index.html", "walkthrough.html", "journey.html", "side-missions.ht
     assert (DIST / file).is_file(), file
 for name in ("feedback-admin.html", "read-aloud-check", ".openai", "supabase"):
     assert not (DIST / name).exists(), name
+def route_text(page, identifier, css_class=None):
+    start = page.index(f'id="{identifier}"')
+    opening = page.index('<ol class="' + css_class + '">' if css_class else '<ol', start)
+    depth, body = 0, None
+    for token in compile(r"<(/?)ol\b[^>]*>").finditer(page, opening):
+        if not token[1]:
+            depth += 1
+            if body is None:
+                body = token.end()
+        else:
+            depth -= 1
+            if depth == 0:
+                text = unescape(sub(r"<[^>]*>", " ", page[body:token.start()]))
+                return " ".join(text.split())
+    raise ValueError(identifier)
+
+walk = (DIST / "walkthrough.html").read_text(encoding="utf-8")
+journey = (DIST / "journey.html").read_text(encoding="utf-8")
+hyper = (DIST / "mega-dimension.html").read_text(encoding="utf-8")
+for n in range(1, 43):
+    key = f"mission-{n}"
+    assert route_text(walk, key) == route_text(journey, key, "route-steps"), key
+for n in range(1, 15):
+    key = f"hyper-{n}"
+    assert route_text(hyper, key, "hyper-steps") == route_text(journey, key, "route-steps"), key
 side_page = (DIST / "side-missions.html").read_text(encoding="utf-8")
 tracker_links = findall(r'href="index\.html#sidequests:quest-([^"]+)"[^>]*>Track this request', side_page)
 assert tracker_links == [str(n) for n in range(1, 201)] + ["EX1", "EX2", "EX3"]
