@@ -21,7 +21,7 @@ unpublished export experiment and is not the base for this preview.
    native site, not an iframe or redirect to GitHub. For the known v48
    baseline, the minimal overlay is `app.js`, `items.html`,
    `side-missions.html`, `side-guide.json`, `atlas-mission-guidance.js`, `zone-items.json`, `field-item-search.mjs`, `collectible-fieldbook.html`,
-   `collectible-photo-register.json`, `journey.html`, `maps.html`, `sector-maps.html`,
+   `collectible-photo-register.json`, `journey.html`, `walkthrough.html`, `legendaries.html`, `maps.html`, `sector-maps.html`,
    `wild-zone-fieldbook.mjs`, `dex-capture-guides.mjs`, `atlas-article-links.js` and
    `atlas-area-evidence.json`, all under the native `dist/`. Review any newer deltas
    file-by-file before widening this set. Do not copy the GitHub edition
@@ -43,7 +43,7 @@ unpublished export experiment and is not the base for this preview.
    Do not add player accounts. Existing GitHub saves live at a different
    address and are not automatically imported. Do not claim a preview on a
    different origin can see real live saves. Use synthetic saves instead.
-4. Compare before and after in an isolated browser. Open Main 03, the two
+4. Compare before and after in an isolated browser. Open Main 03, Main 42’s written Zygarde strategy and optional outbound link, the two
    Wild Zone 1 gifts, Work Up and Swift photos, exact side trackers #17,
    #23, #120 and EX3, the regular and Hyperspace walkthroughs, the maps,
    the Zone 15 Earth Power and Larvitar routes, Side Mission 80’s lift,
