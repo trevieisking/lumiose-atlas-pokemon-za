@@ -255,6 +255,14 @@ function mount(){
   const body=make('div','atlas-search-scroll');body.append(rules,quick,list,more);
   const panel=make('section','atlas-search-panel');panel.append(head,label,query,body);
   dialog.append(panel);document.body.append(dialog);
+  // On phones the keyboard can shrink the visual viewport without resizing the page.
+  const viewport=window.visualViewport;
+  const fitSearchSheet=()=>{
+    if(!viewport || Math.abs(viewport.scale-1)>0.01)return;
+    const hidden=Math.max(0,innerHeight-viewport.height-viewport.offsetTop);
+    dialog.style.setProperty('--atlas-search-occluded',hidden+'px');
+    dialog.style.setProperty('--atlas-search-viewport',viewport.height+'px');
+  };
   let generation=0, matches=[], rendered=0, timer;
   function append(){
     for(const row of matches.slice(rendered,rendered+PAGE_SIZE)){
@@ -286,6 +294,7 @@ function mount(){
   start.addEventListener('click',()=>{
     if(dialog.open)return;
     dialog.showModal();start.setAttribute('aria-expanded','true');
+    fitSearchSheet();viewport?.addEventListener('resize',fitSearchSheet);viewport?.addEventListener('scroll',fitSearchSheet);
     query.focus({preventScroll:true});
     if(query.value)search();
     else load().catch(()=>{});
@@ -304,6 +313,7 @@ function mount(){
   dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
   dialog.addEventListener('close',()=>{
     clearTimeout(timer);generation++;
+    viewport?.removeEventListener('resize',fitSearchSheet);viewport?.removeEventListener('scroll',fitSearchSheet);
     start.setAttribute('aria-expanded','false');
     start.focus({preventScroll:true});
   });

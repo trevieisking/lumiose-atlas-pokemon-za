@@ -25,3 +25,15 @@
 .topbar .top-center{display:none}
 @media(max-width:600px){.atlas-tools{right:6px;top:5px;gap:3px;padding:3px}.atlas-tools img{width:30px;height:30px}.atlas-tools button{font-size:12px;min-height:32px;padding:5px 7px}.atlas-tools .atlas-score{display:none}.atlas-tools .atlas-score-mobile:not(:empty){display:inline}.atlas-feedback-panel{top:55px;right:6px;width:calc(100vw - 12px);box-sizing:border-box}}
 @media(max-width:350px){.atlas-tools{gap:2px}.atlas-tools img{width:26px;height:26px}.atlas-tools button{padding-inline:5px}}
+
+/* Keep quick tools within thumb reach without covering the guide header. */
+:root{--atlas-dock-inset:max(8px,env(safe-area-inset-bottom,0px));--atlas-dock-clearance:calc(var(--atlas-dock-inset) + 68px)}
+html:has(>body>.atlas-tools){scroll-padding-bottom:var(--atlas-dock-clearance)}
+body:has(>.atlas-tools){padding-bottom:var(--atlas-dock-clearance)}
+.atlas-tools{top:auto;right:auto;left:50%;bottom:var(--atlas-dock-inset);transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100% - 20px);padding:4px;gap:4px;box-shadow:0 5px 18px #11132750}
+.atlas-tools button{min-height:44px;min-width:44px;white-space:nowrap}
+.atlas-tools .atlas-score-mobile,.atlas-tools .atlas-score{padding:0 4px}
+.atlas-feedback-panel{top:auto;right:auto;left:50%;transform:translateX(-50%);bottom:var(--atlas-dock-clearance);width:min(410px,calc(100vw - 24px));max-height:calc(100dvh - var(--atlas-dock-clearance) - 10px);box-sizing:border-box;overscroll-behavior:contain}
+.atlas-feedback-panel .atlas-stars button{min-width:44px}
+@media(max-width:600px){.atlas-tools button{font-size:13px;padding:6px 8px}.atlas-tools>img{display:none}}
+@media(max-width:300px){.atlas-tools .atlas-score-mobile:not(:empty){display:none}.atlas-tools button{padding-inline:6px}}
