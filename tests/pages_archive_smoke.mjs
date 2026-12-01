@@ -214,6 +214,25 @@ try {
       await page.waitForFunction(() => document.querySelector("dialog[open] img")?.naturalWidth > 0);
       await page.locator("dialog[open]").getByRole("button",{name:"Close",exact:true}).click();
     }
+    await page.goto(v48 + "items.html#tm-019");
+    await page.locator("#tm-019").getByRole("link",{name:"See Power Gem pickup photos"}).click();
+    assert.equal(new URL(page.url()).hash,"#vert-9-hotel-z-rooftop-power-gem");
+    for (const slug of ["vert-9-hotel-z-rooftop-power-gem","bleu-3-aymlis-park-scaffold-colorful-screw"]) {
+      await page.goto(v48 + "collectible-fieldbook.html#" + slug);
+      const entry = page.locator("#" + slug);
+      assert.equal(await entry.locator("img").count(),5);
+      if (!(await entry.evaluate(el => el.open))) await entry.locator("summary").click();
+      await entry.locator("a:has(img)").last().click();
+      await page.waitForFunction(() => document.querySelector("dialog[open] img")?.naturalWidth > 0);
+      await page.locator("dialog[open]").getByRole("button",{name:"Close",exact:true}).click();
+    }
+    const galleryData = await (await fetch(v48 + "collectible-photo-register.json")).json();
+    assert.equal(galleryData.counts.photos,347);
+    assert.equal(galleryData.counts.collectibleFinds,70);
+    assert.ok(galleryData.entries.slice(-2).every(e => e.atlasCoordinate === null && e.canonicalChecklistId === null));
+    const galleryIndex = await (await fetch(v48 + "atlas-search-index.json")).json();
+    assert.equal(galleryIndex.entries.find(e => e.id === "photo-vert-9-hotel-z-rooftop-power-gem").tmNumber,19);
+    assert.equal(galleryIndex.entries.find(e => e.id === "photo-bleu-3-aymlis-park-scaffold-colorful-screw").screwPhotoSector,"bleu 3");
     await page.goto(v48 + "sector-maps.html#magenta-2");
     await page.locator("#magenta-2").getByRole("link",{name:"See the courtyard scaffold photos"}).click();
     const courtyard = page.locator("#magenta-2-lysandre-cafe-courtyard-colorful-screw");

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 asset_paths = set()
 manifest = json.loads((DIST / "collectible-photo-register.json").read_text(encoding="utf-8"))
-assert manifest["counts"]["photos"] == 337 and len(manifest["entries"]) == 69
+assert manifest["counts"]["photos"] == 347 and len(manifest["entries"]) == 71
 fieldbook = (DIST / "collectible-fieldbook.html").read_text(encoding="utf-8")
 for entry in manifest["entries"]:
     assert entry.get("atlasCoordinate") is None
@@ -22,14 +22,14 @@ for entry in manifest["entries"]:
         assert (DIST / path).is_file() and path in fieldbook
         assert path not in asset_paths, path
         asset_paths.add(path)
-        if entry.get("fieldFind") in (66, 67, 68):
+        if entry.get("fieldFind") in (66, 67, 68, 69, 70):
             assert entry["canonicalChecklistId"] is None
             assert sha256((DIST / path).read_bytes()).hexdigest() == image["sha256"], path
-assert len(asset_paths) == 337
+assert len(asset_paths) == 347
 baseline_assets = ROOT.parent / "assets/atlas/collectibles"
 if baseline_assets.is_dir():
-    new_asset_paths = {photo["path"] for entry in manifest["entries"] if entry.get("fieldFind") in (66, 67, 68) for photo in entry["photos"]}
-    assert len(new_asset_paths) == 14
+    new_asset_paths = {photo["path"] for entry in manifest["entries"] if entry.get("fieldFind") in (66, 67, 68, 69, 70) for photo in entry["photos"]}
+    assert len(new_asset_paths) == 24
     for path in asset_paths - new_asset_paths:
         assert (ROOT.parent / path).is_file() and (DIST / path).read_bytes() == (ROOT.parent / path).read_bytes(), path
 # Keep the exact tested accessibility engine; content edits do not require changing it.
@@ -128,14 +128,20 @@ side4 = next(q for q in json.loads((DIST / "side-guide.json").read_text(encoding
 assert len(side4["solution"]) == 2 and "Optional after the battle" in side4["solution"][1]
 for f in ("side-missions.html", "journey.html", "atlas-mission-guidance.js"):
     assert (DIST / f).read_text(encoding="utf-8").count(side4["solution"][1]) == 1, f
-for entry in manifest["entries"][-3:]:
+for entry in (e for e in manifest["entries"] if e.get("fieldFind") in (66, 67, 68, 69, 70)):
     assert entry["evidenceStatus"] == "pickup_confirmed"
     slug = entry["id"]
     assert fieldbook.count('id="' + slug + '"') == 1
     if entry["fieldFind"] in (67, 68):
         assert ('collectible-fieldbook.html#' + slug) in (DIST / "side-missions.html").read_text(encoding="utf-8")
-    else:
+    elif entry["fieldFind"] == 66:
         assert ('collectible-fieldbook.html#' + slug) in (DIST / "sector-maps.html").read_text(encoding="utf-8")
+    elif entry["fieldFind"] == 69:
+        tm_item = (DIST / "items.html").read_text(encoding="utf-8").split('id="tm-019"', 1)[1].split("</li>", 1)[0]
+        assert ('collectible-fieldbook.html#' + slug) in tm_item
+        assert 'items.html#tm-019' in fieldbook.split('id="' + slug + '"', 1)[1].split("</details>", 1)[0]
+    elif entry["fieldFind"] == 70:
+        assert 'sector-maps.html#bleu-3' in fieldbook.split('id="' + slug + '"', 1)[1].split("</details>", 1)[0]
 zone15 = json.loads((DIST / "zone-items.json").read_text(encoding="utf-8"))["15"]
 assert [q["name"] for q in zone15] == ["Ultra Ball", "Nugget", "Super Potion", "Timer Ball", "TM052 — Earth Power", "Burn Heal", "Dusk Ball"]
 zone15_items = (DIST / "items.html").read_text(encoding="utf-8").split('id="zone-15"', 1)[1].split("</article>", 1)[0]
