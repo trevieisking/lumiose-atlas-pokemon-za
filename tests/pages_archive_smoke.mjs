@@ -36,6 +36,19 @@ try {
     await page.locator("#aeViewport").screenshot({path:"test-artifacts/pages-archive/" + name + "-map.png"});
     // Exercise the published v48 copy from the same folder prefix as Pages.
     const v48 = base + "workspace-v48/dist/";
+    for (const route of ["battles.html", "index.html#battles"]) {
+      await page.goto(v48 + route, {waitUntil:"domcontentloaded"});
+      const panel = page.locator("#battles");
+      const official = panel.getByRole("link", {name:"Official Ranked Battles news",exact:false});
+      await official.waitFor({state:"visible"});
+      assert.equal(await official.getAttribute("href"),"https://plza-news.pokemon-home.com/en/list");
+      const archive = panel.locator("#ranked-season-x-archive");
+      assert.equal(await archive.evaluate(el => el.open),false);
+      await archive.locator("summary").click();
+      assert.equal(await archive.evaluate(el => el.open),true);
+      assert.equal(await archive.getByRole("link", {name:"official Season X notice"}).getAttribute("href"),"https://plza-news.pokemon-home.com/en/page/53.html");
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    }
     const failedLocal = [];
     page.on("response", r => { if (r.url().startsWith(base) && r.status() >= 400) failedLocal.push(r.url()); });
     await page.addInitScript(() => {
