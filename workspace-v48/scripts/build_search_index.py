@@ -98,6 +98,7 @@ PHOTO_TMS = {
     'magenta-3-flip-turn-rooftop': 9,  # Flip Turn
     'wild-zone-12-ice-beam-sports-court': 13,  # Ice Beam
     'magenta-5-power-up-punch-rooftop': 18,  # Power-Up Punch
+    'vert-9-hotel-z-rooftop-power-gem': 19,  # Power Gem
     'wild-zone-3-aerial-ace-rouge-plaza-rooftop': 22,  # Aerial Ace
     'wild-zone-2-swift-central-island': 27,  # Swift
     'bleu-10-night-slash-rooftop-terrace': 34,  # Night Slash
@@ -389,7 +390,7 @@ def build(dist):
         9:'vert 7', 33:'rouge 3', 36:'vert 1', 38:'vert 7', 51:'magenta 7',
         54:'rouge 4', 55:'magenta 9', 56:'magenta 9', 58:'jaune 6', 59:'jaune 9',
         60:'jaune 9', 61:'jaune 11', 62:'jaune 11', 63:'rouge 8', 65:'magenta 9',
-        66:'magenta 2',
+        66:'magenta 2', 70:'bleu 3',
     }
     screw_titles = {
         55:'Colorful Screw · Magenta Sector 9 · Café Triste upper scaffold',
@@ -403,6 +404,7 @@ def build(dist):
             find = p['fieldFind']
             paragraphs = (p.get('notes') or '').split('\n\n')
             approach = p.get('directions') or next(iter(paragraphs[1:]), '')
+            if find == 70: approach = 'Look down from the tiled rooftop north of Aymlis Park for the purple beam on the blue-edged scaffold, west of Café Woof.'
             if isinstance(approach,list): approach = ' '.join(approach)
             add(f'photo-{p["id"]}', 'item', screw_titles.get(find,p.get('title') or join(name,area)),
                 approach or 'Open the photos for the approach and pickup details.',
@@ -412,7 +414,8 @@ def build(dist):
             continue
         if isinstance(note,list): note = ' '.join(note)
         add(f'photo-{p["id"]}', 'item', p.get('title') or join(name,area),
-            (acquisitions[PHOTO_TMS[p['id']]]['directions'] if p['id'] in PHOTO_TMS else
+            ('Rooftop west of Hotel Z toward the Stone Emporium. Photos show the white web crossing and confirm the Power Gem pickup.' if p['id'] == 'vert-9-hotel-z-rooftop-power-gem' else
+                acquisitions[PHOTO_TMS[p['id']]]['directions'] if p['id'] in PHOTO_TMS else
                 join(area,note) if note else join(area,'Open the verified photo location and approach notes.')),
             f'collectible-fieldbook.html#{p["id"]}', name,area,'photographs screenshot fieldbook',
             p.get('category'))
@@ -426,7 +429,7 @@ def build(dist):
             f'sewers.html#{p["id"]}',p['name'],'sewer underground pickup',f'pin {p["pin"]}')
     preexisting_tms = {r.get('tmNumber') for r in rows}
     for n, tm in acquisitions.items():
-        if n in preexisting_tms and n not in {54, 158, 159, 160}:
+        if n in preexisting_tms and n not in {19, 54, 158, 159, 160}:
             continue
         group = 'Mega Dimension DLC' if tm['edition'] == 'dlc' else 'Base game'
         add(f'tm-catalogue-{n}', 'item', f'TM{n:03} {tm["move"]}', tm['directions'],
