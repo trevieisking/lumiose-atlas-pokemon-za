@@ -1,0 +1,7 @@
+# AT-348: Find photographed TMs by game number
+
+The search overlay uses the game's TM number, not the photo catalogue's sequence. The existing fieldbook photo remains the primary result for the 22 linked moves. Explicit TM queries match only the full number. Older checklist and sewer acquisition rows with the same number remain available; exact mentions are only a fallback. Name searches continue as before. No map pins or tracker records change, and the TM photo files and their permanent links are unchanged.
+
+Sources: [TM number table](https://www.serebii.net/legendsz-a/tm.shtml), [played location table](https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/moves.html), and the Atlas collectible fieldbook. Rock Smash at Ice Beam is documented by the played survey; the fieldbook photos corroborate the court and pickup but do not independently establish the gate requirement. Swift's final pickup is not photographed.
+
+Verification: check 66 number aliases and 22 name searches, compare all 1,211 result IDs and links, and run the Pages phone and desktop checks after building the archive. Native import should modify only the generated index and the overlay module, retain the prior live version for rollback, and independently verify the served assets. The wider acquisition audit (TM rewards, shops, story and moves without existing records) is separate; this patch does not claim complete TM coverage.

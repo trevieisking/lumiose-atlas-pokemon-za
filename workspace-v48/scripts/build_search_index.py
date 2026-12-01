@@ -88,6 +88,36 @@ def js_row_strings(source, name):
             yield int(m[1]), [string_value(a,b) for a,b in strings.findall(line[m.end():])]
 
 
+# Game TM numbers for the existing photo entries, not photo catalogue numbers.
+# Compare https://www.serebii.net/legendsz-a/tm.shtml and the played survey at
+# https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/moves.html.
+# Keep the register and published photo anchors unchanged.
+PHOTO_TMS = {
+    'vert-5-headbutt-coulant-waterway': (1, 'Follow the Vert Sector 5 canal railing to the blue storefront. Use Rock Smash on the boulders at the corner and collect the TM behind them.'),  # Headbutt
+    'rouge-plaza-cafe-pokemon-amie-roar-rooftop': (5, 'Finish Side Mission 4, ride Sommi’s repaired Holovator by Rouge Plaza, then turn left on the roof and check beside the chimney.'),  # Roar
+    'magenta-3-flip-turn-rooftop': (9, 'Near Magenta Sector 3, take the Holovator, climb the ladder and cross the bridge to the rooftop garden. Check the pale roof edge next to the plants.'),  # Flip Turn
+    'wild-zone-12-ice-beam-sports-court': (13, 'In northern Wild Zone 12, use Rock Smash to reach the fenced sports court. Look on the large Poké Ball painted at its centre.'),  # Ice Beam
+    'magenta-5-power-up-punch-rooftop': (18, ''),  # Power-Up Punch
+    'wild-zone-3-aerial-ace-rouge-plaza-rooftop': (22, ''),  # Aerial Ace
+    'wild-zone-2-swift-central-island': (27, 'Use the wooden crossings to reach the central island in Wild Zone 2. Search at ground level by the trees and water; the final pickup was not photographed.'),  # Swift
+    'bleu-10-night-slash-rooftop-terrace': (34, ''),  # Night Slash
+    'jaune-5-endure-rooftop-garden': (35, ''),  # Endure
+    'wild-zone-8-rock-tomb-market-stalls': (36, ''),  # Rock Tomb
+    'wild-zone-14-discharge-south-edge': (39, ''),  # Discharge
+    'bleu-1-bullet-seed-rooftop': (40, ''),  # Bullet Seed
+    'wild-zone-6-water-pulse-rooftop-terrace': (41, ''),  # Water Pulse
+    'jaune-canalside-future-sight-npc': (60, 'Follow Saison Canalside east from Justice Dojo. Speak to the woman wearing glasses and a blue scarf beside the railing on the upper overlook.'),  # Future Sight
+    'wild-zone-11-psychic-rock-wall': (63, ''),  # Psychic
+    'wild-zone-4-fire-spin-cemetery-wall': (72, ''),  # Fire Spin
+    'bleu-4-dragon-pulse-bamboo-rooftop': (75, ''),  # Dragon Pulse
+    'racine-construction-iron-defense-rooftop': (80, ''),  # Iron Defense
+    'wild-zone-13-x-scissor-rouge-7': (81, ''),  # X-Scissor
+    'magenta-plaza-dazzling-gleam-monument': (92, ''),  # Dazzling Gleam
+    'sewers-canal-access-taunt': (95, 'During Main Mission 20, use Canal Access. Enter the northwestern chamber from the east stairs and check below the electrical panels on the west wall.'),  # Taunt
+    'wild-zone-1-work-up-rooftop-terrace': (103, 'After unlocking Rock Smash in Main Mission 3, break the boulders behind Mareep in western Wild Zone 1. Climb the ladder by the pond, then the next ladder. Look by the café table at the blue railing.'),  # Work Up
+}
+
+
 def build(dist):
     @lru_cache(None)
     def load(name):
@@ -119,6 +149,12 @@ def build(dist):
         if not row['title'] or not row['summary']:
             raise ValueError(f'Blank title or summary {id}')
         ids.add(id)
+        if id.startswith('photo-') and id[6:] in PHOTO_TMS:
+            row['tmNumber'] = PHOTO_TMS[id[6:]][0]
+        elif type in ('item', 'sewer'):
+            number = re.match(r'^TM(\d{3})\b', row['title'])
+            if number:
+                row['tmNumber'] = int(number[1])
         rows.append(row)
 
     guidance = read('atlas-mission-guidance.js')
@@ -203,7 +239,7 @@ def build(dist):
         note = p.get('notes') or ' '.join(p.get('directions',[]))
         if isinstance(note,list): note = ' '.join(note)
         add(f'photo-{p["id"]}', 'item', p.get('title') or join(name,area),
-            join(area,note) if note else join(area,'Open the verified photo location and approach notes.'),
+            PHOTO_TMS.get(p['id'], (0, ''))[1] or (join(area,note) if note else join(area,'Open the verified photo location and approach notes.')),
             f'collectible-fieldbook.html#{p["id"]}', name,area,'photographs screenshot fieldbook',
             p.get('category'))
     for p in load('screw-areas.json'):
