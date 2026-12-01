@@ -1,0 +1,3 @@
+# Shiny Yveltal gift card artwork
+
+Owner requested the Shiny Yveltal card match the existing Xerneas card. It uses the same `legend-heading` layout and self-hosts a 475×475 transparent WebP of the red-and-white Shiny form. [Pokémon artwork via the PokéAPI sprite collection](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/other/official-artwork/shiny/717.png); verified PNG Git blob `9c879b91b8a0f283e0f02e421d4a096d48c10bb0`. Pokémon art belongs to its respective owners. No story artwork, copy, dates, audio, search data, progress or feedback changes. Exact-head browser QA exercises the image decode and the existing Read Aloud button on phone and desktop.

@@ -348,6 +348,11 @@ try {
     await dexAnswer.getByRole("link",{name:"Shiny Yveltal Mystery Gift",exact:true}).click();
     const gift=page.locator("#gift-shiny-yveltal");
     await gift.waitFor();
+    const giftArt = gift.getByRole("img", {name:"Shiny Yveltal with red and white wings"});
+    await giftArt.scrollIntoViewIfNeeded();
+    assert.equal(await giftArt.evaluate(async img => { await img.decode(); return img.naturalWidth; }),475);
+    assert.ok(await giftArt.isVisible());
+    await gift.getByRole("button",{name:/Read Aloud/}).first().waitFor();
     assert.match(await gift.innerText(), /10 December 2026.*4 February 2027/s);
     assert.doesNotMatch(await gift.innerText(), /CELEBRATE30TH/);
     assert.match(await page.locator("#gift-shiny-xerneas").innerText(), /CELEBRATE30TH/);
