@@ -233,10 +233,12 @@ def build(dist):
         ('side-tracker','Side missions and saved progress','Find or track 200 numbered requests and three EX missions.','index.html#sidequests','side quests optional checklist'),
         ('pokedex','Lumiose & Hyperspace Pokédex','Search regional Pokédex entries, stats, and capture directions.','index.html#pokedex','base game DLC all Pokémon'),
         ('alpha','Alpha Fieldbook','Find Alpha encounters by city area, fixed spawn and mission.','alphas.html','alpha pokemon red eyes alpha levels'),
+        ('alpha-dratini','Alpha Dratini rooftops','In Vert Sector 6, climb the ladder on the building beside Restaurant Le Nah and cross the roof gap. Alpha Dratini is Lv. 38–39 and is not guaranteed.','alphas.html#alpha-dratini-rooftops','Alpha Dratini, Restaurant Le Nah, Vert Sector 6, Café Kizuna, Jaune Sector 5, chance encounter'),
         ('legends','Legendary and mythical collection','Follow the story, gifts and DLC routes for legendary and mythical Pokémon.','legendaries.html','Xerneas Yveltal Zygarde Mewtwo Diancie'),
         ('shiny','Shiny hunting','Build a shiny-hunting route and see documented preparation.','shiny-hunting.html','shiny charm hunt'),
         ('mable','Mable’s research and rewards','Catch, evolve and survey Wild Zones. Mable gives the Shiny Charm at research level 50.','mable-research.html#reward-list','research tasks shiny charm'),
         ('maps','Lumiose maps and Wild Zones','Find city location maps and individual Wild Zone close-ups.','maps.html','city map wild zones districts'),
+        ('sewers-map','Lumiose Sewers Map','Open the separate Lumiose Sewers map for Main Access entrances, the underground layout and pickup routes.','maps.html#sewer-maps','sewer map, sewers map, underground map, Main Access, sewer entrances'),
         ('explorer','Interactive Lumiose map','Explore city locations and switch map overlays.','atlas-explorer.html','map explorer coordinates layers'),
         ('sewers','Lumiose Sewers: Main Access','See the route into the sewers, the eleven pickup pins, Pokémon encounters and original photos.','sewers.html','sewer underground tunnel main mission 19 side mission 57'),
         ('sewer-access','Sewers entrance and revisit','Enter through the Bleu Sector 7 Clawitzer fountain in Main Mission 19; return after starting Side Mission 57 using the underground path at Wild Zone 5.','sewers.html#access','ice beam fountain returning Camerupt Entrepreneur'),
@@ -244,7 +246,7 @@ def build(dist):
         ('item-checklist','Item Atlas and Colorful Screw checklist','Track Wild Zone pickups and Colorful Screws on this device.','index.html#items','colourful screws items saved progress'),
         ('photos','Photographic collectible fieldbook','See original approach, map, pickup and access photos for TMs, items and Colorful Screws.','collectible-fieldbook.html','gallery item photo screenshots'),
         ('bosses','Boss battle plans','Find counters and arena tactics for Rogue Mega, DLC and legendary battles.','boss-guide.html','combat weakness rogue mega dodge counter'),
-        ('zygarde','Zygarde: all three Formes','Prepare for the postgame fight, read attack patterns and time each dodge.','boss-guide.html#zygarde-fight','serpent cell 10 percent 50 percent complete forme, finale, final boss, core enforcer'),
+        ('zygarde','Zygarde: all three Formes','Use Moonblast at range, Dazzling Gleam when Zygarde closes in, and Draining Kiss in safe openings to heal. During the giant Z attack, move into a triangular gap at the edge.','boss-guide.html#zygarde-fight','Gardevoir, Draining Kiss, Moonblast, Dazzling Gleam, Energy Ball','serpent cell 10 percent 50 percent complete forme, finale, final boss, core enforcer'),
         ('royale','Story Z-A Royale promotion battles','See opponent teams and ticket objectives for the story rankings.','royale-guide.html','story promotion ranks Z A challenger ticket'),
         ('ranked','Ranked Battles and Mega Stone rewards','See online Ranked Battles and how seasonal Mega Stone rewards work.','battles.html','competitive ranked online mega stones'),
         ('types','Type matchups and weaknesses','Check strengths, resistances and immunities for all 18 types.','type-chart.html','effectiveness weakness double super effective'),
@@ -262,8 +264,8 @@ def build(dist):
         ('secrets','Secrets and tricks','Browse extra game tips and optional discoveries.','index.html#secrets','hidden secrets tips'),
         ('coverage','Coverage and known gaps','See what the guide verifies and what still needs an in-game check.','coverage.html','sources credits known missing coverage')
     ]
-    for id,title,summary,href,kw in topics:
-        add(f'topic-{id}','topic',title,summary,href,kw)
+    for id,title,summary,href,*kw in topics:
+        add(f'topic-{id}','topic',title,summary,href,*kw)
     game = load('game-content-data.json')
     city_sections = {
         'cafes':'See café locations, menus and prices.',

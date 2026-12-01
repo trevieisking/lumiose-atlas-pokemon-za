@@ -33,9 +33,22 @@ function load(){
   }).catch(e=>{rowsPromise=null;throw e;});
   return rowsPromise;
 }
+// Keep standalone guide identifiers exact; longer questions use text search.
+const GUIDE_NUMBERS = [
+  [/^(?:main(?: mission)?|story mission|mm)\s*0*(\d{1,3})$/, 'mission-'],
+  [/^(?:hyperspace(?: mission)?|dlc mission|hm)\s*0*(\d{1,3})$/, 'hyper-'],
+  [/^(?:side missions?|side quests?|sm)\s*0*(\d{1,3})$/, 'side-'],
+  [/^(?:(?:side mission|side quest)\s+)?ex(?: mission)?\s*0*(\d{1,3})$/, 'side-EX'],
+  [/^(?:wild zone|zone|wz)\s*0*(\d{1,3})(?: map)?$/, 'zone-'],
+  [/^(?:colorful screw|screw)\s*0*(\d{1,3})$/, 'screw-'],
+];
 function rank(rows, raw){
   const query=folded(raw), terms=query.split(' ').filter(Boolean);
   if(!terms.length)return [];
+  for (const [pattern, prefix] of GUIDE_NUMBERS) {
+    const match = query.match(pattern);
+    if (match) return rows.filter(row => row.id === prefix + Number(match[1]));
+  }
   return rows.flatMap(row=>{
     if(!terms.every(t=>row.search.includes(t)))return [];
     let score=0;
