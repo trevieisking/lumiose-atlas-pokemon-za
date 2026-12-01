@@ -1,8 +1,8 @@
 /* Main Access uses the standard Atlas shell, panels and typography. */
 .sewer-guide .sewer-actions,.sewer-guide .jump{display:flex;flex-wrap:wrap;gap:.55rem}
 .sewer-guide .sewer-actions .small-cta,.sewer-guide .full{margin-top:0}
-.sewer-guide .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:start}
-.sewer-guide .map{display:block;width:100%;height:auto;margin-top:.85rem;border-radius:.65rem;background:#0d1a25}
+.sewer-guide .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}
+.sewer-guide .sewer-map-image-link{display:block;width:100%;max-width:470px;margin:18px auto;border-radius:10px}.sewer-guide .map{display:block;width:100%;height:auto;border-radius:10px;background:#0d1a25}
 .sewer-guide .jump a{border:1px solid #ded5ef;background:#f5f0ff;border-radius:.45rem;padding:.55rem .7rem;display:inline-flex;align-items:center;min-height:44px;line-height:1.2}
 .sewer-guide .pickups{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.7rem}
 .sewer-guide .pickups>li{background:#f8f6fc;border:1px solid #e7e1ef;border-radius:.65rem;padding:.8rem 1rem}
@@ -18,5 +18,4 @@
 .sewer-guide small{display:block}
 .sewer-guide :is(section,li,figure,h2,div)[id]{scroll-margin-top:105px}
 .sewer-guide a:focus-visible{outline:3px solid #7459ae;outline-offset:2px}
-@media(max-width:1050px){.sewer-guide .layout{grid-template-columns:1fr}.sewer-guide .map{max-width:560px;margin-inline:auto}}
-@media(max-width:480px){.sewer-guide .lead{padding-inline:17px}.sewer-guide .gallery{grid-template-columns:1fr}}
+@media(max-width:480px){.sewer-guide .lead:not([aria-labelledby="map-heading"]){padding-inline:17px}.sewer-guide .gallery{grid-template-columns:1fr}}
