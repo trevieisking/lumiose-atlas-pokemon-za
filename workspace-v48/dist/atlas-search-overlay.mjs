@@ -126,6 +126,11 @@ function mount(){
     else load().catch(()=>{});
   });
   close.addEventListener('click',()=>dialog.close());
+  // Chromium clears a focused search input on Escape by default. Give
+  // Escape to the dialog so keyboard users can always return to the page.
+  dialog.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();event.stopPropagation();dialog.close();}
+  },true);
   dialog.addEventListener('click',event=>{
     // Matching links can point to the page already open, e.g. a different
     // Atlas tab in index.html. Let the browser follow the link, but close first.
