@@ -196,6 +196,22 @@ def build(dist):
     portal_types = json.loads(re.search(r'const reviewedPortalRoutes=(\{.*\});', portal_source).group(1))
     portal_evolutions = json.loads(re.search(r'const evolutionRoutes=(\{.*\});', portal_source).group(1))
     portal_legends = json.loads(re.search(r'const fieldbookRoutes=(\{.*\});', portal_source).group(1))
+    legendary_cards = read('legendaries.html')
+    def legend_search_route(national):
+        slug = portal_legends.get(national)
+        if not slug:
+            return '', ''
+        card = re.search(rf'<article id="legend-{re.escape(slug)}">(.+?)</article>', legendary_cards, flags=re.S)
+        assert card, slug
+        first = tagged_text(card[1], 'p')
+        assert len(first) >= 4 and first[1].startswith('Where:'), slug
+        if slug in {'darkrai','rayquaza'}:
+            return f'legendaries.html#legend-{slug}', first[2]
+        if slug in {'cobalion','terrakion','virizion','keldeo','meloetta'}:
+            tail = 'A specific Pokémon is not guaranteed; the sixth-scan safeguard applies to any eligible Legendary in the group.'
+        else:
+            tail = first[3]
+        return f'legendaries.html#legend-{slug}', join(first[2],tail)
     portal_forms = json.loads(re.search(r'const portalFormLabels=(\{.*\});',portal_source).group(1))
     portal_forms['999'] = ['Chest Form']
     form_requirements = {
@@ -348,6 +364,11 @@ def build(dist):
                      'form':portal_stat_forms.get(str(p['national'])) if key=='hyperspace' else None,
                      'forms':search_forms(str(p['national']),name) if key=='hyperspace' else None,
                      'alpha':shorter(alpha_answer,310), 'sewer':underground, 'national':p['national'], 'number':n, 'region':key}
+            if key == 'hyperspace':
+                legend_href, legend_route = legend_search_route(str(p['national']))
+                if legend_href:
+                    assert legend_href.partition('#')[2] in anchors('legendaries.html')
+                    facts.update(legendHref=legend_href, legendRoute=shorter(legend_route,395))
             rows[-1]['dexFacts'] = {k:v for k,v in facts.items() if v}
 
     acquisitions = {r['number']:r for r in load('tm-acquisition.json')}
@@ -420,6 +441,8 @@ def build(dist):
         ('bosses','Boss battle plans','Find counters and arena tactics for Rogue Mega, DLC and legendary battles.','boss-guide.html','combat weakness rogue mega dodge counter'),
         ('zygarde','Zygarde: all three Formes','Use Moonblast at range, Dazzling Gleam when Zygarde closes in, and Draining Kiss in safe openings to heal. During the giant Z attack, move into a triangular gap at the edge.','boss-guide.html#zygarde-fight','Gardevoir, Draining Kiss, Moonblast, Dazzling Gleam, Energy Ball','serpent cell 10 percent 50 percent complete forme, finale, final boss, core enforcer'),
         ('royale','Story Z-A Royale promotion battles','See opponent teams and ticket objectives for the story rankings.','royale-guide.html','story promotion ranks Z A challenger ticket'),
+        ('darkrai-battle','How to beat Darkrai','Use Fairy, Fighting or Bug. Dodge Dark Void; recall a drowsy Pokémon. Attack during safe openings after the falling attacks.','mega-dimension.html#hyper-11','darkrai boss battle strategy tactics'),
+        ('rayquaza-battle','How to beat Rayquaza','Use Ice before Mega Evolution. Delta Stream removes the four-times Ice weakness; keep Fairy or Dragon as backup. Dodge the twisters and strike after Meteor Beam.','mega-dimension.html#hyper-12','rayquaza boss battle strategy tactics'),
         ('ranked','Ranked Battles and Mega Stone rewards','See online Ranked Battles and how seasonal Mega Stone rewards work.','battles.html','competitive ranked online mega stones'),
         ('types','Type matchups and weaknesses','Check strengths, resistances and immunities for all 18 types.','type-chart.html','effectiveness weakness double super effective'),
         ('dlc','Mega Dimension expansion','Follow 14 Hyperspace missions and plan portal exploration.','mega-dimension.html','DLC Hoopa Ansha distortions'),
