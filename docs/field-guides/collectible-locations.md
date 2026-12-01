@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 337 photographs across 68 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 337 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 347 photographs across 70 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 347 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1406,3 +1406,33 @@ Research: [Independently shows a pair of pickups on the street-side scaffold cou
 | [Map neighbourhood](../../assets/atlas/collectibles/rouge-plaza-west-upper-web-bridge-scaffold-colorful-screw/map-neighbourhood.jpg) | Building immediately east of Café Pokémon-Amie and west of Wild Zone 3. | `1000035610.jpg` |
 | [Map close](../../assets/atlas/collectibles/rouge-plaza-west-upper-web-bridge-scaffold-colorful-screw/map-close.jpg) | Player map position farther north along the same avenue-facing wall than find 67. | `1000035611.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/rouge-plaza-west-upper-web-bridge-scaffold-colorful-screw/pickup-confirmation.jpg) | Colorful Screw ×1 on the elevated platform beside ornate windows and railings. | `1000035612.jpg` |
+
+
+## TM019 Power Gem — rooftop west of Hotel Z
+
+Collectible find 69. The final photograph directly confirms the pickup.
+
+The final photograph shows Power Gem ×1 on the rooftop west of Hotel Z, toward the Stone Emporium. Use the close map to identify the building. The approach photo shows a white web crossing linking the adjacent roofs. It does not establish the route up from street level or that crossing the web is required. The map marker shows the player's position, not a calibrated pickup pin.
+
+| Photo | What to look for | Original filename |
+| --- | --- | --- |
+| [Approach](../../assets/atlas/collectibles/vert-9-hotel-z-rooftop-power-gem/approach.webp) | Rooftop approach with a white web crossing over the gap. | `1000033779.webp` |
+| [Map wide](../../assets/atlas/collectibles/vert-9-hotel-z-rooftop-power-gem/map-wide.webp) | Southern Lumiose city overview with the player’s position. | `1000033780.webp` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-9-hotel-z-rooftop-power-gem/map-neighbourhood.webp) | The building between the Stone Emporium and Hotel Z. | `1000033781.webp` |
+| [Map close](../../assets/atlas/collectibles/vert-9-hotel-z-rooftop-power-gem/map-close.webp) | Player position just west of Hotel Z, near the Vert Sector 9 label. | `1000033782.webp` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-9-hotel-z-rooftop-power-gem/pickup-confirmation.webp) | The game awards Power Gem ×1 on the rooftop. | `1000033783.webp` |
+
+
+## Colorful Screw — Bleu Sector 3 scaffold north of Aymlis Park
+
+Collectible find 70. The final photograph directly confirms the pickup.
+
+Use the close map to find the block north of Aymlis Park, west of Café Woof. The approach photo looks from a tiled rooftop down to a short blue-edged scaffold beside a sloping blue roof. Look for the purple beam on the scaffold’s top platform. The final photograph confirms Colorful Screw ×1 there. The exact street-level route, move requirement and canonical checklist match are unverified. The map marker shows the player's position, not a calibrated pickup pin.
+
+| Photo | What to look for | Original filename |
+| --- | --- | --- |
+| [Approach](../../assets/atlas/collectibles/bleu-3-aymlis-park-scaffold-colorful-screw/approach.webp) | Purple beam on the scaffold’s top deck beside a sloping blue roof. | `1000033790.webp` |
+| [Map wide](../../assets/atlas/collectibles/bleu-3-aymlis-park-scaffold-colorful-screw/map-wide.webp) | City overview showing the block north of Aymlis Park. | `1000033791.webp` |
+| [Map neighbourhood](../../assets/atlas/collectibles/bleu-3-aymlis-park-scaffold-colorful-screw/map-neighbourhood.webp) | Neighbourhood map showing the block west of Café Woof. | `1000033792.webp` |
+| [Map close](../../assets/atlas/collectibles/bleu-3-aymlis-park-scaffold-colorful-screw/map-close.webp) | Close map with the player marker north of Aymlis Park and west of Café Woof. | `1000033793.webp` |
+| [Pickup confirmation](../../assets/atlas/collectibles/bleu-3-aymlis-park-scaffold-colorful-screw/pickup-confirmation.webp) | The game awards Colorful Screw ×1 on the scaffold platform. | `1000033794.webp` |
