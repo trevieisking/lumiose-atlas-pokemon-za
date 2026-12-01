@@ -120,3 +120,27 @@ for file in dist.rglob("*.html"):
 assert seen == allowed, seen
 assert not bad, "Archived or unapproved media references still served: " + ", ".join(bad)
 print("PASS: seven archive pages unhosted, one approved Mission 42 link per guide surface, no other public HTML media references, canonical assets unchanged.")
+
+# Main Access: all original JPEGs remain at the documented paths and hashes.
+import json
+sewer_root = published / "dist"
+sewer_page = (sewer_root / "sewers.html").read_text(encoding="utf-8")
+sewers = json.loads((sewer_root / "sewer-photo-register.json").read_text(encoding="utf-8"))
+photos = sewers["photos"]
+assert len(photos) == len({photo["originalFilename"] for photo in photos}) == 28
+for photo in photos:
+    assert re.fullmatch(r"assets/atlas/sewers/main-access/[0-9]+[.]jpg", photo["path"]), photo
+    source = sewer_root / photo["path"]
+    raw = source.read_bytes()
+    assert source.name == photo["originalFilename"] and raw.startswith(b"\xff\xd8")
+    assert len(raw) == photo["bytes"] and hashlib.sha256(raw).hexdigest() == photo["sha256"]
+    assert 'src="' + photo["path"] + '"' in sewer_page, photo
+assert [p["pin"] for p in sewers["pickups"]] == list(range(1, 12))
+assert {p["name"] for p in sewers["pickups"] if p["evidence"] == "reference"} == {"Water Stone", "Max Revive"}
+for p in sewers["pickups"]:
+    assert f'id="{p["id"]}"' in sewer_page and f'href="#{p["id"]}"' in sewer_page
+    for name in p["pickupPhotos"] + ([p["positionPhoto"]] if p["positionPhoto"] else []):
+        assert name in {photo["originalFilename"] for photo in photos}
+assert 'href="sewers.html"' in (sewer_root / "maps.html").read_text(encoding="utf-8")
+assert 'src="atlas-read-aloud.mjs"' in sewer_page
+print("PASS: Main Access map, 11 numbered descriptions, 28 exact original photos, separate reference evidence.")

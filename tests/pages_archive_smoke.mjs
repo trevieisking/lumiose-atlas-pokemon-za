@@ -248,6 +248,24 @@ try {
     await page.waitForFunction(() => window.atlasSpoken.join(" ").includes("pure Fairy Mega Floette for neutral damage"));
     await page.goto(v48 + "journey.html#mission-39");
     assert.match(await page.locator("#mission-39").innerText(), /Move clear of Light of Ruin/);
+    await page.goto(v48 + "maps.html");
+    await page.getByRole("link", {name:/Lumiose Sewers map and pickups/}).click();
+    assert.equal(new URL(page.url()).pathname, "/workspace-v48/dist/sewers.html");
+    assert.equal(await page.locator(".pickups>li").count(), 11);
+    assert.equal(await page.locator(".gallery img").count(), 28);
+    assert.match(await page.locator("#main-sewers-water-stone").innerText(), /Location from the item map/);
+    assert.ok(await page.evaluate(async () => {
+      const images = [...document.querySelectorAll(".map, .gallery img")];
+      await Promise.all(images.map(img => { img.loading = "eager"; return img.decode(); }));
+      return images.length === 29 && images.every(img => img.naturalWidth > 0);
+    }));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.locator(".jump").getByRole("link", {name:"8. Water Stone",exact:true}).click();
+    assert.equal(new URL(page.url()).hash, "#main-sewers-water-stone");
+    await page.getByRole("button", {name:"Read Aloud",exact:true}).first().click();
+    await page.waitForFunction(() => window.atlasSpoken.join(" ").includes("Water Stone"));
+    await page.screenshot({path:"test-artifacts/pages-archive/" + name + "-sewers.png"});
+    assert.deepEqual([...new Set(failedLocal)], [], "Broken local requests including sewers");
     await page.close();
   }
 } finally { await browser?.close();server.kill(); }
