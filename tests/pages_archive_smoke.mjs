@@ -657,6 +657,41 @@ try {
       await mapsBack.click();
       await page.waitForURL("**/"+href);
     }
+
+    {
+      // File names under the words players know, while retaining the numbered lookup and exact targets.
+      await page.goto(v48+"guide-directory.html#guide-book-index");
+      const book=page.locator("#guide-book-index");
+      const letters=book.getByRole("navigation",{name:"Jump to an index letter"});
+      await letters.getByRole("link",{name:"Jump to F",exact:true}).click();
+      await page.waitForURL("**/guide-directory.html#atlas-index-f");
+      const floette=book.locator('#atlas-index-f a[href="side-missions.html#quest-51"]');
+      assert.match(await floette.textContent(),/Side Mission 051: Floette Frolicking with Flowers/);
+      await book.locator('#atlas-index-a a[href="side-missions.html#quest-1"]').waitFor();
+      await book.locator('#atlas-index-e a[href="items.html#tm-026"]').waitFor();
+      await book.locator('#atlas-index-w a[href="sewers.html#main-sewers-waterfall"]').waitFor();
+      await book.locator('#atlas-index-r a[href="side-missions.html#quest-EX3"]').waitFor();
+      const filter=book.getByRole("searchbox",{name:"Find an index entry"});
+      for(const [query,href] of [
+        ["TM98","sewers.html#main-sewers-waterfall"],["TM098","sewers.html#main-sewers-waterfall"],
+        ["TM26","items.html#tm-026"],["TM026","items.html#tm-026"],
+        ["TM58","items.html#tm-058"],["TM058","items.html#tm-058"],
+        ["TM95","collectible-fieldbook.html#sewers-canal-access-taunt"],["TM095","collectible-fieldbook.html#sewers-canal-access-taunt"]
+      ]){
+        await filter.fill(query);
+        await book.locator('[data-book-list] a[href="'+href+'"]').first().waitFor();
+      }
+      await filter.fill("Side Mission 051");
+      await floette.click();
+      await page.waitForURL("**/side-missions.html#quest-51");
+      await page.goto(v48+"walkthrough.html#mission-19");
+      await page.locator('#mission-19 a[href="royale-guide.html#rank-d"]').click();
+      await page.waitForURL("**/royale-guide.html#rank-d");
+      const ivor=page.locator("#rank-d");
+      await ivor.getByText(/Air Slash and Moonblast both hit Medicham super effectively/).waitFor();
+      assert.match(await ivor.innerText(),/Flying is 4× against Bug\/Fighting Heracross/);
+      assert.match(await ivor.innerText(),/Rock Slide/);
+    }
     assert.deepEqual([...new Set(failedLocal)], [], "Broken local requests including sewers");
     await page.close();
   }

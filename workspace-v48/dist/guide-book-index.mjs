@@ -38,6 +38,29 @@ export const PAGE_TITLES={
 const LETTERS=["#",..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 const fold=s=>String(s??"").normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/['’]/g,"").replace(/colourful/g,"colorful");
 const collator=new Intl.Collator("en",{sensitivity:"base",numeric:true});
+const MISSION_TYPES=new Set(["mission","side-mission","hyperspace"]);
+const tmForm=/\bt\s*m\s*0*(\d{1,3})\b/gi;
+const tmToken=n=>"tm"+Number(n);
+function fileUnder(row){
+ if(MISSION_TYPES.has(row.type))return row.title.replace(/^(?:Main|Side|Hyperspace) Mission (?:EX)?\d+[:：]\s*/i,"").trim()||row.title;
+ const tm=/^TM\d{1,3}\s+(.*)$/i.exec(row.title);
+ if(!tm)return row.title;
+ if(/^·/.test(tm[1]))return row.title; // Number-only pickup labels stay together.
+ const move=tm[1].replace(/^[—–-]\s*/,"").trim();
+ return /^[\p{L}]/u.test(move)?move:row.title;
+}
+function tmAliases(row,text){
+ const ids=new Set([...text.matchAll(tmForm)].map(m=>tmToken(m[1])));
+ if(Number.isInteger(row.tmNumber)&&row.tmNumber>=1&&row.tmNumber<=160)ids.add(tmToken(row.tmNumber));
+ return [...ids];
+}
+export function bookQueryTerms(query){
+ return fold(query).replace(tmForm,(_,n)=>tmToken(n)).trim().split(/\s+/).filter(Boolean);
+}
+export function bookMatch(item,terms,kind="all"){
+ return (kind==="all"||kind===item.type)&&terms.every(word=>
+   /^tm\d+$/.test(word)?item.tmAliases.includes(word):item.searchable.includes(word));
+}
 export function buildBookIndex(guideEntries,topics=[]){
  const chapters=Object.entries(PAGE_TITLES).map(([href,title])=>({href,title,type:"page"}));
  const seen=new Set();
@@ -51,13 +74,15 @@ export function buildBookIndex(guideEntries,topics=[]){
    const key=fold(row.title)+"\n"+row.href;
    if(seen.has(key))continue;
    seen.add(key);
-   const first=fold(row.title.trim()).charAt(0).toUpperCase();
+   const filingTitle=fileUnder(row);
+   const searchText=[row.title,CATEGORIES[row.type],...(Array.isArray(row.keywords)?row.keywords:[])].join(" ");
+   const first=fold(filingTitle.trim()).charAt(0).toUpperCase();
    groups.get(/^[A-Z]$/.test(first)?first:"#").push({
-     title:row.title, href:row.href, type:row.type,
-     searchable:fold([row.title,CATEGORIES[row.type],...(Array.isArray(row.keywords)?row.keywords:[])].join(" "))
+     title:row.title, href:row.href, type:row.type, filingTitle,
+     searchable:fold(searchText),tmAliases:tmAliases(row,searchText)
    });
  }
- for(const entries of groups.values())entries.sort((a,b)=>collator.compare(a.title,b.title)||collator.compare(a.href,b.href));
+ for(const entries of groups.values())entries.sort((a,b)=>collator.compare(a.filingTitle,b.filingTitle)||collator.compare(a.title,b.title)||collator.compare(a.href,b.href));
  return groups;
 }
 const anchor=l=>"atlas-index-"+(l==="#"?"numbers":l.toLowerCase());
@@ -93,13 +118,13 @@ async function mount(host){
      list.append(section);entries.section=section;entries.jump=link;
    }
    const filter=()=>{
-     const terms=fold(query.value.trim()).split(/\s+/).filter(Boolean);
+     const terms=bookQueryTerms(query.value);
      let total=0;
      for(const entries of groups.values()){
        if(!entries.length)continue;
        let count=0;
        for(const item of entries){
-         const show=(kind.value==="all"||kind.value===item.type)&&terms.every(w=>item.searchable.includes(w));
+         const show=bookMatch(item,terms,kind.value);
          item.el.hidden=!show;if(show)count++;
        }
        entries.section.hidden=count===0;entries.jump.hidden=count===0;total+=count;
