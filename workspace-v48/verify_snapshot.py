@@ -33,7 +33,10 @@ if baseline_assets.is_dir():
     for path in asset_paths - new_asset_paths:
         assert (ROOT.parent / path).is_file() and (DIST / path).read_bytes() == (ROOT.parent / path).read_bytes(), path
 # Keep the exact tested accessibility engine; content edits do not require changing it.
-assert sha256((DIST / "atlas-read-aloud.mjs").read_bytes()).hexdigest() == "5ca17486beec8f7c298664b1e3f799567eb63c5c4530e6541c1d85a96540add9"
+speech = (DIST / "atlas-read-aloud.mjs").read_bytes()
+search_bootstrap = b"\n// Load the optional player search independently so a failed index or search\n// request cannot disable Read Aloud on any existing guide page.\nif (typeof document !== 'undefined') {\n  import('./atlas-search-overlay.mjs').catch(() => {});\n}\n"
+assert speech.endswith(search_bootstrap)
+assert sha256(speech[:-len(search_bootstrap)]).hexdigest() == "5ca17486beec8f7c298664b1e3f799567eb63c5c4530e6541c1d85a96540add9"
 for file in ("index.html", "walkthrough.html", "journey.html", "side-missions.html",
              "atlas-explorer.html", "sector-maps.html", "collectible-fieldbook.html", "atlas-read-aloud.mjs"):
     assert (DIST / file).is_file(), file

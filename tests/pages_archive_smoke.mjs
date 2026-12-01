@@ -262,6 +262,9 @@ try {
     await page.goto(v48 + "journey.html#mission-39");
     assert.match(await page.locator("#mission-39").innerText(), /Move clear of Light of Ruin/);
     await page.goto(v48+"index.html#home");
+    assert.match(await page.locator("#homeTitle").innerText(), /Interactive Pokémon Legends: Z-A Online Walkthrough Guide/);
+    assert.match(await page.title(),/Atlas: The Interactive Pokémon Legends: Z-A Online Walkthrough Guide/);
+    assert.match(await page.locator('meta[property="og:description"]').getAttribute("content"), /Read Aloud.*save your progress/);
     await page.locator("#sideNav").getByRole("link",{name:/Find a guide/}).click();
     await page.getByRole("heading",{name:"Find a guide",exact:true}).waitFor();
     const directory=page.getByRole("searchbox",{name:"Search topics"});
