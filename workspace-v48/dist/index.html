@@ -14,7 +14,8 @@
   <script type="module" src="app.js"></script>
 <link rel="icon" type="image/png" href="favicon.png"><meta property="og:image" content="https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/atlas-logo.png"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="site-feedback.css"><script defer src="site-feedback.js"></script><link rel="stylesheet" href="atlas-guide-links.css"><link rel="stylesheet" href="wild-zone-fieldbook.css"><link rel="stylesheet" href="atlas-photo-viewer.css"><script type="module" src="atlas-photo-viewer.js"></script>  <link rel="stylesheet" href="atlas-mission-guidance.css"><link rel="stylesheet" href="atlas-read-aloud.css">
   <script type="module" src="atlas-read-aloud.mjs"></script>
-<link rel="stylesheet" href="dex-field-view.css"><script defer src="dex-type-rules.js"></script><script defer src="dex-matchups.js"></script></head>
+<link rel="stylesheet" href="dex-field-view.css"><script defer src="dex-type-rules.js"></script><script defer src="dex-matchups.js"></script><link rel="stylesheet" href="atlas-sewer-map-entry.css">
+</head>
 <body>
   <a class="skip" href="#main">Skip to guide</a>
   <header class="topbar">
@@ -28,6 +29,7 @@
     <aside class="sidebar" aria-label="Guide navigation">
       <div class="side-kicker">EXPLORE THE GUIDE</div>
       <nav id="sideNav">
+        <a href="guide-directory.html"><span>⌕</span> Find a guide</a>
         <a href="#home" data-view="home"><span>◈</span> Overview</a>
         <a href="journey.html"><span>◎</span> Complete journey route</a>
         <a href="#walkthrough" data-view="walkthrough"><span>01</span> Walkthrough</a>
@@ -63,6 +65,7 @@
     </aside>
     <main id="main" tabindex="-1">
       <section id="home" class="view active" aria-labelledby="homeTitle">
+        <div class="atlas-guide-strip"><b>Find a guide</b><span>Jump straight to <a href="guide-directory.html">missions, Pokémon, maps and items</a>.</span></div>
         <div class="hero">
           <div class="hero-copy">
             <div class="eyebrow"><span class="eyebrow-line"></span> THE FREE ONLINE PLAYER’S GUIDE</div>
@@ -129,7 +132,16 @@
       </section>
       <section id="maps" class="view" aria-labelledby="mapTitle">
         <div class="page-intro map-intro"><span class="kicker">THE CITY / MAP ROOM</span><h1 id="mapTitle">Lumiose,<br><em>as it is in game.</em></h1><p>Use the real in-game map to find the 20 Wild Zones. Tap a numbered pin for its district, unlock, Alpha and item pickup list. Select a Wild Zone to reveal nearby Poké Ball item pins; numbered circles mark zone centres.</p><div class="intro-art">20<span>WILD ZONES</span></div></div>
-        <div class="atlas-guide-strip"><b>Underground</b><a href="sewers.html">Lumiose Sewers map, pickups and photos</a></div>
+        <section class="atlas-underground-map" id="sewer-maps" aria-labelledby="sewer-maps-title" data-atlas-read-aloud>
+ <div class="atlas-underground-copy">
+  <p class="atlas-underground-kicker">UNDERGROUND · MAIN ACCESS</p>
+  <h2 id="sewer-maps-title">Lumiose Sewers</h2>
+  <p>A separate map for the tunnels under Lumiose. Follow Main Mission 19 to get in, or use the Side Mission 57 entrance when you return. The numbered map shows 11 pickups; the guide includes 28 original photos.</p>
+  <div class="atlas-underground-actions"><a class="atlas-underground-primary" href="sewers.html#sewer-map">Lumiose Sewers map, pickups and photos</a><a href="sewers.html#access">How to get in</a><a href="sewers.html#photos">Original photos</a></div>
+  <p class="atlas-underground-note">Main Access is separate from the Magenta Street Canal Access. <a href="collectible-fieldbook.html#sewers-canal-access-taunt">Find the Canal Access Taunt route</a>.</p>
+ </div>
+ <figure class="atlas-underground-figure"><img src="assets/atlas/sewers/main-access/sewer-map.svg" width="1770" height="2640" loading="lazy" alt="Preview of the separate Lumiose Sewers map with 11 numbered pickups."><figcaption>Underground schematic · not to scale</figcaption></figure>
+</section>
         <div class="atlas-guide-strip"><b>How to read this map</b><span>Choose a numbered zone for an enlarged area view. Item Poké Balls are recorded pickup positions; S, L, H and G mark approximate access search areas for scaffolds, ladders, Holovators and glide returns; R marks a roof target without a verified entrance. ✣ marks a nearby Colorful Screw search area. Start at the named street or zone, follow the numbered climb steps beside the close-up, then check the item height clue before crossing roofs.</span></div>
         <div class="map-legend" aria-label="Map legend"><span><i class="legend-zone">07</i> Wild Zone</span><span><i class="legend-item">◉</i> Mapped item</span><span><i class="legend-scaffold">S</i> Scaffold area</span><span><i class="legend-ladder">L</i> Ladder lead</span><span><i class="legend-holo">H</i> Holovator lead</span><span><i class="legend-glide">G</i> Glide return</span><span><i class="legend-screw">✣</i> Screw search area</span></div>
         <div class="atlas-layout">

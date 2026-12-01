@@ -261,6 +261,19 @@ try {
     await page.waitForFunction(() => window.atlasSpoken.join(" ").includes("pure Fairy Mega Floette for neutral damage"));
     await page.goto(v48 + "journey.html#mission-39");
     assert.match(await page.locator("#mission-39").innerText(), /Move clear of Light of Ruin/);
+    await page.goto(v48+"index.html#home");
+    await page.locator("#sideNav").getByRole("link",{name:/Find a guide/}).click();
+    await page.getByRole("heading",{name:"Find a guide",exact:true}).waitFor();
+    const directory=page.getByRole("searchbox",{name:"Search topics"});
+    await directory.fill("waterfall");
+    const found=page.locator("[data-guide-result]:visible");
+    assert.equal(await found.count(),1);
+    assert.equal(await found.locator("a").getAttribute("href"),"maps.html#sewer-maps");
+    await directory.fill("zzzznoresult");
+    await page.getByText(/No topic matched/).waitFor();
+    await directory.fill("");
+    assert.ok(await found.count()>=30);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     const articleBackgrounds = [];
     const auditGuide = async path => {
       await page.goto(v48 + path);
@@ -280,7 +293,12 @@ try {
     await page.locator("#quest-57").getByRole("link", {name:"TM098 Waterfall detour",exact:true}).click();
     assert.equal(new URL(page.url()).hash, "#main-sewers-waterfall");
     await page.goto(v48 + "index.html#maps");
+    const underground = page.locator("#sewer-maps");
+    assert.ok(await underground.getByRole("heading",{name:"Lumiose Sewers",exact:true}).isVisible());
+    assert.ok(await underground.locator("img").evaluate(async img => { img.loading="eager"; await img.decode(); return img.naturalWidth > 0; }));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await page.getByRole("link",{name:"Lumiose Sewers map, pickups and photos",exact:true}).click();
+    assert.equal(new URL(page.url()).hash, "#sewer-map");
     await page.getByRole("heading",{name:"Lumiose Sewers",exact:true}).waitFor();
     await page.locator("#encounters").getByRole("link",{name:"Goomy",exact:true}).click();
     const goomy=page.locator("#dex-base-165.open");
@@ -292,7 +310,9 @@ try {
     await page.locator(".dex-card.open").getByText("Zeraora",{exact:true}).first().waitFor();
     assert.equal(await page.locator('[data-dex-source="Hyperspace"]').getAttribute("aria-pressed"),"true");
     await page.goto(v48 + "maps.html");
-    await page.getByRole("link", {name:/Lumiose Sewers map and pickups/}).click();
+    await page.getByRole("link", {name:"Jump to Lumiose Sewers ↓",exact:true}).click();
+    assert.equal(new URL(page.url()).hash,"#sewer-maps");
+    await page.locator("#sewer-maps").getByRole("link", {name:/Lumiose Sewers map and pickups/}).click();
     assert.equal(new URL(page.url()).pathname, "/workspace-v48/dist/sewers.html");
     assert.equal(await page.locator(".pickups>li").count(), 11);
     assert.equal(await page.locator(".gallery img").count(), 28);

@@ -1,0 +1,16 @@
+/* Dedicated map-room entrance; does not change the city map or its controls. */
+.atlas-underground-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,185px);align-items:center;gap:1.2rem;margin:1rem 0 1.2rem;padding:clamp(1rem,3vw,1.75rem);background:#f4effc;color:#29263a;border:1px solid #ded3f1;border-radius:15px;scroll-margin-top:110px}
+.atlas-underground-map .atlas-underground-copy{min-width:0}
+.atlas-underground-map h2{margin:.2rem 0 .5rem;font-size:clamp(1.4rem,3.5vw,2rem);line-height:1.15;color:#332657}
+.atlas-underground-map p{line-height:1.55;margin:.5rem 0}
+.atlas-underground-map .atlas-underground-kicker{color:#645285;letter-spacing:.1em;font-size:.72rem;font-weight:800;text-transform:uppercase}
+.atlas-underground-map .atlas-underground-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1rem 0 .65rem}
+.atlas-underground-map a{color:#543685;text-underline-offset:.18em}
+.atlas-underground-actions a{display:inline-flex;align-items:center;min-height:44px;padding:.47rem .7rem;border-radius:8px;border:1px solid #d7c9e8;background:#fff;font-size:.87rem;font-weight:700}
+.atlas-underground-map .atlas-underground-primary{background:#342657;color:#fff;border-color:#342657}
+.atlas-underground-map a:focus-visible{outline:3px solid #7558ac;outline-offset:2px}
+.atlas-underground-map .atlas-underground-note,.atlas-underground-figure figcaption{font-size:.82rem;color:#534861}
+.atlas-underground-figure{margin:0;text-align:center;min-width:0}
+.atlas-underground-figure img{display:block;width:100%;height:auto;max-height:190px;object-fit:contain;margin:0 auto .3rem;border-radius:8px}
+.atlas-underground-map>[data-atlas-speech-controls]{grid-column:1/-1}
+@media(max-width:600px){.atlas-underground-map{grid-template-columns:minmax(0,1fr);gap:.75rem}.atlas-underground-figure img{max-width:118px;max-height:none}.atlas-underground-figure{justify-self:center}}
