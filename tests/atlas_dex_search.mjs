@@ -115,7 +115,7 @@ for(const [query,id,answer] of [
 }
 
 const screwPhotos=rows.filter(r=>r.screwPhotoFind);
-assert.equal(screwPhotos.length,26);
+assert.equal(screwPhotos.length,27);
 for(const photo of screwPhotos){
   assert.doesNotMatch(photo.summary,/^Collectible find|^Pickup notification/i);
   assert.equal(rank(rows,'screw find '+photo.screwPhotoFind)[0]?.id,photo.id);
@@ -148,4 +148,13 @@ assert.match(rank(rows,'Screw photos Magenta 9')[0].summary,/blue-window facade/
 assert.match(rank(rows,'Screw photos Magenta 9')[1].summary,/purple banner/);
 assert.match(rank(rows,'Screw photos Magenta 9')[2].summary,/short metal stairs/);
 count+=5;
+for (const q of ['TM19','TM019','TM 019']) {
+  const hits = rank(rows,q);
+  assert.equal(hits[0]?.href,'collectible-fieldbook.html#vert-9-hotel-z-rooftop-power-gem',q);
+  assert.ok(hits.some(r => r.href === 'items.html#tm-019'),q);
+  count++;
+}
+assert.equal(rank(rows,'Screw photos Bleu Sector 3')[0]?.href,'collectible-fieldbook.html#bleu-3-aymlis-park-scaffold-colorful-screw');
+assert.equal(rank(rows,'Colorful Screw #70')[0]?.href,'index.html?screw=70#items');
+count+=2;
 console.log(count,'lookup checks passed');
