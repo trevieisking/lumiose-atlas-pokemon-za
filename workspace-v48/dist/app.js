@@ -1,6 +1,8 @@
 import {verifiedRoutes} from './dex-verified-routes.mjs';
 import {hyperspaceRoute, hyperspaceStatNote} from "./atlas-hyperspace-routes.mjs";
 import {captureGuides} from './dex-capture-guides.mjs';
+import {readDexAddress,dexCardHref,updateDexAddress,resolveDexSource} from './dex-navigation.mjs';
+import {mainSewerDexMarkup} from './dex-sewer-routes.mjs';
 import {appendGuidePanel, appendMissionLinks, appendSideMissionLinks, zoneLinks} from './atlas-guide-links.mjs';
 import {meowsticRooftop} from './atlas-field-notes.mjs';
 import {obedienceNote} from './atlas-story-obedience.mjs';
@@ -13,7 +15,7 @@ import {zones,missionZones,missionFocus,legends,secrets} from './atlas-data.js';
 
 const $=s=>document.querySelector(s);
 const views=['home','walkthrough','sidequests','dimension','bosses','alphas','maps','items','legends','secrets','rewards','battles','berries','starters','pokedex','essentials','sources'];
-const state={missionFilter:'All',sideFilter:'All',bossFilter:'All',alphaFilter:'All',berryFilter:'All',dexFilter:'All',dexSource:new URLSearchParams(location.search).get('dex')==='hyperspace'?'Hyperspace':'Lumiose',district:'All',zoneSelected:null,itemZone:'All',legendFilter:'All',completed:new Set(),sideCompleted:new Set(),itemsDone:new Set(),legendsDone:new Set()};
+const state={missionFilter:'All',sideFilter:'All',bossFilter:'All',alphaFilter:'All',berryFilter:'All',dexFilter:'All',dexSource:readDexAddress(location.search).source||'Lumiose',district:'All',zoneSelected:null,itemZone:'All',legendFilter:'All',completed:new Set(),sideCompleted:new Set(),itemsDone:new Set(),legendsDone:new Set()};
 try{state.completed=new Set(JSON.parse(localStorage.getItem('lumiose-atlas-progress')||'[]').filter(x=>Number.isInteger(x)&&x>=1&&x<=42))}catch{}
 try{state.sideCompleted=new Set(JSON.parse(localStorage.getItem('lumiose-atlas-side-progress')||'[]').filter(x=>/^(?:[1-9]|[1-9]\d|1\d\d|200|EX[1-3])$/.test(x)))}catch{}
 try{state.itemsDone=new Set(JSON.parse(localStorage.getItem('lumiose-atlas-items')||'[]'))}catch{}
@@ -54,11 +56,11 @@ function sideTarget(hash){
 }
 function showLocation(initial=false){
   const quest=sideTarget(location.hash);
-  setView(initial&&location.search.includes('pokemon=')?'pokedex':location.hash.slice(1).split(':')[0]||'home',{sideQuest:quest});
+  setView(initial&&readDexAddress(location.search).name?'pokedex':location.hash.slice(1).split(':')[0]||'home',{sideQuest:quest});
 }
 function setView(name,options={}){
   if(!views.includes(name))name='home';
-  if(name!=='pokedex'&&location.search.includes('pokemon=')){const u=new URL(location.href);u.searchParams.delete('pokemon');history.replaceState(null,'',u.pathname+u.search+u.hash)}
+  if(name!=='pokedex'&&(readDexAddress(location.search).name||readDexAddress(location.search).source))setDexAddress('','');
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===name));
   document.querySelectorAll('#sideNav a').forEach(el=>el.classList.toggle('active',el.dataset.view===name));
   const hash=name==='sidequests'&&options.sideQuest?`#sidequests:quest-${options.sideQuest}`:`#${name}`;
@@ -192,11 +194,17 @@ const statLabels=['HP','Atk','Def','SpA','SpD','Spe'];
 $('#starterGrid').innerHTML=starters.map(s=>`<article class="starter-card"><div class="starter-art"><img loading="lazy" src="${sprite(s.dex)}" alt="${escape(s.name)} artwork" onerror="this.style.display='none'"></div><h3>${escape(s.name)}</h3><span class="starter-type">${escape(s.type)} · ${escape(s.evolves)}</span><p>${escape(s.role)}</p>${s.stats.map((v,i)=>`<div class="stat-row"><span>${statLabels[i]}</span><span class="stat-bar"><i style="width:${Math.min(100,v)}%"></i></span><span>${v}</span></div>`).join('')}<div class="stat-total"><span>BASE STAT TOTAL</span><span>${s.stats.reduce((a,b)=>a+b,0)}</span></div></article>`).join('');
 
 let dexLumiose=[],dexHyperspace=[];
+function setDexAddress(source,name){
+  const current=location.pathname+location.search+location.hash;
+  const next=updateDexAddress(location.href,source,name);
+  if(next!==current)history.replaceState(null,'',next);
+}
 function openDex(name,source){
-  const selected=source==='Hyperspace'?'Hyperspace':source==='Lumiose'?'Lumiose':dexLumiose.some(p=>p.name===name)?'Lumiose':'Hyperspace';
+  const selected=resolveDexSource(name,source,dexLumiose,dexHyperspace);
+  if(!selected)return;
   state.dexSource=selected;state.dexFilter='All';state.dexFocused=name;
   $('#dexSearch').value=name;renderDex();
-  const u=new URL(location.href);u.searchParams.set('pokemon',name);history.replaceState(null,'',u.pathname+u.search+u.hash);
+  setDexAddress(selected,name);
   setView('pokedex');
   document.querySelector('.dex-card.open')?.scrollIntoView({behavior:'smooth',block:'center'});
 }
@@ -217,7 +225,7 @@ function captureGuideMarkup(guide, number, wild){
   </section>`;
 }
 function renderDex(){
-  makeTabs($('#dexTabs'),['All','Grass','Fire','Water','Electric','Psychic','Dragon','Fairy','Other'],state.dexFilter,v=>{state.dexFilter=v;renderDex()});
+  makeTabs($('#dexTabs'),['All','Grass','Fire','Water','Electric','Psychic','Dragon','Fairy','Other'],state.dexFilter,v=>{state.dexFilter=v;state.dexFocused=null;setDexAddress(state.dexSource,'');renderDex()});
   const q=$('#dexSearch').value.trim().toLowerCase();
   const dex=state.dexSource==='Lumiose'?dexLumiose:dexHyperspace;
   document.querySelectorAll('[data-dex-source]').forEach(b=>{
@@ -237,15 +245,27 @@ function renderDex(){
     const nearby=!isHyper&&!wild.length&&note.match(/Wild Zone (\d+)/i);
     const other=isHyper?`<a href="mega-dimension.html">How Hyperspace portals work</a>`:nearby?`<button type="button" data-open-zone="${nearby[1]}">Open nearby Wild Zone ${pad(nearby[1])} map</button>`:!wild.length&&/mission|fossil/i.test(note)?`<a href="side-missions.html">Open mission fieldbook</a>`:'';
     const open=state.dexFocused===p.name;
-    return `<article class="dex-card ${open?'open':''}" data-dex-field-preview id="dex-${isHyper?'hyper':'base'}-${p.number}"><button type="button" class="dex-toggle" aria-expanded="${open}" aria-label="${escape(p.name)}, show stats and where to find it"><div class="dex-head"><img loading="lazy" src="dex-art/${p.national}.webp" alt="" onerror="this.onerror=null;this.src='sprites/${p.national}.png'"><div><span class="dex-number">#${String(p.number).padStart(3,'0')} · NATIONAL #${String(p.national).padStart(3,'0')}</span><strong>${escape(p.name)}</strong><span class="dex-types">${escape(p.types.join(' / '))}</span></div></div><div class="dex-total"><span>BASE STAT TOTAL</span><b>${p.total}</b></div><span class="dex-hint">Tap for stats and locations ↓</span></button><div class="dex-stats"><div class="dex-location"><b>Where to get ${escape(p.name)}</b>${!isHyper && verifiedRoutes[p.number] ? verifiedRoutes[p.number] : `${zones?`<div class="dex-location-links">${zones}</div>`:''}${isHyper?hyperspaceRoute(p.national,escape):note?`<p>${escape(note)}</p>`:''}${isHyper?'':captureGuideMarkup(captureGuides[p.number], p.number, wild)}${parent||other?`<div class="dex-location-links">${parent}${other}</div>`:''}`}${isHyper?'':wildZone18DexMarkup(p.name)}</div><details class="dex-field-stats"><summary>Base stats</summary>${isHyper?`<p class="dex-stat-source">${escape(hyperspaceStatNote(p.national))}</p>`:""}${p.stats.map((v,i)=>`<div class="stat-row"><span>${statLabels[i]}</span><span class="stat-bar"><i style="width:${Math.min(100,v/2)}%"></i></span><span>${v}</span></div>`).join('')}</details></div></article>`;
+    return `<article class="dex-card ${open?'open':''}" data-dex-field-preview id="dex-${isHyper?'hyper':'base'}-${p.number}"><button type="button" class="dex-toggle" aria-expanded="${open}" aria-label="${escape(p.name)}, show stats and where to find it"><div class="dex-head"><img loading="lazy" src="dex-art/${p.national}.webp" alt="" onerror="this.onerror=null;this.src='sprites/${p.national}.png'"><div><span class="dex-number">#${String(p.number).padStart(3,'0')} · NATIONAL #${String(p.national).padStart(3,'0')}</span><strong>${escape(p.name)}</strong><span class="dex-types">${escape(p.types.join(' / '))}</span></div></div><div class="dex-total"><span>BASE STAT TOTAL</span><b>${p.total}</b></div><span class="dex-hint">Tap for stats and locations ↓</span></button><div class="dex-stats"><div class="dex-location"><b>Where to get ${escape(p.name)}</b>${!isHyper && verifiedRoutes[p.number] ? verifiedRoutes[p.number] : `${zones?`<div class="dex-location-links">${zones}</div>`:''}${isHyper?hyperspaceRoute(p.national,escape):note?`<p>${escape(note)}</p>`:''}${isHyper?'':captureGuideMarkup(captureGuides[p.number], p.number, wild)}${parent||other?`<div class="dex-location-links">${parent}${other}</div>`:''}`}${isHyper?'':mainSewerDexMarkup(p.national)+wildZone18DexMarkup(p.name)}<div class="dex-location-links" data-read-aloud-skip><a data-dex-permalink href="${escape(dexCardHref(p.name,state.dexSource))}">Link to ${escape(p.name)}’s Pokédex entry</a></div></div><details class="dex-field-stats"><summary>Base stats</summary>${isHyper?`<p class="dex-stat-source">${escape(hyperspaceStatNote(p.national))}</p>`:""}${p.stats.map((v,i)=>`<div class="stat-row"><span>${statLabels[i]}</span><span class="stat-bar"><i style="width:${Math.min(100,v/2)}%"></i></span><span>${v}</span></div>`).join('')}</details></div></article>`;
   }).join(''):'<div class="empty">No Pokémon match that search.</div>';
-  $('#dexGrid').querySelectorAll('.dex-toggle').forEach(button=>button.addEventListener('click',()=>{const card=button.closest('.dex-card');const open=card.classList.toggle('open');button.setAttribute('aria-expanded',String(open));state.dexFocused=open?card.querySelector('strong').textContent:null}));
+  $('#dexGrid').querySelectorAll('.dex-toggle').forEach(button=>button.addEventListener('click',()=>{
+    const card=button.closest('.dex-card');
+    const open=!card.classList.contains('open');
+    for(const previous of $('#dexGrid').querySelectorAll('.dex-card.open')){
+      if(previous===card)continue;
+      previous.classList.remove('open');
+      previous.querySelector('.dex-toggle').setAttribute('aria-expanded','false');
+    }
+    card.classList.toggle('open',open);
+    button.setAttribute('aria-expanded',String(open));
+    state.dexFocused=open?card.querySelector('strong').textContent:null;
+    setDexAddress(state.dexSource,state.dexFocused);
+  }));
   refreshDexHabitatLinks();
 }
 function refreshDexHabitatLinks(){installDexHabitatLinks(document).catch(()=>{});}
-$('#dexSearch').addEventListener('input',renderDex);$('#dexSort').addEventListener('change',renderDex);
-document.querySelectorAll('[data-dex-source]').forEach(b=>b.addEventListener('click',()=>{state.dexSource=b.dataset.dexSource;state.dexFilter='All';state.dexFocused=null;$('#dexSearch').value='';renderDex()}));
-Promise.all(['dex.json','hyperdex.json','dex-locations.json','alpha-guide-data.json'].map(path=>fetch(path).then(r=>{if(!r.ok)throw Error('Guide data unavailable');return r.json()}))).then(([base,hyper,locations,alpha])=>{dexLumiose=base;dexHyperspace=hyper;acquisition=locations;alphaGuide=alpha;renderDex();renderAlphas();renderAlphaExtras();renderMap();const name=new URLSearchParams(location.search).get('pokemon');if(name&&[...base,...hyper].some(p=>p.name===name))openDex(name)}).catch(()=>{$('#dexGrid').innerHTML='<div class="empty">The guide data could not be loaded. Refresh the page to retry.</div>';$('#alphaGrid').innerHTML='<div class="empty">Alpha data could not be loaded. Refresh the page to retry.</div>'});
+$('#dexSearch').addEventListener('input',()=>{state.dexFocused=null;setDexAddress(state.dexSource,'');renderDex()});$('#dexSort').addEventListener('change',renderDex);
+document.querySelectorAll('[data-dex-source]').forEach(b=>b.addEventListener('click',()=>{state.dexSource=b.dataset.dexSource;state.dexFilter='All';state.dexFocused=null;$('#dexSearch').value='';setDexAddress(state.dexSource,'');renderDex()}));
+Promise.all(['dex.json','hyperdex.json','dex-locations.json','alpha-guide-data.json'].map(path=>fetch(path).then(r=>{if(!r.ok)throw Error('Guide data unavailable');return r.json()}))).then(([base,hyper,locations,alpha])=>{dexLumiose=base;dexHyperspace=hyper;acquisition=locations;alphaGuide=alpha;renderDex();renderAlphas();renderAlphaExtras();renderMap();const target=readDexAddress(location.search);if(target.name)openDex(target.name,target.source)}).catch(()=>{$('#dexGrid').innerHTML='<div class="empty">The guide data could not be loaded. Refresh the page to retry.</div>';$('#alphaGrid').innerHTML='<div class="empty">Alpha data could not be loaded. Refresh the page to retry.</div>'});
 
 function bindPickups(root){root.querySelectorAll('[data-pickup]').forEach(box=>box.addEventListener('change',()=>{let key=box.dataset.pickup;box.checked?state.itemsDone.add(key):state.itemsDone.delete(key);try{localStorage.setItem('lumiose-atlas-items',JSON.stringify([...state.itemsDone]))}catch{}document.querySelectorAll(`[data-pickup="${key}"]`).forEach(other=>{other.checked=box.checked;other.closest('.pickup')?.classList.toggle('checked',box.checked)});updateItemProgress()}))}
 function updateItemProgress(){const total=Object.values(zoneItems).reduce((a,b)=>a+b.length,0);$('#itemProgress').textContent=`${state.itemsDone.size} of ${total} listed pickups checked`}
