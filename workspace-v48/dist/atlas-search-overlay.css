@@ -23,3 +23,9 @@
 .atlas-search-overlay [hidden]{display:none!important}
 @media(max-width:590px){.atlas-search-launcher-label{display:none}.atlas-tools .atlas-search-launcher{padding:4px 6px;min-width:34px}.atlas-search-panel{padding:.65rem .7rem .75rem}.atlas-search-overlay{width:calc(100% - 16px)}}
 @media(max-width:370px){.atlas-tools:has(.atlas-search-launcher)>img{display:none}}
+
+/* Open Search as a sheet above the lower safe area, not over the Back link. */
+.atlas-search-overlay{position:fixed;inset:auto 0 max(8px,env(safe-area-inset-bottom,0px),var(--atlas-search-occluded,0px));max-height:calc(var(--atlas-search-viewport,100dvh) - 20px)}
+.atlas-search-panel{max-height:calc(var(--atlas-search-viewport,100dvh) - 24px);box-sizing:border-box}
+@media(max-width:600px){.atlas-tools .atlas-search-launcher{min-width:44px}.atlas-tools .atlas-search-launcher-label{display:inline}.atlas-search-launcher svg{width:16px;height:16px}}
+@media(max-width:300px){.atlas-tools .atlas-search-launcher-label{display:none}}

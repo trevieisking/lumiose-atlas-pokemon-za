@@ -608,6 +608,55 @@ try {
     await page.waitForURL("**/guide-directory.html#browse-by-topic");
     await page.getByRole("searchbox",{name:"Search topics"}).waitFor();
     }
+
+    {
+      // Mobile and desktop: tools stay below the page and do not hide Back.
+      await page.goto(v48+"guide-directory.html");
+      const bottom=page.locator(".atlas-tools");
+      const back=page.getByRole("link",{name:/Back to walkthrough/}).first();
+      const srch=bottom.getByRole("button",{name:"Search Atlas",exact:true});
+      await srch.waitFor();
+      await page.waitForFunction(()=>{
+        const b=document.querySelector(".atlas-tools")?.getBoundingClientRect();
+        return b && innerHeight-b.bottom>=4 && innerHeight-b.bottom<30;
+      });
+      const b=await bottom.boundingBox(),a=await back.boundingBox();
+      assert.ok(a.x+a.width/2>width/2 && a.y<100 && a.y+a.height<b.y);
+      assert.ok(b.x>=0 && b.x+b.width<=width && b.height>=48);
+      await page.evaluate(()=>scrollTo(0,750));
+      await page.waitForFunction(()=>scrollY>500);
+      const scrolled=await bottom.boundingBox();
+      assert.ok(Math.abs(scrolled.y-b.y)<2);
+      for(const title of ["Search Atlas","Share this guide page","Rate / report"]){
+        const control=bottom.getByRole("button",{name:title,exact:true});
+        const rect=await control.boundingBox();
+        assert.ok(rect.width>=44 && rect.height>=44,title);
+      }
+      await srch.click();
+      const sheet=page.getByRole("dialog",{name:"Search Atlas",exact:true});
+      await sheet.waitFor();
+      const open=await sheet.boundingBox();
+      assert.ok(open && height-open.y-open.height<30);
+      await sheet.getByRole("searchbox").fill("Pikachu");
+      await sheet.getByRole("link",{name:"Pikachu",exact:true}).waitFor();
+      await page.keyboard.press("Escape");
+      assert.ok(await srch.evaluate(el=>document.activeElement===el));
+      await bottom.getByRole("button",{name:"Rate / report"}).click();
+      const report=page.getByRole("region",{name:"Rate this guide or report a problem"});
+      await report.waitFor();
+      const form=await report.boundingBox();
+      assert.ok(form.y>=0 && form.y+form.height<=b.y);
+      await report.getByRole("button",{name:"Close feedback"}).click();
+      assert.ok(await bottom.getByRole("button",{name:"Rate / report"}).evaluate(el=>document.activeElement===el));
+      await page.goto(v48+"guide-directory.html");
+      await back.click();
+      await page.waitForURL("**/index.html#walkthrough");
+      await page.goto(v48+"sewers.html");
+      const mapsBack=page.getByRole("link",{name:/Back to Lumiose Maps/}).first();
+      const href=await mapsBack.getAttribute("href");
+      await mapsBack.click();
+      await page.waitForURL("**/"+href);
+    }
     assert.deepEqual([...new Set(failedLocal)], [], "Broken local requests including sewers");
     await page.close();
   }
