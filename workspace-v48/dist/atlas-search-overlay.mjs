@@ -45,12 +45,27 @@ const GUIDE_NUMBERS = [
 function rank(rows, raw){
   const query=folded(raw), terms=query.split(' ').filter(Boolean);
   if(!terms.length)return [];
+  const tm = query.match(/^tm(\d{1,3})$/);
+  if (tm) {
+    const hits = rows.filter(row => row.tmNumber === Number(tm[1]));
+    if (hits.length) {
+      // Actual photo guides first; keep other matching acquisition entries.
+      return hits.sort((a,b) => Number(b.id.startsWith('photo-')) - Number(a.id.startsWith('photo-')));
+    }
+    // Keep existing exact mentions as a fallback, never TM013 for TM001.
+    return rows.filter(row => row.search.split(' ').includes(query));
+  }
   for (const [pattern, prefix] of GUIDE_NUMBERS) {
     const match = query.match(pattern);
     if (match) return rows.filter(row => row.id === prefix + Number(match[1]));
   }
+  const tmTerm = /^tm(\d{1,3})$/;
+  const wantedTMs = terms.map(t => Number(t.match(tmTerm)?.[1])).filter(Number.isInteger);
   return rows.flatMap(row=>{
-    if(!terms.every(t=>row.search.includes(t)))return [];
+    if(!terms.every(t=>{
+      const code=t.match(tmTerm);
+      return code ? row.tmNumber===Number(code[1]) || row.search.split(' ').includes(t) : row.search.includes(t);
+    }))return [];
     let score=0;
     if(row.titleFold===query)score+=180;
     if(row.titleFold.startsWith(query))score+=75;
@@ -58,6 +73,7 @@ function rank(rows, raw){
     if(row.keys.includes(query))score+=18;
     score+=terms.reduce((n,t)=>n+(row.titleFold.includes(t)?10:row.keys.includes(t)?3:1),0);
     if(row.type==='sewer')score+=2;
+    if(wantedTMs.includes(row.tmNumber))score+=row.id.startsWith('photo-')?400:150;
     return [{row,score}];
   }).sort((a,b)=>b.score-a.score||a.row.title.localeCompare(b.row.title)).map(x=>x.row);
 }
