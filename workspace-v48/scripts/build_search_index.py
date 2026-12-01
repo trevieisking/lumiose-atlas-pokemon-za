@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""Build the public, relative-URL Atlas search index from authored guide data."""
+from __future__ import annotations
+from collections import Counter, defaultdict
+from functools import lru_cache
+from html import unescape
+from html.parser import HTMLParser
+import argparse
+import json
+from pathlib import Path
+import re
+import textwrap
+from urllib.parse import parse_qs, urlencode, urlsplit
+
+
+class Markup(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ids: set[str] = set()
+        self.chunks: list[str] = []
+        self.quiet = 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get('id'):
+            self.ids.add(attrs['id'])
+        if tag in ('style', 'script'):
+            self.quiet += 1
+        elif tag in ('p', 'li', 'div', 'h2', 'h3', 'h4', 'br'):
+            self.chunks.append(' ')
+
+    def handle_endtag(self, tag):
+        if tag in ('style', 'script'):
+            self.quiet = max(0, self.quiet - 1)
+        elif tag in ('p', 'li', 'div', 'h2', 'h3', 'h4'):
+            self.chunks.append(' ')
+
+    def handle_data(self, data):
+        if not self.quiet:
+            self.chunks.append(data)
+
+
+def plain(value):
+    s = str(value or '')
+    # Keep link labels but not URLs or Markdown syntax from photographic field notes.
+    s = re.sub(r'!?\[([^\]]+)\]\([^)]*\)', r'\1', s)
+    if re.search(r'<[/a-zA-Z]', s):
+        p = Markup()
+        p.feed(s)
+        s = ''.join(p.chunks)
+    s = re.sub(r'https?://[^\s<]+', '', unescape(s))
+    return ' '.join(s.replace('**', '').replace('`','').split())
+
+
+def shorter(value, limit):
+    return textwrap.shorten(plain(value), width=limit, placeholder='…')
+
+
+def join(*values):
+    return ' · '.join(x for a in values if (x := plain(a)))
+
+
+def region_ranges(s):
+    if isinstance(s,list): return s, ''
+    return s.get('stars',[]), s.get('note','')
+
+
+def tagged_text(markup, tag):
+    return [p for v in re.findall(rf'<{tag}\b[^>]*>(.*?)</{tag}>', markup, re.I|re.S) if (p:=plain(v))]
+
+
+def exported_object(source, name):
+    m = re.search(rf'^export const {name}\s*=\s*({{.*?^}});', source, flags=re.M | re.S)
+    if not m:
+        raise ValueError(f'Missing public export {name}')
+    return json.loads(re.sub(r',\s*}$','}',m[1]))
+
+
+def js_row_strings(source, name):
+    # The authoring format is a one-line list of literals per mission, with
+    # optional escaped apostrophes; never evaluate arbitrary JavaScript.
+    block = source.split(f'export const {name} = [',1)[1].split('].map(',1)[0]
+    strings = re.compile(r"'((?:[^'\\]|\\.)*)'|\"((?:[^\"\\]|\\.)*)\"")
+    def string_value(a, b):
+        return (a or b).replace("\\'", "'").replace('\\"','"').replace('\\\\','\\')
+    for line in block.splitlines():
+        if (m:=re.match(r'\s*\[(\d+)\s*,',line)):
+            yield int(m[1]), [string_value(a,b) for a,b in strings.findall(line[m.end():])]
+
+
+def build(dist):
+    @lru_cache(None)
+    def load(name):
+        return json.loads((dist/name).read_text(encoding='utf-8'))
+
+    @lru_cache(None)
+    def read(name):
+        return (dist/name).read_text(encoding='utf-8')
+
+    @lru_cache(None)
+    def anchors(name):
+        p = Markup()
+        p.feed(read(name))
+        return p.ids
+
+    rows, ids = [], set()
+
+    def add(id, type, title, summary, href, *kw):
+        if id in ids: raise ValueError(f'Duplicate search ID {id}')
+        url = urlsplit(href)
+        if url.scheme or url.netloc or not re.fullmatch(r'[a-z0-9-]+\.html', url.path):
+            raise ValueError(f'Unsafe public link {href}')
+        if not (dist/url.path).is_file() or (url.fragment and url.fragment not in anchors(url.path)):
+            raise ValueError(f'Broken public destination {href}')
+        if any(block in url.path for block in ('feedback', 'diagnostic','test', 'report')):
+            raise ValueError(f'Private route in index {href}')
+        keywords = list(dict.fromkeys(x for k in kw if (x:=shorter(k,128))))
+        row = dict(id=id, type=type, title=plain(title), summary=shorter(summary,242), href=href, keywords=keywords)
+        if not row['title'] or not row['summary']:
+            raise ValueError(f'Blank title or summary {id}')
+        ids.add(id)
+        rows.append(row)
+
+    guidance = read('atlas-mission-guidance.js')
+    main = exported_object(guidance,'mainGuidance')
+    hyper = exported_object(guidance,'hyperspaceGuidance')
+    for n, fields in js_row_strings(read('data.js'),'missions'):
+        title, route = fields[:2]
+        # The quick playable objective comes from the mission list. Index the
+        # detailed guide's encounter headings; keep longer steps on the page.
+        headings = tagged_text(main[str(n)]['route'],'h4')[:16]
+        add(f'mission-{n}', 'mission', f'Main Mission {n:02}: {title}', route,
+            f'walkthrough.html#mission-{n}', f'mission {n}', f'#{n:02}', 'story walkthrough', *headings)
+
+    for record in load('side-guide.json'):
+        n, name = record['number'],record['name']
+        label = f'{int(n):03}' if n.isdigit() else n
+        solution = [plain(v) for v in record.get('solution',[]) if plain(v)]
+        reward = [plain(v) for v in record.get('reward',[]) if plain(v)]
+        answer = join(' '.join(solution[:2]) or record.get('unlock'), record.get('location'))
+        add(f'side-{n}', 'side-mission', f'Side Mission {label}: {name}', answer,
+            f'side-missions.html#quest-{n}', f'side mission {n}', f'side mission {label}', f'#{label}',
+            'side quest optional request', record.get('unlock'), record.get('location'),
+            *reward[:3], *solution[1:4])
+
+    for rec in load('hyper.json'):
+        n, title = rec['number'], rec['name']
+        steps = tagged_text(hyper[str(n)],'li')
+        add(f'hyper-{n}', 'hyperspace', f'Hyperspace Mission {n:02}: {title}',
+            ' '.join(steps[:2]), f'mega-dimension.html#hyper-{n}',
+            f'hyperspace mission {n}', f'DLC mission {n}', 'Mega Dimension', *steps[1:4])
+
+    locations = load('dex-locations.json')
+    guides = exported_object(read('dex-capture-guides.mjs'),'captureGuides')
+    verified = exported_object(read('dex-verified-routes.mjs'),'verifiedRoutes')
+    zone_by_name = defaultdict(list)
+    for n, names in load('zone-rosters.json').items():
+        for name in names:
+            zone_by_name[name].append(n)
+    sewer_encounters = {}
+    for m in re.finditer(r"\{name:'[^']+', national:(\d+), ordinary:'([^']+)', alpha:'([^']+)'(?:, direction:'([^']*)')?\}",read('dex-sewer-routes.mjs')):
+        national, ordinary, alpha, direction = m.groups()
+        sewer_encounters[int(national)] = join(f'Main Access sewers, Lv. {ordinary}; chance Alpha Lv. {alpha}',direction)
+    for key, file, dex_label in [('lumiose','dex.json','Lumiose'),('hyperspace','hyperdex.json','Hyperspace')]:
+        for p in load(file):
+            name, n, types, stats = p['name'],p['number'],p['types'],p['stats']
+            stats_text = ' · '.join(f'{label} {v}' for label,v in zip(('HP','Atk','Def','Sp.Atk','Sp.Def','Spe'),stats))
+            no, stat_terms = str(n), [' '.join(types)+' type', stats_text, f'National #{p["national"]}',f'{dex_label} Pokédex #{n}']
+            base_href = 'index.html?' + urlencode(dict(dex=key,pokemon=name)) + '#pokedex'
+            parts, capture = [], ''
+            if key == 'lumiose':
+                exact = tagged_text(verified.get(no,''),'p')
+                city = guides.get(no,{})
+                generic = locations['base'].get(no,[])
+                area = zone_by_name[name]
+                zone_text = 'Wild Zones '+', '.join(area) if len(area)>1 else ('Wild Zone '+area[0] if area else '')
+                underground = sewer_encounters.get(p['national'],'')
+                generic_text = join((f'From {generic[0]}' if generic and generic[0] else None),*(generic[1:2]))
+                route_parts = [*exact[:2],*city.get('directions',[])[:2],*city.get('additional',[])[:1],underground,generic_text,zone_text]
+                capture = next((x for x in [exact[0] if exact else '', *(city.get('directions',[])[:1]), underground, generic_text, zone_text] if x),'')
+                parts = [*route_parts, *(f'Wild Zone {z}' for z in area)]
+            else:
+                stars,note = region_ranges(locations['hyper'].get(no,{}))
+                star_text = 'Hyperspace danger '+', '.join(str(s)+'★' for s in stars) if stars else ''
+                capture = join(star_text,note)
+                parts = [star_text,note,'Mega Dimension portal']
+            # Stats stay visible for every Pokémon; provide the most useful
+            # capture lead where the Atlas actually has one, without inventing it.
+            summary = join('/'.join(types),stats_text,shorter(capture,168) or 'See the Pokédex entry for capture notes.')
+            add(f'dex-{key}-{n}', 'pokemon', name,summary,base_href,'Pokémon Pokédex catch find evolve stats',*stat_terms,*parts)
+
+    for zone, items in load('zone-items.json').items():
+        for index, p in enumerate(items):
+            photo, name, clue = p.get('photoAnchor'),p['name'],p.get('method')
+            href = (f'collectible-fieldbook.html#{photo}' if photo and photo in anchors('collectible-fieldbook.html')
+                    else f'items.html#zone-{zone}')
+            add(f'zone-item-{zone}-{index}', 'item', f'{name} · Wild Zone {zone}',
+                join(clue or 'See the Wild Zone checklist; exact pickup details are not recorded here.',
+                     f'Quantity {p["quantity"]}' if p.get('quantity') else None),
+                href, name, f'Wild Zone {zone}', 'items pickups')
+    for p in load('collectible-photo-register.json')['entries']:
+        name, area = p['name'],p.get('location')
+        note = p.get('notes') or ' '.join(p.get('directions',[]))
+        if isinstance(note,list): note = ' '.join(note)
+        add(f'photo-{p["id"]}', 'item', p.get('title') or join(name,area),
+            join(area,note) if note else join(area,'Open the verified photo location and approach notes.'),
+            f'collectible-fieldbook.html#{p["id"]}', name,area,'photographs screenshot fieldbook',
+            p.get('category'))
+    for p in load('screw-areas.json'):
+        n = p['number']
+        add(f'screw-{n}','item',f'Colorful Screw #{n}',join(p.get('district'),p.get('location'),'Approximate checklist clue.'),
+            'index.html#items', f'screw {n} colourful screw {n}',p.get('district'),'roof scaffold collectible')
+    for p in load('sewer-photo-register.json')['pickups']:
+        add(p['id'], 'sewer', f'{p["name"]} · Lumiose Sewers',
+            join(p.get('placement'),f'Main Access map pin {p["pin"]}'),
+            f'sewers.html#{p["id"]}',p['name'],'sewer underground pickup',f'pin {p["pin"]}')
+    for n, names in load('zone-rosters.json').items():
+        add(f'zone-{n}', 'topic', f'Wild Zone {n}', 'Pokémon: '+', '.join(names),
+            f'maps.html#zone-{n}',f'zone {n}', 'map roster Pokémon catch alpha', ' '.join(names))
+    for zone in sorted(anchors('sector-maps.html')):
+        if not (m := re.fullmatch(r'(bleu|jaune|magenta|rouge|vert)-(\d+)', zone)):
+            continue
+        district, number = m.groups()
+        label = f'{district.title()} Sector {number}'
+        add(f'sector-{zone}','topic',label,f'Open the {label} close-up for local routes, map images and access clues.',
+            f'sector-maps.html#{zone}',f'{district} sector {number}', 'city district map roofs holovators')
+    # Explicit allowlist for public guides. No whole-site crawl can inadvertently
+    # add the feedback/admin tools, unpublished draft notes or personal data.
+    topics = [
+        ('directory','Find a guide','All public guide chapters organised by what you want to do.','guide-directory.html','navigation menu chapters quick links'),
+        ('journey','Complete journey route','Follow the main story, side requests and Mega Dimension in play order.','journey.html','start play order walkthrough progress'),
+        ('walkthrough','Walkthrough and saved story progress','Track all 42 story and postgame missions on this device.','index.html#walkthrough','story missions check marks'),
+        ('side-tracker','Side missions and saved progress','Find or track 200 numbered requests and three EX missions.','index.html#sidequests','side quests optional checklist'),
+        ('pokedex','Lumiose & Hyperspace Pokédex','Search regional Pokédex entries, stats, and capture directions.','index.html#pokedex','base game DLC all Pokémon'),
+        ('alpha','Alpha Fieldbook','Find Alpha encounters by city area, fixed spawn and mission.','alphas.html','alpha pokemon red eyes alpha levels'),
+        ('legends','Legendary and mythical collection','Follow the story, gifts and DLC routes for legendary and mythical Pokémon.','legendaries.html','Xerneas Yveltal Zygarde Mewtwo Diancie'),
+        ('shiny','Shiny hunting','Build a shiny-hunting route and see documented preparation.','shiny-hunting.html','shiny charm hunt'),
+        ('mable','Mable’s research and rewards','Catch, evolve and survey Wild Zones. Mable gives the Shiny Charm at research level 50.','mable-research.html#reward-list','research tasks shiny charm'),
+        ('maps','Lumiose maps and Wild Zones','Find city location maps and individual Wild Zone close-ups.','maps.html','city map wild zones districts'),
+        ('explorer','Interactive Lumiose map','Explore city locations and switch map overlays.','atlas-explorer.html','map explorer coordinates layers'),
+        ('sewers','Lumiose Sewers: Main Access','See the route into the sewers, the eleven pickup pins, Pokémon encounters and original photos.','sewers.html','sewer underground tunnel main mission 19 side mission 57'),
+        ('sewer-access','Sewers entrance and revisit','Enter through the Bleu Sector 7 Clawitzer fountain in Main Mission 19; return after starting Side Mission 57 using the underground path at Wild Zone 5.','sewers.html#access','ice beam fountain returning Camerupt Entrepreneur'),
+        ('sewer-photos','Sewers photo gallery','Open the original sewer survey photos at full size.','sewers.html#photos','sewer map photographs screenshots'),
+        ('item-checklist','Item Atlas and Colorful Screw checklist','Track Wild Zone pickups and Colorful Screws on this device.','index.html#items','colourful screws items saved progress'),
+        ('photos','Photographic collectible fieldbook','See original approach, map, pickup and access photos for TMs, items and Colorful Screws.','collectible-fieldbook.html','gallery item photo screenshots'),
+        ('bosses','Boss battle plans','Find counters and arena tactics for Rogue Mega, DLC and legendary battles.','boss-guide.html','combat weakness rogue mega dodge counter'),
+        ('zygarde','Zygarde: all three Formes','Prepare for the postgame fight, read attack patterns and time each dodge.','boss-guide.html#zygarde-fight','serpent cell 10 percent 50 percent complete forme, finale, final boss, core enforcer'),
+        ('royale','Story Z-A Royale promotion battles','See opponent teams and ticket objectives for the story rankings.','royale-guide.html','story promotion ranks Z A challenger ticket'),
+        ('ranked','Ranked Battles and Mega Stone rewards','See online Ranked Battles and how seasonal Mega Stone rewards work.','battles.html','competitive ranked online mega stones'),
+        ('types','Type matchups and weaknesses','Check strengths, resistances and immunities for all 18 types.','type-chart.html','effectiveness weakness double super effective'),
+        ('dlc','Mega Dimension expansion','Follow 14 Hyperspace missions and plan portal exploration.','mega-dimension.html','DLC Hoopa Ansha distortions'),
+        ('hyperspace-maps','Hyperspace maps','Compare recurring Hyperspace layouts before following the live portal marker.','hyperspace-maps.html','DLC Hoopa distortion footprint map'),
+        ('berries','Berries and donut recipes','Check berries, flavour effects and Hyperspace donut preparation.','index.html#berries','Hyper Berry Ansha timer ingredients'),
+        ('city-life','City Life guide','Browse cafés, restaurants, useful services, training, photography and repeatable challenges.','game-content.html','places shops fashion food training'),
+        ('shops','Shops, Mega Shards and supplies','See who sells supplies and how to exchange Mega Shards or spend Colorful Screws.','shops.html','store Pokédollars Mega Stones Quasartico'),
+        ('clothing','Clothing and fashion','Shop the five arcades and locate outfits, accessories and unlocks.','clothing-guide.html','fashion outfits wardrobe boutiques'),
+        ('hair','Hair and beauty','Locate all five salons and find hairstyle, colour and makeup options.','hair-beauty-guide.html','hairstyle makeup face colour'),
+        ('gifts','Mystery Gifts and online rewards','Find gift-claim instructions and separate online rewards from story unlocks.','rewards.html','special event distribution codes mystery gift'),
+        ('home','Pokémon HOME connection','See the HOME fieldbook, gifts, and registering catches in HOME.','home-connection.html','transfer deposit register free gift'),
+        ('essentials','Essentials for new players','Catch, evolve, master moves and learn game controls.','index.html#essentials','beginner controls basics evolution catching'),
+        ('starters','Starter Pokémon','Compare Z-A’s three starters by type and stats.','index.html#starters','Chikorita Tepig Totodile new player'),
+        ('secrets','Secrets and tricks','Browse extra game tips and optional discoveries.','index.html#secrets','hidden secrets tips'),
+        ('coverage','Coverage and known gaps','See what the guide verifies and what still needs an in-game check.','coverage.html','sources credits known missing coverage')
+    ]
+    for id,title,summary,href,kw in topics:
+        add(f'topic-{id}','topic',title,summary,href,kw)
+    game = load('game-content-data.json')
+    city_sections = {
+        'cafes':'See café locations, menus and prices.',
+        'restaurants':'See the repeatable three-course restaurant battles.',
+        'services':'Find useful NPCs and services around Lumiose.',
+        'training':'Learn ways to level up and train Pokémon.',
+        'titles':'Browse titles and what unlocks them.',
+        'multiplayer':'Find trade, battle and music features.',
+        'photo':'Take in-game photos and customise your look.',
+        'challenges':'Find repeatable activities, battles and challenges.',
+        'world':'Check time, weather, and trainer health.',
+        'acquisition':'Find gift Pokémon and NPC trade routes.',
+        'completion':'A route for finishing side content and collection.'
+    }
+    for slug,title in game['sections']:
+        add(f'city-{slug}','topic',title,city_sections[slug],f'game-content.html#{slug}','City Life',slug)
+    for section in ('cafes','restaurants','services'):
+        for row in game[section]:
+            id,name = row['id'],row['name']
+            summary = join(row.get('location'),row.get('unlock'),row.get('description'),
+                           f'{len(row["menu"])} menu choices' if row.get('menu') else None)
+            add(f'city-{id}','topic',name,summary,f'game-content.html#{id}','City Life',section,
+                *(x['name'] for x in row.get('menu',[]) if x.get('name')))
+    counts = Counter(x['type'] for x in rows)
+    expect = {'mission':42,'side-mission':203,'hyperspace':14,'pokemon':364,'sewer':11}
+    for k,v in expect.items(): assert counts[k]==v,(k,counts[k])
+    for x in (r for r in rows if r['type']=='pokemon'):
+        q=parse_qs(urlsplit(x['href']).query)
+        assert q['dex'][0] in ('lumiose','hyperspace') and q['pokemon'][0]==x['title']
+    return {'version':1,'entries':rows}, dict(sorted(counts.items()))
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('dist',type=Path)
+    parser.add_argument('output',type=Path)
+    args=parser.parse_args()
+    data, counts=build(args.dist)
+    args.output.write_text(json.dumps(data, ensure_ascii=False, separators=(',',':'))+'\n',encoding='utf-8')
+    print(json.dumps({'entries':len(data['entries']),'types':counts,'bytes':args.output.stat().st_size},ensure_ascii=False))
+
+
+if __name__=='__main__': main()

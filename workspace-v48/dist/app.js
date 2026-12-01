@@ -69,7 +69,7 @@ function setView(name,options={}){
   window.scrollTo({top:0,behavior:'instant'});
   if(options.mission){const target=document.querySelector(`#mission-${options.mission}`);if(target){target.classList.add('open');target.scrollIntoView({behavior:'smooth',block:'center'})}}
   if(name==='sidequests'&&options.sideQuest)revealSideQuest(options.sideQuest);
-  document.title=`${name==='home'?'Free Online Player’s Guide':name[0].toUpperCase()+name.slice(1)+' · Free Online Player’s Guide'} | Pokémon Legends: Z-A`;
+  document.title=name==='home'?'Atlas: The Interactive Pokémon Legends: Z-A Online Walkthrough Guide':`${name[0].toUpperCase()+name.slice(1)} · Lumiose Atlas | Pokémon Legends: Z-A`;
 }
 document.addEventListener('click',e=>{
   const dexGo=e.target.closest('[data-dex-name]');if(dexGo){e.preventDefault();openDex(dexGo.dataset.dexName,dexGo.dataset.dexSource);return}

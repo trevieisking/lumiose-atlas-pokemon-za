@@ -491,3 +491,9 @@ export function mountReadAloud(doc = document) {
 }
 
 if (typeof document !== 'undefined') mountReadAloud();
+
+// Load the optional player search independently so a failed index or search
+// request cannot disable Read Aloud on any existing guide page.
+if (typeof document !== 'undefined') {
+  import('./atlas-search-overlay.mjs').catch(() => {});
+}

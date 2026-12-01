@@ -1,0 +1,149 @@
+const MODULE_ROOT = new URL('./', import.meta.url);
+const INDEX = new URL('./atlas-search-index.json', MODULE_ROOT);
+const TYPES = { mission:'Main mission', 'side-mission':'Side mission', hyperspace:'Hyperspace mission', pokemon:'Pokémon', item:'Item / TM', sewer:'Sewer pickup', topic:'Guide' };
+const QUICK = [['Lumiose Sewers','maps.html#sewer-maps'],['Pokédex','index.html#pokedex'],['Boss Battles','boss-guide.html'],['Item and TM guide','items.html']];
+const PAGE_SIZE = 18;
+const make = (tag, cls, text) => {
+  const el = document.createElement(tag);
+  if (cls) el.className=cls;
+  if (text) el.textContent=text;
+  return el;
+};
+const folded = value => String(value??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/colourful/g,'colorful').replace(/t\s*m\s*0*(\d{1,3})\b/g,'tm$1').replace(/[^a-z0-9%]+/g,' ').trim();
+const safeLink = href => {
+  try {
+    if (!/^[a-z0-9-]+\.html(?:[?#]|$)/i.test(href)) return null;
+    const link = new URL(href,MODULE_ROOT);
+    return link.origin===MODULE_ROOT.origin && link.pathname.startsWith(MODULE_ROOT.pathname) ? link.href : null;
+  } catch { return null; }
+};
+let rowsPromise;
+function load(){
+  if(!rowsPromise)rowsPromise=fetch(INDEX).then(r=>{
+    if(!r.ok)throw new Error('Search unavailable');
+    return r.json();
+  }).then(data=>{
+    if(data.version!==1||!Array.isArray(data.entries))throw new Error('Search format');
+    return data.entries.flatMap(row=>{
+      const href=safeLink(row.href);
+      if(!href||typeof row.title!=='string'||typeof row.summary!=='string')return [];
+      const title=folded(row.title), keys=folded([TYPES[row.type],...(Array.isArray(row.keywords)?row.keywords:[])].join(' '));
+      return [{...row,href,titleFold:title,keys,search:title+' '+keys+' '+folded(row.summary)}];
+    });
+  }).catch(e=>{rowsPromise=null;throw e;});
+  return rowsPromise;
+}
+function rank(rows, raw){
+  const query=folded(raw), terms=query.split(' ').filter(Boolean);
+  if(!terms.length)return [];
+  return rows.flatMap(row=>{
+    if(!terms.every(t=>row.search.includes(t)))return [];
+    let score=0;
+    if(row.titleFold===query)score+=180;
+    if(row.titleFold.startsWith(query))score+=75;
+    if(row.titleFold.includes(query))score+=36;
+    if(row.keys.includes(query))score+=18;
+    score+=terms.reduce((n,t)=>n+(row.titleFold.includes(t)?10:row.keys.includes(t)?3:1),0);
+    if(row.type==='sewer')score+=2;
+    return [{row,score}];
+  }).sort((a,b)=>b.score-a.score||a.row.title.localeCompare(b.row.title)).map(x=>x.row);
+}
+function mount(){
+  if(document.querySelector('#atlas-search-overlay'))return;
+  const header=document.querySelector('header');
+  if(!header)return; // Owner-only pages have no player search surface.
+  const start=make('button','atlas-search-launcher');
+  start.type='button';
+  start.setAttribute('aria-label','Search Atlas');
+  start.setAttribute('aria-haspopup','dialog');
+  start.setAttribute('aria-expanded','false');
+  start.setAttribute('aria-controls','atlas-search-overlay');
+  const glyph=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  for(const [k,v] of Object.entries({viewBox:'0 0 24 24','aria-hidden':'true',focusable:'false'}))glyph.setAttribute(k,v);
+  const c=document.createElementNS(glyph.namespaceURI,'circle');
+  for(const [k,v] of Object.entries({cx:'10.8',cy:'10.8',r:'6.5'}))c.setAttribute(k,v);
+  const path=document.createElementNS(glyph.namespaceURI,'path');
+  path.setAttribute('d','m16 16 4 4');glyph.append(c,path);
+  start.append(glyph,make('span','atlas-search-launcher-label','Search'));
+  const style=make('link');style.rel='stylesheet';style.href=new URL('./atlas-search-overlay.css',MODULE_ROOT);
+  document.head.append(style);
+  const top=document.querySelector('.atlas-tools');
+  if(top)top.prepend(start);
+  else (header.querySelector('.guide-subpage-actions')||header).append(start);
+  const dialog=make('dialog','atlas-search-overlay');
+  dialog.id='atlas-search-overlay';
+  dialog.setAttribute('aria-labelledby','atlas-search-heading');
+  dialog.setAttribute('data-read-aloud-skip','');
+  const head=make('div','atlas-search-heading-row');
+  const heading=make('h2','', 'Search Atlas');heading.id='atlas-search-heading';
+  const close=make('button','atlas-search-close','×');close.type='button';close.setAttribute('aria-label','Close search');
+  head.append(heading,close);
+  const label=make('label','atlas-search-field-label','Search guides, Pokémon, missions and items');label.htmlFor='atlas-search-query';
+  const query=make('input','atlas-search-query');query.id='atlas-search-query';query.type='search';query.autocomplete='off';query.placeholder='Try Waterfall, Zygarde or Main Mission 19';query.spellcheck=false;
+  const rules=make('p','atlas-search-status','Type at least two characters to see answers.');rules.setAttribute('role','status');
+  const quick=make('ul','atlas-search-quick');
+  for(const [name,url] of QUICK){
+    const item=make('li'),a=make('a','',name);a.href=safeLink(url);item.append(a);quick.append(item);
+  }
+  const list=make('ul','atlas-search-results');list.setAttribute('aria-label','Search results');
+  const more=make('button','atlas-search-more','Show more results');more.type='button';more.hidden=true;
+  const body=make('div','atlas-search-scroll');body.append(rules,quick,list,more);
+  const panel=make('section','atlas-search-panel');panel.append(head,label,query,body);
+  dialog.append(panel);document.body.append(dialog);
+  let generation=0, matches=[], rendered=0, timer;
+  function append(){
+    for(const row of matches.slice(rendered,rendered+PAGE_SIZE)){
+      const li=make('li'), tag=make('span','atlas-search-type',TYPES[row.type]||'Guide');
+      const a=make('a','atlas-search-result-title',row.title);a.href=row.href;
+      const snippet=make('p','atlas-search-snippet',row.summary);
+      li.append(tag,a,snippet);list.append(li);
+    }
+    rendered=list.children.length;
+    more.hidden=rendered>=matches.length;
+    if(!more.hidden)more.textContent='Show '+Math.min(PAGE_SIZE,matches.length-rendered)+' more results';
+  }
+  async function search(){
+    const request=++generation, text=query.value.trim();
+    list.replaceChildren();matches=[];rendered=0;more.hidden=true;
+    quick.hidden=folded(text).length>=2;
+    if(!quick.hidden){rules.textContent='Type at least two characters to see answers.';return;}
+    rules.textContent='Searching Atlas…';
+    try{
+      const rows=await load();
+      if(request!==generation||!dialog.open)return;
+      matches=rank(rows,text);
+      rules.textContent=matches.length ? matches.length+(matches.length===1?' answer':' answers') : 'No answers found. Try a shorter name or a TM number.';
+      append();
+    }catch{
+      if(request===generation&&dialog.open){rules.textContent='Search couldn’t load. Try typing again, or use a guide shortcut below.';quick.hidden=false;}
+    }
+  }
+  start.addEventListener('click',()=>{
+    if(dialog.open)return;
+    dialog.showModal();start.setAttribute('aria-expanded','true');
+    query.focus({preventScroll:true});
+    if(query.value)search();
+    else load().catch(()=>{});
+  });
+  close.addEventListener('click',()=>dialog.close());
+  // Chromium clears a focused search input on Escape by default. Give
+  // Escape to the dialog so keyboard users can always return to the page.
+  dialog.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();event.stopPropagation();dialog.close();}
+  },true);
+  dialog.addEventListener('click',event=>{
+    // Matching links can point to the page already open, e.g. a different
+    // Atlas tab in index.html. Let the browser follow the link, but close first.
+    if(event.target.closest?.('a[href]')&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)dialog.close();
+  });
+  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+  dialog.addEventListener('close',()=>{
+    clearTimeout(timer);generation++;
+    start.setAttribute('aria-expanded','false');
+    start.focus({preventScroll:true});
+  });
+  query.addEventListener('input',()=>{clearTimeout(timer);generation++;timer=setTimeout(search,90);});
+  more.addEventListener('click',()=>{const old=rendered;append();list.children[old]?.querySelector('a')?.focus();});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
+else mount();
