@@ -642,7 +642,7 @@ try {
       await page.keyboard.press("Escape");
       assert.ok(await srch.evaluate(el=>document.activeElement===el));
       await bottom.getByRole("button",{name:"Rate / report"}).click();
-      const report=page.getByRole("region",{name:"Rate this guide or report a problem"});
+      const report=page.getByRole("dialog",{name:"Help us improve the guide"});
       await report.waitFor();
       const form=await report.boundingBox();
       assert.ok(form.y>=0 && form.y+form.height<=b.y);
