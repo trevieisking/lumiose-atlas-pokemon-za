@@ -151,6 +151,11 @@ function rank(rows, raw){
     const match = query.match(pattern);
     if (match) return rows.filter(row => row.id === prefix + Number(match[1]));
   }
+  const giftSpecies = ['yveltal','xerneas'].filter(name=>terms.includes(name));
+  if(giftSpecies.length===1 && (/\b(?:mystery gift|password|code|distribution|redeem|claim)\b/.test(query) || (/\bshiny\b/.test(query) && !/\b(?:lock(?:ed)?|weakness(?:es)?|stats?|type matchup)\b/.test(query)))){
+    const hit=rows.find(row=>row.id==='topic-gift-shiny-'+giftSpecies[0]);
+    if(hit)return [hit];
+  }
   const detail = dexAnswer(rows, query);
   if(detail) return detail;
   const tmTerm = /^tm(\d{1,3})$/;

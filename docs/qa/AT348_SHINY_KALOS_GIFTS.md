@@ -1,0 +1,6 @@
+# AT-348: Shiny Yveltal Mystery Gift announcement
+
+- Pokémon UK confirms the 10 December 2026 start. The [official Asia campaign announcement](https://asia-press.portal-pokemon.com/press-release/pokemon-legends-z-a_20261112/) gives the scheduled end date of 4 February 2027 and says the password is announced on 10 December. The [official Japanese announcement](https://www.pokemon.co.jp/info/2026/11/261112_gm01.html) confirms the Nintendo Account, no paid membership, and per-save conditions. Do not infer an exact UK cutoff time.
+- List this separately from the confirmed Level 100 Shiny Xerneas distribution and separate again from the Level 75 story Yveltal. No Yveltal code, gift level or IVs are asserted before official confirmation; recheck on the first day.
+- Search by species plus gift wording should lead directly to its matching reward card. Unqualified species lookups still lead to the Pokédex; the ordinary story encounter is unchanged. No new progress storage, analytics, photos, map pins or account changes.
+- Generated index: 1,345 rows, with all 1,343 previous rows byte-equivalent as parsed. 2,276 lookup assertions pass locally. Pages runs the phone/desktop overlay and cross-link checks against the rendered build.

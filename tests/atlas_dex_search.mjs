@@ -63,4 +63,17 @@ for(const [query,title,target] of [
 ]){
   const result=rank(rows,query)[0];assert.equal(result?.title,title,query);assert.match(result.summary,target,query);count++;
 }
+for(const [query, species, line] of [
+  ['Shiny Yveltal','yveltal',/password is due on 10 December/],
+  ['when can I claim Shiny Yveltal','yveltal',/4 February 2027/],
+  ['Yveltal code','yveltal',/Get with Code\/Password/],
+  ['Shiny Xerneas','xerneas',/Level 100.*CELEBRATE30TH/],
+  ['what is the Xerneas Mystery Gift password','xerneas',/CELEBRATE30TH/],
+]){
+  const hit=rank(rows,query)[0];
+  assert.equal(hit?.href,'rewards.html#gift-shiny-'+species,query);
+  assert.match(hit.summary,line,query);
+  if(species==='yveltal')assert.doesNotMatch(hit.summary,/CELEBRATE30TH|Level 100|perfect IV/);
+  count++;
+}
 console.log(count,'lookup checks passed');
