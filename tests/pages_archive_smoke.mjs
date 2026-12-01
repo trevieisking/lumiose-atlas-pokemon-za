@@ -274,6 +274,34 @@ try {
     await directory.fill("");
     assert.ok(await found.count()>=30);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    for (const entry of ["index.html#maps","walkthrough.html#mission-19","coverage.html","guide-directory.html","sewers.html#photos"]) {
+      await page.goto(v48 + entry);
+      const trigger=page.getByRole("button",{name:"Search Atlas",exact:true});
+      await trigger.waitFor();
+      const previous=page.url();
+      const beforeSearch = await page.evaluate(() => window.scrollY);
+      await trigger.click();
+      const overlay=page.getByRole("dialog",{name:"Search Atlas",exact:true});
+      await overlay.waitFor();
+      await overlay.getByRole("searchbox").fill("Waterfall");
+      const result=overlay.locator(".atlas-search-results li").filter({hasText:/TM098.*Waterfall/s}).first();
+      await result.waitFor();
+      assert.match(await result.innerText(), /Waterfall/);
+      assert.match(await result.getByRole("link").getAttribute("href"), /sewers[.]html#main-sewers-waterfall$/);
+      assert.equal(page.url(), previous);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      await overlay.getByRole("button",{name:"Close search",exact:true}).click();
+      assert.equal(await overlay.isVisible(),false);
+      assert.equal(page.url(),previous);
+      assert.ok(await trigger.evaluate(el=>el===document.activeElement));
+      assert.equal(await page.evaluate(() => window.scrollY),beforeSearch);
+    }
+    await page.getByRole("button",{name:"Search Atlas",exact:true}).click();
+    const findZygarde=page.getByRole("dialog",{name:"Search Atlas",exact:true});
+    await findZygarde.getByRole("searchbox").fill("Zygarde finale");
+    await findZygarde.getByRole("link",{name:/Zygarde/}).first().waitFor();
+    await page.keyboard.press("Escape");
+    assert.equal(await findZygarde.isVisible(),false);
     const articleBackgrounds = [];
     const auditGuide = async path => {
       await page.goto(v48 + path);
