@@ -519,6 +519,54 @@ try {
     await viewer.getByRole("button", {name:"Close",exact:true}).click();
     assert.equal(await shot.evaluate(el => document.activeElement===el),true);
     await page.screenshot({path:"test-artifacts/pages-archive/" + name + "-sewers-gallery.png"});
+
+    // Sativa handoff: keep the publication prefix and the selected route.
+    for (const [n,pins] of [[1,8],[12,8],[20,4]]) {
+      const nn=String(n).padStart(2,"0");
+      await page.goto(v48+"maps.html#zone-"+n);
+      const link=page.locator("#zone-"+n).getByRole("link",{name:/Show Poké Ball pins/});
+      assert.equal(await link.getAttribute("href"),"index.html?area=wz-"+nn+"#maps");
+      await link.click();
+      await page.waitForURL("**/index.html?area=wz-"+nn+"#maps");
+      await page.waitForFunction(([no,count])=>
+        document.querySelector("#mapDistrictTitle")?.textContent==="Wild Zone "+no &&
+        document.querySelector("#mapDistrictDesc")?.textContent?.includes(count+" approximate pickup leads"),[nn,pins]);
+    }
+    await page.goto(v48+"index.html#maps");
+    await page.getByText("Choose a numbered pin",{exact:true}).waitFor();
+    const dexRoute = async (link,region,pokemon) => {
+      const url=new URL(await link.getAttribute("href"),v48);
+      assert.equal(url.pathname,new URL(v48+"index.html").pathname);
+      assert.equal(url.searchParams.get("dex"),region);
+      assert.equal(url.searchParams.get("pokemon"),pokemon);
+      await page.goto(url.toString());
+      await page.locator(".dex-card.open").getByText(pokemon,{exact:true}).waitFor();
+      const tab=page.locator('button[data-dex-source="'+(region==="lumiose"?"Lumiose":"Hyperspace")+'"]');
+      assert.equal(await tab.getAttribute("aria-pressed"),"true");
+    };
+    for (const [name,region] of [["Pidgey","lumiose"],["Aerodactyl","lumiose"],["Farfetch'd","hyperspace"],["Mankey","hyperspace"]]) {
+      await page.goto(v48+"alphas.html");
+      assert.equal(await page.locator('a[href^="/?pokemon="],a[href^="/?dex="]').count(),0);
+      const hits=page.locator('a[href^="index.html?dex="]').filter({hasText:name});
+      await dexRoute(hits.first(),region,name);
+    }
+    await page.goto(v48+"alphas.html#dlc");
+    assert.equal(await page.locator('#dlc a[href="index.html?dex=hyperspace#pokedex"]').count(),1);
+    for (const [name,national] of [["Glimmet",969],["Mankey",56],["Farfetch'd",83]]) {
+      await page.goto(v48+"alphas.html#alpha-catalogue");
+      await page.locator("[data-alpha-catalogue-search]").fill(name);
+      const row=page.locator('[data-alpha-national="'+national+'"]');
+      await row.waitFor();
+      await dexRoute(row.locator('a[href*="dex=hyperspace"]'),"hyperspace",name);
+    }
+    for (const [name,national] of [["Chikorita",152],["Tepig",498],["Totodile",158]]) {
+      await page.goto(v48+"alphas.html#alpha-catalogue");
+      await page.locator("[data-alpha-catalogue-search]").fill(name);
+      const gift=page.locator('[data-alpha-national="'+national+'"] a[href="home-connection.html#claim"]');
+      await gift.click();
+      await page.waitForURL("**/home-connection.html#claim");
+      await page.locator("#claim").getByRole("heading",{name:"Three Alpha first partners"}).waitFor();
+    }
     assert.deepEqual([...new Set(failedLocal)], [], "Broken local requests including sewers");
     await page.close();
   }
