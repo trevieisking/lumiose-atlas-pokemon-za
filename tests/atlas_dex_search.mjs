@@ -113,4 +113,39 @@ for(const [query,id,answer] of [
 ]){
  const hit=rank(rows,query)[0]; assert.equal(hit?.id,id,query); assert.match(hit.summary,answer,query); count++;
 }
+
+const screwPhotos=rows.filter(r=>r.screwPhotoFind);
+assert.equal(screwPhotos.length,26);
+for(const photo of screwPhotos){
+  assert.doesNotMatch(photo.summary,/^Collectible find|^Pickup notification/i);
+  assert.equal(rank(rows,'screw find '+photo.screwPhotoFind)[0]?.id,photo.id);
+  count++;
+}
+for(let n=1;n<=100;n++){
+  for(const query of ['Colourful Screw #'+n,'where is screw '+n,'where do I find the colorful screw '+n, 'how do I get screw '+String(n).padStart(3,'0')]){
+    const hit=rank(rows,query);
+    assert.equal(hit.length,1,query);
+    assert.equal(hit[0]?.id,'screw-'+n,query);
+    assert.equal(hit[0]?.href,'index.html?screw='+n+'#items',query);
+    count++;
+  }
+}
+for(const q of ['Screw photos','photos of colorful screws','Colorful Screw gallery']){
+  assert.equal(rank(rows,q)[0]?.href,'collectible-fieldbook.html#screw',q);
+  count++;
+}
+for(const q of ['Screw photos Magenta 9','Colorful screws Magenta Sector 09','Screw Magenta Sector 9']){
+  assert.equal(rank(rows,q).map(r=>r.screwPhotoFind).join(','),'55,56,65',q);
+  count++;
+}
+for(const q of ['where is Screw 0','Screw 101','Screw photos Magenta 6','Screw photos Magenta 90']){
+  assert.equal(rank(rows,q).length,0,q);
+  count++;
+}
+assert.match(rank(rows,'screw find 66')[0].summary,/Lysandre Café/);
+assert.match(rank(rows,'Colorful Screw #66')[0].summary,/Jaune/);
+assert.match(rank(rows,'Screw photos Magenta 9')[0].summary,/blue-window facade/);
+assert.match(rank(rows,'Screw photos Magenta 9')[1].summary,/purple banner/);
+assert.match(rank(rows,'Screw photos Magenta 9')[2].summary,/short metal stairs/);
+count+=5;
 console.log(count,'lookup checks passed');

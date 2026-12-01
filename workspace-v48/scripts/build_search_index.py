@@ -384,9 +384,32 @@ def build(dist):
                 join(clue or 'See the Wild Zone checklist; exact pickup details are not recorded here.',
                      f'Quantity {p["quantity"]}' if p.get('quantity') else None),
                 href, name, f'Wild Zone {zone}', 'items pickups')
+    # Explicit primary sectors only: a neighbouring sector isn't a pickup location.
+    screw_sectors = {
+        9:'vert 7', 33:'rouge 3', 36:'vert 1', 38:'vert 7', 51:'magenta 7',
+        54:'rouge 4', 55:'magenta 9', 56:'magenta 9', 58:'jaune 6', 59:'jaune 9',
+        60:'jaune 9', 61:'jaune 11', 62:'jaune 11', 63:'rouge 8', 65:'magenta 9',
+        66:'magenta 2',
+    }
+    screw_titles = {
+        55:'Colorful Screw · Magenta Sector 9 · Café Triste upper scaffold',
+        56:'Colorful Screw · Magenta Sector 9 · Café Triste street-end scaffold',
+        65:'Colorful Screw · Magenta Sector 9 · Wild Zone 18 gate lower landing',
+    }
     for p in load('collectible-photo-register.json')['entries']:
         name, area = p['name'],p.get('location')
-        note = p.get('notes') or ' '.join(p.get('directions',[]))
+        note = p.get('notes') or p.get('directions') or ''
+        if p.get('category') == 'screw':
+            find = p['fieldFind']
+            paragraphs = (p.get('notes') or '').split('\n\n')
+            approach = p.get('directions') or next(iter(paragraphs[1:]), '')
+            if isinstance(approach,list): approach = ' '.join(approach)
+            add(f'photo-{p["id"]}', 'item', screw_titles.get(find,p.get('title') or join(name,area)),
+                approach or 'Open the photos for the approach and pickup details.',
+                f'collectible-fieldbook.html#{p["id"]}',name,area,'photographs screenshot fieldbook',f'screw find {find}')
+            rows[-1]['screwPhotoFind'] = find
+            if find in screw_sectors: rows[-1]['screwPhotoSector'] = screw_sectors[find]
+            continue
         if isinstance(note,list): note = ' '.join(note)
         add(f'photo-{p["id"]}', 'item', p.get('title') or join(name,area),
             (acquisitions[PHOTO_TMS[p['id']]]['directions'] if p['id'] in PHOTO_TMS else
@@ -396,7 +419,7 @@ def build(dist):
     for p in load('screw-areas.json'):
         n = p['number']
         add(f'screw-{n}','item',f'Colorful Screw #{n}',join(p.get('district'),p.get('location'),'Approximate checklist clue.'),
-            'index.html#items', f'screw {n} colourful screw {n}',p.get('district'),'roof scaffold collectible')
+            f'index.html?screw={n}#items', f'screw {n} colourful screw {n}',p.get('district'),'roof scaffold collectible')
     for p in load('sewer-photo-register.json')['pickups']:
         add(p['id'], 'sewer', f'{p["name"]} · Lumiose Sewers',
             join(p.get('placement'),f'Main Access map pin {p["pin"]}'),
@@ -440,6 +463,7 @@ def build(dist):
         ('sewer-access','Sewers entrance and revisit','Enter through the Bleu Sector 7 Clawitzer fountain in Main Mission 19; return after starting Side Mission 57 using the underground path at Wild Zone 5.','sewers.html#access','ice beam fountain returning Camerupt Entrepreneur'),
         ('sewer-photos','Sewers photo gallery','Open the original sewer survey photos at full size.','sewers.html#photos','sewer map photographs screenshots'),
         ('item-checklist','Item Atlas and Colorful Screw checklist','Track Wild Zone pickups and Colorful Screws on this device.','index.html#items','colourful screws items saved progress'),
+        ('screw-photos','Colorful Screw photos','See the existing Screw routes, with map, approach and pickup photographs where available. Photo find numbers are not checklist numbers.','collectible-fieldbook.html#screw','screw photo gallery colourful screw screenshots'),
         ('photos','Photographic collectible fieldbook','See original approach, map, pickup and access photos for TMs, items and Colorful Screws.','collectible-fieldbook.html','gallery item photo screenshots'),
         ('bosses','Boss battle plans','Find counters and arena tactics for Rogue Mega, DLC and legendary battles.','boss-guide.html','combat weakness rogue mega dodge counter'),
         ('zygarde','Zygarde: all three Formes','Use Moonblast at range, Dazzling Gleam when Zygarde closes in, and Draining Kiss in safe openings to heal. During the giant Z attack, move into a triangular gap at the edge.','boss-guide.html#zygarde-fight','Gardevoir, Draining Kiss, Moonblast, Dazzling Gleam, Energy Ball','serpent cell 10 percent 50 percent complete forme, finale, final boss, core enforcer'),

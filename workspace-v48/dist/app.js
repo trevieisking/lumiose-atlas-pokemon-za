@@ -54,12 +54,21 @@ function bindAccess(scope){scope.querySelectorAll('[data-access-zone],[data-scre
 function sideTarget(hash){
   return /^#sidequests:quest-([1-9]|[1-9]\d|1\d\d|200|EX[1-3])$/.exec(hash)?.[1] || '';
 }
+let pendingScrew;
 function showLocation(initial=false){
+  const screw=new URLSearchParams(location.search).get('screw')||'';
   const quest=sideTarget(location.hash);
-  setView(initial&&readDexAddress(location.search).name?'pokedex':location.hash.slice(1).split(':')[0]||'home',{sideQuest:quest});
+  setView(initial&&readDexAddress(location.search).name?'pokedex':location.hash.slice(1).split(':')[0]||'home',{sideQuest:quest,screw:/^(?:[1-9]|[1-9]\d|100)$/.test(screw)?Number(screw):null});
 }
 function setView(name,options={}){
   if(!views.includes(name))name='home';
+  pendingScrew=name==='items'?options.screw:null;
+  if(pendingScrew)screwDistrict='All';
+  else if(new URLSearchParams(location.search).has('screw')){
+    const address=new URL(location.href);
+    address.searchParams.delete('screw');
+    history.replaceState(null,'',address);
+  }
   if(name!=='pokedex'&&(readDexAddress(location.search).name||readDexAddress(location.search).source))setDexAddress('','');
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===name));
   document.querySelectorAll('#sideNav a').forEach(el=>el.classList.toggle('active',el.dataset.view===name));
@@ -67,6 +76,7 @@ function setView(name,options={}){
   if(location.hash!==hash)history.replaceState(null,'',hash);
   if(name==='walkthrough'&&options.mission){state.missionFilter='All';$('#missionSearch').value='';renderMissions()}
   window.scrollTo({top:0,behavior:'instant'});
+  if(pendingScrew)renderScrews();
   if(options.mission){const target=document.querySelector(`#mission-${options.mission}`);if(target){target.classList.add('open');target.scrollIntoView({behavior:'smooth',block:'center'})}}
   if(name==='sidequests'&&options.sideQuest)revealSideQuest(options.sideQuest);
   document.title=name==='home'?'Atlas: The Interactive Pokémon Legends: Z-A Online Walkthrough Guide':`${name[0].toUpperCase()+name.slice(1)} · Lumiose Atlas | Pokémon Legends: Z-A`;
@@ -300,7 +310,13 @@ function renderScrews(){
  makeTabs($('#screwTabs'),['All','Vert','Rouge','Bleu','Jaune','Magenta'],screwDistrict,d=>{screwDistrict=d;renderScrews()});
  $('#screwProgress').textContent=`${screwsDone.size} / 100 found`;
  const rows=screwAreas.filter(r=>screwDistrict==='All'||r.district===screwDistrict);
- $('#screwList').innerHTML=rows.map(r=>`<label class="screw-row ${screwsDone.has(r.number)?'checked':''}"><input type="checkbox" data-screw="${r.number}" ${screwsDone.has(r.number)?'checked':''}><span class="screw-number">${pad(r.number)}</span><span><b>${escape(r.district)}</b><small>${escape(r.location)}</small></span></label>`).join('')||'<p>Loading the district checklist…</p>';
+ $('#screwList').innerHTML=rows.map(r=>`<label tabindex="-1" class="screw-row ${screwsDone.has(r.number)?'checked':''}"><input type="checkbox" data-screw="${r.number}" ${screwsDone.has(r.number)?'checked':''}><span class="screw-number">${pad(r.number)}</span><span><b>${escape(r.district)}</b><small>${escape(r.location)}</small></span></label>`).join('')||'<p>Loading the district checklist…</p>';
+ const target=pendingScrew&&$('#screwList').querySelector(`[data-screw="${pendingScrew}"]`)?.closest('.screw-row');
+ if(target){
+  pendingScrew=null;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'center',behavior:'instant'});
+ }
  $('#screwList').querySelectorAll('[data-screw]').forEach(box=>box.addEventListener('change',()=>{const n=Number(box.dataset.screw);box.checked?screwsDone.add(n):screwsDone.delete(n);try{localStorage.setItem('lumiose-atlas-screws',JSON.stringify([...screwsDone]))}catch{}renderScrews()}));
 }
 function renderLegends(){

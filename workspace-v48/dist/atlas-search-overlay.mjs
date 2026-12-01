@@ -40,7 +40,6 @@ const GUIDE_NUMBERS = [
   [/^(?:side missions?|side quests?|sm)\s*0*(\d{1,3})$/, 'side-'],
   [/^(?:(?:side mission|side quest)\s+)?ex(?: mission)?\s*0*(\d{1,3})$/, 'side-EX'],
   [/^(?:wild zone|zone|wz)\s*0*(\d{1,3})(?: map)?$/, 'zone-'],
-  [/^(?:colorful screw|screw)\s*0*(\d{1,3})$/, 'screw-'],
 ];
 const DEX_FACETS = [
   ['weak', /\b(?:weak(?:ness(?:es)?)?|super effective against|counters?)\b/],
@@ -149,6 +148,23 @@ function dexAnswer(rows, query) {
 function rank(rows, raw){
   const query=folded(raw), terms=query.split(' ').filter(Boolean);
   if(!terms.length)return [];
+  const number=query.match(/^(?:(?:where (?:is|do i find|can i find|to find)|how (?:do i|to) (?:get|find)|location of) (?:the )?)?(?:colorful )?screw\s*0*(\d{1,3})(?: location)?$/);
+  if(number)return rows.filter(row=>row.id==='screw-'+Number(number[1]));
+  const find=query.match(/^(?:colorful )?screw (?:photo )?find\s*0*(\d{1,3})$/);
+  if(find)return rows.filter(row=>row.screwPhotoFind===Number(find[1]));
+  if(terms.some(t=>t==='screw'||t==='screws')){
+    const sector=query.match(/\b(vert|rouge|bleu|jaune|magenta) (?:sector )?0*(\d{1,2})\b/);
+    if(sector){
+      const sectorKey=sector[1]+' '+Number(sector[2]);
+      const hits=rows.filter(row=>row.screwPhotoSector===sectorKey);
+      if(hits.length)return hits;
+      if(/\b(?:photos?|photographs?|gallery|screenshots?)\b/.test(query))return [];
+    }
+    if(/^(?:(?:colorful )?screws? (?:photos?|photographs?|gallery|screenshots?)|(?:photos?|photographs?|gallery|screenshots?) (?:of |for )?(?:colorful )?screws?)$/.test(query)){
+      const hit=rows.find(row=>row.id==='topic-screw-photos');
+      if(hit)return [hit];
+    }
+  }
   const tm = query.match(/^tm(\d{1,3})$/);
   if (tm) {
     const hits = rows.filter(row => row.tmNumber === Number(tm[1]));
