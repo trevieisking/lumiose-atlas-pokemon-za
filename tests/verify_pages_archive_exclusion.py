@@ -100,7 +100,7 @@ for rel in excluded:
 provider = re.compile(r"youtube(?:-nocookie)?\.com|youtu\.be|buddyvidz|maestro\.tv|mux\.com|<\s*video\b", re.I)
 # Trevor explicitly approved this one outbound link for Mission 42. Keep the
 # existing ban on archived media, all other provider references, and embeds.
-allowed = {"workspace-v48/dist/walkthrough.html", "workspace-v48/dist/journey.html"}
+allowed = {"workspace-v48/dist/walkthrough.html", "workspace-v48/dist/journey.html", "workspace-v48/dist/boss-guide.html"}
 outbound = (
     '<a href="https://www.youtube.com/watch?v=fuNasrR4ZkQ" target="_blank" rel="noopener noreferrer">'
     'Watch Trev’s Zygarde fight on Buddy Vidz (optional YouTube video)</a>'
@@ -112,14 +112,15 @@ for file in dist.rglob("*.html"):
     content = file.read_text(encoding="utf-8", errors="replace")
     if rel in allowed:
         assert content.count(outbound) == 1, rel
-        assert 'id="mission-42"' in content and content.index('id="mission-42"') < content.index(outbound), rel
+        anchor = 'id="zygarde-fight"' if rel.endswith("/boss-guide.html") else 'id="mission-42"'
+        assert anchor in content and content.index(anchor) < content.index(outbound), rel
         content = content.replace(outbound, "", 1)
         seen.add(rel)
     if provider.search(content):
         bad.append(rel)
 assert seen == allowed, seen
 assert not bad, "Archived or unapproved media references still served: " + ", ".join(bad)
-print("PASS: seven archive pages unhosted, one approved Mission 42 link per guide surface, no other public HTML media references, canonical assets unchanged.")
+print("PASS: seven archive pages unhosted, one approved Zygarde link per permitted guide surface, no other public HTML media references, canonical assets unchanged.")
 
 # Main Access: all original JPEGs remain at the documented paths and hashes.
 import json

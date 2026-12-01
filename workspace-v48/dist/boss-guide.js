@@ -41,3 +41,5 @@ function card({name,dex,type,weak,where,pokemon,move,tell,plan,id}){
 document.querySelector('#bossCards').innerHTML=bosses.map((b,i)=>card({name:`Rogue Mega ${b.name}`,dex:b.dex,type:b.type,weak:b.weak,where:b.where,pokemon:STORY[i][0],move:STORY[i][1],tell:STORY[i][2],plan:STORY[i][3],id:`boss-${b.name.toLowerCase()}`})).join('');
 document.querySelector('#dlcCards').innerHTML=DLC.map(([name,dex,type,weak,pokemon,move,plan],i)=>card({name,dex,type,weak,where:'MEGA DIMENSION / HYPERSPACE',pokemon,move,tell:'The charged attack changes the safe part of the arena.',plan,id:`dlc-${i+1}`})).join('');
 document.querySelector('#legendCards').innerHTML=LEGEND.map(([name,dex,type,weak,pokemon,move,plan],i)=>card({name,dex,type,weak,where:i?'ULTIMATE CHALLENGE':'POSTGAME / LEGENDARY',pokemon,move,tell:'The phase transition changes its attack pattern.',plan,id:`final-${i+1}`})).join('');
+
+if (document.querySelector('#final-1')) document.querySelector('#final-1').insertAdjacentHTML('beforeend','<p><a class="small-cta" href="#zygarde-fight">Full Zygarde battle plan</a></p>');
