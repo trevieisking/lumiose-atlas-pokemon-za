@@ -1,0 +1,12 @@
+# AT-348: Player route clarity, first batch
+
+| Finding | Evidence and chosen change |
+| --- | --- |
+| TM026 Energy Ball / TM058 Iron Head had destinations but no starting lift | [Owner Bleu Sector 7 lift survey](../../MAPS_BLEU7_SOUTH_BOULEVARD_OWNER_LIFT_SURVEY_2026-11-22.json) records the dark façade, gold arrows and approach. [Played pickup photos](https://chucco.com/pokemonza-technical-machine/) confirm both routes start at the repaired lift. Items now explains which roof to stay on or glide to, links the map and Side Mission 45, and cross-links the two pickups. This is one known approach, not a claim that the lift is the only access. The survey does not establish item pins. |
+| 20 Hyperspace Legendary/Mythical catch searches gave a generic Pokédex detour | Use the existing authored Fieldbook anchors and route paragraphs. The legendary safeguard is for any eligible Pokémon in that encounter group rather than a chosen target. Name-only, numbers and matchup searches still point to the original Dex pages. |
+| Darkrai and Rayquaza preparation was split between the Fieldbook and story | [Played encounter evidence](https://www.serebii.net/legendsz-a/legendary.shtml) and the Atlas walkthrough agree on prerequisites and Lv. 85 catches. The Fieldbook cards now give the survey totals, correct names of the donuts, portal landmarks, battle phases and links to the recipe and fight. Search “how to beat Darkrai” or “Rayquaza boss” opens the right Hyperspace mission. |
+| TM103 Work Up and TM027 Swift | Already have the named route and direct photo links in the catalogue. Keep the evidence qualification for Swift: its final pickup was not photographed. |
+| Repeat-looking Wild Zone 1 gift rows and future Colorful Screw locations | No count, map pin or progress change without matching pickup evidence. Keep photo intake PR #226 open. |
+| Next audit candidates | Side Mission “Track this request” should preserve the selected request. Check the remaining vague rooftop routes and carry forward documented evolution details that search omits. |
+
+Validation: 2,323 lookup checks pass against the build; all 1,345 prior static destinations and IDs preserved. Twenty Dex rows gained catch-only detail, two TM summaries changed and two battle results were added. No new map pins, progress IDs, audio files, photographs, or private admin changes. Exact phone/desktop checks exercise the new route links.

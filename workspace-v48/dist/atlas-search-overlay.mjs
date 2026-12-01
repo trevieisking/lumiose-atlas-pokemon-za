@@ -117,6 +117,12 @@ function dexAnswer(rows, query) {
     return [{...row,summary:'No separate answer for that form is indexed. Open the Pokédex or its linked guide; the default form may have different stats or encounters.'}];
   }
   if(facet==='alpha' && row.titleFold==='dratini')return null; // Keep the dedicated rooftop photo-backed result.
+  if(f.legendRoute && f.legendHref &&
+      (facet==='route' || facet==='conditions' && /\b(?:catch|capture|obtain)\b/.test(query) &&
+       !/\b(?:weather|night|daytime|dusk|morning|dawn|rain)\b/.test(query))){
+    const href = row.href.startsWith('http') ? safeLink(f.legendHref) : f.legendHref;
+    if(href)return [{...row,href,summary:f.legendRoute}];
+  }
   let answer = '';
   if(facet==='weak') answer=f.weak?'Weak to '+f.weak+'.':'No type weaknesses recorded for this typing.';
   else if(facet==='resist')answer=f.resist?'Takes '+f.resist+'.':'No resistances or immunities for this typing.';
@@ -155,6 +161,13 @@ function rank(rows, raw){
   if(giftSpecies.length===1 && (/\b(?:mystery gift|password|code|distribution|redeem|claim)\b/.test(query) || (/\bshiny\b/.test(query) && !/\b(?:lock(?:ed)?|weakness(?:es)?|stats?|type matchup)\b/.test(query)))){
     const hit=rows.find(row=>row.id==='topic-gift-shiny-'+giftSpecies[0]);
     if(hit)return [hit];
+  }
+  if(/\b(?:boss|battle plan|how (?:do i|to) (?:beat|defeat))\b/.test(query)){
+    const names=['darkrai','rayquaza'].filter(name=>terms.includes(name));
+    if(names.length===1){
+      const hit=rows.find(row=>row.id==='topic-'+names[0]+'-battle');
+      if(hit)return [hit];
+    }
   }
   const detail = dexAnswer(rows, query);
   if(detail) return detail;

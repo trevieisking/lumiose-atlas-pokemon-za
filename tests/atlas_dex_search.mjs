@@ -19,7 +19,7 @@ let count=0;
 for(const row of species){
  const f=row.dexFacts;
  for(const query of [row.title,'where to catch '+row.title,row.title+' weaknesses',row.title+' base stats','National '+f.national,f.region+' Pokédex '+f.number]){
-  const hit=rank(rows,query)[0]; assert.equal(hit?.id,row.id,query);assert.equal(hit.href,row.href);assert.ok(hit.summary);count++;
+  const hit=rank(rows,query)[0]; assert.equal(hit?.id,row.id,query);assert.equal(hit.href, query.startsWith('where to catch ') && f.legendHref ? f.legendHref : row.href);assert.ok(hit.summary);count++;
  }
 }
 for(const [q,id,clue] of [
@@ -75,5 +75,25 @@ for(const [query, species, line] of [
   assert.match(hit.summary,line,query);
   if(species==='yveltal')assert.doesNotMatch(hit.summary,/CELEBRATE30TH|Level 100|perfect IV/);
   count++;
+}
+const legends = species.filter(row=>row.dexFacts.legendHref);
+assert.equal(legends.length,20);
+for(const row of legends)for(const query of ['where to catch '+row.title,'how do I catch '+row.title]){
+ const hit=rank(rows,query)[0];
+ assert.equal(hit?.id,row.id,query);
+ assert.equal(hit.href,row.dexFacts.legendHref,query);
+ assert.equal(hit.summary,row.dexFacts.legendRoute,query);
+ count++;
+}
+for(const [query,href,clue] of [
+ ['Darkrai catch','legendaries.html#legend-darkrai',/50,000.*Bad Dreams Cruller.*Prism Tower.*Lv. 85/],
+ ['how do I catch Rayquaza','legendaries.html#legend-rayquaza',/Groudon and Kyogre.*100,000.*Hotel Z.*Lv. 85/],
+ ['where to catch Keldeo','legendaries.html#legend-keldeo',/sixth-scan.*any eligible Legendary/],
+ ['how to beat Darkrai','mega-dimension.html#hyper-11',/Dark Void/],
+ ['Rayquaza boss','mega-dimension.html#hyper-12',/Delta Stream/],
+ ['TM026','items.html#tm-026',/Holovator.*Roto-Glide.*Aymlis Park/],
+ ['TM058','items.html#tm-058',/Holovator.*north side/],
+]){
+ const hit=rank(rows,query)[0]; assert.equal(hit?.href,href,query); assert.match(hit.summary,clue,query); count++;
 }
 console.log(count,'lookup checks passed');
