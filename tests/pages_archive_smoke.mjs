@@ -314,6 +314,8 @@ try {
       ["Sewers Map", "maps.html#sewer-maps", /Lumiose Sewers Map/],
       ["where to catch Abra", "index.html?dex=lumiose&pokemon=Abra#pokedex", /ladder.*roofs/],
       ["Pikachu weaknesses", "index.html?dex=lumiose&pokemon=Pikachu#pokedex", /2×: Ground/],
+      ["Alolan Meowth", "index.html?dex=hyperspace&pokemon=Meowth#pokedex", /1★ Dark: Lv. 17–19/],
+      ["Wash Rotom", "index.html?dex=hyperspace&pokemon=Rotom#pokedex", /5★ Electric: Lv. 54–56/],
       ["Dratini evolution", "index.html?dex=lumiose&pokemon=Dratini#pokedex", /Dragonair.*30/],
       ["where to catch Feebas", "index.html?dex=hyperspace&pokemon=Feebas#pokedex", /Water 2★/],
       ["Goomy sewers", "index.html?dex=lumiose&pokemon=Goomy#pokedex", /Side Mission 57/],
