@@ -1,0 +1,7 @@
+# AT-348: Complete TM acquisition catalogue
+
+Scope: all 160 in Pokémon Legends: Z-A, grouped as base game (001–107) and Mega Dimension (108–160). Find them by number or move name via the global overlay or browse the existing Items guide's catalogue. This is acquisition guidance; it does not assign new map pins or assert photographic proof for every move. Photo links remain primary for the existing documented galleries. All 41 Mable levels match the existing Atlas reward table.
+
+Sources used include the [firsthand base-game field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/moves.html), the [number/location catalogue](https://www.serebii.net/legendsz-a/tm.shtml), [Bulbapedia](https://bulbapedia.bulbagarden.net/wiki/List_of_TMs_in_Pok%C3%A9mon_Legends:_Z-A) and [photographed Mega Dimension rewards and trader prices](https://psypokes.com/plza/mdtm.php). Reconcile discrepancies against Atlas missions and played evidence. TM144 Triple Axel is a reward for Side Mission 124 (Condinu), not Side Mission 144. TM120 costs 360 Mega Shards at the DLC trader. TM158–160 are separate trials during Side Mission 186. Existing TM025/095/098 links distinguish Main Access and Canal Access. No unrelated save data, Read Aloud code or photos are changed.
+
+Release gate: test all 160 padded, unpadded and spaced searches; confirm name lookup and the legacy photo matches. Rebuild all 1,343 destinations, keep all 1,211 prior result IDs/links, and require Pages desktop/phone CI before native import. Keep photo PR #226 open. Native rollback is v57.

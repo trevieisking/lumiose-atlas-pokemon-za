@@ -50,7 +50,9 @@ function rank(rows, raw){
     const hits = rows.filter(row => row.tmNumber === Number(tm[1]));
     if (hits.length) {
       // Actual photo guides first; keep other matching acquisition entries.
-      return hits.sort((a,b) => Number(b.id.startsWith('photo-')) - Number(a.id.startsWith('photo-')));
+      const acquisitionPriority = row => row.id.startsWith('photo-') ? 2 :
+        row.id.startsWith('tm-catalogue-') ? 1 : 0;
+      return hits.sort((a,b) => acquisitionPriority(b) - acquisitionPriority(a));
     }
     // Keep existing exact mentions as a fallback, never TM013 for TM001.
     return rows.filter(row => row.search.split(' ').includes(query));

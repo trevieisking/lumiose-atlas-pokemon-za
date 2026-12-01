@@ -316,6 +316,12 @@ try {
       ["TM 009", "collectible-fieldbook.html#magenta-3-flip-turn-rooftop", /Flip Turn/],
       ["TM095", "collectible-fieldbook.html#sewers-canal-access-taunt", /electrical panels/],
       ["TM098", "sewers.html#main-sewers-waterfall", /Waterfall/],
+      ["TM026", "items.html#tm-026", /Aymlis Park/],
+      ["TM 049", "items.html#tm-049", /inner courtyard/],
+      ["TM030", "items.html#tm-030", /level 21/],
+      ["TM 108", "items.html#tm-108", /360 Mega Shards/],
+      ["TM144", "items.html#tm-144", /Side Mission 124/],
+      ["TM160", "items.html#tm-160", /Meganium/],
       ["Alpha Dratini", "alphas.html#alpha-dratini-rooftops", /Restaurant Le Nah/],
       ["Zygarde Gardevoir", "boss-guide.html#zygarde-fight", /Draining Kiss/],
       ["Great Ball Wild Zone 4", "items.html#zone-4", /behind a grave/],
@@ -328,6 +334,11 @@ try {
     }
     await page.keyboard.press("Escape");
     assert.equal(await findZygarde.isVisible(),false);
+    await page.goto(v48+"items.html#tm-108");
+    assert.equal(await page.locator('li[id^="tm-"]').count(),160);
+    assert.match(await page.locator("#tm-108").innerText(), /Comet Punch.*360 Mega Shards/s);
+    assert.equal(await page.locator("#tm-144 a").getAttribute("href"),"side-missions.html#quest-124");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     const articleBackgrounds = [];
     const auditGuide = async path => {
       await page.goto(v48 + path);
