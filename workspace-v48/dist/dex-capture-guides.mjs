@@ -1204,7 +1204,7 @@ export const captureGuides = {
       "Other listed outdoor habitats: Vert 1, 4, 5, 6, 8 and 9; Bleu 3, 5, 7 and 9 and Aymlis Park; Magenta Street; Rouge 1 and 8; Saison Canalside, Jaune 2 and 10. The main sewer route is independent of outdoor rain."
     ],
     "additional": [
-      "Main sewers, Mission 19: Lv. 36–37; chance Alpha Lv. 47–48."
+      "Main Access: Start Side Mission 57 to reach Goomy’s far-west sewer room. Ordinary Lv. 36–37; chance Alpha Lv. 47–48. The encounter table does not confirm this room during the first story visit."
     ],
     "unresolved": "Exact outdoor ordinary levels, precise slots, time for each area and earliest access are not fully verified. Observed Alpha levels in the fieldbook are not guaranteed.",
     "zones": [],
@@ -1222,8 +1222,8 @@ export const captureGuides = {
         "Repair the Rouge Plaza Holovator"
       ],
       [
-        "walkthrough.html#mission-19",
-        "Main Mission 19 · Sewer route"
+        "sewers.html#access",
+        "Main Access sewer return route"
       ]
     ]
   },

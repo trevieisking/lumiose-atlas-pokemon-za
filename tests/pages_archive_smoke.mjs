@@ -248,6 +248,36 @@ try {
     await page.waitForFunction(() => window.atlasSpoken.join(" ").includes("pure Fairy Mega Floette for neutral damage"));
     await page.goto(v48 + "journey.html#mission-39");
     assert.match(await page.locator("#mission-39").innerText(), /Move clear of Light of Ruin/);
+    const articleBackgrounds = [];
+    const auditGuide = async path => {
+      await page.goto(v48 + path);
+      assert.ok(await page.locator("main h1").first().isVisible(), path);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Guide overflow: " + path);
+      articleBackgrounds.push(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor));
+    };
+    for (const entry of ["walkthrough.html#mission-19", "journey.html#mission-19", "side-missions.html#quest-57",
+                         "items.html", "collectible-fieldbook.html", "maps.html", "sewers.html"]) await auditGuide(entry);
+    assert.equal(articleBackgrounds.at(-1), articleBackgrounds.at(-2), "Sewers and Maps should use the same guide canvas");
+    for (const entry of ["walkthrough.html", "journey.html"]) {
+      await page.goto(v48 + entry + "#mission-19");
+      await page.locator("#mission-19").getByRole("link", {name:"numbered sewer map",exact:true}).click();
+      assert.equal(new URL(page.url()).hash, "#sewer-map");
+    }
+    await page.goto(v48 + "side-missions.html#quest-57");
+    await page.locator("#quest-57").getByRole("link", {name:"TM098 Waterfall detour",exact:true}).click();
+    assert.equal(new URL(page.url()).hash, "#main-sewers-waterfall");
+    await page.goto(v48 + "index.html#maps");
+    await page.getByRole("link",{name:"Lumiose Sewers map, pickups and photos",exact:true}).click();
+    await page.getByRole("heading",{name:"Lumiose Sewers",exact:true}).waitFor();
+    await page.locator("#encounters").getByRole("link",{name:"Goomy",exact:true}).click();
+    const goomy=page.locator("#dex-base-165.open");
+    await goomy.waitFor();
+    assert.match(await goomy.locator("[data-dex-sewer-route]").innerText(),/Side Mission 57/);
+    assert.equal(await goomy.locator("[data-dex-sewer-route] a").first().getAttribute("href"),"sewers.html#encounters");
+    assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-items")),'["1-10","1-1","16-0","16-1","15-4"]');
+    await page.goto(v48+"index.html?dex=hyperspace&pokemon=Zeraora#pokedex");
+    await page.locator(".dex-card.open").getByText("Zeraora",{exact:true}).first().waitFor();
+    assert.equal(await page.locator('[data-dex-source="Hyperspace"]').getAttribute("aria-pressed"),"true");
     await page.goto(v48 + "maps.html");
     await page.getByRole("link", {name:/Lumiose Sewers map and pickups/}).click();
     assert.equal(new URL(page.url()).pathname, "/workspace-v48/dist/sewers.html");
@@ -262,9 +292,19 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await page.locator(".jump").getByRole("link", {name:"8. Water Stone",exact:true}).click();
     assert.equal(new URL(page.url()).hash, "#main-sewers-water-stone");
-    await page.getByRole("button", {name:"Read Aloud",exact:true}).first().click();
+    await page.locator(".sewer-pickups").getByRole("button", {name:"Read Aloud",exact:true}).first().click();
     await page.waitForFunction(() => window.atlasSpoken.join(" ").includes("Water Stone"));
-    await page.screenshot({path:"test-artifacts/pages-archive/" + name + "-sewers.png"});
+    const shot = page.locator("#photo-1000035795 a:has(img)");
+    await shot.click();
+    const viewer=page.locator("dialog.atlas-photo-viewer[open]");
+    await viewer.waitFor();
+    await page.waitForFunction(() => document.querySelector("dialog[open] img")?.naturalWidth === 2048);
+    const actual=viewer.getByRole("button",{name:"Actual size",exact:true});
+    await actual.click();
+    assert.equal(await viewer.getByRole("button",{name:"Fit to screen",exact:true}).getAttribute("aria-pressed"),"true");
+    await viewer.getByRole("button", {name:"Close",exact:true}).click();
+    assert.equal(await shot.evaluate(el => document.activeElement===el),true);
+    await page.screenshot({path:"test-artifacts/pages-archive/" + name + "-sewers-gallery.png"});
     assert.deepEqual([...new Set(failedLocal)], [], "Broken local requests including sewers");
     await page.close();
   }
