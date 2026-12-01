@@ -8,6 +8,11 @@
 
 **Earlier handoffs:** [Wild Zone pin links](#research-review--wild-zone-map-links-should-open-the-selected-zone) · [Search, Online Rewards and Floette links](#research-review--player-search-online-rewards-and-floette-links).
 
+### Alpha Fieldbook Pokémon links leave the Atlas
+
+**Verified 2026-12-01 12:44 UTC · revision `7587414619f1cc754cfb2774138b2ae2ec8ca72e` · source-level reproduction.** In [Alpha Fieldbook](workspace-v48/dist/alphas.html#fixed), 190 static species links (180 distinct targets) have `/?pokemon=…#pokedex` URLs. Pidgey under Zone 1 and Aerodactyl under Restored fossil Alphas reproduce it. With no base override, the leading slash resolves at the GitHub account root; Pidgey goes to `https://trevieisking.github.io/?pokemon=Pidgey#pokedex` rather than this Atlas edition. Use the existing [relative Pokédex URL helper](workspace-v48/dist/dex-navigation.mjs), e.g. `index.html?dex=lumiose&pokemon=Pidgey#pokedex`, and retain the appropriate regional Dex for Hyperspace species. **Acceptance:** Click Pidgey, Aerodactyl, Farfetch’d and one Hyperspace-only species in a fresh GitHub Pages tab. Each should remain under `/lumiose-atlas-pokemon-za/workspace-v48/dist/` and open the correct species and region. Check that the page no longer contains root-relative species links. No encounter or collection data change.
+
+
 ## Research review — Wild Zone map links should open the selected zone
 
 1 December 2026. In v48 revision `080a4170df8ed16e3d6c4edc7af5516dcdeaa1ef`, all 20 “Show Poké Ball pins” links on the [Wild Zone overview](workspace-v48/dist/maps.html#zone-1) lead to the same `index.html#maps` address. On a fresh load, [the map app](workspace-v48/dist/app.js) has no zone selected and prompts “Choose a numbered zone”; it does not know which card the player tapped. Pass the zone number in the link, and on load select that zone and show its existing nearby pins. Check Zones 1, 12 and 20 from a fresh tab, and retain the generic map link as the unselected view. All 20 area-specific item checklist anchors and all 337 registered photo paths were present in this source pass. Do not change pin positions, evidence status, photos or progress keys.
