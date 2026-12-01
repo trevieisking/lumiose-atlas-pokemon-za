@@ -377,8 +377,22 @@ try {
     await page.goto(v48 + "maps.html");
     await page.getByRole("link", {name:"Jump to Lumiose Sewers ↓",exact:true}).click();
     assert.equal(new URL(page.url()).hash,"#sewer-maps");
+    const compareMapWidths = await page.evaluate(async () => {
+      const sewer = document.querySelector("#sewer-maps figure img");
+      const city = document.querySelector("img.citymap");
+      for (const img of [sewer,city]) { img.loading="eager"; await img.decode(); }
+      return [sewer.getBoundingClientRect().width,city.getBoundingClientRect().width];
+    });
+    assert.ok(compareMapWidths[0] >= 270, "Sewer diagram should not render as a thumbnail");
+    assert.ok(Math.abs(compareMapWidths[0]-compareMapWidths[1])<2, "Sewer and city map share a width");
+    assert.match(await page.locator("#sewer-maps figure a").getAttribute("href"), /sewer-map[.]svg$/);
     await page.locator("#sewer-maps").getByRole("link", {name:/Lumiose Sewers map and pickups/}).click();
     assert.equal(new URL(page.url()).pathname, "/workspace-v48/dist/sewers.html");
+    const fullMap = page.locator("#sewer-map .sewer-map-image-link img");
+    const ownWidth = await fullMap.evaluate(async img => { await img.decode(); return img.getBoundingClientRect().width; });
+    assert.ok(Math.abs(ownWidth-compareMapWidths[1])<2, "Sewer guide uses the same map width");
+    assert.match(await page.locator("#sewer-map .sewer-map-image-link").getAttribute("href"), /sewer-map[.]svg$/);
+    await fullMap.screenshot({path:"test-artifacts/pages-archive/" + name + "-sewer-map.png"});
     assert.equal(await page.locator(".pickups>li").count(), 11);
     assert.equal(await page.locator(".gallery img").count(), 28);
     assert.match(await page.locator("#main-sewers-water-stone").innerText(), /Location from the item map/);
