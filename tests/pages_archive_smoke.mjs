@@ -568,6 +568,7 @@ try {
       await page.locator("#claim").getByRole("heading",{name:"Three Alpha first partners"}).waitFor();
     }
 
+    {
     // The book index is driven by the public catalogue, with a no-data topic fallback.
     await page.goto(v48+"index.html#home");
     await page.locator("#sideNav").getByRole("link",{name:/A–Z guide index/}).click();
@@ -577,13 +578,13 @@ try {
     const bookCount=await book.locator("[data-book-list] li").count();
     const data=JSON.parse(fs.readFileSync("_site/workspace-v48/dist/atlas-search-index.json","utf8"));
     const display=await book.locator("[data-book-list] li a").evaluateAll(as=>as.map(a=>[a.firstChild.textContent,a.getAttribute("href")]));
-    const label=s=>s.normalize("NFKD").replace(/\\p{M}/gu,"").toLowerCase().replace(/['’]/g,"").replace(/colourful/g,"colorful");
-    const destinations=new Set(display.map(([title,href])=>label(title)+"\\n"+href));
+    const label=s=>s.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/['’]/g,"").replace(/colourful/g,"colorful");
+    const destinations=new Set(display.map(([title,href])=>label(title)+"\n"+href));
     assert.ok(bookCount>1300);
     assert.equal(destinations.size,bookCount);
     assert.equal(new Set(display.map(([,href])=>href.split(/[?#]/)[0])).size,28);
     assert.ok(!display.some(([,href])=>href.startsWith("feedback-admin")));
-    for(const r of data.entries) assert.ok(destinations.has(label(r.title)+"\\n"+r.href),r.id);
+    for(const r of data.entries) assert.ok(destinations.has(label(r.title)+"\n"+r.href),r.id);
     await letters.getByRole("link",{name:"Jump to P",exact:true}).click();
     await page.waitForURL("**/guide-directory.html#atlas-index-p");
     const pika=book.locator("#atlas-index-p").getByRole("link",{name:"Pikachu Pokémon",exact:true});
@@ -606,6 +607,7 @@ try {
     await book.getByRole("link",{name:"Browse by topic instead."}).click();
     await page.waitForURL("**/guide-directory.html#browse-by-topic");
     await page.getByRole("searchbox",{name:"Search topics"}).waitFor();
+    }
     assert.deepEqual([...new Set(failedLocal)], [], "Broken local requests including sewers");
     await page.close();
   }
