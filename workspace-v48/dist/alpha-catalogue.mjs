@@ -1,6 +1,7 @@
 /* AT-346: Read-only Alpha species index. It projects previously reviewed
  * guide evidence, not a complete form or acquisition database. No save writes. */
 import {wildZoneRecords} from "./wild-zone-fieldbook.mjs";
+import {dexCardHref} from "./dex-navigation.mjs";
 import {speciesKey} from "./atlas-area-model.mjs";
 
 // Source: Serebii Unobtainable Alpha Pokémon, checked 2026-11-27.
@@ -50,19 +51,19 @@ const namedRoutes=[
     152,
     "gift",
     "First Z-A transfer to Pokémon HOME: claim the Alpha starter gift in mobile HOME.",
-    "home-connection.html"
+    "home-connection.html#claim"
   ],
   [
     498,
     "gift",
     "First Z-A transfer to Pokémon HOME: claim the Alpha starter gift in mobile HOME.",
-    "home-connection.html"
+    "home-connection.html#claim"
   ],
   [
     158,
     "gift",
     "First Z-A transfer to Pokémon HOME: claim the Alpha starter gift in mobile HOME.",
-    "home-connection.html"
+    "home-connection.html#claim"
   ],
   [
     142,
@@ -155,7 +156,8 @@ export function buildAlphaCatalogue(roster,zones=wildZoneRecords){
   if(!Array.isArray(roster)||roster.length!==364||new Set(roster.map(r=>r.number)).size!==364||
      roster.filter(r=>r.group==="Lumiose").length!==232||roster.filter(r=>r.group==="Hyperspace").length!==132||
      !roster.every(r=>Number.isInteger(r.number)&&r.number>0&&typeof r.name==="string"&&allowedGroup.has(r.group)&&Number.isInteger(r.dexIndex)))throw Error("Incomplete species roster");
-  const knownIds=new Set(roster.map(r=>r.number));
+  const byNational=new Map(roster.map(r=>[r.number,r]));
+  const knownIds=new Set(byNational.keys());
   if([...unavailableAlphaIds,...portalAlphaIds,...namedRoutes.map(r=>r[0])].some(n=>!knownIds.has(n)))throw Error("Unknown source species");
   const byName=new Map(roster.map(r=>[speciesKey(r.name),r.number])),routes=new Map(roster.map(r=>[r.number,[]]));
   const add=(n,kind,note,href)=>{if(!routes.has(n))throw Error("Unknown Alpha route species");routes.get(n).push({kind,note,href});};
@@ -163,7 +165,7 @@ export function buildAlphaCatalogue(roster,zones=wildZoneRecords){
     for(const a of z.fixedAlphas)add(byName.get(speciesKey(a.name)),"fixed","Wild Zone "+z.number+" · "+a.condition,"#zone-"+z.number);
     for(const name of z.rotatingAlphas)add(byName.get(speciesKey(name)),"rotating","Wild Zone "+z.number+" rotating pool; not guaranteed on a visit.","#zone-"+z.number);
   }
-  for(const n of portalAlphaIds)add(n,"hyperspace","Reviewed generated Hyperspace routes with Alpha capture bands; check the Hyperspace Pokédex for the exact form, type and star rank.","index.html#pokedex");
+  for(const n of portalAlphaIds)add(n,"hyperspace","Reviewed generated Hyperspace routes with Alpha capture bands; check the Hyperspace Pokédex for the exact form, type and star rank.",dexCardHref(byNational.get(n).name,"Hyperspace"));
   for(const args of namedRoutes)add(...args);
   return roster.map(r=>{
     const listed=unavailableAlphaIds.includes(r.number),evidence=routes.get(r.number);
