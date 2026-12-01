@@ -298,7 +298,8 @@ try {
       assert.equal(await overlay.isVisible(),false);
       assert.equal(page.url(),previous);
       assert.ok(await trigger.evaluate(el=>el===document.activeElement));
-      assert.equal(await page.evaluate(() => window.scrollY),beforeSearch);
+      // Chromium can round the reconstructed scroll position by one CSS pixel after closing a dialog.
+      assert.ok(Math.abs(await page.evaluate(() => window.scrollY)-beforeSearch)<=1,"Search must not jump the page");
     }
     await page.getByRole("button",{name:"Search Atlas",exact:true}).click();
     const findZygarde=page.getByRole("dialog",{name:"Search Atlas",exact:true});
