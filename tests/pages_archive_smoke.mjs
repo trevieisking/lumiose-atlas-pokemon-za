@@ -266,8 +266,8 @@ try {
     assert.match(await page.locator("#homeTitle").innerText(), /Interactive Pokémon Legends: Z-A Online Walkthrough Guide/);
     assert.match(await page.title(),/Atlas: The Interactive Pokémon Legends: Z-A Online Walkthrough Guide/);
     assert.match(await page.locator('meta[property="og:description"]').getAttribute("content"), /Read Aloud.*save your progress/);
-    await page.locator("#sideNav").getByRole("link",{name:/Find a guide/}).click();
-    await page.getByRole("heading",{name:"Find a guide",exact:true}).waitFor();
+    await page.locator("#sideNav").getByRole("link",{name:/A–Z guide index/}).click();
+    await page.getByRole("heading",{name:"Atlas Guide Index",exact:true}).waitFor();
     const directory=page.getByRole("searchbox",{name:"Search topics"});
     await directory.fill("waterfall");
     const found=page.locator("[data-guide-result]:visible");
@@ -587,7 +587,7 @@ try {
     for(const r of data.entries) assert.ok(destinations.has(label(r.title)+"\n"+r.href),r.id);
     await letters.getByRole("link",{name:"Jump to P",exact:true}).click();
     await page.waitForURL("**/guide-directory.html#atlas-index-p");
-    const pika=book.locator("#atlas-index-p").getByRole("link",{name:"Pikachu Pokémon",exact:true});
+    const pika=book.locator("#atlas-index-p").getByRole("link",{name:/^Pikachu\s*Pokémon$/});
     assert.match(await pika.getAttribute("href"),/pokemon=Pikachu#pokedex$/);
     await pika.click();
     await page.locator(".dex-card.open").getByText("Pikachu",{exact:true}).waitFor();
@@ -601,7 +601,7 @@ try {
     await book.getByRole("combobox",{name:"Category"}).selectOption("pokemon");
     await book.getByText(/No index entries match/).waitFor();
     await bookQuery.fill("Glimmet");
-    const gl=book.getByRole("link",{name:"Glimmet Pokémon",exact:true});
+    const gl=book.getByRole("link",{name:/^Glimmet\s*Pokémon$/});
     assert.match(await gl.getAttribute("href"),/dex=hyperspace.*pokemon=Glimmet#pokedex$/);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await book.getByRole("link",{name:"Browse by topic instead."}).click();
