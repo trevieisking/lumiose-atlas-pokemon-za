@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## Research note — Upcoming Shiny Yveltal Mystery Gift
+
+1 December 2026. The [current v48 Rewards section](workspace-v48/dist/index.html#rewards) lists Shiny Xerneas but not Shiny Yveltal. [Pokémon UK confirms the Yveltal gift starts 10 December 2026](https://www.pokemon.com/uk/news/get-shiny-xerneas-in-pokemon-legends-z-a-via-mystery-gift). Mark it as upcoming until the code is officially live. After launch, verify the UK claim deadline and add the code and redemption route: Link Play → Mystery Gift → Get with Code/Password. Keep the gift separate from the regular Yveltal encounter. Research only; no walkthrough or release changes.
+
 ## AT-350 — Eternal Flower Floette fight and Gardevoir preparation
 
 30 November 2026. [Boss strategy evidence](docs/qa/AT350_FLOETTE_GARDEVOIR_BOSS_PLAN.md): separate a winning contributor moveset from real weaknesses and give each player a timing cue. Add a short move-preparation route for the earlier Zygarde strategy.
