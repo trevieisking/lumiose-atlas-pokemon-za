@@ -244,7 +244,7 @@ def build(dist):
         ('item-checklist','Item Atlas and Colorful Screw checklist','Track Wild Zone pickups and Colorful Screws on this device.','index.html#items','colourful screws items saved progress'),
         ('photos','Photographic collectible fieldbook','See original approach, map, pickup and access photos for TMs, items and Colorful Screws.','collectible-fieldbook.html','gallery item photo screenshots'),
         ('bosses','Boss battle plans','Find counters and arena tactics for Rogue Mega, DLC and legendary battles.','boss-guide.html','combat weakness rogue mega dodge counter'),
-        ('zygarde','Zygarde: all three Formes','Prepare for the postgame fight, read attack patterns and time each dodge.','boss-guide.html#zygarde-fight','serpent cell 10 percent 50 percent complete forme'),
+        ('zygarde','Zygarde: all three Formes','Prepare for the postgame fight, read attack patterns and time each dodge.','boss-guide.html#zygarde-fight','serpent cell 10 percent 50 percent complete forme, finale, final boss, core enforcer'),
         ('royale','Story Z-A Royale promotion battles','See opponent teams and ticket objectives for the story rankings.','royale-guide.html','story promotion ranks Z A challenger ticket'),
         ('ranked','Ranked Battles and Mega Stone rewards','See online Ranked Battles and how seasonal Mega Stone rewards work.','battles.html','competitive ranked online mega stones'),
         ('types','Type matchups and weaknesses','Check strengths, resistances and immunities for all 18 types.','type-chart.html','effectiveness weakness double super effective'),
