@@ -107,6 +107,14 @@ function dexAnswer(rows, query) {
     // species requested (Porygon-Z rather than its Porygon prefix).
     hits=hits.filter(r=>!hits.some(other=>other!==r && (' '+other.titleFold+' ').includes(' '+r.titleFold+' ')));
   }
+  if(facet==='evolution' && hits.length===2){
+    const result=hits.find(target=>hits.some(source=>source!==target && target.dexFacts.evolvesFrom===source.title &&
+      new RegExp(' '+source.titleFold+' (?:into|to) '+target.titleFold+' ').test(padded)));
+    if(result){
+      const f=result.dexFacts;
+      return [{...result,summary:'From '+f.evolvesFrom+': '+f.evolveIntoThis}];
+    }
+  }
   if(hits.length!==1)return null;
   const row=hits[0], f=row.dexFacts;
   // Never silently offer default-form stats for a request that explicitly

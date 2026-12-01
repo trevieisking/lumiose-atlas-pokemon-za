@@ -262,6 +262,7 @@ def build(dist):
             if condition and condition[0]: c += f' ({condition[0]})'
             fixed_alphas[name.split(' (',1)[0]].append(c)
     locations = load('dex-locations.json')
+    reviewed_base_evolution = set(locations.get('reviewedBaseEvolution', []))
     for number, (parent, instruction) in locations['base'].items():
         if parent and number in base_names:
             evolution_to[parent].append((base_names[number], instruction))
@@ -310,7 +311,7 @@ def build(dist):
                 if explicit_evolution:
                     evolution = explicit_evolution[0]
                 elif generic and generic[0]:
-                    evolution = join(f'From {generic[0]}', generic[1])
+                    evolution = (f'From {generic[0]}: {generic[1]}' if no in reviewed_base_evolution else join(f'From {generic[0]}', generic[1]))
                 forwards = evolution_to[name]
                 if forwards:
                     forward = '; '.join(f'{child}: {instruction}' for child,instruction in forwards)
@@ -364,6 +365,8 @@ def build(dist):
                      'form':portal_stat_forms.get(str(p['national'])) if key=='hyperspace' else None,
                      'forms':search_forms(str(p['national']),name) if key=='hyperspace' else None,
                      'alpha':shorter(alpha_answer,310), 'sewer':underground, 'national':p['national'], 'number':n, 'region':key}
+            if key == 'lumiose' and no in reviewed_base_evolution:
+                facts.update(evolvesFrom=generic[0], evolveIntoThis=generic[1])
             if key == 'hyperspace':
                 legend_href, legend_route = legend_search_route(str(p['national']))
                 if legend_href:
