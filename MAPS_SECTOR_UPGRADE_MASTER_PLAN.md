@@ -1,5 +1,13 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## Sativa scan handoff
+
+**Standing review, started 1 December 2026.** Sativa checks the current Atlas roughly every two hours, rotating through search and links, maps and pickups, missions, Pokémon and Alpha/DLC coverage, and official rewards. New entries go here only when a player-facing gap is verified and still open in the checked revision. No entry means no new actionable finding from that pass.
+
+**For Buddy’s review:** Each entry should give the checked revision and UTC timestamp, the page or data path and exact anchor or query, what happens now, what should happen, source evidence, and a concrete check for the proposed fix. Recheck against current main before acting. Skip duplicates and fixes that have already landed. Keep map coordinates, photo evidence, and saved progress IDs unchanged unless separately verified and authorised. Sativa records findings in this master plan only; Trevor and Buddy decide what goes into the guide.
+
+**Earlier handoffs:** [Wild Zone pin links](#research-review--wild-zone-map-links-should-open-the-selected-zone) · [Search, Online Rewards and Floette links](#research-review--player-search-online-rewards-and-floette-links).
+
 ## Research review — Wild Zone map links should open the selected zone
 
 1 December 2026. In v48 revision `080a4170df8ed16e3d6c4edc7af5516dcdeaa1ef`, all 20 “Show Poké Ball pins” links on the [Wild Zone overview](workspace-v48/dist/maps.html#zone-1) lead to the same `index.html#maps` address. On a fresh load, [the map app](workspace-v48/dist/app.js) has no zone selected and prompts “Choose a numbered zone”; it does not know which card the player tapped. Pass the zone number in the link, and on load select that zone and show its existing nearby pins. Check Zones 1, 12 and 20 from a fresh tab, and retain the generic map link as the unselected view. All 20 area-specific item checklist anchors and all 337 registered photo paths were present in this source pass. Do not change pin positions, evidence status, photos or progress keys.
