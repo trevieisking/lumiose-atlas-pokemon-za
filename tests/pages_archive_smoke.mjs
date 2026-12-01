@@ -567,6 +567,45 @@ try {
       await page.waitForURL("**/home-connection.html#claim");
       await page.locator("#claim").getByRole("heading",{name:"Three Alpha first partners"}).waitFor();
     }
+
+    // The book index is driven by the public catalogue, with a no-data topic fallback.
+    await page.goto(v48+"index.html#home");
+    await page.locator("#sideNav").getByRole("link",{name:/A–Z guide index/}).click();
+    const book=page.locator("#guide-book-index");
+    const letters=book.getByRole("navigation",{name:"Jump to an index letter"});
+    await letters.getByRole("link",{name:"Jump to P",exact:true}).waitFor();
+    const bookCount=await book.locator("[data-book-list] li").count();
+    const data=JSON.parse(fs.readFileSync("_site/workspace-v48/dist/atlas-search-index.json","utf8"));
+    const display=await book.locator("[data-book-list] li a").evaluateAll(as=>as.map(a=>[a.firstChild.textContent,a.getAttribute("href")]));
+    const label=s=>s.normalize("NFKD").replace(/\\p{M}/gu,"").toLowerCase().replace(/['’]/g,"").replace(/colourful/g,"colorful");
+    const destinations=new Set(display.map(([title,href])=>label(title)+"\\n"+href));
+    assert.ok(bookCount>1300);
+    assert.equal(destinations.size,bookCount);
+    assert.equal(new Set(display.map(([,href])=>href.split(/[?#]/)[0])).size,28);
+    assert.ok(!display.some(([,href])=>href.startsWith("feedback-admin")));
+    for(const r of data.entries) assert.ok(destinations.has(label(r.title)+"\\n"+r.href),r.id);
+    await letters.getByRole("link",{name:"Jump to P",exact:true}).click();
+    await page.waitForURL("**/guide-directory.html#atlas-index-p");
+    const pika=book.locator("#atlas-index-p").getByRole("link",{name:"Pikachu Pokémon",exact:true});
+    assert.match(await pika.getAttribute("href"),/pokemon=Pikachu#pokedex$/);
+    await pika.click();
+    await page.locator(".dex-card.open").getByText("Pikachu",{exact:true}).waitFor();
+    await page.goto(v48+"guide-directory.html#guide-book-index");
+    const bookQuery=book.getByRole("searchbox",{name:"Find an index entry"});
+    await bookQuery.fill("Colourful Screw 66");
+    // A plain numbered label, without needing a # on the keyboard.
+    const item=book.getByRole("link",{name:/Colorful Screw #66/});
+    await item.waitFor();
+    assert.equal(await item.getAttribute("href"),"index.html?screw=66#items");
+    await book.getByRole("combobox",{name:"Category"}).selectOption("pokemon");
+    await book.getByText(/No index entries match/).waitFor();
+    await bookQuery.fill("Glimmet");
+    const gl=book.getByRole("link",{name:"Glimmet Pokémon",exact:true});
+    assert.match(await gl.getAttribute("href"),/dex=hyperspace.*pokemon=Glimmet#pokedex$/);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await book.getByRole("link",{name:"Browse by topic instead."}).click();
+    await page.waitForURL("**/guide-directory.html#browse-by-topic");
+    await page.getByRole("searchbox",{name:"Search topics"}).waitFor();
     assert.deepEqual([...new Set(failedLocal)], [], "Broken local requests including sewers");
     await page.close();
   }

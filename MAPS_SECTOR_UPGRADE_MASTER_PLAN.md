@@ -4,6 +4,10 @@
 
 Trevor authorised routine Atlas fixes to be promoted once they pass their checks (1 December 2026). Batch confirmed changes, validate the exact GitHub release candidate before merging or publishing, then promote to the existing Atlas site without waiting for a second approval. Keep the existing URL, saved progress, photo evidence and stable map identifiers. Retain rollback and verify each deployment independently before calling it live. Hold unverified changes or failing checks; an explicit hold or preview-only request for a particular release takes precedence. Sativa’s scheduled notes check stays read-only; use its verified queue in regular development.
 
+## A–Z guide index
+
+Keep the existing guide directory as the public book-style A–Z index. It reads the shared player search catalogue for exact entry links and keeps every public guide page and the existing topic shortcuts reachable. Preserve the sidebar and Home entry points, mobile-size taps, keyboard navigation and topic fallback. Add future guide content to the shared catalogue so it is reflected in both search and the index. Do not include owner-only report administration.
+
 ## Sativa scan handoff
 
 **Standing review, started 1 December 2026.** Sativa checks the current Atlas roughly every two hours, rotating through search and links, maps and pickups, missions, Pokémon and Alpha/DLC coverage, and official rewards. New entries go here only when a player-facing gap is verified and still open in the checked revision. No entry means no new actionable finding from that pass.
