@@ -1,1 +1,23 @@
 .atlas-directory [hidden]{display:none!important}.atlas-directory nav{margin-top:1rem;gap:.5rem}.atlas-directory nav .small-cta{margin:0;min-height:44px;display:inline-flex;align-items:center}.atlas-directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;align-items:start}.atlas-directory-grid .lead{margin:0;min-width:0}.atlas-directory-grid ul{padding:0;list-style:none;margin:.75rem 0}.atlas-directory-grid li{padding:.53rem 0;border-top:1px solid #ede8f2}.atlas-directory-grid li a{font-weight:800;min-height:24px;display:inline-block}.atlas-directory-grid small{display:block;color:#565064;margin-top:.15rem}.atlas-directory-search label{display:block;font-weight:800;margin-bottom:.4rem}.atlas-directory-search input{width:min(100%,36rem);min-height:46px;padding:.6rem .75rem;font:inherit;border:1px solid #b9acd8;border-radius:8px;color:#30254a;background:white}.atlas-directory-search p{margin:.4rem 0 0}.atlas-directory a:focus-visible,.atlas-directory input:focus-visible{outline:3px solid #7459ae;outline-offset:2px}@media(max-width:700px){.atlas-directory-grid{grid-template-columns:1fr}.atlas-directory-grid li a{padding:.4rem 0}.atlas-directory .lead{padding-inline:17px}}
+
+/* Book index: short rows and comfortable tap targets, without a sideways alphabet strip. */
+.guide-book-index{margin:1rem 0 1.25rem;padding:clamp(1rem,2.5vw,1.6rem);background:#fff;border:1px solid #e1d8ed;border-radius:14px;min-width:0}
+.guide-book-index h2{margin:0;color:#31234e;font-size:clamp(1.45rem,3.2vw,2rem)}
+.guide-book-index>p{margin:.5rem 0;color:#554c65}
+.guide-book-index .book-controls{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem}
+.book-controls label{display:grid;gap:.35rem;font-weight:700;min-width:0}
+.book-controls label:first-child{flex:1 1 17rem}.book-controls label:last-child{flex:0 1 13rem}
+.book-controls input,.book-controls select{width:100%;max-width:100%;font:inherit;min-height:44px;border:1px solid #a99bc6;border-radius:8px;padding:.5rem .65rem;background:#fff;color:#31234e}
+.guide-book-index .book-letters{display:flex;flex-wrap:wrap;gap:.3rem;margin:.85rem 0}
+.book-letters a{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:8px;border:1px solid #e4daf2;background:#f7f3fb;text-decoration:none;color:#46306d;font-weight:800}
+.book-letters a:hover,.book-letters a:focus-visible{background:#e9dff6;color:#342053}
+.book-letter,#browse-by-topic,#guide-book-index{scroll-margin-top:6rem}
+.book-letter{margin:1.15rem 0}.book-letter h3{margin:0;background:#f2ecf8;color:#46306d;border-radius:8px;padding:.45rem .75rem}
+.book-letter ul{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.15rem}
+.book-letter li{border-bottom:1px solid #ece6f3;min-width:0}
+.book-letter li a{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .65rem;min-height:44px;padding:.52rem .35rem;color:#3d2964;font-weight:700;overflow-wrap:anywhere}
+.book-letter a small{font-weight:500;color:#60566e;font-size:.78rem;text-decoration:none}
+.guide-book-index select:focus-visible{outline:3px solid #7459ae;outline-offset:2px}
+@media(max-width:650px){.book-letter ul{grid-template-columns:1fr}.book-controls label:last-child{flex:1 0 100%}}
+
+.book-back{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem;color:#503477}
