@@ -2373,3 +2373,7 @@ AT-334 recovery merged; all 146 old ID/zone/name/XY/height tuples independently 
 - Use the same Read Aloud and full-size photo viewer as the rest of the guide. Main Mission 19 in the standalone walkthrough, Journey and the interactive guide should lead directly to the field map and Pokémon cards. Side Mission 57 owns the return entrance and Waterfall detour. Canal Access / TM095 Taunt remains a separate route.
 - Link the existing Lumiose and Hyperspace Pokédex views rather than maintaining a duplicate dataset. Preserve 232 + 132 entries, HOME controls and current progress. Mark mission-only or gate-dependent encounters clearly.
 - Release checks: phone and desktop, original JPEG checksums, deep links in both directions, and saved-progress regression checks. Do not change the original Workspace site in this GitHub-only release. Prior rollback: `2599b81dd67d9e6732bb4f88e9f75b2ed3c236a5`.
+
+### TM acquisition catalogue · 2026-12-01
+
+Keep all 107 base-game and 53 Mega Dimension acquisitions searchable by game number and move name. Put pickups, Research levels, story/side rewards and the Vert Sector 7 trader in the existing Items guide. Preserve the existing gallery and sewer links; do not assign new pins, progress IDs or photo status. [Scope, discrepancies and release checks](docs/qa/AT348_TM_FULL_CATALOGUE.md).

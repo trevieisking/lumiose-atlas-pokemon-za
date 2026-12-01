@@ -93,28 +93,28 @@ def js_row_strings(source, name):
 # https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/moves.html.
 # Keep the register and published photo anchors unchanged.
 PHOTO_TMS = {
-    'vert-5-headbutt-coulant-waterway': (1, 'Follow the Vert Sector 5 canal railing to the blue storefront. Use Rock Smash on the boulders at the corner and collect the TM behind them.'),  # Headbutt
-    'rouge-plaza-cafe-pokemon-amie-roar-rooftop': (5, 'Finish Side Mission 4, ride Sommi’s repaired Holovator by Rouge Plaza, then turn left on the roof and check beside the chimney.'),  # Roar
-    'magenta-3-flip-turn-rooftop': (9, 'Near Magenta Sector 3, take the Holovator, climb the ladder and cross the bridge to the rooftop garden. Check the pale roof edge next to the plants.'),  # Flip Turn
-    'wild-zone-12-ice-beam-sports-court': (13, 'In northern Wild Zone 12, use Rock Smash to reach the fenced sports court. Look on the large Poké Ball painted at its centre.'),  # Ice Beam
-    'magenta-5-power-up-punch-rooftop': (18, ''),  # Power-Up Punch
-    'wild-zone-3-aerial-ace-rouge-plaza-rooftop': (22, ''),  # Aerial Ace
-    'wild-zone-2-swift-central-island': (27, 'Use the wooden crossings to reach the central island in Wild Zone 2. Search at ground level by the trees and water; the final pickup was not photographed.'),  # Swift
-    'bleu-10-night-slash-rooftop-terrace': (34, ''),  # Night Slash
-    'jaune-5-endure-rooftop-garden': (35, ''),  # Endure
-    'wild-zone-8-rock-tomb-market-stalls': (36, ''),  # Rock Tomb
-    'wild-zone-14-discharge-south-edge': (39, ''),  # Discharge
-    'bleu-1-bullet-seed-rooftop': (40, ''),  # Bullet Seed
-    'wild-zone-6-water-pulse-rooftop-terrace': (41, ''),  # Water Pulse
-    'jaune-canalside-future-sight-npc': (60, 'Follow Saison Canalside east from Justice Dojo. Speak to the woman wearing glasses and a blue scarf beside the railing on the upper overlook.'),  # Future Sight
-    'wild-zone-11-psychic-rock-wall': (63, ''),  # Psychic
-    'wild-zone-4-fire-spin-cemetery-wall': (72, ''),  # Fire Spin
-    'bleu-4-dragon-pulse-bamboo-rooftop': (75, ''),  # Dragon Pulse
-    'racine-construction-iron-defense-rooftop': (80, ''),  # Iron Defense
-    'wild-zone-13-x-scissor-rouge-7': (81, ''),  # X-Scissor
-    'magenta-plaza-dazzling-gleam-monument': (92, ''),  # Dazzling Gleam
-    'sewers-canal-access-taunt': (95, 'During Main Mission 20, use Canal Access. Enter the northwestern chamber from the east stairs and check below the electrical panels on the west wall.'),  # Taunt
-    'wild-zone-1-work-up-rooftop-terrace': (103, 'After unlocking Rock Smash in Main Mission 3, break the boulders behind Mareep in western Wild Zone 1. Climb the ladder by the pond, then the next ladder. Look by the café table at the blue railing.'),  # Work Up
+    'vert-5-headbutt-coulant-waterway': 1,  # Headbutt
+    'rouge-plaza-cafe-pokemon-amie-roar-rooftop': 5,  # Roar
+    'magenta-3-flip-turn-rooftop': 9,  # Flip Turn
+    'wild-zone-12-ice-beam-sports-court': 13,  # Ice Beam
+    'magenta-5-power-up-punch-rooftop': 18,  # Power-Up Punch
+    'wild-zone-3-aerial-ace-rouge-plaza-rooftop': 22,  # Aerial Ace
+    'wild-zone-2-swift-central-island': 27,  # Swift
+    'bleu-10-night-slash-rooftop-terrace': 34,  # Night Slash
+    'jaune-5-endure-rooftop-garden': 35,  # Endure
+    'wild-zone-8-rock-tomb-market-stalls': 36,  # Rock Tomb
+    'wild-zone-14-discharge-south-edge': 39,  # Discharge
+    'bleu-1-bullet-seed-rooftop': 40,  # Bullet Seed
+    'wild-zone-6-water-pulse-rooftop-terrace': 41,  # Water Pulse
+    'jaune-canalside-future-sight-npc': 60,  # Future Sight
+    'wild-zone-11-psychic-rock-wall': 63,  # Psychic
+    'wild-zone-4-fire-spin-cemetery-wall': 72,  # Fire Spin
+    'bleu-4-dragon-pulse-bamboo-rooftop': 75,  # Dragon Pulse
+    'racine-construction-iron-defense-rooftop': 80,  # Iron Defense
+    'wild-zone-13-x-scissor-rouge-7': 81,  # X-Scissor
+    'magenta-plaza-dazzling-gleam-monument': 92,  # Dazzling Gleam
+    'sewers-canal-access-taunt': 95,  # Taunt
+    'wild-zone-1-work-up-rooftop-terrace': 103,  # Work Up
 }
 
 
@@ -150,7 +150,7 @@ def build(dist):
             raise ValueError(f'Blank title or summary {id}')
         ids.add(id)
         if id.startswith('photo-') and id[6:] in PHOTO_TMS:
-            row['tmNumber'] = PHOTO_TMS[id[6:]][0]
+            row['tmNumber'] = PHOTO_TMS[id[6:]]
         elif type in ('item', 'sewer'):
             number = re.match(r'^TM(\d{3})\b', row['title'])
             if number:
@@ -225,6 +225,7 @@ def build(dist):
             summary = join('/'.join(types),stats_text,shorter(capture,168) or 'See the Pokédex entry for capture notes.')
             add(f'dex-{key}-{n}', 'pokemon', name,summary,base_href,'Pokémon Pokédex catch find evolve stats',*stat_terms,*parts)
 
+    acquisitions = {r['number']:r for r in load('tm-acquisition.json')}
     for zone, items in load('zone-items.json').items():
         for index, p in enumerate(items):
             photo, name, clue = p.get('photoAnchor'),p['name'],p.get('method')
@@ -239,7 +240,8 @@ def build(dist):
         note = p.get('notes') or ' '.join(p.get('directions',[]))
         if isinstance(note,list): note = ' '.join(note)
         add(f'photo-{p["id"]}', 'item', p.get('title') or join(name,area),
-            PHOTO_TMS.get(p['id'], (0, ''))[1] or (join(area,note) if note else join(area,'Open the verified photo location and approach notes.')),
+            (acquisitions[PHOTO_TMS[p['id']]]['directions'] if p['id'] in PHOTO_TMS else
+                join(area,note) if note else join(area,'Open the verified photo location and approach notes.')),
             f'collectible-fieldbook.html#{p["id"]}', name,area,'photographs screenshot fieldbook',
             p.get('category'))
     for p in load('screw-areas.json'):
@@ -250,6 +252,14 @@ def build(dist):
         add(p['id'], 'sewer', f'{p["name"]} · Lumiose Sewers',
             join(p.get('placement'),f'Main Access map pin {p["pin"]}'),
             f'sewers.html#{p["id"]}',p['name'],'sewer underground pickup',f'pin {p["pin"]}')
+    preexisting_tms = {r.get('tmNumber') for r in rows}
+    for n, tm in acquisitions.items():
+        if n in preexisting_tms and n not in {54, 158, 159, 160}:
+            continue
+        group = 'Mega Dimension DLC' if tm['edition'] == 'dlc' else 'Base game'
+        add(f'tm-catalogue-{n}', 'item', f'TM{n:03} {tm["move"]}', tm['directions'],
+            f'items.html#tm-{n:03}', tm['move'], tm['method'], group)
+    assert {r['tmNumber'] for r in rows if 'tmNumber' in r} == set(range(1,161))
     for n, names in load('zone-rosters.json').items():
         add(f'zone-{n}', 'topic', f'Wild Zone {n}', 'Pokémon: '+', '.join(names),
             f'maps.html#zone-{n}',f'zone {n}', 'map roster Pokémon catch alpha', ' '.join(names))
@@ -274,6 +284,7 @@ def build(dist):
         ('shiny','Shiny hunting','Build a shiny-hunting route and see documented preparation.','shiny-hunting.html','shiny charm hunt'),
         ('mable','Mable’s research and rewards','Catch, evolve and survey Wild Zones. Mable gives the Shiny Charm at research level 50.','mable-research.html#reward-list','research tasks shiny charm'),
         ('maps','Lumiose maps and Wild Zones','Find city location maps and individual Wild Zone close-ups.','maps.html','city map wild zones districts'),
+        ('tm-catalogue','All 160 TMs','Find every base-game and Mega Dimension TM by pickup, reward or trader.','items.html#tm-catalogue','TM list, TM catalogue, technical machines, all TM locations'),
         ('sewers-map','Lumiose Sewers Map','Open the separate Lumiose Sewers map for Main Access entrances, the underground layout and pickup routes.','maps.html#sewer-maps','sewer map, sewers map, underground map, Main Access, sewer entrances'),
         ('explorer','Interactive Lumiose map','Explore city locations and switch map overlays.','atlas-explorer.html','map explorer coordinates layers'),
         ('sewers','Lumiose Sewers: Main Access','See the route into the sewers, the eleven pickup pins, Pokémon encounters and original photos.','sewers.html','sewer underground tunnel main mission 19 side mission 57'),
