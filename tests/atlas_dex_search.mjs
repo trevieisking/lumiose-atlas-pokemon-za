@@ -96,4 +96,21 @@ for(const [query,href,clue] of [
 ]){
  const hit=rank(rows,query)[0]; assert.equal(hit?.href,href,query); assert.match(hit.summary,clue,query); count++;
 }
+for(const [query,id,answer] of [
+ ['what level does Abra evolve','dex-lumiose-62',/Kadabra.*Lv\. 16.*choose Evolve/],
+ ['Kadabra evolution','dex-lumiose-63',/Alakazam.*Trade Kadabra.*Wild Zone 20.*How to get Kadabra.*Lv\. 16/],
+ ['how to evolve Abra into Kadabra','dex-lumiose-63',/From Abra.*Lv\. 16/],
+ ['how to evolve Kadabra to Alakazam','dex-lumiose-64',/Trade Kadabra.*separate no-trade catch/],
+ ['Fletchinder evolution','dex-lumiose-11',/Talonflame.*Lv\. 35/],
+ ['how to evolve Magikarp','dex-lumiose-32',/Gyarados.*Lv\. 20/],
+ ['Garbodor evolution','dex-lumiose-50',/Trubbish.*Lv\. 36/],
+ ['how do I evolve Pichu into Pikachu','dex-lumiose-53',/From Pichu.*160 friendship.*No day or night restriction/],
+ ['Pikachu evolution','dex-lumiose-53',/Raichu.*Thunder Stone.*Pichu.*160 friendship/],
+ ['Pidgeotto evolution','dex-lumiose-22',/Pidgeot.*Lv\. 36.*How to get Pidgeotto.*From Pidgey.*Lv\. 18/],
+ ['how to evolve Goomy','dex-lumiose-165',/Sliggoo.*Lv\. 40.*No rain is required/],
+ ['how to evolve Sliggoo into Goodra','dex-lumiose-167',/Sliggoo.*Lv\. 50.*raining in Lumiose/],
+ ['where to catch Abra','dex-lumiose-62',/Wild Zone 5.*ladder/],
+]){
+ const hit=rank(rows,query)[0]; assert.equal(hit?.id,id,query); assert.match(hit.summary,answer,query); count++;
+}
 console.log(count,'lookup checks passed');

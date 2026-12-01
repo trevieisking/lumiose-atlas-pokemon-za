@@ -362,6 +362,16 @@ try {
     await page.locator("#legend-yveltal").getByRole("link",{name:"Shiny Yveltal Mystery Gift"}).click();
     await gift.waitFor();
     await page.getByRole("button",{name:"Search Atlas",exact:true}).click();
+    await dexAnswer.getByRole("searchbox").fill("what level does Abra evolve");
+    await page.waitForFunction(() => /Kadabra.*Lv\. 16/.test(document.querySelector("#atlas-search-overlay .atlas-search-results li")?.textContent || ""));
+    await dexAnswer.getByRole("searchbox").fill("how do I evolve Pichu into Pikachu");
+    await page.waitForFunction(() => /From Pichu.*160 friendship/.test(document.querySelector("#atlas-search-overlay .atlas-search-results li")?.textContent || ""));
+    await dexAnswer.getByRole("searchbox").fill("how to evolve Abra into Kadabra");
+    await dexAnswer.getByRole("link",{name:"Kadabra",exact:true}).click();
+    const kadabra = page.locator("#dex-base-63.open");
+    await kadabra.waitFor();
+    assert.match(await kadabra.innerText(), /Lv\. 16.*Wild Zone 9/s);
+    await page.getByRole("button",{name:"Search Atlas",exact:true}).click();
     await dexAnswer.getByRole("searchbox").fill("where to catch Abra");
     await dexAnswer.getByRole("link",{name:"Abra",exact:true}).click();
     await page.locator("#dex-base-62.open").waitFor();
