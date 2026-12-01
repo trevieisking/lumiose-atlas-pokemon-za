@@ -42,4 +42,25 @@ for(const [q,id,clue] of [
 ]){
  const hit=rank(rows,q)[0];if(id) assert.equal(hit?.id,id,q);assert.match(hit?.summary||'',clue,q);count++;
 }
+const formRows=species.filter(r=>r.dexFacts.forms?.length);
+assert.equal(formRows.length,13);
+assert.equal(formRows.reduce((n,row)=>n+row.dexFacts.forms.length,0),33);
+for(const row of formRows)for(const form of row.dexFacts.forms)for(const alias of form.aliases){
+  const result=rank(rows,'where to catch '+alias)[0];
+  assert.equal(result?.id,row.id,alias);assert.equal(result.title,form.name,alias);
+  for (const [rank,type,level] of form.pools) assert(result.summary.includes(rank+'★ '+type+': Lv. '+level),alias);
+  count++;
+}
+for(const [query,title,target] of [
+  ['Alolan Meowth','Alolan Meowth',/1★ Dark: Lv\. 17–19/],
+  ['where to catch Rotom Wash','Wash Rotom',/5★ Electric: Lv\. 54–56/],
+  ['where to catch Galarian Farfetchd','Galarian Farfetch’d',/3★ Fighting/],
+  ['Gimmighoul chest form','Gimmighoul (Chest Form)',/Special Scan candidate.*5★ Ghost/],
+  ['Alolan Meowth stats','Alolan Meowth',/does not have a separate/],
+  ['Kantonian Meowth stats','Kantonian Meowth',/Normal.*Base stat total/],
+  ['Mega Charizard X weaknesses','Charizard',/No separate answer/],
+  ['evolve Galarian Yamask','Galarian Yamask',/49 HP/],
+]){
+  const result=rank(rows,query)[0];assert.equal(result?.title,title,query);assert.match(result.summary,target,query);count++;
+}
 console.log(count,'lookup checks passed');

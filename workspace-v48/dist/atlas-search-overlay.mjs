@@ -52,6 +52,38 @@ const DEX_FACETS = [
   ['route', /\b(?:where|locations?|catch|capture|find|habitats?|spawn(?:s)?|obtain|how to get|levels?|wild zone|sewers?|portals?)\b/],
 ];
 const compact = value => value.replace(/ /g,'');
+const formNormalize = value => folded(value).replace(/\bfarfetch d\b/g,'farfetchd');
+function formAnswer(dex, query, facet) {
+  // Match an explicit form before the species-only answer. Use word boundaries
+  // and the longest alias, so "Wash Rotom" can never return Heat Rotom.
+  const padded=' '+formNormalize(query)+' ';
+  const matched=[];
+  for(const row of dex)for(const form of (row.dexFacts.forms||[])){
+    const length=Math.max(0,...form.aliases.map(formNormalize)
+      .filter(alias=>padded.includes(' '+alias+' ')).map(alias=>alias.length));
+    if(length)matched.push({row,form,length});
+  }
+  matched.sort((a,b)=>b.length-a.length);
+  if(matched.length!==1)return null;
+  const {row,form} = matched[0], f=row.dexFacts;
+  let answer;
+  if(facet==='stats'||facet==='weak'||facet==='resist'){
+    if(!form.base)answer='Atlas does not have a separate '+form.name+' stat or matchup table indexed. The full card labels its default stats and lists this form’s encounter routes.';
+    else if(facet==='weak')answer=f.weak?'Weak to '+f.weak+'.':'No type weaknesses recorded for this form.';
+    else if(facet==='resist')answer=f.resist?'Takes '+f.resist+'.':'No resistances or immunities recorded for this form.';
+    else answer=form.name+': '+f.stats;
+  } else if(facet==='evolution'){
+    answer=form.evolution||'No separate evolution method is indexed for this form. Open the full Pokédex entry for the recorded routes.';
+  } else {
+    const pools=form.pools.map(([rank,type,ordinary,alpha])=>facet==='alpha'?
+      rank+'★ '+type+': chance Alpha Lv. '+alpha:
+      rank+'★ '+type+': Lv. '+ordinary+' (chance Alpha '+alpha+')');
+    answer=(row.dexFacts.national===999?'Chest Form Special Scan candidate. ':'Mega Dimension portal pools: ')+
+      pools.join('; ')+'. These encounters are not guaranteed.';
+    if(facet==='conditions')answer+=' No separate outdoor weather or time requirement is indexed here.';
+  }
+  return [{...row,title:form.name,summary:answer}];
+}
 function dexAnswer(rows, query) {
   const dex = rows.filter(r=>r.type==='pokemon' && r.dexFacts);
   const number = query.match(/^national(?: pokedex| dex)?(?: no)?\s*(\d{1,4})$/)
@@ -62,6 +94,8 @@ function dexAnswer(rows, query) {
     return hit ? [hit] : [];
   }
   const [facet] = DEX_FACETS.find(([,rule])=>rule.test(query)) || [];
+  const form = formAnswer(dex,query,facet);
+  if(form) return form;
   let hits = dex.filter(r=>r.titleFold===query || compact(r.titleFold)===compact(query));
   if(hits.length===1)return hits;
   if(!facet)return null;
@@ -75,6 +109,13 @@ function dexAnswer(rows, query) {
   }
   if(hits.length!==1)return null;
   const row=hits[0], f=row.dexFacts;
+  // Never silently offer default-form stats for a request that explicitly
+  // names a regional or Mega form we do not have indexed here.
+  if(['stats','weak','resist','route','alpha','evolution','conditions'].includes(facet) &&
+      (/\b(?:alolan|galarian|hisuian|paldean|kantonian|johto(?:nian)?|unovan|kalosian)\b/.test(query) ||
+       ['stats','weak','resist'].includes(facet) && padded.includes(' mega '+row.titleFold+' '))){
+    return [{...row,summary:'No separate answer for that form is indexed. Open the Pokédex or its linked guide; the default form may have different stats or encounters.'}];
+  }
   if(facet==='alpha' && row.titleFold==='dratini')return null; // Keep the dedicated rooftop photo-backed result.
   let answer = '';
   if(facet==='weak') answer=f.weak?'Weak to '+f.weak+'.':'No type weaknesses recorded for this typing.';

@@ -196,6 +196,39 @@ def build(dist):
     portal_types = json.loads(re.search(r'const reviewedPortalRoutes=(\{.*\});', portal_source).group(1))
     portal_evolutions = json.loads(re.search(r'const evolutionRoutes=(\{.*\});', portal_source).group(1))
     portal_legends = json.loads(re.search(r'const fieldbookRoutes=(\{.*\});', portal_source).group(1))
+    portal_forms = json.loads(re.search(r'const portalFormLabels=(\{.*\});',portal_source).group(1))
+    portal_forms['999'] = ['Chest Form']
+    form_requirements = {
+        ('83',1): 'Evolution to Sirfetch’d: land at least three critical hits with Galarian Farfetch’d in one battle, then choose Evolve.',
+        ('562',1): portal_evolutions['867']['note'],
+        ('999',0): portal_evolutions['1000']['note'],
+    }
+    def search_forms(national,species):
+        labels = portal_forms.get(national,[])
+        encounters = portal_types.get(national,[])
+        result = []
+        for slot, label in enumerate(labels):
+            routes = [r for r in encounters if r['form']==slot]
+            if not routes:
+                continue
+            has_species = species.casefold().replace("’", "'") in label.casefold().replace("’", "'")
+            aliases = [label] if has_species else [
+                f'{species} {label}',f'{label} {species}',
+                f'{species} {label.removesuffix(" Form").removesuffix(" Plumage")}',
+            ]
+            if label.endswith(' Rotom'):
+                aliases.append('Rotom '+label.split(' ')[0])
+            if label == 'Rotom (ordinary form)':
+                aliases.extend(['ordinary Rotom','Rotom normal form','normal Rotom'])
+            if label.startswith(('Male ', 'Female ')):
+                aliases.append(species+' '+label.split(' ')[0])
+            pretty = label if has_species else f'{species} ({label})'
+            result.append({'name':pretty,'aliases':list(dict.fromkeys(aliases)),
+                'base': label==portal_stat_forms.get(national),
+                'pools': [[r['rank'],r['type'],'–'.join(map(str,r['catch'])),'–'.join(map(str,r['alpha']))] for r in routes],
+                **({'evolution':form_requirements[national,slot]} if (national,slot) in form_requirements else {})})
+        return result
+
     portal_stat_forms = json.loads(re.search(r'const hyperspaceStatForms=(\{.*\});',portal_source).group(1))
     hyper_parent_ids = {'350':349,'865':83,'867':562,'936':935,'937':935,'979':57,'1000':999}
     hyper_names = {str(p['national']):p['name'] for p in load('hyperdex.json')}
@@ -313,6 +346,7 @@ def build(dist):
                      'route':shorter(capture,300), 'conditions':conditional[:8],
                      'evolution':shorter(evolution,330), 'weak':weak, 'resist':resist,
                      'form':portal_stat_forms.get(str(p['national'])) if key=='hyperspace' else None,
+                     'forms':search_forms(str(p['national']),name) if key=='hyperspace' else None,
                      'alpha':shorter(alpha_answer,310), 'sewer':underground, 'national':p['national'], 'number':n, 'region':key}
             rows[-1]['dexFacts'] = {k:v for k,v in facts.items() if v}
 
