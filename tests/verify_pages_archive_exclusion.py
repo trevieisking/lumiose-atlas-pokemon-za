@@ -142,6 +142,11 @@ for p in sewers["pickups"]:
     assert f'id="{p["id"]}"' in sewer_page and f'href="#{p["id"]}"' in sewer_page
     for name in p["pickupPhotos"] + ([p["positionPhoto"]] if p["positionPhoto"] else []):
         assert name in {photo["originalFilename"] for photo in photos}
-assert 'href="sewers.html"' in (sewer_root / "maps.html").read_text(encoding="utf-8")
+map_room = (sewer_root / "maps.html").read_text(encoding="utf-8")
+assert 'id="sewer-maps"' in map_room and 'href="sewers.html#sewer-map"' in map_room
+directory = (sewer_root / "guide-directory.html").read_text(encoding="utf-8")
+assert directory.count('data-guide-result data-keywords') == 38
+assert 'href="maps.html#sewer-maps"' in directory
+assert 'src="guide-directory.mjs"' in directory
 assert 'src="atlas-read-aloud.mjs"' in sewer_page
 print("PASS: Main Access map, 11 numbered descriptions, 28 exact original photos, separate reference evidence.")
