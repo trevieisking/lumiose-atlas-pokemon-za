@@ -1,3 +1,4 @@
+import './atlas_dex_search.mjs';
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { spawn } from "node:child_process";
@@ -311,6 +312,11 @@ try {
       ["WZ15", "maps.html#zone-15", /Wild Zone 15/],
       ["Colourful Screw 4", "index.html#items", /Colorful Screw #4/],
       ["Sewers Map", "maps.html#sewer-maps", /Lumiose Sewers Map/],
+      ["where to catch Abra", "index.html?dex=lumiose&pokemon=Abra#pokedex", /ladder.*roofs/],
+      ["Pikachu weaknesses", "index.html?dex=lumiose&pokemon=Pikachu#pokedex", /2×: Ground/],
+      ["Dratini evolution", "index.html?dex=lumiose&pokemon=Dratini#pokedex", /Dragonair.*30/],
+      ["where to catch Feebas", "index.html?dex=hyperspace&pokemon=Feebas#pokedex", /Water 2★/],
+      ["Goomy sewers", "index.html?dex=lumiose&pokemon=Goomy#pokedex", /Side Mission 57/],
       ["TM001", "collectible-fieldbook.html#vert-5-headbutt-coulant-waterway", /blue storefront/],
       ["tm5", "collectible-fieldbook.html#rouge-plaza-cafe-pokemon-amie-roar-rooftop", /Sommi/],
       ["TM 009", "collectible-fieldbook.html#magenta-3-flip-turn-rooftop", /Flip Turn/],
@@ -334,6 +340,12 @@ try {
     }
     await page.keyboard.press("Escape");
     assert.equal(await findZygarde.isVisible(),false);
+    await page.getByRole("button",{name:"Search Atlas",exact:true}).click();
+    const dexAnswer=page.getByRole("dialog",{name:"Search Atlas",exact:true});
+    await dexAnswer.getByRole("searchbox").fill("where to catch Abra");
+    await dexAnswer.getByRole("link",{name:"Abra",exact:true}).click();
+    await page.locator("#dex-base-62.open").waitFor();
+    assert.equal(new URL(page.url()).searchParams.get("pokemon"),"Abra");
     await page.goto(v48+"items.html#tm-108");
     assert.equal(await page.locator('li[id^="tm-"]').count(),160);
     assert.match(await page.locator("#tm-108").innerText(), /Comet Punch.*360 Mega Shards/s);

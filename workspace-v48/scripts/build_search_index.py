@@ -186,7 +186,47 @@ def build(dist):
             ' '.join(steps[:2]), f'mega-dimension.html#hyper-{n}',
             f'hyperspace mission {n}', f'DLC mission {n}', 'Mega Dimension', *steps[1:4])
 
+    type_source = read('dex-type-rules.js')
+    type_rules = json.loads(type_source.split('window.ATLAS_TYPE_RULES =', 1)[1].strip().removesuffix(';'))
+    assert len(type_rules) == 18
+    evolution_to = defaultdict(list)
+    dex_base = load('dex.json')
+    base_names = {str(p['number']):p['name'] for p in dex_base}
+    portal_source = read('atlas-hyperspace-routes.mjs')
+    portal_types = json.loads(re.search(r'const reviewedPortalRoutes=(\{.*\});', portal_source).group(1))
+    portal_evolutions = json.loads(re.search(r'const evolutionRoutes=(\{.*\});', portal_source).group(1))
+    portal_legends = json.loads(re.search(r'const fieldbookRoutes=(\{.*\});', portal_source).group(1))
+    portal_stat_forms = json.loads(re.search(r'const hyperspaceStatForms=(\{.*\});',portal_source).group(1))
+    hyper_parent_ids = {'350':349,'865':83,'867':562,'936':935,'937':935,'979':57,'1000':999}
+    hyper_names = {str(p['national']):p['name'] for p in load('hyperdex.json')}
+    hyper_forward = defaultdict(list)
+    for child,parent in hyper_parent_ids.items():
+        hyper_forward[str(parent)].append(hyper_names[child]+': '+portal_evolutions[child]['note'])
+
+    fixed_alphas = defaultdict(list)
+    for zone in load('alpha-guide-data.json')['zones']:
+        for name, level, *condition in zone['entries']:
+            if zone.get('rotating'):
+                continue
+            c = f'Wild Zone {zone["zone"]}'
+            if level: c += f' at Lv. {level}'
+            if condition and condition[0]: c += f' ({condition[0]})'
+            fixed_alphas[name.split(' (',1)[0]].append(c)
     locations = load('dex-locations.json')
+    for number, (parent, instruction) in locations['base'].items():
+        if parent and number in base_names:
+            evolution_to[parent].append((base_names[number], instruction))
+    def defence(types):
+        rules = defaultdict(list)
+        for row in type_rules:
+            multiplier = 1
+            for defender in types:
+                multiplier *= 0 if defender in row['zero'] else 2 if defender in row['super'] else 0.5 if defender in row['half'] else 1
+            rules[multiplier].append(row['type'])
+        def describe(groups):
+            return '; '.join(f'{label}: '+', '.join(rules[n]) for n,label in groups if rules[n])
+        return describe([(4,'4×'),(2,'2×')]), describe([(0.5,'½×'),(0.25,'¼×'),(0,'immune to')])
+
     guides = exported_object(read('dex-capture-guides.mjs'),'captureGuides')
     verified = exported_object(read('dex-verified-routes.mjs'),'verifiedRoutes')
     zone_by_name = defaultdict(list)
@@ -203,7 +243,7 @@ def build(dist):
             stats_text = ' · '.join(f'{label} {v}' for label,v in zip(('HP','Atk','Def','Sp.Atk','Sp.Def','Spe'),stats))
             no, stat_terms = str(n), [' '.join(types)+' type', stats_text, f'National #{p["national"]}',f'{dex_label} Pokédex #{n}']
             base_href = 'index.html?' + urlencode(dict(dex=key,pokemon=name)) + '#pokedex'
-            parts, capture = [], ''
+            parts, capture, evolution, alpha_answer, condition_lines, underground = [], '', '', '', [], ''
             if key == 'lumiose':
                 exact = tagged_text(verified.get(no,''),'p')
                 city = guides.get(no,{})
@@ -214,16 +254,67 @@ def build(dist):
                 generic_text = join((f'From {generic[0]}' if generic and generic[0] else None),*(generic[1:2]))
                 route_parts = [*exact[:2],*city.get('directions',[])[:2],*city.get('additional',[])[:1],underground,generic_text,zone_text]
                 capture = next((x for x in [exact[0] if exact else '', *(city.get('directions',[])[:1]), underground, generic_text, zone_text] if x),'')
-                parts = [*route_parts, *(f'Wild Zone {z}' for z in area)]
+                zone_notes = [join(*pair) for pair in city.get('zones',[])]
+                parts = [*route_parts, *(f'Wild Zone {z}' for z in area), *zone_notes]
+                condition_lines = [*exact, *city.get('directions',[]), *zone_notes, underground, generic_text]
+                explicit_evolution = [v for v in exact if re.match(r'^(?:Level|Stone|Trade|Item|Friendship) evolution:',v,re.I)]
+                if explicit_evolution:
+                    evolution = explicit_evolution[0]
+                elif generic and generic[0]:
+                    evolution = join(f'From {generic[0]}', generic[1])
+                forwards = evolution_to[name]
+                if forwards:
+                    forward = '; '.join(f'{child}: {instruction}' for child,instruction in forwards)
+                    evolution = join(forward, f'How to get {name}: {evolution}' if evolution else '')
+                if fixed_alphas[name]:
+                    alpha_answer = 'Fixed Alpha records: ' + '; '.join(fixed_alphas[name]) + '. See the Alpha Fieldbook for access.'
+                elif underground:
+                    alpha_answer = underground
+                else:
+                    exact_alpha = [v for v in condition_lines if v and re.search(r'\b(?:chance Alpha|Alpha '+re.escape(name)+r')\b',v,re.I)]
+                    if exact_alpha:
+                        alpha_answer = exact_alpha[0]
             else:
                 stars,note = region_ranges(locations['hyper'].get(no,{}))
                 star_text = 'Hyperspace danger '+', '.join(str(s)+'★' for s in stars) if stars else ''
                 capture = join(star_text,note)
-                parts = [star_text,note,'Mega Dimension portal']
+                national = str(p['national'])
+                evo = portal_evolutions.get(national, {}).get('note','')
+                if evo:
+                    capture = evolution = evo
+                elif re.search(r'^(?:Evolve|Trade|Use) ',note):
+                    evolution = note
+                if hyper_forward[national]:
+                    evolution = join('; '.join(hyper_forward[national]), evolution)
+                encounters = portal_types.get(national,[])
+                if encounters:
+                    pools = list(dict.fromkeys(f'{r["type"]} {r["rank"]}★' for r in encounters))
+                    pool_text = ', '.join(pools)
+                    if national in {'52','53','83','105','122','211','479','562','849','876','931','978'}:
+                        capture = 'Mega Dimension pools: '+pool_text+'. Availability and levels depend on the form; check the Pokédex entry.'
+                    else:
+                        capture = 'Check '+pool_text+' Mega Dimension portals. Encounters rotate.'
+                    alpha_answer = 'Chance Alpha pools: '+pool_text+'. Check the Pokédex for form and level ranges.'
+                    if national == '999':
+                        capture = 'Chest Form is a candidate in 5★ Ghost Special Scans, not a guaranteed encounter.'
+                if national in portal_legends:
+                    capture = 'See this Pokémon’s Legendary Fieldbook route linked from the Pokédex; the ordinary rotating portal rules do not replace its quest.'
+                parts = [star_text,note,'Mega Dimension portal',capture]
             # Stats stay visible for every Pokémon; provide the most useful
             # capture lead where the Atlas actually has one, without inventing it.
             summary = join('/'.join(types),stats_text,shorter(capture,168) or 'See the Pokédex entry for capture notes.')
+            weak,resist = defence(types)
+            condition_candidates = (sentence for line in condition_lines if line
+                for sentence in re.split(r'(?<!\bLv)(?<=[.!?])\s+',line))
+            conditional = list(dict.fromkeys(shorter(t,250) for t in condition_candidates
+                if re.search(r'\b(weather|sunny|night|daylight|day|daytime|rain(?:y|ing)?|dusk|dawn|morning)\b',t,re.I)))
             add(f'dex-{key}-{n}', 'pokemon', name,summary,base_href,'Pokémon Pokédex catch find evolve stats',*stat_terms,*parts)
+            facts = {'stats':f'{"/".join(types)}. Base stat total {p["total"]}. {stats_text}.',
+                     'route':shorter(capture,300), 'conditions':conditional[:8],
+                     'evolution':shorter(evolution,330), 'weak':weak, 'resist':resist,
+                     'form':portal_stat_forms.get(str(p['national'])) if key=='hyperspace' else None,
+                     'alpha':shorter(alpha_answer,310), 'sewer':underground, 'national':p['national'], 'number':n, 'region':key}
+            rows[-1]['dexFacts'] = {k:v for k,v in facts.items() if v}
 
     acquisitions = {r['number']:r for r in load('tm-acquisition.json')}
     for zone, items in load('zone-items.json').items():

@@ -42,6 +42,55 @@ const GUIDE_NUMBERS = [
   [/^(?:wild zone|zone|wz)\s*0*(\d{1,3})(?: map)?$/, 'zone-'],
   [/^(?:colorful screw|screw)\s*0*(\d{1,3})$/, 'screw-'],
 ];
+const DEX_FACETS = [
+  ['weak', /\b(?:weak(?:ness(?:es)?)?|super effective against|counters?)\b/],
+  ['resist', /\b(?:resistan(?:t|ce|ces)|resists?|immune|immunit(?:y|ies))\b/],
+  ['evolution', /\b(?:evolv(?:e|es|ed|ing)|evolutions?)\b/],
+  ['stats', /\b(?:stats?|bst|stat total|stat spread|hp|attack|defen[cs]e|speed|typing|what type|which type)\b/],
+  ['conditions', /\b(?:weather|sunny|rain(?:y|ing)?|fog(?:gy)?|clear skies|daytime|night(?:time)?|morning|daylight|dusk|dawn|time of day|when)\b/],
+  ['alpha', /\balpha\b/],
+  ['route', /\b(?:where|locations?|catch|capture|find|habitats?|spawn(?:s)?|obtain|how to get|levels?|wild zone|sewers?|portals?)\b/],
+];
+const compact = value => value.replace(/ /g,'');
+function dexAnswer(rows, query) {
+  const dex = rows.filter(r=>r.type==='pokemon' && r.dexFacts);
+  const number = query.match(/^national(?: pokedex| dex)?(?: no)?\s*(\d{1,4})$/)
+    || query.match(/^(lumiose|hyperspace)(?: pokedex| dex)?(?: no)?\s*(\d{1,3})$/);
+  if(number){
+    const hit = number.length===2 ? dex.find(r=>r.dexFacts.national===Number(number[1])) :
+      dex.find(r=>r.dexFacts.region===number[1] && r.dexFacts.number===Number(number[2]));
+    return hit ? [hit] : [];
+  }
+  const [facet] = DEX_FACETS.find(([,rule])=>rule.test(query)) || [];
+  let hits = dex.filter(r=>r.titleFold===query || compact(r.titleFold)===compact(query));
+  if(hits.length===1)return hits;
+  if(!facet)return null;
+  const padded=' '+query+' ';
+  hits=dex.filter(r=>padded.includes(' '+r.titleFold+' ') ||
+    (compact(r.titleFold)!==r.titleFold && query.split(' ').includes(compact(r.titleFold))));
+  if(hits.length>1){
+    // If a shorter name is wholly inside a longer match, keep the actual
+    // species requested (Porygon-Z rather than its Porygon prefix).
+    hits=hits.filter(r=>!hits.some(other=>other!==r && (' '+other.titleFold+' ').includes(' '+r.titleFold+' ')));
+  }
+  if(hits.length!==1)return null;
+  const row=hits[0], f=row.dexFacts;
+  if(facet==='alpha' && row.titleFold==='dratini')return null; // Keep the dedicated rooftop photo-backed result.
+  let answer = '';
+  if(facet==='weak') answer=f.weak?'Weak to '+f.weak+'.':'No type weaknesses recorded for this typing.';
+  else if(facet==='resist')answer=f.resist?'Takes '+f.resist+'.':'No resistances or immunities for this typing.';
+  else if(facet==='stats')answer=(f.form||'Default, non-Mega form')+': '+f.stats;
+  else if(facet==='conditions'){
+    const weather=/\b(weather|sunny|rain(?:y|ing)?|fog(?:gy)?|clear skies)\b/.test(query);
+    const target=weather ? /\b(weather|sunny|rain(?:y|ing)?|fog(?:gy)?|clear skies)\b/i : /\b(night(?:time)?|daytime|daylight|day and night|morning|dusk|dawn)\b/i;
+    const line=(f.conditions||[]).flatMap(v=>v.split(/(?<!\bLv)(?<=[.!?])\s+/)).find(v=>target.test(v));
+    answer=[f.route,line&&!f.route?.includes(line)?line:'',
+      !line?(weather?'No specific weather condition is indexed here.':'No specific time-of-day condition is indexed here.'):''].filter(Boolean).join(' ');
+  }else if(facet==='evolution')answer=f.evolution||'No evolution method surfaced for this entry. The full Pokédex card lists the routes Atlas has recorded.';
+  else if(facet==='alpha')answer=f.alpha||'No separate Alpha answer is indexed for this entry. Open the Pokédex or Alpha Fieldbook for the routes Atlas has recorded.';
+  else answer=(/\bsewers?\b/.test(query)&&f.sewer)||f.route||'Open the Pokédex card for the catch and acquisition details Atlas has recorded.';
+  return [{...row,summary:answer}];
+}
 function rank(rows, raw){
   const query=folded(raw), terms=query.split(' ').filter(Boolean);
   if(!terms.length)return [];
@@ -61,6 +110,8 @@ function rank(rows, raw){
     const match = query.match(pattern);
     if (match) return rows.filter(row => row.id === prefix + Number(match[1]));
   }
+  const detail = dexAnswer(rows, query);
+  if(detail) return detail;
   const tmTerm = /^tm(\d{1,3})$/;
   const wantedTMs = terms.map(t => Number(t.match(tmTerm)?.[1])).filter(Number.isInteger);
   return rows.flatMap(row=>{
@@ -143,7 +194,7 @@ function mount(){
       const rows=await load();
       if(request!==generation||!dialog.open)return;
       matches=rank(rows,text);
-      rules.textContent=matches.length ? matches.length+(matches.length===1?' answer':' answers') : 'No answers found. Try a shorter name or a TM number.';
+      rules.textContent=matches.length ? matches.length+(matches.length===1?' answer':' answers') : 'No indexed answers found. Try a Pokémon name, a TM number or the name of the guide.';
       append();
     }catch{
       if(request===generation&&dialog.open){rules.textContent='Search couldn’t load. Try typing again, or use a guide shortcut below.';quick.hidden=false;}
