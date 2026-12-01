@@ -261,6 +261,19 @@ try {
     await page.waitForFunction(() => window.atlasSpoken.join(" ").includes("pure Fairy Mega Floette for neutral damage"));
     await page.goto(v48 + "journey.html#mission-39");
     assert.match(await page.locator("#mission-39").innerText(), /Move clear of Light of Ruin/);
+    await page.goto(v48+"index.html#home");
+    await page.locator("#sideNav").getByRole("link",{name:/Find a guide/}).click();
+    await page.getByRole("heading",{name:"Find a guide",exact:true}).waitFor();
+    const directory=page.getByRole("searchbox",{name:"Search topics"});
+    await directory.fill("waterfall");
+    const found=page.locator("[data-guide-result]:visible");
+    assert.equal(await found.count(),1);
+    assert.equal(await found.locator("a").getAttribute("href"),"maps.html#sewer-maps");
+    await directory.fill("zzzznoresult");
+    await page.getByText(/No topic matched/).waitFor();
+    await directory.fill("");
+    assert.ok(await found.count()>=30);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     const articleBackgrounds = [];
     const auditGuide = async path => {
       await page.goto(v48 + path);
