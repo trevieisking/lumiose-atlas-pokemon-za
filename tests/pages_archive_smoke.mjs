@@ -233,6 +233,19 @@ try {
     assert.equal(await battleVideo.count(),1);
     assert.equal(await battleVideo.getAttribute("href"),"https://www.youtube.com/watch?v=fuNasrR4ZkQ");
     assert.equal(await zygarde.locator("iframe").count(),0);
+    await zygarde.getByRole("link",{name:"Open this strategy in Boss Battles",exact:true}).click();
+    assert.equal(new URL(page.url()).hash,"#zygarde-fight");
+    const plan = page.locator("#zygarde-fight");
+    assert.match(await plan.innerText(),/level 94 Gardevoir.*triangular gaps/s);
+    assert.match(await plan.innerText(),/Draining Kiss.*Moonblast/s);
+    assert.equal(await plan.locator("iframe").count(),0);
+    assert.equal(await plan.getByRole("link",{name:/Watch Trev.*Zygarde fight/}).getAttribute("href"),"https://www.youtube.com/watch?v=fuNasrR4ZkQ");
+    await plan.getByRole("button",{name:"Read Aloud",exact:true}).first().click();
+    await page.waitForFunction(() => window.atlasSpoken.join(" ").includes("triangular gaps"));
+    await page.goto(v48 + "index.html#bosses");
+    await page.getByRole("link",{name:"Zygarde: team, dodge timing and all three phases",exact:true}).click();
+    assert.equal(new URL(page.url()).hash,"#zygarde-fight");
+    await page.goto(v48 + "walkthrough.html#mission-42");
     await zygarde.getByRole("button",{name:"Read Aloud",exact:true}).first().click();
     await page.waitForFunction(() => {
       const spoken = window.atlasSpoken.join(" ");
