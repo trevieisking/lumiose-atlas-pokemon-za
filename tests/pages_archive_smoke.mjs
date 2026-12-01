@@ -303,6 +303,24 @@ try {
     const findZygarde=page.getByRole("dialog",{name:"Search Atlas",exact:true});
     await findZygarde.getByRole("searchbox").fill("Zygarde finale");
     await findZygarde.getByRole("link",{name:/Zygarde/}).first().waitFor();
+    for (const [query, destination, answer] of [
+      ["Main Mission 4", "walkthrough.html#mission-4", /Main Mission 04:/],
+      ["Hyperspace Mission 1", "mega-dimension.html#hyper-1", /Hyperspace Mission 01:/],
+      ["Side Mission EX3", "side-missions.html#quest-EX3", /Raging Lightning/],
+      ["Wild Zone 01", "maps.html#zone-1", /Wild Zone 1/],
+      ["WZ15", "maps.html#zone-15", /Wild Zone 15/],
+      ["Colourful Screw 4", "index.html#items", /Colorful Screw #4/],
+      ["Sewers Map", "maps.html#sewer-maps", /Lumiose Sewers Map/],
+      ["Alpha Dratini", "alphas.html#alpha-dratini-rooftops", /Restaurant Le Nah/],
+      ["Zygarde Gardevoir", "boss-guide.html#zygarde-fight", /Draining Kiss/],
+      ["Great Ball Wild Zone 4", "items.html#zone-4", /behind a grave/],
+    ]) {
+      await findZygarde.getByRole("searchbox").fill(query);
+      await page.waitForFunction(([href, source]) => {
+        const first = document.querySelector("#atlas-search-overlay .atlas-search-results li");
+        return first?.querySelector("a")?.href.endsWith(href) && new RegExp(source).test(first.textContent);
+      }, [destination, answer.source]);
+    }
     await page.keyboard.press("Escape");
     assert.equal(await findZygarde.isVisible(),false);
     const articleBackgrounds = [];
