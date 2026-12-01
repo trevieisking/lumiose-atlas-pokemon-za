@@ -66,3 +66,17 @@ dialog.addEventListener('close', () => {
   sizeButton.textContent = 'Actual size';
   opener?.focus({preventScroll: true});
 });
+
+// A gallery deep link opens its photo card, not the separate image dialog.
+function revealFieldFind(){
+  let id;
+  try { id=decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const card=document.getElementById(id);
+  if(!card?.matches('details.field-find'))return;
+  card.open=true;
+  card.scrollIntoView({block:'start',behavior:'instant'});
+}
+if(document.querySelector('details.field-find')){
+  revealFieldFind();
+  window.addEventListener('hashchange',revealFieldFind);
+}

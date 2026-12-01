@@ -310,7 +310,7 @@ try {
       ["Side Mission EX3", "side-missions.html#quest-EX3", /Raging Lightning/],
       ["Wild Zone 01", "maps.html#zone-1", /Wild Zone 1/],
       ["WZ15", "maps.html#zone-15", /Wild Zone 15/],
-      ["Colourful Screw 4", "index.html#items", /Colorful Screw #4/],
+      ["Colourful Screw 4", "index.html?screw=4#items", /Colorful Screw #4/],
       ["Sewers Map", "maps.html#sewer-maps", /Lumiose Sewers Map/],
       ["where to catch Abra", "index.html?dex=lumiose&pokemon=Abra#pokedex", /ladder.*roofs/],
       ["Pikachu weaknesses", "index.html?dex=lumiose&pokemon=Pikachu#pokedex", /2×: Ground/],
@@ -342,6 +342,52 @@ try {
     }
     await page.keyboard.press("Escape");
     assert.equal(await findZygarde.isVisible(),false);
+
+    // Existing photo find IDs and checklist numbers are independent.
+    const openAtlasSearch = async (query) => {
+      await page.getByRole("button",{name:"Search Atlas",exact:true}).click();
+      const search=page.getByRole("dialog",{name:"Search Atlas",exact:true});
+      await search.getByRole("searchbox").fill(query);
+      return search;
+    };
+    await page.evaluate(() => localStorage.setItem("lumiose-atlas-screws","[4]"));
+    const screwState = () => page.evaluate(() => localStorage.getItem("lumiose-atlas-screws"));
+    for(const [n,checked] of [[4,true],[66,false]]){
+      const search=await openAtlasSearch("where is Screw "+n);
+      const link=search.getByRole("link",{name:new RegExp("Colorful Screw #"+n+"$")});
+      await link.click();
+      await page.waitForURL("**/index.html?screw="+n+"#items");
+      const box=page.locator('[data-screw="'+n+'"]');
+      await box.waitFor({state:"visible"});
+      await page.waitForFunction(n=>{
+        const row=document.activeElement;
+        const rect=row.getBoundingClientRect();
+        return !!row.querySelector('[data-screw="'+n+'"]') && rect.top>=0 && rect.bottom<=innerHeight;
+      },n);
+      assert.equal(await box.isChecked(),checked);
+      assert.equal(await screwState(),"[4]");
+    }
+    {
+      const search=await openAtlasSearch("Screw photos Magenta 9");
+      const hits=search.locator(".atlas-search-results li");
+      await search.getByRole("link",{name:/Café Triste upper scaffold/}).waitFor();
+      assert.equal(await hits.count(),3);
+      assert.match(await hits.nth(1).innerText(),/purple banner/);
+      assert.match(await hits.nth(2).innerText(),/short metal stairs/);
+      await search.getByRole("link",{name:/Wild Zone 18 gate lower landing/}).click();
+      await page.waitForURL("**/collectible-fieldbook.html#magenta-9-wild-zone-18-gate-colorful-screw");
+      const photo=page.locator("#magenta-9-wild-zone-18-gate-colorful-screw img").first();
+      await photo.scrollIntoViewIfNeeded();
+      await page.waitForFunction(()=>document.querySelector("#magenta-9-wild-zone-18-gate-colorful-screw img")?.naturalWidth > 0);
+      assert.equal(await screwState(),"[4]");
+    }
+    {
+      const search=await openAtlasSearch("Screw photos");
+      await search.getByRole("link",{name:"Colorful Screw photos",exact:true}).click();
+      await page.waitForURL("**/collectible-fieldbook.html#screw");
+      assert.equal(await screwState(),"[4]");
+    }
+
     await page.getByRole("button",{name:"Search Atlas",exact:true}).click();
     const dexAnswer=page.getByRole("dialog",{name:"Search Atlas",exact:true});
     await dexAnswer.getByRole("searchbox").fill("Yveltal code");
