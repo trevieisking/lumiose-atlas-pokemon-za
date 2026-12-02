@@ -197,16 +197,25 @@ for(const [q,id,clue] of [
  ['Alpha Gengar','dex-lumiose-67',/Wild Zone 20.*63–64/],
  ['how to evolve Haunter','dex-lumiose-66',/Gengar.*Trade Haunter/],
  ['Gengar mega stone','topic-gengarite',/50,000/],
- ['Alpha Pangoro early','dex-lumiose-48',/Alpha Pancham.*Wild Zone 3.*Dark-type/],
- ['Alpha Pancham','dex-lumiose-47',/19–20 Alpha Pancham/],
+ ['Alpha Pangoro early','dex-lumiose-48',/Wild Zone 3 survey.*Alpha Pancham.*Lv\. 32.*Dark type/],
+ ['Alpha Pancham','dex-lumiose-47',/Alphas unlock.*finish the Wild Zone 3 survey.*19–20 Alpha Pancham/],
  ['how to evolve Pancham','dex-lumiose-47',/Lv\. 32.*Dark-type/],
- ['Pangoro Mission 40','dex-lumiose-48',/Pangoro/],
+ ['Pangoro Mission 40','dex-lumiose-48',/Main Mission 40.*Lv\. 70 Alpha Pangoro.*Wild Zone 9 rooftop.*Catch it/],
+ ['Alpha Pangoro','dex-lumiose-48',/Wild Zone 3 survey.*Lv\. 32.*Lv\. 70.*Wild Zone 9.*Main Mission 40.*Lv\. 64–65.*Wild Zone 20/],
+ ['where to catch Alpha Pangoro','dex-lumiose-48',/Wild Zone 3 survey.*Wild Zone 9.*Wild Zone 20/],
+ ['where to get Gardevoir mega stone','topic-gardevoirite',/240 Mega Shards.*Quasartico/],
+ ['how to get Gardevoirite','topic-gardevoirite',/240 Mega Shards.*Quasartico/],
+ ['where to get Gengar mega stone','topic-gengarite',/50,000.*Stone Emporium/],
+ ['how to get Gengarite','topic-gengarite',/50,000.*Stone Emporium/],
+ ['how to evolve Ralts into Gardevoir','dex-lumiose-89',/Ralts → Kirlia.*Lv\. 20.*Kirlia → Gardevoir.*Lv\. 30/],
+ ['how to evolve Ralts into Kirlia','dex-lumiose-88',/From Ralts:.*Lv\. 20/],
+ ['how to evolve Kirlia into Gardevoir','dex-lumiose-89',/From Kirlia:.*Lv\. 30/],
  ['alpha catch rate','topic-catching-alphas',/stars.*3×/],
  ['where to spend Colourful Screws','topic-blue-canari-plush',/3 Colorful Screws/]
 ]){
  const hit=rank(rows,q)[0];assert.equal(hit?.id,id,q);assert.match(hit.summary,clue,q);
 }
-console.log('12 base-game Alpha lookups passed');
+console.log('21 base-game Alpha lookups passed');
 const verifiedRoutes = fs.readFileSync(root+'/dex-verified-routes.mjs','utf8');
 const pangoro = verifiedRoutes.split('  "48": ')[1].split('\n')[0];
 assert.match(pangoro,/After the credits, Main Mission 40.*Lv\. 70 Alpha Pangoro.*Wild Zone 9 rooftop/);

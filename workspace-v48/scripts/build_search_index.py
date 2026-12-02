@@ -324,7 +324,8 @@ def build(dist):
                     forward = '; '.join(f'{child}: {instruction}' for child,instruction in forwards)
                     evolution = join(forward, f'How to get {name}: {evolution}' if evolution else '')
                 if no == "48":
-                    alpha_answer = exact[0]
+                    alpha_answer = ('Early: finish the Wild Zone 3 survey after Alphas unlock. Evolve a chance Lv. 19–20 Alpha Pancham at Lv. 32+ with another Dark type. '
+                                    'Direct: one-time Lv. 70 on the Wild Zone 9 roof in Main Mission 40; chance Lv. 64–65 in the Wild Zone 20 rotation.')
                 elif fixed_alphas[name]:
                     alpha_answer = 'Fixed Alpha records: ' + '; '.join(fixed_alphas[name]) + '. See the Alpha Fieldbook for access.'
                 elif underground:
@@ -374,6 +375,8 @@ def build(dist):
                      'form':portal_stat_forms.get(str(p['national'])) if key=='hyperspace' else None,
                      'forms':search_forms(str(p['national']),name) if key=='hyperspace' else None,
                      'alpha':shorter(alpha_answer,310), 'sewer':underground, 'national':p['national'], 'number':n, 'region':key}
+            if key == 'lumiose' and no == '48':
+                facts['directAlphaMission'] = next(p for p in exact if p.startswith('One-time direct catch:'))
             if key == 'lumiose' and no in reviewed_base_evolution:
                 facts.update(evolvesFrom=generic[0], evolveIntoThis=generic[1])
             if key == 'hyperspace':
