@@ -97,7 +97,7 @@ function dexAnswer(rows, query) {
   if(form) return form;
   let hits = dex.filter(r=>r.titleFold===query || compact(r.titleFold)===compact(query));
   if(hits.length===1)return hits;
-  if(!facet)return null;
+  if(!facet && !/\b(?:pangoro (?:main )?(?:mission|mm)\s*40|(?:mission|mm)\s*40 pangoro)\b/.test(query))return null;
   const padded=' '+query+' ';
   hits=dex.filter(r=>padded.includes(' '+r.titleFold+' ') ||
     (compact(r.titleFold)!==r.titleFold && query.split(' ').includes(compact(r.titleFold))));
@@ -107,6 +107,14 @@ function dexAnswer(rows, query) {
     hits=hits.filter(r=>!hits.some(other=>other!==r && (' '+other.titleFold+' ').includes(' '+r.titleFold+' ')));
   }
   if(facet==='evolution' && hits.length===2){
+    if(/\bralts (?:into|to) gardevoir\b/.test(query) && !/\b(?:mega|alolan|galarian|hisuian|paldean)\b/.test(query)){
+      const gardevoir=hits.find(r=>r.titleFold==='gardevoir');
+      const kirlia=dex.find(r=>r.titleFold==='kirlia' && r.dexFacts.evolvesFrom==='Ralts');
+      if(kirlia?.dexFacts.evolveIntoThis && gardevoir?.dexFacts.evolvesFrom==='Kirlia' && gardevoir.dexFacts.evolveIntoThis){
+        return [{...gardevoir,summary:'Ralts → Kirlia: '+kirlia.dexFacts.evolveIntoThis+
+          ' Kirlia → Gardevoir: '+gardevoir.dexFacts.evolveIntoThis+' An Alpha stays Alpha.'}];
+      }
+    }
     const result=hits.find(target=>hits.some(source=>source!==target && target.dexFacts.evolvesFrom===source.title &&
       new RegExp(' '+source.titleFold+' (?:into|to) '+target.titleFold+' ').test(padded)));
     if(result){
@@ -122,6 +130,9 @@ function dexAnswer(rows, query) {
       (/\b(?:alolan|galarian|hisuian|paldean|kantonian|johto(?:nian)?|unovan|kalosian)\b/.test(query) ||
        ['stats','weak','resist'].includes(facet) && padded.includes(' mega '+row.titleFold+' '))){
     return [{...row,summary:'No separate answer for that form is indexed. Open the Pokédex or its linked guide; the default form may have different stats or encounters.'}];
+  }
+  if(f.directAlphaMission && /\b(?:mission|mm)\s*40\b/.test(query) && (!facet || ['alpha','route'].includes(facet))){
+    return [{...row,summary:f.directAlphaMission}];
   }
   if(facet==='alpha' && row.titleFold==='dratini')return null; // Keep the dedicated rooftop photo-backed result.
   if(f.legendRoute && f.legendHref &&
@@ -192,6 +203,15 @@ function rank(rows, raw){
       const hit=rows.find(row=>row.id==='topic-'+names[0]+'-battle');
       if(hit)return [hit];
     }
+  }
+  const stoneLocation = /\b(?:where|how|find|buy|get|obtain|location|cost|price)\b/.test(query) &&
+    !/\b(?:weakness(?:es)?|stats?|typing|evolv\w*)\b/.test(query);
+  const stone = ['gardevoir','gengar'].find(name=>
+    query===name+'ite' || query===name+' mega stone' ||
+    stoneLocation && [' '+name+'ite ', ' '+name+' mega stone '].some(term=>(' '+query+' ').includes(term)));
+  if(stone){
+    const hit=rows.find(row=>row.id==='topic-'+stone+'ite');
+    if(hit)return [hit];
   }
   const detail = dexAnswer(rows, query);
   if(detail) return detail;

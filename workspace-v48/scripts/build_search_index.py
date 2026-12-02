@@ -311,6 +311,7 @@ def build(dist):
                 zone_notes = [join(*pair) for pair in city.get('zones',[])]
                 parts = [*route_parts, *(f'Wild Zone {z}' for z in area), *zone_notes]
                 condition_lines = [*exact, *city.get('directions',[]), *zone_notes, underground, generic_text]
+                parts.extend({'47': ['Alpha Pancham', 'how to evolve Pancham', 'Pancham Dark type in party'], '48': ['Alpha Pangoro early', 'Pangoro Dark type in party', 'Pangoro Mission 40', 'Pangoro before postgame'], '67': ['Gengar without trading', 'Gengar no trade', 'how do I get Gengar without trading', 'how to get Gengar without trading'], '89': ['Alpha Gardevoir before postgame', 'Alpha Gardevoir early', 'Gardevoir without Mystery Gift', 'how to evolve Ralts into Gardevoir']}.get(no, []))
                 if no == '198':
                     parts.extend(['Steelix without trading', 'Steelix no trade'])
                 explicit_evolution = [v for v in exact if re.match(r'^(?:Level|Stone|Trade|Item|Friendship) evolution:',v,re.I)]
@@ -322,7 +323,10 @@ def build(dist):
                 if forwards:
                     forward = '; '.join(f'{child}: {instruction}' for child,instruction in forwards)
                     evolution = join(forward, f'How to get {name}: {evolution}' if evolution else '')
-                if fixed_alphas[name]:
+                if no == "48":
+                    alpha_answer = ('Early: finish the Wild Zone 3 survey after Alphas unlock. Evolve a chance Lv. 19–20 Alpha Pancham at Lv. 32+ with another Dark type. '
+                                    'Direct: one-time Lv. 70 on the Wild Zone 9 roof in Main Mission 40; chance Lv. 64–65 in the Wild Zone 20 rotation.')
+                elif fixed_alphas[name]:
                     alpha_answer = 'Fixed Alpha records: ' + '; '.join(fixed_alphas[name]) + '. See the Alpha Fieldbook for access.'
                 elif underground:
                     alpha_answer = underground
@@ -371,6 +375,8 @@ def build(dist):
                      'form':portal_stat_forms.get(str(p['national'])) if key=='hyperspace' else None,
                      'forms':search_forms(str(p['national']),name) if key=='hyperspace' else None,
                      'alpha':shorter(alpha_answer,310), 'sewer':underground, 'national':p['national'], 'number':n, 'region':key}
+            if key == 'lumiose' and no == '48':
+                facts['directAlphaMission'] = next(p for p in exact if p.startswith('One-time direct catch:'))
             if key == 'lumiose' and no in reviewed_base_evolution:
                 facts.update(evolvesFrom=generic[0], evolveIntoThis=generic[1])
             if key == 'hyperspace':
@@ -489,6 +495,10 @@ def build(dist):
         ('hair','Hair and beauty','Locate all five salons and find hairstyle, colour and makeup options.','hair-beauty-guide.html','hairstyle makeup face colour'),
         ('gifts','Mystery Gifts and online rewards','Find gift-claim instructions and separate online rewards from story unlocks.','rewards.html','special event distribution codes mystery gift'),
         ('poke-ball-pattern-vivillon-gift','Poké Ball Pattern Vivillon Mystery Gift','Choose Get via Internet, no password. Ends 26 February 2027 at 01:59 UTC.','rewards.html#gift-poke-ball-vivillon','Vivillon gift Vivillon Mystery Gift Vivillon code Poké Ball Pattern Vivillon'),
+        ('catching-alphas', 'How to catch Alpha Pokémon', 'Throw when stars appear above the stunned Alpha. That brief window gives a 3× capture modifier instead of the status bonus. Story rank affects catch difficulty separately from obedience.', 'alphas.html#catching-alphas', 'alpha catch rate', 'how to catch alphas', 'rank catch penalty', 'stun bonus', 'alpha catching tips'),
+        ('blue-canari-plush', 'Blue Canari Plush', 'Spend 3 Colorful Screws at Racine Construction for Blue Lv. 1 after Rank Y. The three levels multiply the capture calculation by 1.10×, 1.20× and 1.35×.', 'shops.html#shop-plush', 'where to spend colorful screws', 'where to trade colorful screws', 'blue plush catch rate', 'canari plush exchange'),
+        ('gardevoirite', 'Gardevoirite', 'Exchange 240 Mega Shards for Gardevoirite at Quasartico Inc.', 'shops.html#shop-quasartico', 'Gardevoir mega stone', 'where to get Gardevoirite'),
+        ('gengarite', 'Gengarite', 'Buy Gengarite for ₽50,000 at the Stone Emporium on Vernal Avenue.', 'shops.html#shop-stones', 'Gengar mega stone', 'where to get Gengarite'),
         ('steelixite','Steelixite','Buy it for ₽70,000 at the Stone Emporium on Vernal Avenue.','shops.html#shop-stones','Steelix mega stone Steelixite location'),
         ('gift-shiny-xerneas','Shiny Xerneas Mystery Gift','Level 100. In Link Play → Mystery Gift → Get with Code/Password, enter CELEBRATE30TH. Available until 7 January 2027.','rewards.html#gift-shiny-xerneas','shiny xerneas gift event password code redeem claim'),
         ('gift-shiny-yveltal','Shiny Yveltal Mystery Gift','Announced for 10 December 2026 to 4 February 2027. The password is due on 10 December. Use Link Play → Mystery Gift → Get with Code/Password when it is released.','rewards.html#gift-shiny-yveltal','shiny yveltal gift event password code redeem claim'),

@@ -1,5 +1,9 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## AT-348 — Earlier Alpha team routes and catching tips (2 December 2026)
+
+[Evidence and release gate](docs/qa/AT348_BASE_GAME_ALPHA_ROUTES.md). Add early Alpha Ralts → Gardevoir and Pancham → Pangoro routes, the no-trade Main Mission 20 Gengar catch, and one-time versus rotating Alpha alternatives. Search surfaces the two Mega Stones, the Blue Canari Plush exchange and the stun window. No new pins, photos, progress IDs, or changes to the Read Aloud engine. Native rollback: v76.
+
 ## AT-348 — Find the Vivillon gift and the no-trade Steelix catch (2 December 2026)
 
 [Evidence and release gate](docs/qa/AT348_VIVILLON_GIFT_AND_ALPHA_STEELIX.md). Index the existing Poké Ball Pattern Vivillon Rewards card without replacing ordinary Pokédex results. Add the one-time Main Mission 40 catch to Steelix's existing card and search, preserve Onix's trade evolution, and link the existing Steelixite shop record. No new pins, checklist or accessibility-engine changes; native rollback v75.
