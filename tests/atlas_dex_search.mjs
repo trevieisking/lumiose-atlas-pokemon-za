@@ -207,3 +207,9 @@ for(const [q,id,clue] of [
  const hit=rank(rows,q)[0];assert.equal(hit?.id,id,q);assert.match(hit.summary,clue,q);
 }
 console.log('12 base-game Alpha lookups passed');
+const verifiedRoutes = fs.readFileSync(root+'/dex-verified-routes.mjs','utf8');
+const pangoro = verifiedRoutes.split('  "48": ')[1].split('\n')[0];
+assert.match(pangoro,/After the credits, Main Mission 40.*Lv\. 70 Alpha Pangoro.*Wild Zone 9 rooftop/);
+assert.match(pangoro,/Lv\. 64–65 Alpha Pangoro.*central Wild Zone 20 rotation/);
+assert.match(pangoro,/alphas\.html#alpha-mission-40/);
+console.log('Pangoro direct encounters remain distinct from the early evolution');
