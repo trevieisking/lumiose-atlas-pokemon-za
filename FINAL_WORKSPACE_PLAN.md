@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## AT-348 — Three base-game TM photo galleries (2 December 2026)
+
+[Evidence and release gate](docs/qa/AT348_TM_PHOTO_GALLERIES_71_73.md). Finds 71–73 add 14 original photographs for TM062 Flamethrower, TM074 Shadow Ball and TM101 Electroweb. The Item Atlas and shared search link to each gallery; no map pins, tracker IDs or progress keys change. Intake [#226](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/226) stays open. Test the exact GitHub candidate before publishing to the existing Atlas; v74 is the native rollback point.
+
 ## AT-348 — Place all registered photo evidence before Workspace handoff (Manifest 215 / Joint Ledger 223)
 
 [GitHub-only release gate](docs/qa/AT348_GITHUB_ONLY_RELEASE_CANDIDATE.md). Verify all 323 registered photos on GitHub main and in the fieldbook before the next Workspace release prompt. Keep #226 open; preserve original game checklists and do not infer exact pins.

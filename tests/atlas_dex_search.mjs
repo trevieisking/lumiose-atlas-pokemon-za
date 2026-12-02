@@ -157,4 +157,16 @@ for (const q of ['TM19','TM019','TM 019']) {
 assert.equal(rank(rows,'Screw photos Bleu Sector 3')[0]?.href,'collectible-fieldbook.html#bleu-3-aymlis-park-scaffold-colorful-screw');
 assert.equal(rank(rows,'Colorful Screw #70')[0]?.href,'index.html?screw=70#items');
 count+=2;
+for(const [n, name, slug] of [[62,'Flamethrower','wz17-north-rooftop-flamethrower'],[74,'Shadow Ball','coulant-waterway-rooftop-shadow-ball'],[101,'Electroweb','bleu-7-courtyard-electroweb']]){
+ const href = 'collectible-fieldbook.html#'+slug;
+ for(const q of ['TM'+n, 'TM '+String(n).padStart(3,'0')]){
+  const hits=rank(rows,q);
+  assert.equal(hits[0]?.href,href,q);
+  assert.ok(hits.some(r=>r.href==='items.html#tm-'+String(n).padStart(3,'0')),q);
+  count++;
+ }
+ const hit = rank(rows,name+' photos').find(r=>r.href===href);
+ assert.ok(hit,name);
+ count++;
+}
 console.log(count,'lookup checks passed');
