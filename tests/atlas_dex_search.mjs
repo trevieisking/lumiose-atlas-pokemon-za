@@ -190,3 +190,20 @@ for(const [q,href,answer] of [
  const hit=rank(rows,q)[0];assert.equal(hit?.href,href,q);assert.match(hit?.summary||'',answer,q);count++;
 }
 console.log(count,'lookup checks passed');
+for(const [q,id,clue] of [
+ ['Alpha Gardevoir before postgame','dex-lumiose-89',/Café Classe.*Lv\. 20.*Lv\. 30/],
+ ['Gardevoir mega stone','topic-gardevoirite',/240 Mega Shards/],
+ ['Gengar without trading','dex-lumiose-67',/Main Mission 20.*Old Building/],
+ ['Alpha Gengar','dex-lumiose-67',/Wild Zone 20.*63–64/],
+ ['how to evolve Haunter','dex-lumiose-66',/Gengar.*Trade Haunter/],
+ ['Gengar mega stone','topic-gengarite',/50,000/],
+ ['Alpha Pangoro early','dex-lumiose-48',/Alpha Pancham.*Wild Zone 3.*Dark-type/],
+ ['Alpha Pancham','dex-lumiose-47',/19–20 Alpha Pancham/],
+ ['how to evolve Pancham','dex-lumiose-47',/Lv\. 32.*Dark-type/],
+ ['Pangoro Mission 40','dex-lumiose-48',/Pangoro/],
+ ['alpha catch rate','topic-catching-alphas',/stars.*3×/],
+ ['where to spend Colourful Screws','topic-blue-canari-plush',/3 Colorful Screws/]
+]){
+ const hit=rank(rows,q)[0];assert.equal(hit?.id,id,q);assert.match(hit.summary,clue,q);
+}
+console.log('12 base-game Alpha lookups passed');
