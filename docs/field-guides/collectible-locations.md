@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 347 photographs across 70 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 347 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 361 photographs across 73 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 361 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1436,3 +1436,38 @@ Use the close map to find the block north of Aymlis Park, west of Café Woof. Th
 | [Map neighbourhood](../../assets/atlas/collectibles/bleu-3-aymlis-park-scaffold-colorful-screw/map-neighbourhood.webp) | Neighbourhood map showing the block west of Café Woof. | `1000033792.webp` |
 | [Map close](../../assets/atlas/collectibles/bleu-3-aymlis-park-scaffold-colorful-screw/map-close.webp) | Close map with the player marker north of Aymlis Park and west of Café Woof. | `1000033793.webp` |
 | [Pickup confirmation](../../assets/atlas/collectibles/bleu-3-aymlis-park-scaffold-colorful-screw/pickup-confirmation.webp) | The game awards Colorful Screw ×1 on the scaffold platform. | `1000033794.webp` |
+
+## TM062 Flamethrower — Wild Zone 17 northern rooftop
+
+Climb the ladder in the northern section of Wild Zone 17 to the roof with Alpha Mawile. Go past Mawile and look near the southeast edge of that roof for the pickup. The last photo confirms Flamethrower ×1.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/wz17-north-rooftop-flamethrower/approach.webp) | Pickup beam on the roof above the grassy courtyard. | `1000033473.webp` |
+| [Map wide](../../assets/atlas/collectibles/wz17-north-rooftop-flamethrower/map-wide.webp) | City map showing Wild Zone 17. | `1000033474.webp` |
+| [Map neighbourhood](../../assets/atlas/collectibles/wz17-north-rooftop-flamethrower/map-neighbourhood.webp) | Neighbourhood view of the northern end of Wild Zone 17. | `1000033475.webp` |
+| [Map close](../../assets/atlas/collectibles/wz17-north-rooftop-flamethrower/map-close.webp) | Close map showing the rooftop inside the wild zone. | `1000033476.webp` |
+| [Pickup confirmation](../../assets/atlas/collectibles/wz17-north-rooftop-flamethrower/pickup-confirmation.webp) | The game awards Flamethrower ×1 on the roof. | `1000033477.webp` |
+
+## TM074 Shadow Ball — green roof overlooking Coulant Waterway
+
+From Vert Sector 6, climb the ladder on the building northeast of the destination roof. Glide across to the green roof overlooking Coulant Waterway, where the white pickup beam is visible. The last photo confirms Shadow Ball ×1.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/coulant-waterway-rooftop-shadow-ball/approach.webp) | White pickup beam on the green roof overlooking the waterway. | `1795957385209.webp` |
+| [Map wide](../../assets/atlas/collectibles/coulant-waterway-rooftop-shadow-ball/map-wide.webp) | City map showing the surrounding district. | `1795957396536.webp` |
+| [Map neighbourhood](../../assets/atlas/collectibles/coulant-waterway-rooftop-shadow-ball/map-neighbourhood.webp) | Neighbourhood view of the block beside Coulant Waterway. | `1795957407574.webp` |
+| [Map close](../../assets/atlas/collectibles/coulant-waterway-rooftop-shadow-ball/map-close.webp) | Close map showing the player’s rooftop position. | `1795957422518.webp` |
+| [Pickup confirmation](../../assets/atlas/collectibles/coulant-waterway-rooftop-shadow-ball/pickup-confirmation.webp) | The game awards Shadow Ball ×1 on the roof. | `1795957430675.webp` |
+
+## TM101 Electroweb — Bleu Sector 7 courtyard south entrance
+
+In Bleu Sector 7, go to the south entrance of the eastern courtyard, near Vernal Avenue. Speak to the pink-clad man under the archway to get Electroweb. The photo shows the named TM panel beside the NPC; look for a conversation, not a pickup beam.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Gift NPC](../../assets/atlas/collectibles/bleu-7-courtyard-electroweb/gift-npc.webp) | The Electroweb move panel beside the pink-clad gift NPC. | `1000033775.webp` |
+| [Map wide](../../assets/atlas/collectibles/bleu-7-courtyard-electroweb/map-wide.webp) | City map showing the southern waterfront. | `1000033776.webp` |
+| [Map neighbourhood](../../assets/atlas/collectibles/bleu-7-courtyard-electroweb/map-neighbourhood.webp) | Neighbourhood view showing the courtyard block by Vernal Avenue. | `1000033777.webp` |
+| [Map close](../../assets/atlas/collectibles/bleu-7-courtyard-electroweb/map-close.webp) | Close map showing the player at the courtyard’s south entrance. | `1000033778.webp` |
