@@ -1,5 +1,9 @@
 # Pokémon Atlas — consolidated release handoff
 
+## AT-348 — Find the Vivillon gift and the no-trade Steelix catch (2 December 2026)
+
+[Evidence and release gate](docs/qa/AT348_VIVILLON_GIFT_AND_ALPHA_STEELIX.md). Index the existing Poké Ball Pattern Vivillon Rewards card without replacing ordinary Pokédex results. Add the one-time Main Mission 40 catch to Steelix's existing card and search, preserve Onix's trade evolution, and link the existing Steelixite shop record. No new pins, checklist or accessibility-engine changes; native rollback v75.
+
 ## AT-348 — Three base-game TM photo galleries (2 December 2026)
 
 [Evidence and release gate](docs/qa/AT348_TM_PHOTO_GALLERIES_71_73.md). Finds 71–73 add 14 original photographs for TM062 Flamethrower, TM074 Shadow Ball and TM101 Electroweb. The Item Atlas and shared search link to each gallery; no map pins, tracker IDs or progress keys change. Intake [#226](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/226) stays open. Test the exact GitHub candidate before publishing to the existing Atlas; v74 is the native rollback point.

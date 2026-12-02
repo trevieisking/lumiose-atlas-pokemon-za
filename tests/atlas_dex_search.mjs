@@ -169,4 +169,24 @@ for(const [n, name, slug] of [[62,'Flamethrower','wz17-north-rooftop-flamethrowe
  assert.ok(hit,name);
  count++;
 }
+
+for(const [q,href,answer] of [
+ ['Poké Ball Pattern Vivillon','rewards.html#gift-poke-ball-vivillon',/Get via Internet, no password/],
+ ['Vivillon gift','rewards.html#gift-poke-ball-vivillon',/26 February 2027/],
+ ['Vivillon Mystery Gift','rewards.html#gift-poke-ball-vivillon',/Get via Internet/],
+ ['Vivillon code','rewards.html#gift-poke-ball-vivillon',/no password/],
+ ['Vivillon','index.html?dex=lumiose&pokemon=Vivillon#pokedex',/Bug\/Flying/],
+ ['where to catch Vivillon','index.html?dex=lumiose&pokemon=Vivillon#pokedex',/Wild Zones 13, 20/],
+ ['where to catch Steelix','index.html?dex=lumiose&pokemon=Steelix#pokedex',/Main Mission 40.*Wild Zone 3/],
+ ['Steelix without trading','index.html?dex=lumiose&pokemon=Steelix#pokedex',/one-time encounter/],
+ ['how to get Steelix without trading','index.html?dex=lumiose&pokemon=Steelix#pokedex',/No trade/],
+ ['Alpha Steelix','index.html?dex=lumiose&pokemon=Steelix#pokedex',/Lv\. 70 Alpha Steelix/],
+ ['where to find Alpha Steelix','index.html?dex=lumiose&pokemon=Steelix#pokedex',/one-time encounter/],
+ ['how to evolve Onix into Steelix','index.html?dex=lumiose&pokemon=Steelix#pokedex',/Metal Coat/],
+ ['Steelix weakness','index.html?dex=lumiose&pokemon=Steelix#pokedex',/Fire, Water, Fighting, Ground/],
+ ['Steelixite','shops.html#shop-stones',/₽70,000/],
+ ['Steelix mega stone','shops.html#shop-stones',/Stone Emporium/],
+]){
+ const hit=rank(rows,q)[0];assert.equal(hit?.href,href,q);assert.match(hit?.summary||'',answer,q);count++;
+}
 console.log(count,'lookup checks passed');
