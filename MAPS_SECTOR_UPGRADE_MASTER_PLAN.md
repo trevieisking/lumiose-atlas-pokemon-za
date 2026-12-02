@@ -187,6 +187,20 @@ Beside the Level 49 reward, show how to set aside the ball: **give it as a held 
 
 **Acceptance:** A reader can distinguish the base-game requirements and DLC alternatives, identify the two thresholds, and find the held-item workaround beside the Level 49 reward. Keep the existing reward table and Shiny Hunting cross-link.
 
+### Add Zeraora’s second-phase cue, timer orbs and retry reset
+
+**Verified 2026-12-02 21:57 UTC · revision `8c9d7c540f360afa92bb28a01fe99f323a6b1538` · checked-in routes and gameplay sources; no live playtest.** [Side Mission EX3](workspace-v48/dist/side-missions.html#quest-EX3) and the [Zeraora Legendary Fieldbook](workspace-v48/dist/legendaries.html#legend-zeraora) give generic Electroweb/Plasma Fists dodge advice. Add the visual cue: **when Zeraora moves to the centre and starts charging, recall your Pokémon and keep moving; attack again once the sequence ends. At roughly half HP, zigzagging electrical attacks join the pattern.** In the timed fight, collect the black energy orbs Zeraora drops while stunned to briefly pause the doughnut timer; these are distinct from Mega Power orbs. If you lose, the boss is back at full HP on the next attempt.
+
+**Evidence:** [Nintendo Life’s played fight walkthrough](https://www.nintendolife.com/guides/pokemon-legends-z-a-how-to-get-zeraora-in-mega-dimension-dlc), [Serebii's Zeraora phase notes](https://www.serebii.net/legendsz-a/legendary.shtml), [Rogue Mega timer and retry mechanics](https://bulbapedia.bulbagarden.net/wiki/Rogue_Mega_Evolution#Mechanics).
+
+**Acceptance:** Both entries agree on the visual cue, timer pause and retry reset. Preserve the EX3 route, Plasma-Glazed Donut recipe and Lv. 200 battle versus Lv. 85 catch distinction. Do not infer a Bag-access rule.
+
+### Add a four-star doughnut example for a level-100 team
+
+**Verified 2026-12-02 21:57 UTC · revision `8c9d7c540f360afa92bb28a01fe99f323a6b1538` · recipe arithmetic and portal data, not a live bake.** The [doughnut planner presets](workspace-v48/dist/donuts.js) omit a worked 4★ recipe with a +100 boost. Add **4 Hyper Rindo + 2 Hyper Kasib + 2 Hyper Babiri** (eight ingredient slots). The [Atlas data](workspace-v48/dist/donut-berries.json) gives 940 total flavour (Sour leads at 320), raw +72 levels and 2,180 energy. At the [4★ ×1.4 multiplier (Japanese table)](https://pente.koro-pokemon.com/legendsz-a-dlc/donuts.shtml), this floors to **+100 levels and 3,052 energy**. At [4★ portal drain of 7.5 energy/sec](https://bulbapedia.bulbagarden.net/wiki/Hyperspace_Lumiose), allow **about 6:47** before any pauses or modifiers. [Independent ingredient table](https://www.serebii.net/legendsz-a/anshasdonuts.shtml).
+
+**Acceptance:** Loading the preset gives 4★, Sour, +100 and 3,052; the guide says it temporarily takes an already Lv. 100 team to Lv. 200, not all teams. Read the actual Flavour Powers on Ansha's card; they are random. Keep this beside [ordinary portal preparation](workspace-v48/dist/mega-dimension.html#portal-prep), not as a substitute for any named mission doughnut.
+
 ## Research review — Wild Zone map links should open the selected zone
 
 1 December 2026. In v48 revision `080a4170df8ed16e3d6c4edc7af5516dcdeaa1ef`, all 20 “Show Poké Ball pins” links on the [Wild Zone overview](workspace-v48/dist/maps.html#zone-1) lead to the same `index.html#maps` address. On a fresh load, [the map app](workspace-v48/dist/app.js) has no zone selected and prompts “Choose a numbered zone”; it does not know which card the player tapped. Pass the zone number in the link, and on load select that zone and show its existing nearby pins. Check Zones 1, 12 and 20 from a fresh tab, and retain the generic map link as the unselected view. All 20 area-specific item checklist anchors and all 337 registered photo paths were present in this source pass. Do not change pin positions, evidence status, photos or progress keys.
