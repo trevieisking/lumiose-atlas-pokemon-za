@@ -98,6 +98,9 @@ PHOTO_TMS = {
     'magenta-3-flip-turn-rooftop': 9,  # Flip Turn
     'wild-zone-12-ice-beam-sports-court': 13,  # Ice Beam
     'magenta-5-power-up-punch-rooftop': 18,  # Power-Up Punch
+    'wz17-north-rooftop-flamethrower': 62,
+    'coulant-waterway-rooftop-shadow-ball': 74,
+    'bleu-7-courtyard-electroweb': 101,
     'vert-9-hotel-z-rooftop-power-gem': 19,  # Power Gem
     'wild-zone-3-aerial-ace-rouge-plaza-rooftop': 22,  # Aerial Ace
     'wild-zone-2-swift-central-island': 27,  # Swift
@@ -418,7 +421,7 @@ def build(dist):
                 acquisitions[PHOTO_TMS[p['id']]]['directions'] if p['id'] in PHOTO_TMS else
                 join(area,note) if note else join(area,'Open the verified photo location and approach notes.')),
             f'collectible-fieldbook.html#{p["id"]}', name,area,'photographs screenshot fieldbook',
-            p.get('category'))
+            p.get('category'), 'photos gallery' if p.get('fieldFind') in (71, 72, 73) else '')
     for p in load('screw-areas.json'):
         n = p['number']
         add(f'screw-{n}','item',f'Colorful Screw #{n}',join(p.get('district'),p.get('location'),'Approximate checklist clue.'),
@@ -429,7 +432,7 @@ def build(dist):
             f'sewers.html#{p["id"]}',p['name'],'sewer underground pickup',f'pin {p["pin"]}')
     preexisting_tms = {r.get('tmNumber') for r in rows}
     for n, tm in acquisitions.items():
-        if n in preexisting_tms and n not in {19, 54, 158, 159, 160}:
+        if n in preexisting_tms and n not in {19, 54, 62, 74, 101, 158, 159, 160}:
             continue
         group = 'Mega Dimension DLC' if tm['edition'] == 'dlc' else 'Base game'
         add(f'tm-catalogue-{n}', 'item', f'TM{n:03} {tm["move"]}', tm['directions'],
@@ -536,3 +539,4 @@ def main():
 
 
 if __name__=='__main__': main()
+

@@ -1,5 +1,9 @@
 # Pokémon Atlas — consolidated release handoff
 
+## AT-348 — Three base-game TM photo galleries (2 December 2026)
+
+[Evidence and release gate](docs/qa/AT348_TM_PHOTO_GALLERIES_71_73.md). Finds 71–73 add 14 original photographs for TM062 Flamethrower, TM074 Shadow Ball and TM101 Electroweb. The Item Atlas and shared search link to each gallery; no map pins, tracker IDs or progress keys change. Intake [#226](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/226) stays open. Test the exact GitHub candidate before publishing to the existing Atlas; v74 is the native rollback point.
+
 ## Start here: current GitHub baseline and Workspace handoff
 
 - **GitHub Pages verified:** [PR #219](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/219) ships wider original photo views for all 48 sectors, preserving the old crops and originals; [PR #216](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/216) ships 41 boutiques and five hair salons. Both are present at `a6df28bc6342f85b1b3d4a3030a5ce4837d4e0e3`. Older candidate labels below are dated history.

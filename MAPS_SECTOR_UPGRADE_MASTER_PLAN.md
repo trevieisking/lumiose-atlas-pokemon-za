@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-348 — Three base-game TM photo galleries (2 December 2026)
+
+[Evidence and release gate](docs/qa/AT348_TM_PHOTO_GALLERIES_71_73.md). Finds 71–73 add 14 original photographs for TM062 Flamethrower, TM074 Shadow Ball and TM101 Electroweb. The Item Atlas and shared search link to each gallery; no map pins, tracker IDs or progress keys change. Intake [#226](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/226) stays open. Test the exact GitHub candidate before publishing to the existing Atlas; v74 is the native rollback point.
+
 ## Release policy: publish verified fixes promptly
 
 Trevor authorised routine Atlas fixes to be promoted once they pass their checks (1 December 2026). Batch confirmed changes, validate the exact GitHub release candidate before merging or publishing, then promote to the existing Atlas site without waiting for a second approval. Keep the existing URL, saved progress, photo evidence and stable map identifiers. Retain rollback and verify each deployment independently before calling it live. Hold unverified changes or failing checks; an explicit hold or preview-only request for a particular release takes precedence. Sativa’s scheduled notes check stays read-only; use its verified queue in regular development.

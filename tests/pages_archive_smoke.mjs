@@ -226,10 +226,23 @@ try {
       await page.waitForFunction(() => document.querySelector("dialog[open] img")?.naturalWidth > 0);
       await page.locator("dialog[open]").getByRole("button",{name:"Close",exact:true}).click();
     }
+    for (const [n, name, slug, count] of [[62,"Flamethrower","wz17-north-rooftop-flamethrower",5],[74,"Shadow Ball","coulant-waterway-rooftop-shadow-ball",5],[101,"Electroweb","bleu-7-courtyard-electroweb",4]]) {
+      const tm = "tm-" + String(n).padStart(3,"0");
+      await page.goto(v48 + "items.html#" + tm);
+      await page.locator("#" + tm).getByRole("link",{name:"See " + name + " photos",exact:true}).click();
+      assert.equal(new URL(page.url()).hash,"#" + slug);
+      const card = page.locator("#" + slug);
+      assert.equal(await card.locator("img").count(),count);
+      if (!(await card.evaluate(el => el.open))) await card.locator("summary").click();
+      await card.locator("a:has(img)").first().click();
+      await page.waitForFunction(() => document.querySelector("dialog[open] img")?.naturalWidth > 0);
+      await page.locator("dialog[open]").getByRole("button",{name:"Close",exact:true}).click();
+      assert.equal(await card.getByRole("link",{name:new RegExp(name + " in the Item Atlas")}).getAttribute("href"),"items.html#" + tm);
+    }
     const galleryData = await (await fetch(v48 + "collectible-photo-register.json")).json();
-    assert.equal(galleryData.counts.photos,347);
-    assert.equal(galleryData.counts.collectibleFinds,70);
-    assert.ok(galleryData.entries.slice(-2).every(e => e.atlasCoordinate === null && e.canonicalChecklistId === null));
+    assert.equal(galleryData.counts.photos,361);
+    assert.equal(galleryData.counts.collectibleFinds,73);
+    assert.ok(galleryData.entries.slice(-5).every(e => e.atlasCoordinate === null && e.canonicalChecklistId === null));
     const galleryIndex = await (await fetch(v48 + "atlas-search-index.json")).json();
     assert.equal(galleryIndex.entries.find(e => e.id === "photo-vert-9-hotel-z-rooftop-power-gem").tmNumber,19);
     assert.equal(galleryIndex.entries.find(e => e.id === "photo-bleu-3-aymlis-park-scaffold-colorful-screw").screwPhotoSector,"bleu 3");
