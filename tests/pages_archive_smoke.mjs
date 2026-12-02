@@ -434,6 +434,29 @@ try {
       assert.equal(await screwState(),"[4]");
     }
 
+
+    await page.goto(v48 + "index.html");
+    {
+      const search=await openAtlasSearch("Vivillon gift");
+      await search.getByRole("link",{name:"Poké Ball Pattern Vivillon Mystery Gift",exact:true}).click();
+      await page.waitForURL("**/rewards.html#gift-poke-ball-vivillon");
+      const vivillon=page.locator("#gift-poke-ball-vivillon");
+      assert.match(await vivillon.innerText(), /26 FEBRUARY 2027, 01:59 UTC/i);
+      assert.match(await vivillon.innerText(), /Get via Internet.*No password/s);
+    }
+    {
+      const search=await openAtlasSearch("Alpha Steelix");
+      await search.getByRole("link",{name:"Steelix",exact:true}).click();
+      await page.waitForURL("**/index.html?dex=lumiose&pokemon=Steelix#pokedex");
+      const steelix=page.locator("#dex-base-198.open");
+      await steelix.waitFor();
+      assert.match(await steelix.locator('[data-acquisition-kind="mission"]').innerText(), /Lv\. 70 Alpha Steelix.*Wild Zone 3.*knocking it out/);
+      assert.match(await steelix.locator('[data-acquisition-kind="trade"]').innerText(), /Onix.*Metal Coat/);
+      assert.equal(await steelix.getByRole("link",{name:"Main Mission 40 walkthrough",exact:true}).getAttribute("href"),"walkthrough.html#mission-40");
+      await steelix.getByRole("link",{name:"Stone Emporium",exact:true}).click();
+      await page.waitForURL("**/shops.html#shop-stones");
+      assert.match(await page.locator("#shop-stones").innerText(), /Steelixite/);
+    }
     await page.getByRole("button",{name:"Search Atlas",exact:true}).click();
     const dexAnswer=page.getByRole("dialog",{name:"Search Atlas",exact:true});
     await dexAnswer.getByRole("searchbox").fill("Yveltal code");

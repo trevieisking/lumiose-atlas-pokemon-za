@@ -311,6 +311,8 @@ def build(dist):
                 zone_notes = [join(*pair) for pair in city.get('zones',[])]
                 parts = [*route_parts, *(f'Wild Zone {z}' for z in area), *zone_notes]
                 condition_lines = [*exact, *city.get('directions',[]), *zone_notes, underground, generic_text]
+                if no == '198':
+                    parts.extend(['Steelix without trading', 'Steelix no trade'])
                 explicit_evolution = [v for v in exact if re.match(r'^(?:Level|Stone|Trade|Item|Friendship) evolution:',v,re.I)]
                 if explicit_evolution:
                     evolution = explicit_evolution[0]
@@ -486,6 +488,8 @@ def build(dist):
         ('clothing','Clothing and fashion','Shop the five arcades and locate outfits, accessories and unlocks.','clothing-guide.html','fashion outfits wardrobe boutiques'),
         ('hair','Hair and beauty','Locate all five salons and find hairstyle, colour and makeup options.','hair-beauty-guide.html','hairstyle makeup face colour'),
         ('gifts','Mystery Gifts and online rewards','Find gift-claim instructions and separate online rewards from story unlocks.','rewards.html','special event distribution codes mystery gift'),
+        ('poke-ball-pattern-vivillon-gift','Poké Ball Pattern Vivillon Mystery Gift','Choose Get via Internet, no password. Ends 26 February 2027 at 01:59 UTC.','rewards.html#gift-poke-ball-vivillon','Vivillon gift Vivillon Mystery Gift Vivillon code Poké Ball Pattern Vivillon'),
+        ('steelixite','Steelixite','Buy it for ₽70,000 at the Stone Emporium on Vernal Avenue.','shops.html#shop-stones','Steelix mega stone Steelixite location'),
         ('gift-shiny-xerneas','Shiny Xerneas Mystery Gift','Level 100. In Link Play → Mystery Gift → Get with Code/Password, enter CELEBRATE30TH. Available until 7 January 2027.','rewards.html#gift-shiny-xerneas','shiny xerneas gift event password code redeem claim'),
         ('gift-shiny-yveltal','Shiny Yveltal Mystery Gift','Announced for 10 December 2026 to 4 February 2027. The password is due on 10 December. Use Link Play → Mystery Gift → Get with Code/Password when it is released.','rewards.html#gift-shiny-yveltal','shiny yveltal gift event password code redeem claim'),
         ('home','Pokémon HOME connection','See the HOME fieldbook, gifts, and registering catches in HOME.','home-connection.html','transfer deposit register free gift'),
@@ -539,4 +543,3 @@ def main():
 
 
 if __name__=='__main__': main()
-
