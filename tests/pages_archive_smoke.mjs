@@ -726,7 +726,9 @@ try {
       await srch.waitFor();
       await page.waitForFunction(()=>{
         const b=document.querySelector(".atlas-tools")?.getBoundingClientRect();
-        return b && innerHeight-b.bottom>=4 && innerHeight-b.bottom<30;
+        if(!b) return false;
+        const gap=innerHeight-b.bottom;
+        return matchMedia("(max-width:600px)").matches ? Math.abs(gap)<1 : gap>=4 && gap<30;
       });
       const b=await bottom.boundingBox(),a=await back.boundingBox();
       assert.ok(a.x+a.width/2>width/2 && a.y<100 && a.y+a.height<b.y);
@@ -757,6 +759,31 @@ try {
       await report.getByRole("button",{name:"Close feedback"}).click();
       assert.ok(await bottom.getByRole("button",{name:"Rate / report"}).evaluate(el=>document.activeElement===el));
       await page.goto(v48+"guide-directory.html");
+      // The native-only event route is mocked here; don't send a real like from QA.
+      const installLike = () => page.evaluate(async () => {
+        const {installGuideLike} = await import(new URL("atlas-guide-like.mjs", location.href));
+        const root = document.querySelector(".atlas-tools");
+        window.atlasLikeTestSends = [];
+        installGuideLike(root, root.querySelector("[data-atlas-review]"), async payload => {
+          window.atlasLikeTestSends.push(payload);
+          return {saved:true};
+        });
+      });
+      await bottom.getByRole("button",{name:"Rate / report"}).waitFor();
+      await installLike();
+      const like = bottom.getByRole("button",{name:"Like this guide",exact:true});
+      const lk = await like.boundingBox();
+      const dock = await bottom.boundingBox();
+      assert.ok(lk && lk.width>=44 && lk.height>=44 && dock.x>=0 && dock.x+dock.width<=width);
+      await like.click();
+      await bottom.getByRole("button",{name:"Guide liked on this browser"}).waitFor();
+      assert.deepEqual(await page.evaluate(() => window.atlasLikeTestSends),
+        [{kind:"event",page:"/",action:"click",target:"atlas-guide-like"}]);
+      await page.reload();
+      await bottom.getByRole("button",{name:"Rate / report"}).waitFor();
+      await installLike();
+      await bottom.getByRole("button",{name:"Guide liked on this browser"}).waitFor();
+      assert.deepEqual(await page.evaluate(() => window.atlasLikeTestSends),[]);
       await back.click();
       await page.waitForURL("**/index.html#walkthrough");
       await page.goto(v48+"sewers.html");

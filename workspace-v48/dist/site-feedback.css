@@ -36,4 +36,14 @@ body:has(>.atlas-tools){padding-bottom:var(--atlas-dock-clearance)}
 .atlas-feedback-panel{top:auto;right:auto;left:50%;transform:translateX(-50%);bottom:var(--atlas-dock-clearance);width:min(410px,calc(100vw - 24px));max-height:calc(100dvh - var(--atlas-dock-clearance) - 10px);box-sizing:border-box;overscroll-behavior:contain}
 .atlas-feedback-panel .atlas-stars button{min-width:44px}
 @media(max-width:600px){.atlas-tools button{font-size:13px;padding:6px 8px}.atlas-tools>img{display:none}}
+/* Meet the bottom of the phone browser viewport; keep controls above its safe area. */
+@media(max-width:600px){
+  :root{--atlas-dock-inset:env(safe-area-inset-bottom,0px)}
+  .atlas-tools{bottom:0;padding-bottom:calc(4px + var(--atlas-dock-inset));border-radius:12px 12px 0 0}
+}
 @media(max-width:300px){.atlas-tools .atlas-score-mobile:not(:empty){display:none}.atlas-tools button{padding-inline:6px}}
+
+.atlas-tools [data-atlas-like][aria-disabled=true]{background:#7953bb;cursor:default}
+.atlas-like-status:empty{clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
+.atlas-like-status{position:fixed;z-index:1001;left:50%;transform:translateX(-50%);bottom:var(--atlas-dock-clearance);box-sizing:border-box;width:max-content;max-width:calc(100% - 24px);padding:8px 12px;background:#111728;color:#fff;border-radius:8px;font:600 13px system-ui,sans-serif;pointer-events:none}
+@media(max-width:360px){.atlas-tools:has([data-atlas-like]) .atlas-score-mobile:not(:empty){display:none}}
