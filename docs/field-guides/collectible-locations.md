@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 404 photographs across 82 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 404 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 410 photographs across 83 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 410 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1599,3 +1599,18 @@ Collectible find 82. Look on the eastern roof of the Jaune Sector 4 building com
 | [Map neighbourhood](../../assets/atlas/collectibles/jaune-4-east-roof-full-heal/map-neighbourhood.jpg) | Neighbourhood map locating the roof in Jaune Sector 4, west of Wild Zone 19. | `1000036167.jpg` |
 | [Map close](../../assets/atlas/collectibles/jaune-4-east-roof-full-heal/map-close.jpg) | Close view showing the player marker on the eastern side of the Jaune Sector 4 complex. | `1000036168.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/jaune-4-east-roof-full-heal/pickup-confirmation.jpg) | The game awards Full Heal ×1 beside the roof chimney. | `1000036169.jpg` |
+
+## Colorful Screw — Jaune Sector 5 roof opening north of Wild Zone 8
+
+Collectible find 83. From the Jaune Sector 4 Holovator on Hibernal Avenue, take the rooftop toward Jaune Sector 5 and look for the large rectangular opening in the building just north of Wild Zone 8. Drop in to the enclosed courtyard and look for the purple beam on the wooden crates beside the wall ladder. The ladder leads back toward the roof. The final photo confirms Colorful Screw ×1. This is the existing Atlas Screw #80, not the avenue-side scaffold Screw #81. The photographs show the drop target, not the whole lift-to-opening route or an exact Atlas coordinate.
+
+[Atlas Screw #80](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/index.html?screw=80#items) · [Played Jaune route](https://raiderking.com/pokemon-legends-z-a-all-colorful-screws-locations/)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Courtyard approach](../../assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/courtyard-approach.jpg) | The purple beam stands above the wooden crates next to the wall ladder. | `1000036170.jpg` |
+| [Map wide](../../assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/map-wide.jpg) | City map places the player north of Wild Zone 8. | `1000036171.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/map-neighbourhood.jpg) | Jaune Sector 5 among Jaune Plaza, Hibernal Avenue, and Wild Zone 19. | `1000036172.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/map-close.jpg) | Close map showing the building just north of Jaune Plaza. | `1000036173.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/pickup-confirmation.jpg) | The game confirms Colorful Screw ×1 beside the stacked crates. | `1000036174.jpg` |
+| [Roof opening](../../assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/roof-opening.jpg) | View from the roof edge into the open rectangular courtyard; the ladder reaches up to the rim. | `1000036175.jpg` |

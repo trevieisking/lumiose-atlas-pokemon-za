@@ -7,10 +7,10 @@
   "counts": {
     "tm": 28,
     "item": 26,
-    "screw": 28,
+    "screw": 29,
     "access": 1,
-    "collectibleFinds": 82,
-    "photos": 404
+    "collectibleFinds": 83,
+    "photos": 410
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -5924,17 +5924,139 @@
           "description": "The game awards Full Heal ×1 beside the roof chimney."
         }
       ]
+    },
+    {
+      "id": "jaune-5-roof-opening-colorful-screw",
+      "fieldFind": 83,
+      "category": "screw",
+      "name": "Colorful Screw",
+      "title": "Colorful Screw — Jaune Sector 5 roof opening north of Wild Zone 8",
+      "location": "Jaune Sector 5 enclosed courtyard north of Jaune Plaza (Wild Zone 8)",
+      "level": "Recessed courtyard below the roof",
+      "notes": "From the Jaune Sector 4 Holovator on Hibernal Avenue, take the rooftop toward Jaune Sector 5 and look for the large rectangular opening in the building just north of Wild Zone 8. Drop in to the enclosed courtyard and look for the purple beam on the wooden crates beside the wall ladder. The ladder leads back toward the roof. The final photo confirms Colorful Screw ×1. This is the existing Atlas Screw #80, not the avenue-side scaffold Screw #81. The photographs show the drop target, not the whole lift-to-opening route or an exact Atlas coordinate.",
+      "research": [
+        {
+          "url": "https://raiderking.com/pokemon-legends-z-a-all-colorful-screws-locations/",
+          "note": "Played guide describes taking the Hibernal Avenue lift toward Jaune Sector 5 and dropping into the courtyard to the wooden crates."
+        },
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-5.html",
+          "note": "Independently lists a Colorful Screw in the small courtyard of the western building complex."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "relatedChecklistHref": "index.html?screw=80#items",
+      "photos": [
+        {
+          "fieldFind": 83,
+          "originalFilename": "1000036170.jpg",
+          "sha256": "d99b4ffdba8438b09b14ed85aa6c2214cfb6adfb81e0b47ad4186ab2d4a4cf67",
+          "gitBlob": "e4211f9fe6e906f57cbdbad5b7d0aca2af919481",
+          "bytes": 598747,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/courtyard-approach.jpg",
+          "role": "approach",
+          "label": "Courtyard approach",
+          "description": "The purple beam stands above the wooden crates next to the wall ladder."
+        },
+        {
+          "fieldFind": 83,
+          "originalFilename": "1000036171.jpg",
+          "sha256": "f250cc24276e6729b45ec8816126ef145f7df3b807fbdef9b0286790acd78a50",
+          "gitBlob": "a6c16f9ef5a7ec041ec9ce88a4238afe6ea49be5",
+          "bytes": 558055,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the player north of Wild Zone 8."
+        },
+        {
+          "fieldFind": 83,
+          "originalFilename": "1000036172.jpg",
+          "sha256": "ebd10e14fcb8d26c47bdb3043f0ac6cd4e399aa62e1efe0e02c6de374745aea0",
+          "gitBlob": "bd435879fd006d9624b1a7a1b5d48a8c4379f131",
+          "bytes": 530687,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Jaune Sector 5 among Jaune Plaza, Hibernal Avenue, and Wild Zone 19."
+        },
+        {
+          "fieldFind": 83,
+          "originalFilename": "1000036173.jpg",
+          "sha256": "41c8486f6bee721a2d4ab3d04f3631927b10a96974f268c8fb2f77a2ab8f3967",
+          "gitBlob": "f7355112dba9d05c26f325097b30779649d2f144",
+          "bytes": 385516,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map showing the building just north of Jaune Plaza."
+        },
+        {
+          "fieldFind": 83,
+          "originalFilename": "1000036174.jpg",
+          "sha256": "d31ef0905b7f0cf0359acab3ccde010fe90a5e7736546fbdf220e0adc0643516",
+          "gitBlob": "f5c449d3944e17ca060cf86b88b8ec52e379f187",
+          "bytes": 578739,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Colorful Screw ×1 beside the stacked crates."
+        },
+        {
+          "fieldFind": 83,
+          "originalFilename": "1000036175.jpg",
+          "sha256": "4c1b1acdf6044b5c94e76d66b3c9b8959ba29ac4f2c39d0f2d3548bd8a2bec09",
+          "gitBlob": "cca12eed302e12dfb8fcd45d16ea755ee832d705",
+          "bytes": 688130,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/roof-opening.jpg",
+          "role": "approach",
+          "label": "Roof opening",
+          "description": "View from the roof edge into the open rectangular courtyard; the ladder reaches up to the rim."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      81,
-      82
+      83,
+      83
     ],
-    "photos": 10,
-    "verifiedOriginalGitBlobMatches": 10,
+    "photos": 6,
+    "verifiedOriginalGitBlobMatches": 6,
     "sourcePRRemainsOpen": true,
-    "previousHead": "ab02e5da43da80e30b28ec701c55608662791244"
+    "previousHead": "4f35ab66cbc15d7112acbcf81a4cf2af2631ad27"
   }
 }
