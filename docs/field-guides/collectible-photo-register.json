@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 35,
+    "item": 36,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 93,
-    "photos": 459
+    "collectibleFinds": 94,
+    "photos": 464
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -7042,17 +7042,118 @@
           "description": "The game confirms Colorful Screw ×1 at the roof edge overlooking the canal."
         }
       ]
+    },
+    {
+      "id": "vert-6-le-nah-stairwall-potion",
+      "fieldFind": 94,
+      "category": "item",
+      "name": "Potion",
+      "title": "Potion — Vert Sector 6 stairway west of Le Nah",
+      "location": "Eastern grassy area of Vert Sector 6, west of Restaurant Le Nah",
+      "level": "Ground level",
+      "notes": "From Restaurant Le Nah, look in the grassy area just west of the restaurant. At the foot of the short stone stairs, check the lower corner where the gray retaining walls meet. The pickup is on the grass, not the red beam on the higher path above the wall. The final photo confirms Potion ×1.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The sector survey identifies a Potion beside the stairwell in the eastern grassy area."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 94,
+          "originalFilename": "1000036226.jpg",
+          "sha256": "1c9b856c48d214936f7897aaa7cec5c6f2153a5a4f52df22b4e77ba9a2aa202f",
+          "gitBlob": "1f0dcb154102e6487c46ad44c8918b3df1e4adba",
+          "bytes": 774287,
+          "dimensions": [
+            2048,
+            1140
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red beam down on the grass beside the gray stairway wall; the beam above the wall is separate."
+        },
+        {
+          "fieldFind": 94,
+          "originalFilename": "1000036227.jpg",
+          "sha256": "abe7cd8fc711eda8ba03459734368217de564be80adb4c4ee3de8cd8ab583363",
+          "gitBlob": "190f4f6886b3a72cc963ae04a6d1dbd31a047bcf",
+          "bytes": 456064,
+          "dimensions": [
+            2048,
+            1139
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map showing the player south of Wild Zone 11 near Le Nah."
+        },
+        {
+          "fieldFind": 94,
+          "originalFilename": "1000036228.jpg",
+          "sha256": "b48e385f9d7ecd37b4d126adbb09481e204eecb6fbbcfde0834b8722917d90e8",
+          "gitBlob": "c13817c27fe81c7e94919de42e642b130ccf0b10",
+          "bytes": 401502,
+          "dimensions": [
+            2048,
+            1130
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view showing the player west of Restaurant Le Nah in Vert Sector 6."
+        },
+        {
+          "fieldFind": 94,
+          "originalFilename": "1000036229.jpg",
+          "sha256": "1ad636a41dba4f39dfcfe0ca013aad8bbe6b665f5044d94d0c2a541951943530",
+          "gitBlob": "907a5b13de5eaf5935a67c18311b846582db4afb",
+          "bytes": 315936,
+          "dimensions": [
+            2048,
+            1107
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map view placing the player in the eastern grassy area west of Restaurant Le Nah."
+        },
+        {
+          "fieldFind": 94,
+          "originalFilename": "1000036230.jpg",
+          "sha256": "25f7c7c58febbd05a6c8704c3cb0221ef6f56ede41f7c60abcba0853a5b56525",
+          "gitBlob": "713f1a585eeedf7f45fe172e3d00b4afb80bb975",
+          "bytes": 639628,
+          "dimensions": [
+            2048,
+            1106
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Potion ×1 in the lower stone-wall corner."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      93,
-      93
+      94,
+      94
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "481ab398a183dd3f1f54a02f6888ae0b9db3b4d2"
+    "previousHead": "d30b8ee199d2d0fbcefba652c3320da2ab16d8ac"
   }
 }

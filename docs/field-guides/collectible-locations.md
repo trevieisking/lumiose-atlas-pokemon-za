@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 459 photographs across 93 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 459 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 464 photographs across 94 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 464 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1753,3 +1753,17 @@ Collectible find 93. Look on the pale rooftop beside the northwest corner of Wil
 | [Map neighbourhood](../../assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/map-neighbourhood.jpg) | Neighbourhood map showing the building by the north bank of Saison Canal. | `1000036222.jpg` |
 | [Map close](../../assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/map-close.jpg) | Close view of the roof beside the northwest corner of Wild Zone 11. | `1000036223.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/pickup-confirmation.jpg) | The game confirms Colorful Screw ×1 at the roof edge overlooking the canal. | `1000036225.jpg` |
+
+## Potion — Vert Sector 6 stairway west of Le Nah
+
+Collectible find 94. From Restaurant Le Nah, look in the grassy area just west of the restaurant. At the foot of the short stone stairs, check the lower corner where the gray retaining walls meet. The pickup is on the grass, not the red beam on the higher path above the wall. The final photo confirms Potion ×1.
+
+[Vert Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/approach.jpg) | Red beam down on the grass beside the gray stairway wall; the beam above the wall is separate. | `1000036226.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/map-wide.jpg) | City map showing the player south of Wild Zone 11 near Le Nah. | `1000036227.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/map-neighbourhood.jpg) | Neighbourhood view showing the player west of Restaurant Le Nah in Vert Sector 6. | `1000036228.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/map-close.jpg) | Close map view placing the player in the eastern grassy area west of Restaurant Le Nah. | `1000036229.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/pickup-confirmation.jpg) | The game confirms Potion ×1 in the lower stone-wall corner. | `1000036230.jpg` |
