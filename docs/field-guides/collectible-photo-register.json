@@ -5,12 +5,12 @@
   "sourceImportCommit": "f28dbc8659031435f4968a3a36cfcbd7a15ee95b",
   "sourceImportRun": 46063820562,
   "counts": {
-    "tm": 26,
+    "tm": 27,
     "item": 20,
     "screw": 27,
     "access": 1,
-    "collectibleFinds": 73,
-    "photos": 361
+    "collectibleFinds": 74,
+    "photos": 366
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -5034,17 +5034,121 @@
           "description": "Close map showing the player at the courtyard’s south entrance."
         }
       ]
+    },
+    {
+      "id": "vert-8-hotel-z-courtyard-thunder-wave",
+      "fieldFind": 74,
+      "category": "tm",
+      "name": "Thunder Wave",
+      "title": "TM008 Thunder Wave — courtyard west of Hotel Z",
+      "location": "Vert Sector 8, inner courtyard west of Hotel Z",
+      "notes": "In Vert Sector 8, head west of Hotel Z. Take the ladder northeast of the battle court by Wild Zone 1 to reach the inner courtyard. If brambles cover the pickup, clear them with a Fire-type move such as Ember. Look at ground level by the blue-windowed wall. The last photograph confirms Thunder Wave ×1. The ladder and bramble steps come from the written route, not the photographs.",
+      "research": [
+        {
+          "url": "https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/items.html#tm-008",
+          "note": "Existing Item Atlas directions for the ladder and brambles."
+        },
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/moves.html",
+          "note": "Independent played route lists the ladder northeast of the court and Ember."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 74,
+          "originalFilename": "1000036123.jpg",
+          "sha256": "20f4718ec91efe2bce5e7f01187e56be088915bc404e9b8e3522abe11c6ca1e3",
+          "gitBlob": "8e9a1ab6e5e60b5801dc8adf32f19b3817eef5d4",
+          "bytes": 625110,
+          "dimensions": [
+            2048,
+            1136
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-courtyard-thunder-wave/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Yellow pickup beam at the foot of the blue-windowed wall beside the paved courtyard."
+        },
+        {
+          "fieldFind": 74,
+          "originalFilename": "1000036124.jpg",
+          "sha256": "308a66f77b6ccfe14a33052b113b0d0fc6029d8f23aa9735b2b90431c0c0b6a0",
+          "gitBlob": "4d4806abc3321020280db48ff155c7aa120f31b3",
+          "bytes": 442732,
+          "dimensions": [
+            2048,
+            1047
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-courtyard-thunder-wave/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview showing the player north of Wild Zone 1."
+        },
+        {
+          "fieldFind": 74,
+          "originalFilename": "1000036125.jpg",
+          "sha256": "56e89d0a23e2c50bfc3a17d138f1ad4687bd4a57ce79d60dd36350f4d8709815",
+          "gitBlob": "0d4cd0fd582b1853223d751038c5e9137eab270c",
+          "bytes": 442055,
+          "dimensions": [
+            2048,
+            1082
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-courtyard-thunder-wave/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map showing the courtyard west of Hotel Z."
+        },
+        {
+          "fieldFind": 74,
+          "originalFilename": "1000036126.jpg",
+          "sha256": "ae7b6187311fdac4c743d9e6ed657f2840a1f62832e5a561a6747e1e1e4d785a",
+          "gitBlob": "02fb317c509b8300f0beeb37fd6143d79b0bf8b8",
+          "bytes": 385797,
+          "dimensions": [
+            2048,
+            1095
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-courtyard-thunder-wave/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close view of the player marker west of Hotel Z in Vert Sector 8."
+        },
+        {
+          "fieldFind": 74,
+          "originalFilename": "1000036127.jpg",
+          "sha256": "ecd751c3d6dc27d9c36db034c614c4316621172fc677f5ca37415bad9041d3e2",
+          "gitBlob": "a32f95efa91edce52ae1cd0da658d828373a36a0",
+          "bytes": 521318,
+          "dimensions": [
+            2048,
+            1144
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-courtyard-thunder-wave/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game awards Thunder Wave ×1 beside the blue-windowed wall."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
-    "previousHead": "07d130e87b069f7786e87425134f750d761b88ae",
+    "previousHead": "8f021940629df7d0f81a827dcaeb4b6ab6f41275",
     "finds": [
-      71,
-      73
+      74,
+      74
     ],
-    "photos": 14,
-    "verifiedOriginalGitBlobMatches": 14,
+    "photos": 5,
+    "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true
   }
 }

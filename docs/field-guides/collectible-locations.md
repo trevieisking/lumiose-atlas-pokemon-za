@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 361 photographs across 73 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 361 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 366 photographs across 74 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 366 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1471,3 +1471,17 @@ In Bleu Sector 7, go to the south entrance of the eastern courtyard, near Vernal
 | [Map wide](../../assets/atlas/collectibles/bleu-7-courtyard-electroweb/map-wide.webp) | City map showing the southern waterfront. | `1000033776.webp` |
 | [Map neighbourhood](../../assets/atlas/collectibles/bleu-7-courtyard-electroweb/map-neighbourhood.webp) | Neighbourhood view showing the courtyard block by Vernal Avenue. | `1000033777.webp` |
 | [Map close](../../assets/atlas/collectibles/bleu-7-courtyard-electroweb/map-close.webp) | Close map showing the player at the courtyard’s south entrance. | `1000033778.webp` |
+
+## TM008 Thunder Wave — courtyard west of Hotel Z
+
+Collectible find 74. In Vert Sector 8, head west of Hotel Z. Take the ladder northeast of the battle court by Wild Zone 1 to reach the inner courtyard. If brambles cover the pickup, clear them with a Fire-type move such as Ember. Look at ground level by the blue-windowed wall. The last photograph confirms Thunder Wave ×1. The ladder and bramble steps come from the written route, not the photographs.
+
+[TM008 in the Item Atlas](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/items.html#tm-008) · [Written route reference](https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/moves.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-8-hotel-z-courtyard-thunder-wave/approach.jpg) | Yellow pickup beam at the foot of the blue-windowed wall beside the paved courtyard. | `1000036123.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-8-hotel-z-courtyard-thunder-wave/map-wide.jpg) | City overview showing the player north of Wild Zone 1. | `1000036124.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-8-hotel-z-courtyard-thunder-wave/map-neighbourhood.jpg) | Neighbourhood map showing the courtyard west of Hotel Z. | `1000036125.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-8-hotel-z-courtyard-thunder-wave/map-close.jpg) | Close view of the player marker west of Hotel Z in Vert Sector 8. | `1000036126.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-8-hotel-z-courtyard-thunder-wave/pickup-confirmation.jpg) | The game awards Thunder Wave ×1 beside the blue-windowed wall. | `1000036127.jpg` |
