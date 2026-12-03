@@ -410,7 +410,7 @@ def build(dist):
         9:'vert 7', 33:'rouge 3', 36:'vert 1', 38:'vert 7', 51:'magenta 7',
         54:'rouge 4', 55:'magenta 9', 56:'magenta 9', 58:'jaune 6', 59:'jaune 9',
         60:'jaune 9', 61:'jaune 11', 62:'jaune 11', 63:'rouge 8', 65:'magenta 9',
-        66:'magenta 2', 70:'bleu 3',
+        66:'magenta 2', 70:'bleu 3', 77:'jaune 4', 83:'jaune 5',
     }
     screw_titles = {
         55:'Colorful Screw · Magenta Sector 9 · Café Triste upper scaffold',
@@ -423,7 +423,7 @@ def build(dist):
         if p.get('category') == 'screw':
             find = p['fieldFind']
             paragraphs = (p.get('notes') or '').split('\n\n')
-            approach = p.get('directions') or next(iter(paragraphs[1:]), '')
+            approach = p.get('directions') or (note if find in (77,83) else next(iter(paragraphs[1:]), ''))
             if find == 70: approach = 'Look down from the tiled rooftop north of Aymlis Park for the purple beam on the blue-edged scaffold, west of Café Woof.'
             if isinstance(approach,list): approach = ' '.join(approach)
             add(f'photo-{p["id"]}', 'item', screw_titles.get(find,p.get('title') or join(name,area)),
@@ -442,6 +442,7 @@ def build(dist):
             *(["where is thunder wave","Thunder Wave photos","Hotel Z courtyard TM"] if p['id'] == 'vert-8-hotel-z-courtyard-thunder-wave' else ()),
             *(['Power Gem photos', 'Hotel Z rooftop TM'] if p['id'] == 'vert-9-hotel-z-rooftop-power-gem' else ()),
             *(['Earth Power photos', 'Wild Zone 15 Earth Power', 'where is earth power', 'Café Ultimo rooftop TM'] if p['id'] == 'wz15-cafe-ultimo-rooftop-earth-power' else ()))
+    add('jaune-pickup-route','item','Jaune pickup routes','Photographs for the Hibernal Avenue lift, Jaune Sector 4 scaffold and roofs, and Jaune Plaza.', 'collectible-fieldbook.html#jaune-pickup-route','Jaune pickup routes Hibernal scaffold Holovator photos')
     for p in load('screw-areas.json'):
         n = p['number']
         add(f'screw-{n}','item',f'Colorful Screw #{n}',join(p.get('district'),p.get('location'),'Approximate checklist clue.'),
