@@ -726,7 +726,9 @@ try {
       await srch.waitFor();
       await page.waitForFunction(()=>{
         const b=document.querySelector(".atlas-tools")?.getBoundingClientRect();
-        return b && innerHeight-b.bottom>=4 && innerHeight-b.bottom<30;
+        if(!b) return false;
+        const gap=innerHeight-b.bottom;
+        return matchMedia("(max-width:600px)").matches ? Math.abs(gap)<1 : gap>=4 && gap<30;
       });
       const b=await bottom.boundingBox(),a=await back.boundingBox();
       assert.ok(a.x+a.width/2>width/2 && a.y<100 && a.y+a.height<b.y);

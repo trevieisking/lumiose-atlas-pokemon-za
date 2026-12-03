@@ -36,4 +36,9 @@ body:has(>.atlas-tools){padding-bottom:var(--atlas-dock-clearance)}
 .atlas-feedback-panel{top:auto;right:auto;left:50%;transform:translateX(-50%);bottom:var(--atlas-dock-clearance);width:min(410px,calc(100vw - 24px));max-height:calc(100dvh - var(--atlas-dock-clearance) - 10px);box-sizing:border-box;overscroll-behavior:contain}
 .atlas-feedback-panel .atlas-stars button{min-width:44px}
 @media(max-width:600px){.atlas-tools button{font-size:13px;padding:6px 8px}.atlas-tools>img{display:none}}
+/* Meet the bottom of the phone browser viewport; keep controls above its safe area. */
+@media(max-width:600px){
+  :root{--atlas-dock-inset:env(safe-area-inset-bottom,0px)}
+  .atlas-tools{bottom:0;padding-bottom:calc(4px + var(--atlas-dock-inset));border-radius:12px 12px 0 0}
+}
 @media(max-width:300px){.atlas-tools .atlas-score-mobile:not(:empty){display:none}.atlas-tools button{padding-inline:6px}}
