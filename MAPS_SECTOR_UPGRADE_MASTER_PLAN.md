@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-348 — Power Gem and rooftop access (3 December 2026)
+
+[Evidence and release checks](docs/qa/AT348_POWER_GEM_ROOFTOP_ACCESS.md). TM019 now starts at the Hotel Z courtyard ladder and follows Roto-Glide and the white web crossing to the lower roof. Search answers the glide unlock and web obstacle; the Froakie prerequisite points to the same story landmark. AT-348 Power Gem and rooftop access: PR #280, merged bb8fc1823c20044971914172667e28f47d540a8a; reviewed 5bea635854218daebc0ac12d45150f08fa6a775d, CI 47120039158, Pages 47120671876. Native v80 source 463b50fe5383470becfa3c1341268c726f790fa6, deployment appgdep_6b11751f59c08191b7a3c109023a1480 succeeded on 3 December 2026; v79 rollback. Nine native content files; two search topics; existing five TM019 photos, all 366 originals, progress IDs, map pins and Read Aloud unchanged; photo PR #226 remains open.
+
 ## AT-348 — Earlier Alpha team routes and catching tips (2 December 2026)
 
 [Evidence and release gate](docs/qa/AT348_BASE_GAME_ALPHA_ROUTES.md). Add early Alpha Ralts → Gardevoir and Pancham → Pangoro routes, the no-trade Main Mission 20 Gengar catch, and one-time versus rotating Alpha alternatives. Search surfaces the two Mega Stones, the Blue Canari Plush exchange and the stun window. No new pins, photos, progress IDs, or changes to the Read Aloud engine. Native rollback: v76.
