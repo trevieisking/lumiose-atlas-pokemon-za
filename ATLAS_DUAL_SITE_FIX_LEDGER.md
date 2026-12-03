@@ -1,5 +1,10 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 3 December: Jaune pickup galleries (v82)
+
+[PR #282](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/282) merged at `7499ad9b42f09984c81ceed775c0a13806c95ef0`; reviewed `606310ff3bd9d162af8db23cab65d127c77923d4` passed phone and desktop browser QA (run 47163356767). GitHub Pages run 47163980751 and native Atlas v82 publication succeeded. Native source `6263b975d57dd6ce7cdbc9d150674fd381d1776c`, deployment `appgdep_6b11a8cc550881919e11a93430640b24`; rollback v81. [Open the Jaune pickup routes](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/collectible-fieldbook.html#jaune-pickup-route). Thirteen finds (76–88) and 63 exact originals are live, for a total of 434 gallery originals plus separate sewer evidence. Jaune Sectors 4, 5 and 9 link to the gallery, the documented lift and existing Screws #80/#81 as applicable. No new map pins or checklist IDs, no saved progress, speech, feedback or admin changes. Photo PR #226 remains open and draft; new arrivals starting at find 89 are for later batches.
+
+
 ## AT-348 — Earth Power rooftop photographs (3 December 2026)
 
 [Evidence and release checks](docs/qa/AT348_TM052_EARTH_POWER.md). The existing TM052 pickup now links to the five original photographs from Items, Wild Zone 15, Side Mission 80 and search. Both Holovator and scaffold routes remain available. AT-348 Earth Power: PR #281 merged 54263a617087db6c3bc1ae6af88f14cf82902f41; reviewed 0a97db92ba0c943d16059a4b9530da7c165ae527, CI 47125142064, Pages 47125807142. Native v81 source bb000cc8ea1f0380a1b7187b49d050663747d126 and deployment appgdep_6b117bf3bb348191905d5019c3da7395 succeeded on 3 December 2026; v80 rollback. Five byte-identical originals (1000036128.jpg–1000036132.jpg) are field find 75, staged in permanently open photo PR #226 at 3626d0c6423dcb3abcb95a7c9067df60127392c7. All 371 registered gallery photos present. Existing Wild Zone 15 checklist pickup and progress, pins, speech and feedback unchanged.
