@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 474 photographs across 96 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 474 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 488 photographs across 99 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 488 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1795,3 +1795,44 @@ Collectible find 96. Go just south of the gazebo in the Vert Sector 6 green spac
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-6-south-gazebo-fence-paralyze-heal/map-neighbourhood.jpg) | Neighbourhood view placing the player southwest of Restaurant Le Nah. | `1000036238.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-6-south-gazebo-fence-paralyze-heal/map-close.jpg) | Close map placing the pickup south of the Vert Sector 6 gazebo. | `1000036239.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-6-south-gazebo-fence-paralyze-heal/pickup-confirmation.jpg) | The game confirms Paralyze Heal ×1 at the stone corner post. | `1000036240.jpg` |
+
+## Nest Ball — Vert Sector 6 west steps by the fence post
+
+Collectible find 97. Find the short stairs leading from the west side of the grassy area to the paved terrace. The Nest Ball is in the grass at the foot of the square stone post where the iron fence ends. The other red beam farther across the terrace is the separate Poké Ball.
+
+[Vert Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-6-west-steps-nest-ball/approach.jpg) | Two red beams are visible: the nearer one at the stone post for the Nest Ball and the farther one beside the terrace planter for the Poké Ball. | `1000036241.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-6-west-steps-nest-ball/map-wide.jpg) | City map showing the player south of Wild Zone 11. | `1000036242.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-6-west-steps-nest-ball/map-neighbourhood.jpg) | Neighbourhood map showing the west edge of the Vert Sector 6 green space. | `1000036243.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-6-west-steps-nest-ball/map-close.jpg) | Close map showing the player near the west-side steps. | `1000036244.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-west-steps-nest-ball/pickup-confirmation.jpg) | The game confirms Nest Ball ×1 beside the stone post. | `1000036245.jpg` |
+
+## Poké Ball — Vert Sector 6 west terrace planter
+
+Collectible find 98. From the Nest Ball at the stone post, cross the paved terrace toward the dark-brick building. The Poké Ball is next to the tall square planter and black lamppost by the low railing. The final photo confirms Poké Ball ×1.
+
+[Vert Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html) · [Shared approach](../../assets/atlas/collectibles/vert-6-west-steps-nest-ball/approach.jpg)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Map wide](../../assets/atlas/collectibles/vert-6-west-terrace-planter-poke-ball/map-wide.jpg) | City map places the player near Wild Zone 11's southwest approach. | `1000036246.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-6-west-terrace-planter-poke-ball/map-neighbourhood.jpg) | Neighbourhood map places the terrace on the northwest edge of Vert Sector 6. | `1000036247.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-6-west-terrace-planter-poke-ball/map-close.jpg) | Close map shows the player by the terrace building. | `1000036248.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-west-terrace-planter-poke-ball/pickup-confirmation.jpg) | The game confirms Poké Ball ×1 beside the planter and lamppost. | `1000036249.jpg` |
+
+## Great Ball — Vert Sector 6 stream rock south of Wild Zone 11
+
+Collectible find 99. In the north part of the Vert Sector 6 green space, look for the shallow stream at the base of the rocky slope just south of Wild Zone 11. The red beam is on a low rock in the water. The final photo confirms Great Ball ×1. This is not the separate Great Ball under the Coulant Waterway bridge.
+
+[Vert Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/approach.jpg) | Red pickup beam on a low rock in the stream by the grassy bank. | `1000036250.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/map-wide.jpg) | City overview shows the player immediately south of Wild Zone 11. | `1000036251.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/map-neighbourhood.jpg) | Neighbourhood map shows the stream at the north edge of Vert Sector 6. | `1000036252.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/map-close.jpg) | Close map locates the pickup just outside the green Wild Zone 11 boundary. | `1000036253.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/pickup-confirmation.jpg) | The game confirms Great Ball ×1 on the stream rock. | `1000036254.jpg` |

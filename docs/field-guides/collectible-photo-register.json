@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 38,
+    "item": 41,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 96,
-    "photos": 474
+    "collectibleFinds": 99,
+    "photos": 488
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -7345,17 +7345,305 @@
           "description": "The game confirms Paralyze Heal ×1 at the stone corner post."
         }
       ]
+    },
+    {
+      "id": "vert-6-west-steps-nest-ball",
+      "fieldFind": 97,
+      "category": "item",
+      "name": "Nest Ball",
+      "title": "Nest Ball — Vert Sector 6 west steps by the fence post",
+      "location": "West side of the Vert Sector 6 green space, by the short stairs",
+      "level": "Ground-level terrace",
+      "notes": "Find the short stairs leading from the west side of the grassy area to the paved terrace. The Nest Ball is in the grass at the foot of the square stone post where the iron fence ends. The other red beam farther across the terrace is the separate Poké Ball.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The sector inventory places the Nest Ball on the west side of the grass near the staircase."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 97,
+          "originalFilename": "1000036241.jpg",
+          "sha256": "efcddfb1b3d4c3f3ef9932c48a8f580fe324195814e8973ca633829bded728ba",
+          "gitBlob": "16529acbfad2e01abf16e743b6491bac2836f176",
+          "bytes": 662487,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-steps-nest-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Two red beams are visible: the nearer one at the stone post for the Nest Ball and the farther one beside the terrace planter for the Poké Ball."
+        },
+        {
+          "fieldFind": 97,
+          "originalFilename": "1000036242.jpg",
+          "sha256": "3681964f0d64fd0afdf994f21b011d16c89a3199ac569637c72db0b6ea624622",
+          "gitBlob": "cb012e8a12dca1656ccf7ab2dfdb7b13327a2ed1",
+          "bytes": 541976,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-steps-nest-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map showing the player south of Wild Zone 11."
+        },
+        {
+          "fieldFind": 97,
+          "originalFilename": "1000036243.jpg",
+          "sha256": "95b9388dffea04f01e4c1c19107ba81e5a88f6266d2c4ae1583e9e7a38384001",
+          "gitBlob": "45f3a2868063ae005651176e5d4266b39742b00d",
+          "bytes": 521403,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-steps-nest-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map showing the west edge of the Vert Sector 6 green space."
+        },
+        {
+          "fieldFind": 97,
+          "originalFilename": "1000036244.jpg",
+          "sha256": "475ae896b726e018f3e8887ab1235a37e1d85433ee27a1c97c024d1678be9e8b",
+          "gitBlob": "9b6d29157f91ae893a5070e28cd609746cdab46b",
+          "bytes": 439416,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-steps-nest-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map showing the player near the west-side steps."
+        },
+        {
+          "fieldFind": 97,
+          "originalFilename": "1000036245.jpg",
+          "sha256": "5c6cb7d3c4047106c0dbdd3fdf5158767803ce83a000363ecc8265bcc7b636b6",
+          "gitBlob": "da33468480df75dfa23b436198a73a7347912062",
+          "bytes": 719620,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-steps-nest-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Nest Ball ×1 beside the stone post."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-west-terrace-planter-poke-ball",
+      "fieldFind": 98,
+      "category": "item",
+      "name": "Poké Ball",
+      "title": "Poké Ball — Vert Sector 6 west terrace planter",
+      "location": "Northwest edge of the Vert Sector 6 green space, on the same terrace route as the Nest Ball",
+      "level": "Ground-level terrace",
+      "notes": "From the Nest Ball at the stone post, cross the paved terrace toward the dark-brick building. The Poké Ball is next to the tall square planter and black lamppost by the low railing. The final photo confirms Poké Ball ×1.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The sector inventory lists a Poké Ball by the small building in the northwest."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "sharedApproach": "assets/atlas/collectibles/vert-6-west-steps-nest-ball/approach.jpg",
+      "photos": [
+        {
+          "fieldFind": 98,
+          "originalFilename": "1000036246.jpg",
+          "sha256": "7b38d8bf513ef9970d1e540efe5785e7e6a042df68f8c1f09234da0f100682c0",
+          "gitBlob": "10f10fe5375324136a621695555ac6c7b987983d",
+          "bytes": 580502,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-terrace-planter-poke-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the player near Wild Zone 11's southwest approach."
+        },
+        {
+          "fieldFind": 98,
+          "originalFilename": "1000036247.jpg",
+          "sha256": "f0c98d3170dad01630e7d9b42cfc00857757b6ce2bd31d2b19276134f31dd6d8",
+          "gitBlob": "f78ad1de271b37c24c26ebd916b4ffbfa3015f1d",
+          "bytes": 540476,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-terrace-planter-poke-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map places the terrace on the northwest edge of Vert Sector 6."
+        },
+        {
+          "fieldFind": 98,
+          "originalFilename": "1000036248.jpg",
+          "sha256": "6f9e37c7d19114dfc7017a0783614fc1ecf12a9493de0040458ae0f7579e11fc",
+          "gitBlob": "860aaa6ab87c3b37512b523b2e4f5d58e5d62c40",
+          "bytes": 437022,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-terrace-planter-poke-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map shows the player by the terrace building."
+        },
+        {
+          "fieldFind": 98,
+          "originalFilename": "1000036249.jpg",
+          "sha256": "7854c04894c1f53e023e8803309bba8dd1307aafcc4b1767782644329e16176c",
+          "gitBlob": "18db2e7affcd7564fd7e1b2f3f2231a48933e637",
+          "bytes": 727902,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-terrace-planter-poke-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Poké Ball ×1 beside the planter and lamppost."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-north-stream-rock-great-ball",
+      "fieldFind": 99,
+      "category": "item",
+      "name": "Great Ball",
+      "title": "Great Ball — Vert Sector 6 stream rock south of Wild Zone 11",
+      "location": "Northern Vert Sector 6, in the stream just south of the Wild Zone 11 boundary",
+      "level": "Stream rock",
+      "notes": "In the north part of the Vert Sector 6 green space, look for the shallow stream at the base of the rocky slope just south of Wild Zone 11. The red beam is on a low rock in the water. The final photo confirms Great Ball ×1. This is not the separate Great Ball under the Coulant Waterway bridge.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The sector inventory lists a Great Ball on a rock in the river."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 99,
+          "originalFilename": "1000036250.jpg",
+          "sha256": "3e82f747bd7247d87a82d6022aacc3e0a2911c704b34fd2edace006a44d076cf",
+          "gitBlob": "a8e4f6973036b046fe055526a7b2154a14d62017",
+          "bytes": 719756,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam on a low rock in the stream by the grassy bank."
+        },
+        {
+          "fieldFind": 99,
+          "originalFilename": "1000036251.jpg",
+          "sha256": "14f706cb94157b71e199a0b037220f1bdc08f0ad264b885080966842c021436c",
+          "gitBlob": "303b96fad8dbec1f480319e6c6d67559561b6754",
+          "bytes": 522590,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview shows the player immediately south of Wild Zone 11."
+        },
+        {
+          "fieldFind": 99,
+          "originalFilename": "1000036252.jpg",
+          "sha256": "bbb13ea84465040bb982c3f36e67c5d4594e38384e1fc3065ac914ac760af930",
+          "gitBlob": "4732435b817ed321b412253b3c2290b95b8ad8fb",
+          "bytes": 486537,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map shows the stream at the north edge of Vert Sector 6."
+        },
+        {
+          "fieldFind": 99,
+          "originalFilename": "1000036253.jpg",
+          "sha256": "8bc2907c630956b09d1fe5d1680875feadaf2f2d953ff3afb266ed0fcdc5ee9c",
+          "gitBlob": "e5b74d91a2fe7233421df6bd938decac3559049a",
+          "bytes": 415066,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map locates the pickup just outside the green Wild Zone 11 boundary."
+        },
+        {
+          "fieldFind": 99,
+          "originalFilename": "1000036254.jpg",
+          "sha256": "f783e71fcdf935142cb6bc0a87fcf16a4d60441e6be2341b45c4cddfd2a470b1",
+          "gitBlob": "446a183f4e2d68ea9434eb4c8aaa1ce332237f9b",
+          "bytes": 719736,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Great Ball ×1 on the stream rock."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      96,
-      96
+      97,
+      99
     ],
-    "photos": 5,
-    "verifiedOriginalGitBlobMatches": 5,
+    "photos": 14,
+    "verifiedOriginalGitBlobMatches": 14,
     "sourcePRRemainsOpen": true,
-    "previousHead": "1de5f438e8f38d2c1ee31db43cb7f70b0bb526ff"
+    "previousHead": "92732d24a08314da48552d27f56fe08a86387d33"
   }
 }
