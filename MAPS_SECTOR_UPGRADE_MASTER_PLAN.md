@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## AT-348 — Earth Power rooftop photographs (3 December 2026)
+
+[Evidence and release checks](docs/qa/AT348_TM052_EARTH_POWER.md). The existing TM052 pickup now links to the five original photographs from Items, Wild Zone 15, Side Mission 80 and search. Both Holovator and scaffold routes remain available. AT-348 Earth Power: PR #281 merged 54263a617087db6c3bc1ae6af88f14cf82902f41; reviewed 0a97db92ba0c943d16059a4b9530da7c165ae527, CI 47125142064, Pages 47125807142. Native v81 source bb000cc8ea1f0380a1b7187b49d050663747d126 and deployment appgdep_6b117bf3bb348191905d5019c3da7395 succeeded on 3 December 2026; v80 rollback. Five byte-identical originals (1000036128.jpg–1000036132.jpg) are field find 75, staged in permanently open photo PR #226 at 3626d0c6423dcb3abcb95a7c9067df60127392c7. All 371 registered gallery photos present. Existing Wild Zone 15 checklist pickup and progress, pins, speech and feedback unchanged.
+
 ## AT-348 — Power Gem and rooftop access (3 December 2026)
 
 [Evidence and release checks](docs/qa/AT348_POWER_GEM_ROOFTOP_ACCESS.md). TM019 now starts at the Hotel Z courtyard ladder and follows Roto-Glide and the white web crossing to the lower roof. Search answers the glide unlock and web obstacle; the Froakie prerequisite points to the same story landmark. AT-348 Power Gem and rooftop access: PR #280, merged bb8fc1823c20044971914172667e28f47d540a8a; reviewed 5bea635854218daebc0ac12d45150f08fa6a775d, CI 47120039158, Pages 47120671876. Native v80 source 463b50fe5383470becfa3c1341268c726f790fa6, deployment appgdep_6b11751f59c08191b7a3c109023a1480 succeeded on 3 December 2026; v79 rollback. Nine native content files; two search topics; existing five TM019 photos, all 366 originals, progress IDs, map pins and Read Aloud unchanged; photo PR #226 remains open.
