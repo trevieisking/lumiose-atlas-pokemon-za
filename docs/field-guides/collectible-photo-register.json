@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 28,
+    "item": 29,
     "screw": 29,
     "access": 1,
-    "collectibleFinds": 85,
-    "photos": 419
+    "collectibleFinds": 86,
+    "photos": 424
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -6233,17 +6233,118 @@
           "description": "The game confirms Zinc ×1 on the higher roof by its edge."
         }
       ]
+    },
+    {
+      "id": "jaune-5-jaune-plaza-stairs-poke-ball",
+      "fieldFind": 86,
+      "category": "item",
+      "name": "Poké Ball",
+      "title": "Poké Ball — Jaune Sector 5 stairs above Jaune Plaza",
+      "location": "Jaune Sector 5 upper stair landing north of Jaune Plaza (Wild Zone 8)",
+      "level": "Upper stair landing, not a rooftop",
+      "notes": "From the north side of Jaune Plaza (Wild Zone 8), take the stairs up into Jaune Sector 5. Look at the base of the black lamppost where the railing meets the upper landing. The final photo confirms Poké Ball ×1. This is not the Quick Ball below the stairs or the Poké Ball by the Académie Étoile hedges.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-5.html",
+          "note": "Independent survey lists the Poké Ball at the top of the Jaune Plaza stairs and a separate Quick Ball below."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 86,
+          "originalFilename": "1000036185.jpg",
+          "sha256": "de4654e841f4fe9ccdb667fbd8572464591d98ee8bc79d742de0a06b43e359af",
+          "gitBlob": "a676f8228ceb79d8bfafa2c0976d43e906882b8d",
+          "bytes": 646295,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-5-jaune-plaza-stairs-poke-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam at the base of the black lamppost beside the stair railing."
+        },
+        {
+          "fieldFind": 86,
+          "originalFilename": "1000036186.jpg",
+          "sha256": "ed9a38d8af446141b134f8ddf1b3230d964160820aecd1194f6d472e64d8933a",
+          "gitBlob": "1c72cc5152def5030bdba06b219bec3485bf92ed",
+          "bytes": 587576,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-5-jaune-plaza-stairs-poke-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview showing the player just north of Wild Zone 8."
+        },
+        {
+          "fieldFind": 86,
+          "originalFilename": "1000036187.jpg",
+          "sha256": "938fa6ee4e6c9924d24742b7d187c7000e59bf99a0e8eef502c74c9397d49ca8",
+          "gitBlob": "b07d530bc8014d4b6991cc99345576350da3e0ce",
+          "bytes": 511936,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-5-jaune-plaza-stairs-poke-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map showing the Jaune Sector 5 steps north of Jaune Plaza."
+        },
+        {
+          "fieldFind": 86,
+          "originalFilename": "1000036188.jpg",
+          "sha256": "c2172408a7798e1a304b70b4bd4dfc28df5f3e8e8ce25fe6960246b48bffd23d",
+          "gitBlob": "6e63a5fd435e85b35a9cba5ec0599eb6fa692838",
+          "bytes": 364837,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-5-jaune-plaza-stairs-poke-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close view showing the player at the stair route on the east side of the western building."
+        },
+        {
+          "fieldFind": 86,
+          "originalFilename": "1000036189.jpg",
+          "sha256": "8030712278335bc3afb9cf9b6b5d5c81fc137c1f844b18e62dbf4ab043894932",
+          "gitBlob": "13b73e840ffab947ebef039e11edb6a362253977",
+          "bytes": 642429,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-5-jaune-plaza-stairs-poke-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Poké Ball ×1 at the lamppost on the upper landing."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      84,
-      85
+      86,
+      86
     ],
-    "photos": 9,
-    "verifiedOriginalGitBlobMatches": 9,
+    "photos": 5,
+    "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "4b6118b028d4d678e309e11158e8103286791a1a"
+    "previousHead": "3dbc3aef91a9d830f48e9d4f5b2572651a046441"
   }
 }

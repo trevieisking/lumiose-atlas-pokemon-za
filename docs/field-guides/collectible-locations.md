@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 419 photographs across 85 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 419 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 424 photographs across 86 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 424 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1641,3 +1641,17 @@ Collectible find 85. Use the ladder from the tiled southwestern roof terrace by 
 | [Map neighbourhood](../../assets/atlas/collectibles/jaune-4-southwest-upper-roof-zinc/map-neighbourhood.jpg) | Neighbourhood map showing the player across from Restaurant Le Wow. | `1000036182.jpg` |
 | [Map close](../../assets/atlas/collectibles/jaune-4-southwest-upper-roof-zinc/map-close.jpg) | Close view places the player slightly southwest of the Ultra Ball on the same building. | `1000036183.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/jaune-4-southwest-upper-roof-zinc/pickup-confirmation.jpg) | The game confirms Zinc ×1 on the higher roof by its edge. | `1000036184.jpg` |
+
+## Poké Ball — Jaune Sector 5 stairs above Jaune Plaza
+
+Collectible find 86. From the north side of Jaune Plaza (Wild Zone 8), take the stairs up into Jaune Sector 5. Look at the base of the black lamppost where the railing meets the upper landing. The final photo confirms Poké Ball ×1. This is not the Quick Ball below the stairs or the Poké Ball by the Académie Étoile hedges.
+
+[Jaune Sector 5 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-5.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/jaune-5-jaune-plaza-stairs-poke-ball/approach.jpg) | Red pickup beam at the base of the black lamppost beside the stair railing. | `1000036185.jpg` |
+| [Map wide](../../assets/atlas/collectibles/jaune-5-jaune-plaza-stairs-poke-ball/map-wide.jpg) | City overview showing the player just north of Wild Zone 8. | `1000036186.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-5-jaune-plaza-stairs-poke-ball/map-neighbourhood.jpg) | Neighbourhood map showing the Jaune Sector 5 steps north of Jaune Plaza. | `1000036187.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-5-jaune-plaza-stairs-poke-ball/map-close.jpg) | Close view showing the player at the stair route on the east side of the western building. | `1000036188.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-5-jaune-plaza-stairs-poke-ball/pickup-confirmation.jpg) | The game confirms Poké Ball ×1 at the lamppost on the upper landing. | `1000036189.jpg` |
