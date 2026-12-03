@@ -226,7 +226,7 @@ try {
       await page.waitForFunction(() => document.querySelector("dialog[open] img")?.naturalWidth > 0);
       await page.locator("dialog[open]").getByRole("button",{name:"Close",exact:true}).click();
     }
-    for (const [n, name, slug, count] of [[62,"Flamethrower","wz17-north-rooftop-flamethrower",5],[74,"Shadow Ball","coulant-waterway-rooftop-shadow-ball",5],[101,"Electroweb","bleu-7-courtyard-electroweb",4]]) {
+    for (const [n, name, slug, count] of [[8,"Thunder Wave","vert-8-hotel-z-courtyard-thunder-wave",5],[62,"Flamethrower","wz17-north-rooftop-flamethrower",5],[74,"Shadow Ball","coulant-waterway-rooftop-shadow-ball",5],[101,"Electroweb","bleu-7-courtyard-electroweb",4]]) {
       const tm = "tm-" + String(n).padStart(3,"0");
       await page.goto(v48 + "items.html#" + tm);
       await page.locator("#" + tm).getByRole("link",{name:"See " + name + " photos",exact:true}).click();
@@ -239,9 +239,11 @@ try {
       await page.locator("dialog[open]").getByRole("button",{name:"Close",exact:true}).click();
       assert.equal(await card.getByRole("link",{name:new RegExp(name + " in the Item Atlas")}).getAttribute("href"),"items.html#" + tm);
     }
+    await page.goto(v48 + "sector-maps.html#vert-8");
+    assert.equal(await page.locator("#vert-8").getByRole("link",{name:"TM008 Thunder Wave courtyard photos"}).getAttribute("href"),"collectible-fieldbook.html#vert-8-hotel-z-courtyard-thunder-wave");
     const galleryData = await (await fetch(v48 + "collectible-photo-register.json")).json();
-    assert.equal(galleryData.counts.photos,361);
-    assert.equal(galleryData.counts.collectibleFinds,73);
+    assert.equal(galleryData.counts.photos,366);
+    assert.equal(galleryData.counts.collectibleFinds,74);
     assert.ok(galleryData.entries.slice(-5).every(e => e.atlasCoordinate === null && e.canonicalChecklistId === null));
     const galleryIndex = await (await fetch(v48 + "atlas-search-index.json")).json();
     assert.equal(galleryIndex.entries.find(e => e.id === "photo-vert-9-hotel-z-rooftop-power-gem").tmNumber,19);
@@ -409,7 +411,13 @@ try {
         const row=document.activeElement;
         const rect=row.getBoundingClientRect();
         return !!row.querySelector('[data-screw="'+n+'"]') && rect.top>=0 && rect.bottom<=innerHeight;
-      },n);
+      },n).catch(async error => {
+        const observed=await box.evaluate(el=>{
+          const row=el.closest('.screw-row'), rect=row.getBoundingClientRect();
+          return {number:el.dataset.screw, focused:document.activeElement===row, focus:document.activeElement?.tagName, top:rect.top, bottom:rect.bottom, viewport:innerHeight, scrollY};
+        });
+        throw new Error('Screw deep-link focus/viewport: '+JSON.stringify(observed),{cause:error});
+      });
       assert.equal(await box.isChecked(),checked);
       assert.equal(await screwState(),"[4]");
     }

@@ -222,3 +222,10 @@ assert.match(pangoro,/After the credits, Main Mission 40.*Lv\. 70 Alpha Pangoro.
 assert.match(pangoro,/Lv\. 64–65 Alpha Pangoro.*central Wild Zone 20 rotation/);
 assert.match(pangoro,/alphas\.html#alpha-mission-40/);
 console.log('Pangoro direct encounters remain distinct from the early evolution');
+
+for(const q of ["TM8","TM008","TM 008","where is thunder wave","Thunder Wave photos","Hotel Z courtyard TM"]) {
+ const hits=rank(rows,q);
+ assert.equal(hits[0]?.href,'collectible-fieldbook.html#vert-8-hotel-z-courtyard-thunder-wave',q);
+ if(q.toLowerCase().startsWith('tm')) assert.ok(hits.some(r=>r.href==='items.html#tm-008'),q);
+}
+console.log('Thunder Wave photo lookups passed');

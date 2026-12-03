@@ -1,0 +1,3 @@
+# AT-348: Thunder Wave photo route
+
+Release candidate. Open intake PR #226 at `69efe3184f9d666b98879e7cd9c8a9cd075be74b` preserves five original JPEGs. Only their existing byte-identical blobs are included; the public register records their hashes. Find 74, Vert Sector 8. Climb the ladder northeast of the Wild Zone 1 battle court, then drop into the courtyard west of Hotel Z. Burn the brambles with Ember or another Fire-type move and check beside the blue-windowed wall. No calibrated pin or checklist ID is assigned. The updated gallery, item row and sector card cross-link; the search generator retains both photo and catalogue answers. Exact-head validation required before promotion. No saved progress, analytics, feedback, or Read Aloud engine changes.
