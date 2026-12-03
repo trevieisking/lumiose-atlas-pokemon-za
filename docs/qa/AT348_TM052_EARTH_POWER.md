@@ -1,0 +1,5 @@
+# AT-348: TM052 Earth Power rooftop photos
+
+Five original JPEGs from Trevor, `1000036128.jpg` through `1000036132.jpg`, logged as field find 75 in the permanently open [photo intake PR #226](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/226), exact intake commit `3626d0c6423dcb3abcb95a7c9067df60127392c7`. The images show the upper Wild Zone 15 gate, Café Ultimo’s roof and the named pickup beside the hedge. The existing guide and the [played TM gallery](https://www.gamespot.com/gallery/pokemon-legends-za-tm-technical-machine-locations/2900-7146/) corroborate the Hibernal Avenue Holovator, unlocked in Side Mission 80. The alternate scaffold/Roto-Glide route remains in the checklist. This is additional evidence for existing pickup 15-4, not another checklist entry or a new pin.
+
+The Item Atlas, Wild Zone map and Side Mission 80 link to the gallery; existing images, saved progress, speech controls, and feedback remain unchanged. Keep v80 as native rollback until this candidate is verified on desktop and phone and published.

@@ -99,6 +99,7 @@ PHOTO_TMS = {
     'magenta-3-flip-turn-rooftop': 9,  # Flip Turn
     'wild-zone-12-ice-beam-sports-court': 13,  # Ice Beam
     'magenta-5-power-up-punch-rooftop': 18,  # Power-Up Punch
+    'wz15-cafe-ultimo-rooftop-earth-power': 52,
     'wz17-north-rooftop-flamethrower': 62,
     'coulant-waterway-rooftop-shadow-ball': 74,
     'bleu-7-courtyard-electroweb': 101,
@@ -433,12 +434,14 @@ def build(dist):
             continue
         if isinstance(note,list): note = ' '.join(note)
         add(f'photo-{p["id"]}', 'item', p.get('title') or join(name,area),
-            (acquisitions[PHOTO_TMS[p['id']]]['directions'] if p['id'] in PHOTO_TMS else
+            ("Ride the Hibernal Avenue Holovator after Side Mission 80, then cross the rooftop web to the upper Wild Zone 15 gate. Pick up Earth Power beside the hedge on Café Ultimo’s roof." if p['id'] == 'wz15-cafe-ultimo-rooftop-earth-power' else
+                acquisitions[PHOTO_TMS[p['id']]]['directions'] if p['id'] in PHOTO_TMS else
                 join(area,note) if note else join(area,'Open the verified photo location and approach notes.')),
             f'collectible-fieldbook.html#{p["id"]}', name,area,'photographs screenshot fieldbook',
             p.get('category'), 'photos gallery' if p.get('fieldFind') in (71, 72, 73) else '',
             *(["where is thunder wave","Thunder Wave photos","Hotel Z courtyard TM"] if p['id'] == 'vert-8-hotel-z-courtyard-thunder-wave' else ()),
-            *(['Power Gem photos', 'Hotel Z rooftop TM'] if p['id'] == 'vert-9-hotel-z-rooftop-power-gem' else ()))
+            *(['Power Gem photos', 'Hotel Z rooftop TM'] if p['id'] == 'vert-9-hotel-z-rooftop-power-gem' else ()),
+            *(['Earth Power photos', 'Wild Zone 15 Earth Power', 'where is earth power', 'Café Ultimo rooftop TM'] if p['id'] == 'wz15-cafe-ultimo-rooftop-earth-power' else ()))
     for p in load('screw-areas.json'):
         n = p['number']
         add(f'screw-{n}','item',f'Colorful Screw #{n}',join(p.get('district'),p.get('location'),'Approximate checklist clue.'),
@@ -449,7 +452,7 @@ def build(dist):
             f'sewers.html#{p["id"]}',p['name'],'sewer underground pickup',f'pin {p["pin"]}')
     preexisting_tms = {r.get('tmNumber') for r in rows}
     for n, tm in acquisitions.items():
-        if n in preexisting_tms and n not in {8, 19, 54, 62, 74, 101, 158, 159, 160}:
+        if n in preexisting_tms and n not in {8, 19, 52, 54, 62, 74, 101, 158, 159, 160}:
             continue
         group = 'Mega Dimension DLC' if tm['edition'] == 'dlc' else 'Base game'
         add(f'tm-catalogue-{n}', 'item', f'TM{n:03} {tm["move"]}', tm['directions'],
