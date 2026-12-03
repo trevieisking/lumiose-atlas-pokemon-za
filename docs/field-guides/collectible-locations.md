@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 376 photographs across 76 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 376 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 394 photographs across 80 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 394 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1513,3 +1513,61 @@ Collectible find 76. From Hibernal Pokémon Center, cross Hibernal Avenue toward
 | [Map neighbourhood](../../assets/atlas/collectibles/hibernal-avenue-academie-etoile-poke-ball/map-neighbourhood.jpg) | Hibernal Avenue overview showing the Académie opposite the Café Kizuna block, near Hibernal Pokémon Center. | `1000036139.jpg` |
 | [Map close](../../assets/atlas/collectibles/hibernal-avenue-academie-etoile-poke-ball/map-close.jpg) | Close map showing the player marker on the Hibernal Avenue side of the Académie. | `1000036140.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/hibernal-avenue-academie-etoile-poke-ball/pickup-confirmation.jpg) | The game awards Poké Ball ×1 in the hedge gap along the stone wall. | `1000036141.jpg` |
+
+## Jaune Sector 4: four pickups from one Holovator
+
+[Open Jaune Sector 4](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/sector-maps.html#jaune-4). This is the Hibernal Avenue lift opposite Académie Étoile, southwest of the Pokémon Center, not the Side Mission 80 lift farther north. The Poké Ball in the Académie’s hedge gap is a separate street-level stop.
+
+### Colorful Screw — Jaune Sector 4 Hibernal Avenue scaffold
+
+Collectible find 77. From Hibernal Pokémon Center, follow Hibernal Avenue southwest. Look for the gold arrows by the blue windows on the triangular Jaune Sector 4 building opposite Académie Étoile. Facing the avenue-side scaffold from the street, the Holovator is to its left. Ride the lift to the roof and drop onto the avenue-side blue scaffold where the purple beam is visible. The final photo confirms Colorful Screw ×1. This matches Atlas’s existing Screw #81; it is not an additional Screw. The exact drop point is not measured.
+
+[Route reference 1](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/hibernal-avenue.html) · [Route reference 2](https://raiderking.com/pokemon-legends-z-a-all-colorful-screws-locations/) · [Atlas Screw #81](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/index.html?screw=81#items)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/jaune-4-hibernal-scaffold-colorful-screw/approach.jpg) | Street approach showing the gold Holovator arrows at left and the purple Screw beam on the blue scaffold. | `1000036142.jpg` |
+| [Map wide](../../assets/atlas/collectibles/jaune-4-hibernal-scaffold-colorful-screw/map-wide.jpg) | City overview showing the Hibernal Avenue block east of Wild Zone 3. | `1000036143.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-4-hibernal-scaffold-colorful-screw/map-neighbourhood.jpg) | Neighbourhood view between Académie Étoile and Hibernal Pokémon Center. | `1000036144.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-4-hibernal-scaffold-colorful-screw/map-close.jpg) | Close view of the player on the Jaune Sector 4 side of Hibernal Avenue. | `1000036145.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-4-hibernal-scaffold-colorful-screw/pickup-confirmation.jpg) | The game confirms Colorful Screw ×1 on the blue scaffold. | `1000036146.jpg` |
+
+### Zinc — Jaune Sector 4 lower Hibernal Avenue scaffold
+
+Collectible find 78. From Hibernal Pokémon Center, follow Hibernal Avenue southwest. Look for the gold arrows by the blue windows on the triangular Jaune Sector 4 building opposite Académie Étoile. Facing the avenue-side scaffold from the street, the Holovator is to its left. Use the same lift and look down to the lower blue scaffold platform beneath the Protein pickup. The final photo confirms Zinc ×1 next to the platform edge. Not the separate Zinc listed on the southwestern roof.
+
+[Route reference 1](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/hibernal-avenue.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Map wide](../../assets/atlas/collectibles/jaune-4-hibernal-scaffold-zinc/map-wide.jpg) | City overview showing the Hibernal Avenue block east of Wild Zone 3. | `1000036147.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-4-hibernal-scaffold-zinc/map-neighbourhood.jpg) | Neighbourhood view between Académie Étoile and Hibernal Pokémon Center. | `1000036148.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-4-hibernal-scaffold-zinc/map-close.jpg) | Close view of the player on the Jaune Sector 4 side of Hibernal Avenue. | `1000036149.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-4-hibernal-scaffold-zinc/pickup-confirmation.jpg) | The game confirms Zinc ×1 on the lower scaffold platform. | `1000036150.jpg` |
+
+### Protein — Jaune Sector 4 upper Hibernal Avenue scaffold
+
+Collectible find 79. From Hibernal Pokémon Center, follow Hibernal Avenue southwest. Look for the gold arrows by the blue windows on the triangular Jaune Sector 4 building opposite Académie Étoile. Facing the avenue-side scaffold from the street, the Holovator is to its left. Use the same lift to reach the scaffold from above. Look on the higher platform, above the Zinc pickup, by the canopy facing the Académie. The last photo confirms Protein ×1.
+
+[Route reference 1](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/hibernal-avenue.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Map wide](../../assets/atlas/collectibles/jaune-4-hibernal-scaffold-protein/map-wide.jpg) | City overview showing the Hibernal Avenue block east of Wild Zone 3. | `1000036151.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-4-hibernal-scaffold-protein/map-neighbourhood.jpg) | Neighbourhood view between Académie Étoile and Hibernal Pokémon Center. | `1000036152.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-4-hibernal-scaffold-protein/map-close.jpg) | Close view of the player on the Jaune Sector 4 side of Hibernal Avenue. | `1000036153.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-4-hibernal-scaffold-protein/pickup-confirmation.jpg) | The game confirms Protein ×1 on the higher scaffold platform. | `1000036154.jpg` |
+
+### Hyper Potion — Jaune Sector 4 western roof above Hibernal Avenue
+
+Collectible find 80. From Hibernal Pokémon Center, follow Hibernal Avenue southwest. Look for the gold arrows by the blue windows on the triangular Jaune Sector 4 building opposite Académie Étoile. Facing the avenue-side scaffold from the street, the Holovator is to its left. Ride the same lift and stay on the roof. Find the red pickup beam at the foot of the long chimney block with dark vents on top. The last photo confirms Hyper Potion ×1. It is on the roof, not the scaffold below.
+
+[Route reference 1](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-4.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/jaune-4-hibernal-roof-hyper-potion/approach.jpg) | Red pickup beam beside the long chimney block on the roof. | `1000036155.jpg` |
+| [Map wide](../../assets/atlas/collectibles/jaune-4-hibernal-roof-hyper-potion/map-wide.jpg) | City overview showing the Hibernal Avenue block east of Wild Zone 3. | `1000036156.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-4-hibernal-roof-hyper-potion/map-neighbourhood.jpg) | Neighbourhood view between Académie Étoile and Hibernal Pokémon Center. | `1000036157.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-4-hibernal-roof-hyper-potion/map-close.jpg) | Close view of the player on the Jaune Sector 4 side of Hibernal Avenue. | `1000036158.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-4-hibernal-roof-hyper-potion/pickup-confirmation.jpg) | The game confirms Hyper Potion ×1 beside the rooftop chimney block. | `1000036159.jpg` |

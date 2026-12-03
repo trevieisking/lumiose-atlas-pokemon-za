@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 21,
-    "screw": 27,
+    "item": 24,
+    "screw": 28,
     "access": 1,
-    "collectibleFinds": 76,
-    "photos": 376
+    "collectibleFinds": 80,
+    "photos": 394
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -5343,17 +5343,396 @@
           "description": "The game awards Poké Ball ×1 in the hedge gap along the stone wall."
         }
       ]
+    },
+    {
+      "id": "jaune-4-hibernal-scaffold-colorful-screw",
+      "fieldFind": 77,
+      "category": "screw",
+      "name": "Colorful Screw",
+      "title": "Colorful Screw — Jaune Sector 4 Hibernal Avenue scaffold",
+      "location": "Jaune Sector 4, Hibernal Avenue scaffold opposite Académie Étoile",
+      "level": "Hibernal Avenue scaffold",
+      "notes": "From Hibernal Pokémon Center, follow Hibernal Avenue southwest. Look for the gold arrows by the blue windows on the triangular Jaune Sector 4 building opposite Académie Étoile. Facing the avenue-side scaffold from the street, the Holovator is to its left. Ride the lift to the roof and drop onto the avenue-side blue scaffold where the purple beam is visible. The final photo confirms Colorful Screw ×1. This matches Atlas’s existing Screw #81; it is not an additional Screw. The exact drop point is not measured.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/hibernal-avenue.html",
+          "note": "Places the Screw on this scaffold, accessible from the roof."
+        },
+        {
+          "url": "https://raiderking.com/pokemon-legends-z-a-all-colorful-screws-locations/",
+          "note": "The played Jaune Sector 4 route uses the Holovator and drops from the roof; this is Atlas #81, not Raider King’s numbering."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "relatedChecklistHref": "index.html?screw=81#items",
+      "photos": [
+        {
+          "fieldFind": 77,
+          "originalFilename": "1000036142.jpg",
+          "sha256": "f83bd775c49e619951dbcae46f301987dc2834801fe880a2ae682ddc42f0cb17",
+          "gitBlob": "5c5122a5c8a99b6f113f05a4fc01d120ce24fc6c",
+          "bytes": 697957,
+          "dimensions": [
+            2048,
+            1117
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-colorful-screw/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Street approach showing the gold Holovator arrows at left and the purple Screw beam on the blue scaffold."
+        },
+        {
+          "fieldFind": 77,
+          "originalFilename": "1000036143.jpg",
+          "sha256": "7548d020e5dd392a0c61f1f44e37b1170ac4e12ac6cf6cdab1d4c14d8df37ba3",
+          "gitBlob": "701d6b59fb2e11c265d635a63379223ee47aa8aa",
+          "bytes": 533518,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-colorful-screw/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview showing the Hibernal Avenue block east of Wild Zone 3."
+        },
+        {
+          "fieldFind": 77,
+          "originalFilename": "1000036144.jpg",
+          "sha256": "2a6a42009c111ecfecc1d737e397edba4811e30194f2a8481dbfca43d76ff004",
+          "gitBlob": "c2946e23925118cb5d5ba93a52ee072724d9f2ab",
+          "bytes": 484613,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-colorful-screw/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view between Académie Étoile and Hibernal Pokémon Center."
+        },
+        {
+          "fieldFind": 77,
+          "originalFilename": "1000036145.jpg",
+          "sha256": "acc6370434998a3bf03cf48d0529fc1d1536028413a69556258d766b36e06e3e",
+          "gitBlob": "7c11fb9b11af9d1265752a1cf92612ca9934b9b4",
+          "bytes": 350754,
+          "dimensions": [
+            2048,
+            1120
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-colorful-screw/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close view of the player on the Jaune Sector 4 side of Hibernal Avenue."
+        },
+        {
+          "fieldFind": 77,
+          "originalFilename": "1000036146.jpg",
+          "sha256": "7795a6aaf229a7fbe1704c0157ebf3890b9179d3b9d7ec71f1436236a4fea4ac",
+          "gitBlob": "06b25c2ce07b52b123e256d95d00275e4bff659a",
+          "bytes": 635963,
+          "dimensions": [
+            2048,
+            1124
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-colorful-screw/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Colorful Screw ×1 on the blue scaffold."
+        }
+      ]
+    },
+    {
+      "id": "jaune-4-hibernal-scaffold-zinc",
+      "fieldFind": 78,
+      "category": "item",
+      "name": "Zinc",
+      "title": "Zinc — Jaune Sector 4 lower Hibernal Avenue scaffold",
+      "location": "Jaune Sector 4, lower Hibernal Avenue scaffold opposite Académie Étoile",
+      "level": "lower Hibernal Avenue scaffold",
+      "notes": "From Hibernal Pokémon Center, follow Hibernal Avenue southwest. Look for the gold arrows by the blue windows on the triangular Jaune Sector 4 building opposite Académie Étoile. Facing the avenue-side scaffold from the street, the Holovator is to its left. Use the same lift and look down to the lower blue scaffold platform beneath the Protein pickup. The final photo confirms Zinc ×1 next to the platform edge. Not the separate Zinc listed on the southwestern roof.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/hibernal-avenue.html",
+          "note": "Lists Zinc on the avenue-side scaffold, accessible from the roof."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "sharedApproach": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-colorful-screw/approach.jpg",
+      "photos": [
+        {
+          "fieldFind": 78,
+          "originalFilename": "1000036147.jpg",
+          "sha256": "8fd0975db72cff0c3a48abfa2cd801461de87f0f23a939a04602295f66220aca",
+          "gitBlob": "9ac4eb51e952b498e5cb492147ea461ea36c17df",
+          "bytes": 533324,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-zinc/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview showing the Hibernal Avenue block east of Wild Zone 3."
+        },
+        {
+          "fieldFind": 78,
+          "originalFilename": "1000036148.jpg",
+          "sha256": "e7aee94fce78be401d3de32ea05a62c071836b39a523baf33bbdb929cfa609fc",
+          "gitBlob": "96f1de2753f707574644ce5db84f31343fae913c",
+          "bytes": 491005,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-zinc/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view between Académie Étoile and Hibernal Pokémon Center."
+        },
+        {
+          "fieldFind": 78,
+          "originalFilename": "1000036149.jpg",
+          "sha256": "5f15f30d6650ac6a78e8daf60f71948551f4be6db772972b52ff429be3a630a5",
+          "gitBlob": "99323fda9be00e1c6cb9aec8cb6e98edbc188d67",
+          "bytes": 354314,
+          "dimensions": [
+            2048,
+            1133
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-zinc/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close view of the player on the Jaune Sector 4 side of Hibernal Avenue."
+        },
+        {
+          "fieldFind": 78,
+          "originalFilename": "1000036150.jpg",
+          "sha256": "8cc90bb4c12c1a8bcd3116b801e8ba3db0bf64885003f031cc7bce2516d41488",
+          "gitBlob": "f75bae9f27033e773aff534d042f68fb9f703a2c",
+          "bytes": 509699,
+          "dimensions": [
+            2048,
+            1085
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-zinc/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Zinc ×1 on the lower scaffold platform."
+        }
+      ]
+    },
+    {
+      "id": "jaune-4-hibernal-scaffold-protein",
+      "fieldFind": 79,
+      "category": "item",
+      "name": "Protein",
+      "title": "Protein — Jaune Sector 4 upper Hibernal Avenue scaffold",
+      "location": "Jaune Sector 4, upper Hibernal Avenue scaffold opposite Académie Étoile",
+      "level": "upper Hibernal Avenue scaffold",
+      "notes": "From Hibernal Pokémon Center, follow Hibernal Avenue southwest. Look for the gold arrows by the blue windows on the triangular Jaune Sector 4 building opposite Académie Étoile. Facing the avenue-side scaffold from the street, the Holovator is to its left. Use the same lift to reach the scaffold from above. Look on the higher platform, above the Zinc pickup, by the canopy facing the Académie. The last photo confirms Protein ×1.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/hibernal-avenue.html",
+          "note": "Lists Protein on the same avenue-side scaffold."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "sharedApproach": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-colorful-screw/approach.jpg",
+      "photos": [
+        {
+          "fieldFind": 79,
+          "originalFilename": "1000036151.jpg",
+          "sha256": "997de942004fb3476f3025bfd66905da90a1e790faabf9df532e4381a60cac65",
+          "gitBlob": "d9669072241108de9dd79cdfbc4dfc556d75f212",
+          "bytes": 551035,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-protein/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview showing the Hibernal Avenue block east of Wild Zone 3."
+        },
+        {
+          "fieldFind": 79,
+          "originalFilename": "1000036152.jpg",
+          "sha256": "f990622e3f5292d9c433249278dd20203aa4eba0606c8161c799116406d09145",
+          "gitBlob": "a368c79cea0d4b8802c37ae2b00f09e490566684",
+          "bytes": 503298,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-protein/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view between Académie Étoile and Hibernal Pokémon Center."
+        },
+        {
+          "fieldFind": 79,
+          "originalFilename": "1000036153.jpg",
+          "sha256": "2d6c5213fc5ee1b3ac68656f422b5a710528e56a9976396fdf17c733bfd205d6",
+          "gitBlob": "2f09616eeaeeb823cdbd70be88388a7ccc4c431b",
+          "bytes": 372340,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-protein/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close view of the player on the Jaune Sector 4 side of Hibernal Avenue."
+        },
+        {
+          "fieldFind": 79,
+          "originalFilename": "1000036154.jpg",
+          "sha256": "b8cc828851c295380f6b98a6ddcdf81a7082b677f6f8845b271c43e8cfaaaf9f",
+          "gitBlob": "465979687542ccedbdd3c168ba156d7615efec4e",
+          "bytes": 606323,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-scaffold-protein/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Protein ×1 on the higher scaffold platform."
+        }
+      ]
+    },
+    {
+      "id": "jaune-4-hibernal-roof-hyper-potion",
+      "fieldFind": 80,
+      "category": "item",
+      "name": "Hyper Potion",
+      "title": "Hyper Potion — Jaune Sector 4 western roof above Hibernal Avenue",
+      "location": "Jaune Sector 4, western roof above Hibernal Avenue opposite Académie Étoile",
+      "level": "western roof above Hibernal Avenue",
+      "notes": "From Hibernal Pokémon Center, follow Hibernal Avenue southwest. Look for the gold arrows by the blue windows on the triangular Jaune Sector 4 building opposite Académie Étoile. Facing the avenue-side scaffold from the street, the Holovator is to its left. Ride the same lift and stay on the roof. Find the red pickup beam at the foot of the long chimney block with dark vents on top. The last photo confirms Hyper Potion ×1. It is on the roof, not the scaffold below.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-4.html",
+          "note": "Lists the Hyper Potion on the western roof of the Jaune Sector 4 building complex."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 80,
+          "originalFilename": "1000036155.jpg",
+          "sha256": "42dd675ea8d243a0d669ab4cf8e956c8547b40b9ec355987f3a98a0bd3be603b",
+          "gitBlob": "11ad4cc00928ba530774e2e62bd6dc1f11c46f31",
+          "bytes": 601455,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-roof-hyper-potion/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam beside the long chimney block on the roof."
+        },
+        {
+          "fieldFind": 80,
+          "originalFilename": "1000036156.jpg",
+          "sha256": "097e33a7fcab8e08a0b34dbace0b91b1e32e22dcb6f4f6742a538e6c58803ebf",
+          "gitBlob": "294c598640e69328cff8e107942880693419658a",
+          "bytes": 583443,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-roof-hyper-potion/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview showing the Hibernal Avenue block east of Wild Zone 3."
+        },
+        {
+          "fieldFind": 80,
+          "originalFilename": "1000036157.jpg",
+          "sha256": "618c1d436a35fbfb4e387dad8a7a1098ed810a0c45e2db9c21eda9b4e78f396f",
+          "gitBlob": "6c9015b7ec5b882103030dfec4873f337d4f4589",
+          "bytes": 509851,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-roof-hyper-potion/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view between Académie Étoile and Hibernal Pokémon Center."
+        },
+        {
+          "fieldFind": 80,
+          "originalFilename": "1000036158.jpg",
+          "sha256": "a35bebc7001f8180c10c4be85d0843f44572a120b96bb02fcd2ab38a773ea147",
+          "gitBlob": "5354ba5e0a832cba438e34a72ac8fcce7beb3641",
+          "bytes": 374293,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-roof-hyper-potion/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close view of the player on the Jaune Sector 4 side of Hibernal Avenue."
+        },
+        {
+          "fieldFind": 80,
+          "originalFilename": "1000036159.jpg",
+          "sha256": "41687622b623d93f99ab416dbc6ba0c5f254c6f8662b7ec602b58db361a76a36",
+          "gitBlob": "018bae7d26add40379c8d4f8b797f9e42f2e3da5",
+          "bytes": 687470,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-roof-hyper-potion/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Hyper Potion ×1 beside the rooftop chimney block."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      76,
-      76
+      77,
+      80
     ],
-    "photos": 5,
-    "verifiedOriginalGitBlobMatches": 5,
+    "photos": 18,
+    "verifiedOriginalGitBlobMatches": 18,
     "sourcePRRemainsOpen": true,
-    "previousHead": "3626d0c6423dcb3abcb95a7c9067df60127392c7"
+    "previousHead": "6c0fccfd073493189302f47d77c13b7fb4d64045"
   }
 }
