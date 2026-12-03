@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 asset_paths = set()
 manifest = json.loads((DIST / "collectible-photo-register.json").read_text(encoding="utf-8"))
-assert manifest["counts"]["photos"] == 434 and len(manifest["entries"]) == 89
+assert manifest["counts"]["photos"] == 488 and len(manifest["entries"]) == 100
 fieldbook = (DIST / "collectible-fieldbook.html").read_text(encoding="utf-8")
 for entry in manifest["entries"]:
     assert entry.get("atlasCoordinate") is None
@@ -22,14 +22,14 @@ for entry in manifest["entries"]:
         assert (DIST / path).is_file() and path in fieldbook
         assert path not in asset_paths, path
         asset_paths.add(path)
-        if entry.get("fieldFind") in range(66, 89):
+        if entry.get("fieldFind") in range(66, 100):
             assert entry["canonicalChecklistId"] is None
             assert sha256((DIST / path).read_bytes()).hexdigest() == image["sha256"], path
-assert len(asset_paths) == 434
+assert len(asset_paths) == 488
 baseline_assets = ROOT.parent / "assets/atlas/collectibles"
 if baseline_assets.is_dir():
-    new_asset_paths = {photo["path"] for entry in manifest["entries"] if entry.get("fieldFind") in range(66, 89) for photo in entry["photos"]}
-    assert len(new_asset_paths) == 111
+    new_asset_paths = {photo["path"] for entry in manifest["entries"] if entry.get("fieldFind") in range(66, 100) for photo in entry["photos"]}
+    assert len(new_asset_paths) == 165
     for path in asset_paths - new_asset_paths:
         assert (ROOT.parent / path).is_file() and (DIST / path).read_bytes() == (ROOT.parent / path).read_bytes(), path
 # Keep the exact tested accessibility engine; content edits do not require changing it.
