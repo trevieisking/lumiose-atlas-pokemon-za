@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 29,
+    "item": 30,
     "screw": 29,
     "access": 1,
-    "collectibleFinds": 86,
-    "photos": 424
+    "collectibleFinds": 87,
+    "photos": 429
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -6334,17 +6334,118 @@
           "description": "The game confirms Poké Ball ×1 at the lamppost on the upper landing."
         }
       ]
+    },
+    {
+      "id": "jaune-9-jaune-plaza-east-rooftop-timer-ball",
+      "fieldFind": 87,
+      "category": "item",
+      "name": "Timer Ball",
+      "title": "Timer Ball — Jaune Sector 9 rooftop east of Jaune Plaza",
+      "location": "Small Jaune Sector 9 rooftop immediately east of Jaune Plaza (Wild Zone 8)",
+      "level": "Roof terrace",
+      "notes": "Find the small building just east of Jaune Plaza (Wild Zone 8), on the plaza side of the City Hall block. On its paved roof terrace, look between the two tall black planters in front of the green-roofed room with blue windows. The final shot confirms Timer Ball ×1. The photos show the rooftop and pickup, not the full street-to-roof route.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/poke-balls.html",
+          "note": "The independent survey lists a Timer Ball on the small Jaune Sector 9 building’s roof by Jaune Plaza."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 87,
+          "originalFilename": "1000036190.jpg",
+          "sha256": "1669566880f1111cdd0a3f4abd61f90bba77a588ecb88be5952dbcb4b83cd3d6",
+          "gitBlob": "ecc95ee7c69222660c5ce11967393f9fdef97081",
+          "bytes": 553553,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-jaune-plaza-east-rooftop-timer-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam between two tall black planters beside the green-roofed room."
+        },
+        {
+          "fieldFind": 87,
+          "originalFilename": "1000036191.jpg",
+          "sha256": "16b41b55bcbc84a0146cdd61aaeb2f8b9ba0d7d08b4c6aa57d6555c6dc9636c3",
+          "gitBlob": "aacc9231c66ac693dd7652c86b113f616dcebb39",
+          "bytes": 432295,
+          "dimensions": [
+            2048,
+            1127
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-jaune-plaza-east-rooftop-timer-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview showing the player immediately east of Wild Zone 8."
+        },
+        {
+          "fieldFind": 87,
+          "originalFilename": "1000036192.jpg",
+          "sha256": "85c9907411c02ef9f450fb72eaaf874f8b7f659c66a7ef3823a53004fdfc1802",
+          "gitBlob": "068b8ebcf764efb6d92aec527b303479914fcedf",
+          "bytes": 466640,
+          "dimensions": [
+            2048,
+            1123
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-jaune-plaza-east-rooftop-timer-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map locating the small building between Jaune Plaza and the City Hall block."
+        },
+        {
+          "fieldFind": 87,
+          "originalFilename": "1000036193.jpg",
+          "sha256": "9d0719edddc71d63757ca1cbad6441e27fe7911cae5508579aa16165b0932396",
+          "gitBlob": "7a1777c3ed95a44e3d8486967cec66cd53859438",
+          "bytes": 376185,
+          "dimensions": [
+            2048,
+            1105
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-jaune-plaza-east-rooftop-timer-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map showing the building just east of the plaza."
+        },
+        {
+          "fieldFind": 87,
+          "originalFilename": "1000036194.jpg",
+          "sha256": "6a0b64fb27889f7f77bb875cc1c46539c12f770e78afc3ea921dd3971f9cac08",
+          "gitBlob": "ed88834fd849e2c17d3a3b7b549fcd4e1daff25a",
+          "bytes": 657189,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-jaune-plaza-east-rooftop-timer-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Timer Ball ×1 between the two planters."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      86,
-      86
+      87,
+      87
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "3dbc3aef91a9d830f48e9d4f5b2572651a046441"
+    "previousHead": "83f381657f2c382cdec326f504e13732a0e1421a"
   }
 }

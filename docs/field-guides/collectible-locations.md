@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 424 photographs across 86 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 424 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 429 photographs across 87 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 429 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1655,3 +1655,17 @@ Collectible find 86. From the north side of Jaune Plaza (Wild Zone 8), take the 
 | [Map neighbourhood](../../assets/atlas/collectibles/jaune-5-jaune-plaza-stairs-poke-ball/map-neighbourhood.jpg) | Neighbourhood map showing the Jaune Sector 5 steps north of Jaune Plaza. | `1000036187.jpg` |
 | [Map close](../../assets/atlas/collectibles/jaune-5-jaune-plaza-stairs-poke-ball/map-close.jpg) | Close view showing the player at the stair route on the east side of the western building. | `1000036188.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/jaune-5-jaune-plaza-stairs-poke-ball/pickup-confirmation.jpg) | The game confirms Poké Ball ×1 at the lamppost on the upper landing. | `1000036189.jpg` |
+
+## Timer Ball — Jaune Sector 9 rooftop east of Jaune Plaza
+
+Collectible find 87. Find the small building just east of Jaune Plaza (Wild Zone 8), on the plaza side of the City Hall block. On its paved roof terrace, look between the two tall black planters in front of the green-roofed room with blue windows. The final shot confirms Timer Ball ×1. The photos show the rooftop and pickup, not the full street-to-roof route.
+
+[Jaune Sector 9 Timer Ball survey](https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/poke-balls.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/jaune-9-jaune-plaza-east-rooftop-timer-ball/approach.jpg) | Red pickup beam between two tall black planters beside the green-roofed room. | `1000036190.jpg` |
+| [Map wide](../../assets/atlas/collectibles/jaune-9-jaune-plaza-east-rooftop-timer-ball/map-wide.jpg) | City overview showing the player immediately east of Wild Zone 8. | `1000036191.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-9-jaune-plaza-east-rooftop-timer-ball/map-neighbourhood.jpg) | Neighbourhood map locating the small building between Jaune Plaza and the City Hall block. | `1000036192.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-9-jaune-plaza-east-rooftop-timer-ball/map-close.jpg) | Close map showing the building just east of the plaza. | `1000036193.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-9-jaune-plaza-east-rooftop-timer-ball/pickup-confirmation.jpg) | The game confirms Timer Ball ×1 between the two planters. | `1000036194.jpg` |
