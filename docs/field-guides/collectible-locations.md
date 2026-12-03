@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 366 photographs across 74 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 366 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 371 photographs across 75 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 371 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1485,3 +1485,17 @@ Collectible find 74. In Vert Sector 8, head west of Hotel Z. Take the ladder nor
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-8-hotel-z-courtyard-thunder-wave/map-neighbourhood.jpg) | Neighbourhood map showing the courtyard west of Hotel Z. | `1000036125.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-8-hotel-z-courtyard-thunder-wave/map-close.jpg) | Close view of the player marker west of Hotel Z in Vert Sector 8. | `1000036126.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-8-hotel-z-courtyard-thunder-wave/pickup-confirmation.jpg) | The game awards Thunder Wave ×1 beside the blue-windowed wall. | `1000036127.jpg` |
+
+## TM052 Earth Power — Café Ultimo rooftop in Wild Zone 15
+
+Collectible find 75. From Hibernal Avenue, take the Holovator unlocked by Side Mission 80: A Shocking Territorial Dispute. If the rooftop web is bunched up, hit its centre with a damaging ranged move, then cross the bridge and use the upper Wild Zone 15 gate. Look for the yellow pickup beam beside the hedge on Café Ultimo’s roof, near Larvitar. If the lift is locked, the scaffold south of Café Action! and Roto-Glide provide a separate route after Main Mission 20. The photographs confirm the upper gate, rooftop landmark and Earth Power ×1, not a new map pin.
+
+[TM052 in the Item Atlas](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/items.html#tm-052) · [Side Mission 80 lift route](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/side-missions.html#quest-80)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/wz15-cafe-ultimo-rooftop-earth-power/approach.jpg) | Yellow pickup beam beside the rooftop hedge, with the upper Wild Zone 15 gate visible. | `1000036128.jpg` |
+| [Map wide](../../assets/atlas/collectibles/wz15-cafe-ultimo-rooftop-earth-power/map-wide.jpg) | City map showing the Wild Zone 15 area on the northeast edge of Lumiose. | `1000036129.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/wz15-cafe-ultimo-rooftop-earth-power/map-neighbourhood.jpg) | Neighbourhood map showing Café Ultimo by Hibernal Avenue and Wild Zone 15. | `1000036130.jpg` |
+| [Map close](../../assets/atlas/collectibles/wz15-cafe-ultimo-rooftop-earth-power/map-close.jpg) | Close map showing the player’s position by Café Ultimo inside the Wild Zone 15 outline. | `1000036131.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/wz15-cafe-ultimo-rooftop-earth-power/pickup-confirmation.jpg) | The game awards Earth Power ×1 beside the hedge on the rooftop. | `1000036132.jpg` |
