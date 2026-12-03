@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 3 December: Mobile toolbar and Like (v84)
+
+Atlas v84 is live at the existing URL. [PR #284](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/284) merged as `2e05ebb64850e4638fdd6adb1cf38b67304b5492`; exact phone/desktop CI 47176338413 and GitHub Pages 47176991105 passed. Native source `57de3b64da7ab30032063f0c4c3a615e2460f2d7`, deployment `appgdep_6b11b991c4dc8191ab3d5c4e9d31ee2f`, rollback v83. The phone toolbar meets the browser edge while retaining safe-area space inside the dock. The native site’s separate Like uses an existing Atlas Signal interaction, not a rating or report; browser memory is best effort and there is no public count. No migrations, player progress, or photo changes. Real Samsung fit is not yet checked. [QA notes](docs/qa/ATLAS_MOBILE_TOOLBAR_AND_LIKE.md).
+
 ## 3 December: Jaune and Vert pickup routes (v83)
 
 PR #283 merged as b652fcf1b1fd1fdb15736db8dcd29522de76e4f5 after exact-head 331b280720cee7dc8bb86ec6b6ebf46798e9847d browser validation (run 47171004801, job 144484031963; phone and desktop). Both GitHub Pages (run 47171594416) and native v83 published successfully. Native source 929576b077e29994c6f3c16ed5845a2e489bdb79; deployment appgdep_6b11b35826648191bd1ef59e3c75223c; rollback v82. [Open the Jaune and Vert pickup routes](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/collectible-fieldbook.html#jaune-vert-pickup-route). Integrated finds 89–99 and 54 byte-identical originals (488 gallery originals total), pinned to intake fc36cfe91712a413a170b4b92c391382260dc1ff. Screw #69 is the existing checklist entry, and the terrace Nest Ball and Poké Ball share one approach photo. No new map pin or progress key; no Read Aloud, analytics, feedback, or admin changes. Photo PR #226 stays open and draft.
