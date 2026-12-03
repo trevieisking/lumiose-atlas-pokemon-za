@@ -1,0 +1,3 @@
+# AT-348: Jaune pickup photo batch
+
+Exact permanently open photo PR #226 intake: 78ef3dcccddb82a71f2cec69c1e2d319ebe4070d. Field finds 76–88, 63 byte-identical original JPEGs, 434 total registered photos. Reciprocal links between Jaune Sectors 4, 5 and 9 and the fieldbook, and links to the existing Jaune Sector 4 Holovator and Screw #80 and #81. Roof, scaffold and street-level pickups remain separate. No new pin, checklist ID, player progress changes, feedback/admin changes, or video embeds. Native rollback baseline v81. Promotion requires exact head browser CI and independent hosted deployment verification.

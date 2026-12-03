@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 asset_paths = set()
 manifest = json.loads((DIST / "collectible-photo-register.json").read_text(encoding="utf-8"))
-assert manifest["counts"]["photos"] == 371 and len(manifest["entries"]) == 76
+assert manifest["counts"]["photos"] == 434 and len(manifest["entries"]) == 89
 fieldbook = (DIST / "collectible-fieldbook.html").read_text(encoding="utf-8")
 for entry in manifest["entries"]:
     assert entry.get("atlasCoordinate") is None
@@ -22,14 +22,14 @@ for entry in manifest["entries"]:
         assert (DIST / path).is_file() and path in fieldbook
         assert path not in asset_paths, path
         asset_paths.add(path)
-        if entry.get("fieldFind") in (66, 67, 68, 69, 70, 71, 72, 73, 74, 75):
+        if entry.get("fieldFind") in range(66, 89):
             assert entry["canonicalChecklistId"] is None
             assert sha256((DIST / path).read_bytes()).hexdigest() == image["sha256"], path
-assert len(asset_paths) == 371
+assert len(asset_paths) == 434
 baseline_assets = ROOT.parent / "assets/atlas/collectibles"
 if baseline_assets.is_dir():
-    new_asset_paths = {photo["path"] for entry in manifest["entries"] if entry.get("fieldFind") in (66, 67, 68, 69, 70, 71, 72, 73, 74, 75) for photo in entry["photos"]}
-    assert len(new_asset_paths) == 48
+    new_asset_paths = {photo["path"] for entry in manifest["entries"] if entry.get("fieldFind") in range(66, 89) for photo in entry["photos"]}
+    assert len(new_asset_paths) == 111
     for path in asset_paths - new_asset_paths:
         assert (ROOT.parent / path).is_file() and (DIST / path).read_bytes() == (ROOT.parent / path).read_bytes(), path
 # Keep the exact tested accessibility engine; content edits do not require changing it.
@@ -149,6 +149,13 @@ for entry in (e for e in manifest["entries"] if e.get("fieldFind") in (66, 67, 6
         card = fieldbook.split('id="' + slug + '"', 1)[1].split("</details>", 1)[0]
         assert "collectible-fieldbook.html#" + slug in row and "items.html#" + tm in card
         assert len(entry["photos"]) == (4 if n == 101 else 5)
+for entry in (e for e in manifest["entries"] if e.get("fieldFind") in range(76, 89)):
+    assert entry["evidenceStatus"] == "pickup_confirmed"
+    slug = entry["id"]
+    assert fieldbook.count('id="' + slug + '"') == 1
+    assert ('collectible-fieldbook.html#' + slug) in (DIST / "sector-maps.html").read_text(encoding="utf-8")
+    if entry.get("relatedChecklistHref"):
+        assert entry["relatedChecklistHref"] in fieldbook.split('id="' + slug + '"', 1)[1].split("</details>", 1)[0]
 zone15 = json.loads((DIST / "zone-items.json").read_text(encoding="utf-8"))["15"]
 assert [q["name"] for q in zone15] == ["Ultra Ball", "Nugget", "Super Potion", "Timer Ball", "TM052 — Earth Power", "Burn Heal", "Dusk Ball"]
 zone15_items = (DIST / "items.html").read_text(encoding="utf-8").split('id="zone-15"', 1)[1].split("</article>", 1)[0]
@@ -202,3 +209,4 @@ class LocalLinks(HTMLParser):
 for page in DIST.glob("*.html"):
     LocalLinks(page).feed(page.read_text(encoding="utf-8"))
 print(f"PASS: {len(asset_paths)} registered originals, required player pages, no copied admin or automatic feedback requests.")
+

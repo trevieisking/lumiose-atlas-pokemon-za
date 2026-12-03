@@ -251,9 +251,23 @@ try {
     await page.goto(v48 + "maps.html#zone-15");
     assert.equal(await page.locator("#zone-15").getByRole("link",{name:"TM052 Earth Power rooftop photos"}).getAttribute("href"),"collectible-fieldbook.html#wz15-cafe-ultimo-rooftop-earth-power");
     const galleryData = await (await fetch(v48 + "collectible-photo-register.json")).json();
-    assert.equal(galleryData.counts.photos,371);
-    assert.equal(galleryData.counts.collectibleFinds,75);
-    assert.ok(galleryData.entries.slice(-5).every(e => e.atlasCoordinate === null && e.canonicalChecklistId === null));
+    assert.equal(galleryData.counts.photos,434);
+    assert.equal(galleryData.counts.collectibleFinds,88);
+    assert.ok(galleryData.entries.slice(-13).every(e => e.atlasCoordinate === null && e.canonicalChecklistId === null));
+    assert.equal(galleryData.latestBatch.photos,63);
+    for(const find of galleryData.entries.slice(-13)) {
+      const marker = page.locator("#"+find.id);
+      await page.goto(v48 + "collectible-fieldbook.html#" + find.id);
+      assert.equal(await marker.evaluate(e=>e.open),true);
+      assert.equal(await marker.locator("img").count(),find.photos.length);
+      await marker.locator("img").last().evaluate(async img=>{await img.decode();});
+      assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-side-progress")),'["23","EX3"]');
+    }
+    await page.goto(v48 + "sector-maps.html#jaune-4");
+    const jaune = page.locator("#jaune-4");
+    await jaune.getByRole("link",{name:"Open the Jaune pickup routes"}).click();
+    await page.waitForURL("**/collectible-fieldbook.html#jaune-pickup-route");
+    assert.equal(await page.locator("#jaune-pickup-route li").count(),13);
     const galleryIndex = await (await fetch(v48 + "atlas-search-index.json")).json();
     assert.equal(galleryIndex.entries.find(e => e.id === "photo-vert-9-hotel-z-rooftop-power-gem").tmNumber,19);
     assert.equal(galleryIndex.entries.find(e => e.id === "photo-bleu-3-aymlis-park-scaffold-colorful-screw").screwPhotoSector,"bleu 3");
