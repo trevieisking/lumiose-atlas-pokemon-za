@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 394 photographs across 80 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 394 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 404 photographs across 82 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 404 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1571,3 +1571,31 @@ Collectible find 80. From Hibernal Pokémon Center, follow Hibernal Avenue south
 | [Map neighbourhood](../../assets/atlas/collectibles/jaune-4-hibernal-roof-hyper-potion/map-neighbourhood.jpg) | Neighbourhood view between Académie Étoile and Hibernal Pokémon Center. | `1000036157.jpg` |
 | [Map close](../../assets/atlas/collectibles/jaune-4-hibernal-roof-hyper-potion/map-close.jpg) | Close view of the player on the Jaune Sector 4 side of Hibernal Avenue. | `1000036158.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/jaune-4-hibernal-roof-hyper-potion/pickup-confirmation.jpg) | The game confirms Hyper Potion ×1 beside the rooftop chimney block. | `1000036159.jpg` |
+
+## Ultra Ball — Hibernal Pokémon Center rooftop garden
+
+Collectible find 81. At Hibernal Pokémon Center in Jaune Sector 4, look on the roof terrace with benches, planters and a railing. The red beam stands at the outer railing beside a tall planter. The pickup notification confirms Ultra Ball ×1. The photos identify the roof and pickup but do not document how to get up to that terrace.
+
+[Jaune Sector 4 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-4.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/approach.jpg) | Red pickup beam next to a planter by the rooftop railing. | `1000036160.jpg` |
+| [Map wide](../../assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/map-wide.jpg) | City overview with the player over Hibernal Pokémon Center. | `1000036161.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/map-neighbourhood.jpg) | Neighbourhood map between Académie Étoile and Café Kizuna. | `1000036162.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/map-close.jpg) | Close map showing the player marker over the Pokémon Center icon. | `1000036163.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/pickup-confirmation.jpg) | The game awards Ultra Ball ×1 at the rooftop railing. | `1000036164.jpg` |
+
+## Full Heal — eastern roof of Jaune Sector 4
+
+Collectible find 82. Look on the eastern roof of the Jaune Sector 4 building complex, just south of Hibernal Pokémon Center. Find the red pickup beam beside the end of the long chimney block with dark vents, overlooking the next roof. The final frame confirms Full Heal ×1. This is a different roof position from the Hyper Potion on the west side; the photos do not show the connecting route.
+
+[Jaune Sector 4 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-4.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/jaune-4-east-roof-full-heal/approach.jpg) | Red pickup beam beside the end of the chimney block. | `1000036165.jpg` |
+| [Map wide](../../assets/atlas/collectibles/jaune-4-east-roof-full-heal/map-wide.jpg) | City overview showing the player just south of Hibernal Pokémon Center. | `1000036166.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-4-east-roof-full-heal/map-neighbourhood.jpg) | Neighbourhood map locating the roof in Jaune Sector 4, west of Wild Zone 19. | `1000036167.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-4-east-roof-full-heal/map-close.jpg) | Close view showing the player marker on the eastern side of the Jaune Sector 4 complex. | `1000036168.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-4-east-roof-full-heal/pickup-confirmation.jpg) | The game awards Full Heal ×1 beside the roof chimney. | `1000036169.jpg` |

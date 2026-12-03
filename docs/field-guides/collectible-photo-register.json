@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 24,
+    "item": 26,
     "screw": 28,
     "access": 1,
-    "collectibleFinds": 80,
-    "photos": 394
+    "collectibleFinds": 82,
+    "photos": 404
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -5722,17 +5722,219 @@
           "description": "The game confirms Hyper Potion ×1 beside the rooftop chimney block."
         }
       ]
+    },
+    {
+      "id": "jaune-4-hibernal-pokemon-center-ultra-ball",
+      "fieldFind": 81,
+      "category": "item",
+      "name": "Ultra Ball",
+      "title": "Ultra Ball — Hibernal Pokémon Center rooftop garden",
+      "location": "Hibernal Pokémon Center rooftop garden",
+      "level": "Roof",
+      "notes": "At Hibernal Pokémon Center in Jaune Sector 4, look on the roof terrace with benches, planters and a railing. The red beam stands at the outer railing beside a tall planter. The pickup notification confirms Ultra Ball ×1. The photos identify the roof and pickup but do not document how to get up to that terrace.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-4.html",
+          "note": "Independent survey lists this named rooftop pickup in Jaune Sector 4."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 81,
+          "originalFilename": "1000036160.jpg",
+          "sha256": "76eaadcbacbfe0ad11b0fb628f2a34f34e684227d58fe274791fbd5d70dbff33",
+          "gitBlob": "eaa70143a65695a73756ab1eb34add2ff2935b08",
+          "bytes": 829201,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam next to a planter by the rooftop railing."
+        },
+        {
+          "fieldFind": 81,
+          "originalFilename": "1000036161.jpg",
+          "sha256": "aa23fa412117dd0f7acebc26696b28bd3186e881fdae731c5b0276509f698970",
+          "gitBlob": "1da6a51b41119e6007e0d5727915b77b343f0a30",
+          "bytes": 535922,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview with the player over Hibernal Pokémon Center."
+        },
+        {
+          "fieldFind": 81,
+          "originalFilename": "1000036162.jpg",
+          "sha256": "62258f59fc8c43c2354cff706a0615d18b0543d60d52e7f375a73dfd9893b811",
+          "gitBlob": "1d62d38d8202c10b215c3c59f1050626a2e238c3",
+          "bytes": 505563,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map between Académie Étoile and Café Kizuna."
+        },
+        {
+          "fieldFind": 81,
+          "originalFilename": "1000036163.jpg",
+          "sha256": "271f06179863b909ae1f36166825724c159e339bb533c9d6682dddd1cf72d3ed",
+          "gitBlob": "1c722b5b788cd42ed22f028bf9730020501efc58",
+          "bytes": 345310,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map showing the player marker over the Pokémon Center icon."
+        },
+        {
+          "fieldFind": 81,
+          "originalFilename": "1000036164.jpg",
+          "sha256": "dd6742f52ba2b87a905c0fecff4a2d8c3f93e7c1ac663f1c262190a51a6884aa",
+          "gitBlob": "7c6b85c62c46ff14d8e982c3a9abeaa3a566ee19",
+          "bytes": 762784,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game awards Ultra Ball ×1 at the rooftop railing."
+        }
+      ]
+    },
+    {
+      "id": "jaune-4-east-roof-full-heal",
+      "fieldFind": 82,
+      "category": "item",
+      "name": "Full Heal",
+      "title": "Full Heal — eastern roof of Jaune Sector 4",
+      "location": "eastern roof of Jaune Sector 4",
+      "level": "Roof",
+      "notes": "Look on the eastern roof of the Jaune Sector 4 building complex, just south of Hibernal Pokémon Center. Find the red pickup beam beside the end of the long chimney block with dark vents, overlooking the next roof. The final frame confirms Full Heal ×1. This is a different roof position from the Hyper Potion on the west side; the photos do not show the connecting route.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-4.html",
+          "note": "Independent survey lists this named rooftop pickup in Jaune Sector 4."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 82,
+          "originalFilename": "1000036165.jpg",
+          "sha256": "48dc154e73701a8044f6bd747123d60a133cdb0f1a22ba6ed58fc22823be97aa",
+          "gitBlob": "b3bcc6b0be92c3187b0935694595edd59a876f75",
+          "bytes": 333367,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-east-roof-full-heal/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam beside the end of the chimney block."
+        },
+        {
+          "fieldFind": 82,
+          "originalFilename": "1000036166.jpg",
+          "sha256": "dafd0e03d9feb3e6f54ccb9ffd250b401af8e5335388fc48971ec1ce6baeaa02",
+          "gitBlob": "2f21d620b55ebbb8a5d858f791f64ff2f2661bbe",
+          "bytes": 454701,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-east-roof-full-heal/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview showing the player just south of Hibernal Pokémon Center."
+        },
+        {
+          "fieldFind": 82,
+          "originalFilename": "1000036167.jpg",
+          "sha256": "9e595580c3588e57b3ec3dd98328b63a0f6568b9cd538ad36105fe604d35c114",
+          "gitBlob": "e3642bbe67f20321e9abab6732939c6835a594a7",
+          "bytes": 464207,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-east-roof-full-heal/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map locating the roof in Jaune Sector 4, west of Wild Zone 19."
+        },
+        {
+          "fieldFind": 82,
+          "originalFilename": "1000036168.jpg",
+          "sha256": "ed6fc708c99bfb58ae7ee9705885d2abf0a628966a8df5f42b667442ba33dcaa",
+          "gitBlob": "1e5e993b4944aadc6a055040d2e2c4c11d38bfd2",
+          "bytes": 360860,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-east-roof-full-heal/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close view showing the player marker on the eastern side of the Jaune Sector 4 complex."
+        },
+        {
+          "fieldFind": 82,
+          "originalFilename": "1000036169.jpg",
+          "sha256": "179e56f975e5831fbd9b58b2adb2a1a7116432fa07061e90ff200e919566fe0f",
+          "gitBlob": "19e1827ffca054f3e2ae57682a45c6d573c283bd",
+          "bytes": 422493,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-east-roof-full-heal/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game awards Full Heal ×1 beside the roof chimney."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      77,
-      80
+      81,
+      82
     ],
-    "photos": 18,
-    "verifiedOriginalGitBlobMatches": 18,
+    "photos": 10,
+    "verifiedOriginalGitBlobMatches": 10,
     "sourcePRRemainsOpen": true,
-    "previousHead": "6c0fccfd073493189302f47d77c13b7fb4d64045"
+    "previousHead": "ab02e5da43da80e30b28ec701c55608662791244"
   }
 }
