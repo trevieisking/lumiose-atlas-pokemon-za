@@ -1,5 +1,9 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 3 December: Owner-only country reach (v85)
+
+Native v85 adds approximate **Views by country** under the existing owner-only Page analytics panel for 7, 30 and 90 days. It counts new page views, not people. The saved geography is a daily country total, without IP addresses or visitor IDs. Small country totals are grouped, and past or unlocated views are shown as not recorded. No changes to public guide content, saved progress, feedback privacy or the GitHub Pages build. Native v84 is the rollback. Validation covered owner access, restricted database permissions, historical and small groups, and failure fallback; no fake production traffic was added.
+
 ## 3 December: Mobile toolbar and Like (v84)
 
 Atlas v84 is live at the existing URL. [PR #284](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/284) merged as `2e05ebb64850e4638fdd6adb1cf38b67304b5492`; exact phone/desktop CI 47176338413 and GitHub Pages 47176991105 passed. Native source `57de3b64da7ab30032063f0c4c3a615e2460f2d7`, deployment `appgdep_6b11b991c4dc8191ab3d5c4e9d31ee2f`, rollback v83. The phone toolbar meets the browser edge while retaining safe-area space inside the dock. The native site’s separate Like uses an existing Atlas Signal interaction, not a rating or report; browser memory is best effort and there is no public count. No migrations, player progress, or photo changes. Real Samsung fit is not yet checked. [QA notes](docs/qa/ATLAS_MOBILE_TOOLBAR_AND_LIKE.md).
