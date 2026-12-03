@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 429 photographs across 87 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 429 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 434 photographs across 88 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 434 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1669,3 +1669,17 @@ Collectible find 87. Find the small building just east of Jaune Plaza (Wild Zone
 | [Map neighbourhood](../../assets/atlas/collectibles/jaune-9-jaune-plaza-east-rooftop-timer-ball/map-neighbourhood.jpg) | Neighbourhood map locating the small building between Jaune Plaza and the City Hall block. | `1000036192.jpg` |
 | [Map close](../../assets/atlas/collectibles/jaune-9-jaune-plaza-east-rooftop-timer-ball/map-close.jpg) | Close map showing the building just east of the plaza. | `1000036193.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/jaune-9-jaune-plaza-east-rooftop-timer-ball/pickup-confirmation.jpg) | The game confirms Timer Ball ×1 between the two planters. | `1000036194.jpg` |
+
+## Super Potion — Jaune Sector 9 beside City Hall
+
+Collectible find 88. On the southeast side of Lumiose City Hall, look in the planted strip beside the paved walkway. The pickup is between two tall, cone-shaped shrubs, in front of the blue windows. The final photo confirms Super Potion ×1. Other Super Potions in Jaune Sector 9 are separate pickups.
+
+[Jaune Sector 9 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-9.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/jaune-9-city-hall-planters-super-potion/approach.jpg) | Red beam in the planted strip between two tall, cone-shaped shrubs. | `1000036195.jpg` |
+| [Map wide](../../assets/atlas/collectibles/jaune-9-city-hall-planters-super-potion/map-wide.jpg) | City map shows the Jaune Sector 9 block southeast of Jaune Plaza. | `1000036196.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-9-city-hall-planters-super-potion/map-neighbourhood.jpg) | Neighbourhood view shows the player beside the City Hall block. | `1000036197.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-9-city-hall-planters-super-potion/map-close.jpg) | Close map shows the player on the east side of the City Hall block. | `1000036198.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-9-city-hall-planters-super-potion/pickup-confirmation.jpg) | The pickup screen confirms Super Potion ×1 beside the shrubs. | `1000036199.jpg` |
