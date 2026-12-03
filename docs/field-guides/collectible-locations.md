@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 449 photographs across 91 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 449 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 454 photographs across 92 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 454 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1725,3 +1725,17 @@ Collectible find 91. On the eastern roof in Jaune Sector 6, look for the rectang
 | [Map neighbourhood](../../assets/atlas/collectibles/jaune-6-eastern-roof-chimney-net-ball/map-neighbourhood.jpg) | Neighbourhood map showing Jaune Sector 6 east of Justice Dojo. | `1000036212.jpg` |
 | [Map close](../../assets/atlas/collectibles/jaune-6-eastern-roof-chimney-net-ball/map-close.jpg) | Close map showing the eastern building complex in Jaune Sector 6. | `1000036213.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/jaune-6-eastern-roof-chimney-net-ball/pickup-confirmation.jpg) | The game confirms Net Ball ×1 at the chimney base. | `1000036214.jpg` |
+
+## Sun Stone — Jaune Sector 6 roof edge facing City Hall
+
+Collectible find 92. On the eastern building complex roof in Jaune Sector 6, look near the southeast edge of the metal roof facing Lumiose City Hall. This is the Sun Stone ×1 shown in the last photograph. It is in the same roof complex as the Net Ball, but not by the Net Ball’s chimney. The photos do not establish the full street-to-roof route.
+
+[Jaune Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/jaune-6-eastern-roof-edge-sun-stone/approach.jpg) | Red pickup beam near the edge of the metal roof facing City Hall. | `1000036215.jpg` |
+| [Map wide](../../assets/atlas/collectibles/jaune-6-eastern-roof-edge-sun-stone/map-wide.jpg) | City map showing the player southeast of Jaune Plaza. | `1000036216.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-6-eastern-roof-edge-sun-stone/map-neighbourhood.jpg) | Neighbourhood view locating the roof in eastern Jaune Sector 6. | `1000036217.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-6-eastern-roof-edge-sun-stone/map-close.jpg) | Close view marking the southeast edge of the eastern building complex. | `1000036218.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-6-eastern-roof-edge-sun-stone/pickup-confirmation.jpg) | The game confirms Sun Stone ×1 at the roof edge. | `1000036219.jpg` |
