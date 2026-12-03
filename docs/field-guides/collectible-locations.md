@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 444 photographs across 90 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 444 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 449 photographs across 91 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 449 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1711,3 +1711,17 @@ Collectible find 90. Look on the roof of the small building southeast of Jaune P
 | [Map neighbourhood](../../assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/map-neighbourhood.jpg) | Neighbourhood map showing the roof between Jaune Plaza and City Hall. | `1000036207.jpg` |
 | [Map close](../../assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/map-close.jpg) | Close map showing the northeastern Jaune Sector 6 building. | `1000036208.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/pickup-confirmation.jpg) | The game confirms Dawn Stone ×1 beside the rooftop wall. | `1000036209.jpg` |
+
+## Net Ball — Jaune Sector 6 eastern rooftop chimney
+
+Collectible find 91. On the eastern roof in Jaune Sector 6, look for the rectangular chimney block with a row of short, dark flues near the roof edge. The red beam is at the foot of the block. The final photo confirms Net Ball ×1. This is not the Dawn Stone roof closer to Jaune Plaza. The photos do not show the full street-to-roof route.
+
+[Jaune Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/jaune-6-eastern-roof-chimney-net-ball/approach.jpg) | Red pickup beam beside a low chimney block with a row of dark flues. | `1000036210.jpg` |
+| [Map wide](../../assets/atlas/collectibles/jaune-6-eastern-roof-chimney-net-ball/map-wide.jpg) | City map showing the player between Jaune Plaza and Saison Canal. | `1000036211.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-6-eastern-roof-chimney-net-ball/map-neighbourhood.jpg) | Neighbourhood map showing Jaune Sector 6 east of Justice Dojo. | `1000036212.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-6-eastern-roof-chimney-net-ball/map-close.jpg) | Close map showing the eastern building complex in Jaune Sector 6. | `1000036213.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-6-eastern-roof-chimney-net-ball/pickup-confirmation.jpg) | The game confirms Net Ball ×1 at the chimney base. | `1000036214.jpg` |
