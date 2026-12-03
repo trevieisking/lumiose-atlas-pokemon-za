@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 32,
+    "item": 33,
     "screw": 29,
     "access": 1,
-    "collectibleFinds": 89,
-    "photos": 439
+    "collectibleFinds": 90,
+    "photos": 444
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -6637,17 +6637,118 @@
           "description": "The game confirms Great Ball ×1 beside the City Hall wall."
         }
       ]
+    },
+    {
+      "id": "jaune-6-jaune-plaza-northeast-roof-dawn-stone",
+      "fieldFind": 90,
+      "category": "item",
+      "name": "Dawn Stone",
+      "title": "Dawn Stone — Jaune Sector 6 roof southeast of Jaune Plaza",
+      "location": "Northeastern Jaune Sector 6 building, southeast of Jaune Plaza (Wild Zone 8)",
+      "level": "Roof terrace",
+      "notes": "Look on the roof of the small building southeast of Jaune Plaza (Wild Zone 8), between the plaza and City Hall. On the paved terrace with benches and bushes, the red beam is at the foot of the plain rectangular rooftop structure near the edge. The final photo confirms Dawn Stone ×1. The full street-to-roof route is not shown.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-6.html",
+          "note": "The independent sector survey lists the Dawn Stone on the northeastern building roof."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 90,
+          "originalFilename": "1000036205.jpg",
+          "sha256": "a08f8940d786d7aa3d37b36347bb0045bb839149b7d8b94f5bfba88e84d4faac",
+          "gitBlob": "3e39811afebf326fc306b6b9dc91f840e9d33d6d",
+          "bytes": 660126,
+          "dimensions": [
+            2048,
+            1142
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam at the foot of the plain rooftop structure, near the edge of the terrace."
+        },
+        {
+          "fieldFind": 90,
+          "originalFilename": "1000036206.jpg",
+          "sha256": "c4d72c63836b401c77f0b54d1fef4bb87ab03c819d51af5f14ba5364d9eac04a",
+          "gitBlob": "c9cbbbd91bdc38eacf735cbb3796b3541e165fbf",
+          "bytes": 520131,
+          "dimensions": [
+            2048,
+            1128
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map showing the player southeast of Wild Zone 8."
+        },
+        {
+          "fieldFind": 90,
+          "originalFilename": "1000036207.jpg",
+          "sha256": "717d9a0ecc42a3639d546289dad902d40b4cf83611d2b134d93ee4280ded7ef7",
+          "gitBlob": "12e9950d28a5fcaa8d75ec2add7a51ad5ebb6b9a",
+          "bytes": 459846,
+          "dimensions": [
+            2048,
+            1121
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map showing the roof between Jaune Plaza and City Hall."
+        },
+        {
+          "fieldFind": 90,
+          "originalFilename": "1000036208.jpg",
+          "sha256": "1ad83754adc77b91d95b8ccaffd4aaaeb86b30aee9b8c2b0175425bfafbe0d4b",
+          "gitBlob": "00ef0a3764d4071896e3bf953768e68009b87398",
+          "bytes": 348382,
+          "dimensions": [
+            2048,
+            1132
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map showing the northeastern Jaune Sector 6 building."
+        },
+        {
+          "fieldFind": 90,
+          "originalFilename": "1000036209.jpg",
+          "sha256": "bd05c751f4a84638e13fd7a1b98c34f5b689951df8189814bde1ac11ee4d8575",
+          "gitBlob": "33546722f68028a49dd1f7cce9b6eaa878851757",
+          "bytes": 501968,
+          "dimensions": [
+            2048,
+            1137
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Dawn Stone ×1 beside the rooftop wall."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      89,
-      89
+      90,
+      90
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "78ef3dcccddb82a71f2cec69c1e2d319ebe4070d"
+    "previousHead": "dfe97d100da02d215cc84e78177bc355c83a5f95"
   }
 }

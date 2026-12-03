@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 439 photographs across 89 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 439 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 444 photographs across 90 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 444 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1697,3 +1697,17 @@ Collectible find 89. At the southwest corner of Lumiose City Hall, follow the gr
 | [Map neighbourhood](../../assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/map-neighbourhood.jpg) | Neighbourhood view showing the player at City Hall. | `1000036202.jpg` |
 | [Map close](../../assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/map-close.jpg) | Close map showing the player at the southwest corner of City Hall. | `1000036203.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/pickup-confirmation.jpg) | The game confirms Great Ball ×1 beside the City Hall wall. | `1000036204.jpg` |
+
+## Dawn Stone — Jaune Sector 6 roof southeast of Jaune Plaza
+
+Collectible find 90. Look on the roof of the small building southeast of Jaune Plaza (Wild Zone 8), between the plaza and City Hall. On the paved terrace with benches and bushes, the red beam is at the foot of the plain rectangular rooftop structure near the edge. The final photo confirms Dawn Stone ×1. The full street-to-roof route is not shown.
+
+[Jaune Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/approach.jpg) | Red pickup beam at the foot of the plain rooftop structure, near the edge of the terrace. | `1000036205.jpg` |
+| [Map wide](../../assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/map-wide.jpg) | City map showing the player southeast of Wild Zone 8. | `1000036206.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/map-neighbourhood.jpg) | Neighbourhood map showing the roof between Jaune Plaza and City Hall. | `1000036207.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/map-close.jpg) | Close map showing the northeastern Jaune Sector 6 building. | `1000036208.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/pickup-confirmation.jpg) | The game confirms Dawn Stone ×1 beside the rooftop wall. | `1000036209.jpg` |
