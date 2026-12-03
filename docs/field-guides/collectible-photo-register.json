@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 36,
+    "item": 37,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 94,
-    "photos": 464
+    "collectibleFinds": 95,
+    "photos": 469
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -7143,17 +7143,118 @@
           "description": "The game confirms Potion ×1 in the lower stone-wall corner."
         }
       ]
+    },
+    {
+      "id": "vert-6-le-nah-stair-fence-burn-heal",
+      "fieldFind": 95,
+      "category": "item",
+      "name": "Burn Heal",
+      "title": "Burn Heal — Vert Sector 6 upper grass by the Le Nah stairs",
+      "location": "Eastern grassy area of Vert Sector 6, west of Restaurant Le Nah",
+      "level": "Upper grass by the stair railing",
+      "notes": "In the grassy area just west of Restaurant Le Nah, go up the short stone stairs beside the gray retaining wall. Look in the corner at the iron railing on the raised grass. This is the upper red beam; the lower pickup on the grass at the wall is the separate Potion. The final photo confirms Burn Heal ×1.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The independent sector survey lists Burn Heal and Potion as separate corners by the eastern grassy-area stairwell."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 95,
+          "originalFilename": "1000036231.jpg",
+          "sha256": "b2b7b681f5f248bc417eb7db88b9e3ea65edf2906dbe44d6ecec95965cde05c1",
+          "gitBlob": "1074d823e081fa9b52a0549fca6adbd90959f117",
+          "bytes": 841737,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "The red beam is on the upper grass behind the iron railing beside the stairs."
+        },
+        {
+          "fieldFind": 95,
+          "originalFilename": "1000036232.jpg",
+          "sha256": "b6a31002bda2976c7f761797428b54984e9c278934156b2e201b5e654cf4bf28",
+          "gitBlob": "68bd1bc54ad36a4ce772f715c173e711cc6bf0ad",
+          "bytes": 451687,
+          "dimensions": [
+            2048,
+            1127
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map showing the player south of Wild Zone 11 and west of Le Nah."
+        },
+        {
+          "fieldFind": 95,
+          "originalFilename": "1000036233.jpg",
+          "sha256": "0f710ff311f15684acb376c91367e9733943e350a3d064948db823cc68c48a9f",
+          "gitBlob": "01fb1b99e088b421a79de06fe3de7cdc3c758522",
+          "bytes": 394069,
+          "dimensions": [
+            2048,
+            1129
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view of Restaurant Le Nah and the Vert Sector 6 green space."
+        },
+        {
+          "fieldFind": 95,
+          "originalFilename": "1000036234.jpg",
+          "sha256": "47e6987bae6d2a255057f895cd554e02d94a5ee560f113310c0f0b70f75f99ba",
+          "gitBlob": "4109d26d3a6c73aa7bd8626bab4cfacb0fc8be0f",
+          "bytes": 321708,
+          "dimensions": [
+            2048,
+            1138
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map locating the stairway in the eastern grassy area."
+        },
+        {
+          "fieldFind": 95,
+          "originalFilename": "1000036235.jpg",
+          "sha256": "b7146f35500ce8902b392a095ad7b875d066b59895df0cb2a14ec7c9a289d748",
+          "gitBlob": "3c32d97cc0f0c3bb7cc390a7cea658446ab8120f",
+          "bytes": 513597,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Burn Heal ×1 at the corner of the iron railing."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      94,
-      94
+      95,
+      95
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "d30b8ee199d2d0fbcefba652c3320da2ab16d8ac"
+    "previousHead": "20e855f76e2e3fd930acc7160ba63de8f8262f16"
   }
 }

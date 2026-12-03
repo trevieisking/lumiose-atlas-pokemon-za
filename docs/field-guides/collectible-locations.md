@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 464 photographs across 94 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 464 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 469 photographs across 95 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 469 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1767,3 +1767,17 @@ Collectible find 94. From Restaurant Le Nah, look in the grassy area just west o
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/map-neighbourhood.jpg) | Neighbourhood view showing the player west of Restaurant Le Nah in Vert Sector 6. | `1000036228.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/map-close.jpg) | Close map view placing the player in the eastern grassy area west of Restaurant Le Nah. | `1000036229.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/pickup-confirmation.jpg) | The game confirms Potion ×1 in the lower stone-wall corner. | `1000036230.jpg` |
+
+## Burn Heal — Vert Sector 6 upper grass by the Le Nah stairs
+
+Collectible find 95. In the grassy area just west of Restaurant Le Nah, go up the short stone stairs beside the gray retaining wall. Look in the corner at the iron railing on the raised grass. This is the upper red beam; the lower pickup on the grass at the wall is the separate Potion. The final photo confirms Burn Heal ×1.
+
+[Vert Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/approach.jpg) | The red beam is on the upper grass behind the iron railing beside the stairs. | `1000036231.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/map-wide.jpg) | City map showing the player south of Wild Zone 11 and west of Le Nah. | `1000036232.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/map-neighbourhood.jpg) | Neighbourhood view of Restaurant Le Nah and the Vert Sector 6 green space. | `1000036233.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/map-close.jpg) | Close map locating the stairway in the eastern grassy area. | `1000036234.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/pickup-confirmation.jpg) | The game confirms Burn Heal ×1 at the corner of the iron railing. | `1000036235.jpg` |
