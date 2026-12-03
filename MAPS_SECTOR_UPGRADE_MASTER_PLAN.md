@@ -217,6 +217,14 @@ In the adjacent **100 Ultra Balls** card, keep the distinction from universal co
 
 **Evidence:** [Pinned ranker and catalogue](https://github.com/trevieisking/lumiose-atlas-pokemon-za/tree/3bc2d747dace42170e59f603a1a9339298e5c267/workspace-v48/dist), [Japanese Z-A Dex entry for コレクレー (とほフォルム), Hyperspace #035](https://gamepedia.jp/pokemon-legends-z-a/monsters/25681), [official HOME overview for the GO source of Roaming Form](https://home.pokemon.com/en-gb/move/). The latter's Roaming Form transfer example is for Scarlet/Violet, not verification of a specific individual's compatibility with Z-A; keep the existing HOME “Games it can travel to” check.
 
+### Give the nighttime start for Side Mission 50
+
+**Verified 2026-12-03 06:04 UTC · revision `b73619596a07fc2069dfd50c6d3441fc07a0a8ed` · checked-in mission card and played-source comparison; no live day/night test.** [Side Mission 50: Just a Few Questions for You…](workspace-v48/dist/side-missions.html#quest-50) says to approach Goomy by the bench along Saison Canal, near Magenta Plaza Pokémon Center, after beginning Main Mission 19. It leaves out the night visit. Add the timing under Unlock and in the first step: **After beginning Main Mission 19, go to the canal bench at in-game night. If Goomy is missing by day, use a bench to wait until night, then return. Talk to Goomy to start Licier’s questions.** Existing battle and rewards are unchanged.
+
+**Evidence:** [Japanese Game8 mission walkthrough](https://game8.jp/pokemon-legends-z-a/730705) and [Japanese timing table, Side Mission 050](https://gamepedia.jp/pokemon-legends-z-a/quests/5513) mark the start as night-only; [English in-game description](https://serebii.net/legendsz-a/sidemissions.shtml) places the Goomy encounter at night. [Thonky’s played route](https://www.thonky.com/pokemon-legends-z-a/side-mission-050-just-a-few-questions-for-you) independently corroborates the bench and English NPC names.
+
+**Acceptance:** The mission card makes the night start visible before a reader walks to the bench and retains its existing route, opponent advice, and reward amounts.
+
 ## Research review — Wild Zone map links should open the selected zone
 
 1 December 2026. In v48 revision `080a4170df8ed16e3d6c4edc7af5516dcdeaa1ef`, all 20 “Show Poké Ball pins” links on the [Wild Zone overview](workspace-v48/dist/maps.html#zone-1) lead to the same `index.html#maps` address. On a fresh load, [the map app](workspace-v48/dist/app.js) has no zone selected and prompts “Choose a numbered zone”; it does not know which card the player tapped. Pass the zone number in the link, and on load select that zone and show its existing nearby pins. Check Zones 1, 12 and 20 from a fresh tab, and retain the generic map link as the unselected view. All 20 area-specific item checklist anchors and all 337 registered photo paths were present in this source pass. Do not change pin positions, evidence status, photos or progress keys.
