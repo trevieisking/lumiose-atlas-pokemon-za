@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 434 photographs across 88 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 434 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 439 photographs across 89 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 439 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1683,3 +1683,17 @@ Collectible find 88. On the southeast side of Lumiose City Hall, look in the pla
 | [Map neighbourhood](../../assets/atlas/collectibles/jaune-9-city-hall-planters-super-potion/map-neighbourhood.jpg) | Neighbourhood view shows the player beside the City Hall block. | `1000036197.jpg` |
 | [Map close](../../assets/atlas/collectibles/jaune-9-city-hall-planters-super-potion/map-close.jpg) | Close map shows the player on the east side of the City Hall block. | `1000036198.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/jaune-9-city-hall-planters-super-potion/pickup-confirmation.jpg) | The pickup screen confirms Super Potion ×1 beside the shrubs. | `1000036199.jpg` |
+
+## Great Ball — southwest corner of Lumiose City Hall
+
+Collectible find 89. At the southwest corner of Lumiose City Hall, follow the ground-level path beside the cone-shaped shrubs. Look at the foot of the cream wall beneath a tall blue-and-gold window. The final photo confirms Great Ball ×1. This is separate from the Super Potion farther around City Hall.
+
+[Jaune Sector 9 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-9.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/approach.jpg) | Red beam at the cream stone wall below a tall blue-and-gold window. | `1000036200.jpg` |
+| [Map wide](../../assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/map-wide.jpg) | City map showing the Jaune Sector 9 block southeast of Jaune Plaza. | `1000036201.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/map-neighbourhood.jpg) | Neighbourhood view showing the player at City Hall. | `1000036202.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/map-close.jpg) | Close map showing the player at the southwest corner of City Hall. | `1000036203.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/pickup-confirmation.jpg) | The game confirms Great Ball ×1 beside the City Hall wall. | `1000036204.jpg` |

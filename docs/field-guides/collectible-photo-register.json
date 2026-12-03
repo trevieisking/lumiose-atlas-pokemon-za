@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 31,
+    "item": 32,
     "screw": 29,
     "access": 1,
-    "collectibleFinds": 88,
-    "photos": 434
+    "collectibleFinds": 89,
+    "photos": 439
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -6536,17 +6536,118 @@
           "description": "The pickup screen confirms Super Potion ×1 beside the shrubs."
         }
       ]
+    },
+    {
+      "id": "jaune-9-city-hall-southwest-great-ball",
+      "fieldFind": 89,
+      "category": "item",
+      "name": "Great Ball",
+      "title": "Great Ball — southwest corner of Lumiose City Hall",
+      "location": "Jaune Sector 9 southwest corner of Lumiose City Hall",
+      "level": "Street-level walkway",
+      "notes": "At the southwest corner of Lumiose City Hall, follow the ground-level path beside the cone-shaped shrubs. Look at the foot of the cream wall beneath a tall blue-and-gold window. The final photo confirms Great Ball ×1. This is separate from the Super Potion farther around City Hall.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-9.html",
+          "note": "The independent sector survey lists a Great Ball at the southwest corner of City Hall."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 89,
+          "originalFilename": "1000036200.jpg",
+          "sha256": "a7957a534d0365c4b0ec1d60bdbde092b2077817bfd5a4aa1ecf869889aa17dd",
+          "gitBlob": "75395a2290d6f19d46ed6d331326cb8153758281",
+          "bytes": 827514,
+          "dimensions": [
+            2048,
+            1106
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red beam at the cream stone wall below a tall blue-and-gold window."
+        },
+        {
+          "fieldFind": 89,
+          "originalFilename": "1000036201.jpg",
+          "sha256": "069dc0caa49b2ccecd82756f6053a7025fe3c2f77eb59200595b63abb624e068",
+          "gitBlob": "0136eb6e980c6b6f6f18df137d3ca1d0e82a4a61",
+          "bytes": 493155,
+          "dimensions": [
+            2048,
+            1113
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map showing the Jaune Sector 9 block southeast of Jaune Plaza."
+        },
+        {
+          "fieldFind": 89,
+          "originalFilename": "1000036202.jpg",
+          "sha256": "7cd5b6bb72d9c11455b3318f95b551b2d97f54038a80164ac693fb570e686ee2",
+          "gitBlob": "51923c3c916c48a8a54bebd81a5cf11369732baf",
+          "bytes": 427592,
+          "dimensions": [
+            2048,
+            1096
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view showing the player at City Hall."
+        },
+        {
+          "fieldFind": 89,
+          "originalFilename": "1000036203.jpg",
+          "sha256": "020351795ef9449899e38ed0b4de9c011272a134ba8770a9d49ec76c7554eb41",
+          "gitBlob": "4231d8bdebe29fae798471f63a8efc3749ffc01b",
+          "bytes": 339349,
+          "dimensions": [
+            2048,
+            1108
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map showing the player at the southwest corner of City Hall."
+        },
+        {
+          "fieldFind": 89,
+          "originalFilename": "1000036204.jpg",
+          "sha256": "cf44da8a33604264232fb3465f8bd75608fc575d082190bc7619efabac00b95d",
+          "gitBlob": "06c36fef0baaefd5e604efb9cf903823a9dddbb4",
+          "bytes": 512122,
+          "dimensions": [
+            2048,
+            1103
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Great Ball ×1 beside the City Hall wall."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      88,
-      88
+      89,
+      89
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "982494ece3cc19b65f65800405a3e81608595940"
+    "previousHead": "78ef3dcccddb82a71f2cec69c1e2d319ebe4070d"
   }
 }
