@@ -1,0 +1,8 @@
+# AT-348: Jaune and Vert pickup routes
+
+PR #283 merged as b652fcf1b1fd1fdb15736db8dcd29522de76e4f5 after exact-head 331b280720cee7dc8bb86ec6b6ebf46798e9847d browser validation (run 47171004801, job 144484031963; phone and desktop). Both GitHub Pages (run 47171594416) and native v83 published successfully. Native source 929576b077e29994c6f3c16ed5845a2e489bdb79; deployment appgdep_6b11b35826648191bd1ef59e3c75223c; rollback v82. [Open the Jaune and Vert pickup routes](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/collectible-fieldbook.html#jaune-vert-pickup-route). Integrated finds 89–99 and 54 byte-identical originals (488 gallery originals total), pinned to intake fc36cfe91712a413a170b4b92c391382260dc1ff. Screw #69 is the existing checklist entry, and the terrace Nest Ball and Poké Ball share one approach photo. No new map pin or progress key; no Read Aloud, analytics, feedback, or admin changes. Photo PR #226 stays open and draft.
+
+- Jaune: City Hall southwest Great Ball; separate Dawn Stone, Net Ball and Sun Stone roof locations.
+- Saison Canal: photo evidence for existing Screw #69, not a new pin.
+- Vert Sector 6: lower Potion and upper Burn Heal by Le Nah; gazebo Paralyze Heal; terrace Nest Ball and Poké Ball; stream-rock Great Ball south of Wild Zone 11.
+- Local search regression: 2,810 lookups plus Alpha and rooftop controls. The full exact GitHub snapshot and phone/desktop checks validated progress, gallery links/image decode, existing Read Aloud, map links and report form. The 60 changed native runtime files match the GitHub candidate byte for byte.
