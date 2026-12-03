@@ -29,7 +29,7 @@ assert len(asset_paths) == 371
 baseline_assets = ROOT.parent / "assets/atlas/collectibles"
 if baseline_assets.is_dir():
     new_asset_paths = {photo["path"] for entry in manifest["entries"] if entry.get("fieldFind") in (66, 67, 68, 69, 70, 71, 72, 73, 74, 75) for photo in entry["photos"]}
-    assert len(new_asset_paths) == 43
+    assert len(new_asset_paths) == 48
     for path in asset_paths - new_asset_paths:
         assert (ROOT.parent / path).is_file() and (DIST / path).read_bytes() == (ROOT.parent / path).read_bytes(), path
 # Keep the exact tested accessibility engine; content edits do not require changing it.
@@ -143,7 +143,7 @@ for entry in (e for e in manifest["entries"] if e.get("fieldFind") in (66, 67, 6
     elif entry["fieldFind"] == 70:
         assert 'sector-maps.html#bleu-3' in fieldbook.split('id="' + slug + '"', 1)[1].split("</details>", 1)[0]
     else:
-        n = {71:62, 72:74, 73:101, 74:8}[entry["fieldFind"]]
+        n = {71:62, 72:74, 73:101, 74:8, 75:52}[entry["fieldFind"]]
         tm = f"tm-{n:03}"
         row = (DIST / "items.html").read_text(encoding="utf-8").split('id="' + tm + '"', 1)[1].split("</li>", 1)[0]
         card = fieldbook.split('id="' + slug + '"', 1)[1].split("</details>", 1)[0]
