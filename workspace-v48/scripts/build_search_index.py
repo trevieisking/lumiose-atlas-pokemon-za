@@ -423,7 +423,7 @@ def build(dist):
         if p.get('category') == 'screw':
             find = p['fieldFind']
             paragraphs = (p.get('notes') or '').split('\n\n')
-            approach = p.get('directions') or (note if find in (77,83) else next(iter(paragraphs[1:]), ''))
+            approach = p.get('directions') or (note if find in (77,83,93) else next(iter(paragraphs[1:]), ''))
             if find == 70: approach = 'Look down from the tiled rooftop north of Aymlis Park for the purple beam on the blue-edged scaffold, west of Café Woof.'
             if isinstance(approach,list): approach = ' '.join(approach)
             add(f'photo-{p["id"]}', 'item', screw_titles.get(find,p.get('title') or join(name,area)),
@@ -443,6 +443,7 @@ def build(dist):
             *(['Power Gem photos', 'Hotel Z rooftop TM'] if p['id'] == 'vert-9-hotel-z-rooftop-power-gem' else ()),
             *(['Earth Power photos', 'Wild Zone 15 Earth Power', 'where is earth power', 'Café Ultimo rooftop TM'] if p['id'] == 'wz15-cafe-ultimo-rooftop-earth-power' else ()))
     add('jaune-pickup-route','item','Jaune pickup routes','Photographs for the Hibernal Avenue lift, Jaune Sector 4 scaffold and roofs, and Jaune Plaza.', 'collectible-fieldbook.html#jaune-pickup-route','Jaune pickup routes Hibernal scaffold Holovator photos')
+    add('jaune-vert-pickup-route','item','More Jaune and Vert pickup routes','Photos and pickup clues for Jaune Plaza roofs, City Hall, Saison Canal and the Vert Sector 6 park.','collectible-fieldbook.html#jaune-vert-pickup-route','Vert 6 Le Nah Jaune 6 pickup photos')
     for p in load('screw-areas.json'):
         n = p['number']
         add(f'screw-{n}','item',f'Colorful Screw #{n}',join(p.get('district'),p.get('location'),'Approximate checklist clue.'),

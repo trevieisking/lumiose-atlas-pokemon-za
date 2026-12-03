@@ -251,11 +251,11 @@ try {
     await page.goto(v48 + "maps.html#zone-15");
     assert.equal(await page.locator("#zone-15").getByRole("link",{name:"TM052 Earth Power rooftop photos"}).getAttribute("href"),"collectible-fieldbook.html#wz15-cafe-ultimo-rooftop-earth-power");
     const galleryData = await (await fetch(v48 + "collectible-photo-register.json")).json();
-    assert.equal(galleryData.counts.photos,434);
-    assert.equal(galleryData.counts.collectibleFinds,88);
-    assert.ok(galleryData.entries.slice(-13).every(e => e.atlasCoordinate === null && e.canonicalChecklistId === null));
-    assert.equal(galleryData.latestBatch.photos,63);
-    for(const find of galleryData.entries.slice(-13)) {
+    assert.equal(galleryData.counts.photos,488);
+    assert.equal(galleryData.counts.collectibleFinds,99);
+    assert.ok(galleryData.entries.slice(-24).every(e => e.atlasCoordinate === null && e.canonicalChecklistId === null));
+    assert.equal(galleryData.latestBatch.photos,54);
+    for(const find of galleryData.entries.slice(-24)) {
       const marker = page.locator("#"+find.id);
       await page.goto(v48 + "collectible-fieldbook.html#" + find.id);
       assert.equal(await marker.evaluate(e=>e.open),true);
@@ -268,6 +268,14 @@ try {
     await jaune.getByRole("link",{name:"Open the Jaune pickup routes"}).click();
     await page.waitForURL("**/collectible-fieldbook.html#jaune-pickup-route");
     assert.equal(await page.locator("#jaune-pickup-route li").count(),13);
+    await page.goto(v48 + "sector-maps.html#vert-6");
+    await page.locator("#vert-6").getByRole("link",{name:"More Jaune and Vert pickup routes"}).click();
+    await page.waitForURL("**/collectible-fieldbook.html#jaune-vert-pickup-route");
+    const nextBatch = page.locator("#jaune-vert-pickup-route");
+    assert.equal(await nextBatch.locator("li").count(),11);
+    await page.goto(v48 + "maps.html#zone-11");
+    await page.locator("#zone-11").getByRole("link",{name:"Screw #69 rooftop photos by Saison Canal"}).click();
+    assert.equal(await page.locator("#wz11-northwest-canal-roof-colorful-screw").getByRole("link",{name:"Open existing Screw #69"}).getAttribute("href"),"index.html?screw=69#items");
     const galleryIndex = await (await fetch(v48 + "atlas-search-index.json")).json();
     assert.equal(galleryIndex.entries.find(e => e.id === "photo-vert-9-hotel-z-rooftop-power-gem").tmNumber,19);
     assert.equal(galleryIndex.entries.find(e => e.id === "photo-bleu-3-aymlis-park-scaffold-colorful-screw").screwPhotoSector,"bleu 3");

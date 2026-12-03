@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 31,
-    "screw": 29,
+    "item": 41,
+    "screw": 30,
     "access": 1,
-    "collectibleFinds": 88,
-    "photos": 434
+    "collectibleFinds": 99,
+    "photos": 488
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -6544,17 +6544,1114 @@
           "description": "The pickup screen confirms Super Potion ×1 beside the shrubs."
         }
       ]
+    },
+    {
+      "id": "jaune-9-city-hall-southwest-great-ball",
+      "fieldFind": 89,
+      "category": "item",
+      "name": "Great Ball",
+      "title": "Great Ball — southwest corner of Lumiose City Hall",
+      "location": "Jaune Sector 9 southwest corner of Lumiose City Hall",
+      "level": "Street-level walkway",
+      "notes": "At the southwest corner of Lumiose City Hall, follow the ground-level path beside the cone-shaped shrubs. Look at the foot of the cream wall beneath a tall blue-and-gold window. The final photo confirms Great Ball ×1. This is separate from the Super Potion farther around City Hall.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-9.html",
+          "note": "The independent sector survey lists a Great Ball at the southwest corner of City Hall."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 89,
+          "originalFilename": "1000036200.jpg",
+          "sha256": "a7957a534d0365c4b0ec1d60bdbde092b2077817bfd5a4aa1ecf869889aa17dd",
+          "gitBlob": "75395a2290d6f19d46ed6d331326cb8153758281",
+          "bytes": 827514,
+          "dimensions": [
+            2048,
+            1106
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red beam at the cream stone wall below a tall blue-and-gold window."
+        },
+        {
+          "fieldFind": 89,
+          "originalFilename": "1000036201.jpg",
+          "sha256": "069dc0caa49b2ccecd82756f6053a7025fe3c2f77eb59200595b63abb624e068",
+          "gitBlob": "0136eb6e980c6b6f6f18df137d3ca1d0e82a4a61",
+          "bytes": 493155,
+          "dimensions": [
+            2048,
+            1113
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map showing the Jaune Sector 9 block southeast of Jaune Plaza."
+        },
+        {
+          "fieldFind": 89,
+          "originalFilename": "1000036202.jpg",
+          "sha256": "7cd5b6bb72d9c11455b3318f95b551b2d97f54038a80164ac693fb570e686ee2",
+          "gitBlob": "51923c3c916c48a8a54bebd81a5cf11369732baf",
+          "bytes": 427592,
+          "dimensions": [
+            2048,
+            1096
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view showing the player at City Hall."
+        },
+        {
+          "fieldFind": 89,
+          "originalFilename": "1000036203.jpg",
+          "sha256": "020351795ef9449899e38ed0b4de9c011272a134ba8770a9d49ec76c7554eb41",
+          "gitBlob": "4231d8bdebe29fae798471f63a8efc3749ffc01b",
+          "bytes": 339349,
+          "dimensions": [
+            2048,
+            1108
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map showing the player at the southwest corner of City Hall."
+        },
+        {
+          "fieldFind": 89,
+          "originalFilename": "1000036204.jpg",
+          "sha256": "cf44da8a33604264232fb3465f8bd75608fc575d082190bc7619efabac00b95d",
+          "gitBlob": "06c36fef0baaefd5e604efb9cf903823a9dddbb4",
+          "bytes": 512122,
+          "dimensions": [
+            2048,
+            1103
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-9-city-hall-southwest-great-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Great Ball ×1 beside the City Hall wall."
+        }
+      ]
+    },
+    {
+      "id": "jaune-6-jaune-plaza-northeast-roof-dawn-stone",
+      "fieldFind": 90,
+      "category": "item",
+      "name": "Dawn Stone",
+      "title": "Dawn Stone — Jaune Sector 6 roof southeast of Jaune Plaza",
+      "location": "Northeastern Jaune Sector 6 building, southeast of Jaune Plaza (Wild Zone 8)",
+      "level": "Roof terrace",
+      "notes": "Look on the roof of the small building southeast of Jaune Plaza (Wild Zone 8), between the plaza and City Hall. On the paved terrace with benches and bushes, the red beam is at the foot of the plain rectangular rooftop structure near the edge. The final photo confirms Dawn Stone ×1. The full street-to-roof route is not shown.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-6.html",
+          "note": "The independent sector survey lists the Dawn Stone on the northeastern building roof."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 90,
+          "originalFilename": "1000036205.jpg",
+          "sha256": "a08f8940d786d7aa3d37b36347bb0045bb839149b7d8b94f5bfba88e84d4faac",
+          "gitBlob": "3e39811afebf326fc306b6b9dc91f840e9d33d6d",
+          "bytes": 660126,
+          "dimensions": [
+            2048,
+            1142
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam at the foot of the plain rooftop structure, near the edge of the terrace."
+        },
+        {
+          "fieldFind": 90,
+          "originalFilename": "1000036206.jpg",
+          "sha256": "c4d72c63836b401c77f0b54d1fef4bb87ab03c819d51af5f14ba5364d9eac04a",
+          "gitBlob": "c9cbbbd91bdc38eacf735cbb3796b3541e165fbf",
+          "bytes": 520131,
+          "dimensions": [
+            2048,
+            1128
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map showing the player southeast of Wild Zone 8."
+        },
+        {
+          "fieldFind": 90,
+          "originalFilename": "1000036207.jpg",
+          "sha256": "717d9a0ecc42a3639d546289dad902d40b4cf83611d2b134d93ee4280ded7ef7",
+          "gitBlob": "12e9950d28a5fcaa8d75ec2add7a51ad5ebb6b9a",
+          "bytes": 459846,
+          "dimensions": [
+            2048,
+            1121
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map showing the roof between Jaune Plaza and City Hall."
+        },
+        {
+          "fieldFind": 90,
+          "originalFilename": "1000036208.jpg",
+          "sha256": "1ad83754adc77b91d95b8ccaffd4aaaeb86b30aee9b8c2b0175425bfafbe0d4b",
+          "gitBlob": "00ef0a3764d4071896e3bf953768e68009b87398",
+          "bytes": 348382,
+          "dimensions": [
+            2048,
+            1132
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map showing the northeastern Jaune Sector 6 building."
+        },
+        {
+          "fieldFind": 90,
+          "originalFilename": "1000036209.jpg",
+          "sha256": "bd05c751f4a84638e13fd7a1b98c34f5b689951df8189814bde1ac11ee4d8575",
+          "gitBlob": "33546722f68028a49dd1f7cce9b6eaa878851757",
+          "bytes": 501968,
+          "dimensions": [
+            2048,
+            1137
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-jaune-plaza-northeast-roof-dawn-stone/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Dawn Stone ×1 beside the rooftop wall."
+        }
+      ]
+    },
+    {
+      "id": "jaune-6-eastern-roof-chimney-net-ball",
+      "fieldFind": 91,
+      "category": "item",
+      "name": "Net Ball",
+      "title": "Net Ball — Jaune Sector 6 eastern rooftop chimney",
+      "location": "Eastern building complex in Jaune Sector 6, southeast of Jaune Plaza and east of Justice Dojo",
+      "level": "Roof",
+      "notes": "On the eastern roof in Jaune Sector 6, look for the rectangular chimney block with a row of short, dark flues near the roof edge. The red beam is at the foot of the block. The final photo confirms Net Ball ×1. This is not the Dawn Stone roof closer to Jaune Plaza. The photos do not show the full street-to-roof route.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-6.html",
+          "note": "The sector survey lists the Net Ball on the eastern building complex roof."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 91,
+          "originalFilename": "1000036210.jpg",
+          "sha256": "1dbf5677f3467bd02a86d462dc01fbe5ae5707c02db6a67030b8ba2e3672b041",
+          "gitBlob": "6f89594775e250183a83471a0e974f15d3748270",
+          "bytes": 516143,
+          "dimensions": [
+            2048,
+            1124
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-eastern-roof-chimney-net-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam beside a low chimney block with a row of dark flues."
+        },
+        {
+          "fieldFind": 91,
+          "originalFilename": "1000036211.jpg",
+          "sha256": "da3d61d8fdbf8b9d9b3b2d03252595160e36f0783cc822d42f6309a56db61892",
+          "gitBlob": "239012be8885f7862d464cba0af07e76175a2dde",
+          "bytes": 526014,
+          "dimensions": [
+            2048,
+            1126
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-eastern-roof-chimney-net-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map showing the player between Jaune Plaza and Saison Canal."
+        },
+        {
+          "fieldFind": 91,
+          "originalFilename": "1000036212.jpg",
+          "sha256": "f3bb413ef038b29d6eab7557f6a943ca3c7a79795d3c10c69d0054452e99d344",
+          "gitBlob": "6e84f8a6b17ea9ca35cf9a882be1e2936e96f8ce",
+          "bytes": 455643,
+          "dimensions": [
+            2048,
+            1142
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-eastern-roof-chimney-net-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map showing Jaune Sector 6 east of Justice Dojo."
+        },
+        {
+          "fieldFind": 91,
+          "originalFilename": "1000036213.jpg",
+          "sha256": "bee62e9941bd682eb5eecb33430d396007320a8d08b000247aa72756bb22146a",
+          "gitBlob": "8bee6687f4f888f96e08017cafeb1f62df1c238c",
+          "bytes": 320103,
+          "dimensions": [
+            2048,
+            1136
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-eastern-roof-chimney-net-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map showing the eastern building complex in Jaune Sector 6."
+        },
+        {
+          "fieldFind": 91,
+          "originalFilename": "1000036214.jpg",
+          "sha256": "3761875349c377596710cf0bc482f9ca1530354e068280a8b7adc11555c59220",
+          "gitBlob": "63a15cdaf51b9a979aae1b0b6039f97d3e471d3b",
+          "bytes": 562180,
+          "dimensions": [
+            2048,
+            1141
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-eastern-roof-chimney-net-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Net Ball ×1 at the chimney base."
+        }
+      ]
+    },
+    {
+      "id": "jaune-6-eastern-roof-edge-sun-stone",
+      "fieldFind": 92,
+      "category": "item",
+      "name": "Sun Stone",
+      "title": "Sun Stone — Jaune Sector 6 roof edge facing City Hall",
+      "location": "Southeast part of the eastern building complex roof in Jaune Sector 6",
+      "level": "Roof edge",
+      "notes": "On the eastern building complex roof in Jaune Sector 6, look near the southeast edge of the metal roof facing Lumiose City Hall. This is the Sun Stone ×1 shown in the last photograph. It is in the same roof complex as the Net Ball, but not by the Net Ball’s chimney. The photos do not establish the full street-to-roof route.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-6.html",
+          "note": "The independent sector survey separates the Sun Stone on the southeast roof edge from the Net Ball on the same eastern complex."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 92,
+          "originalFilename": "1000036215.jpg",
+          "sha256": "0d7df3aaa1b0a54ef822f2ca117ffc4fdce2806edf8fbefa28cbada8e89cb5e0",
+          "gitBlob": "442cd017ab9c9b11f688aa4b81a70a9aac89e90b",
+          "bytes": 538323,
+          "dimensions": [
+            2048,
+            1110
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-eastern-roof-edge-sun-stone/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam near the edge of the metal roof facing City Hall."
+        },
+        {
+          "fieldFind": 92,
+          "originalFilename": "1000036216.jpg",
+          "sha256": "db6370326c3f8a634d03b3823fcd762a9e00ec1af9c2b177670576c02846cea9",
+          "gitBlob": "8391c67566c6459e723f3c39d2fbea8405f9acac",
+          "bytes": 503980,
+          "dimensions": [
+            2048,
+            1125
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-eastern-roof-edge-sun-stone/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map showing the player southeast of Jaune Plaza."
+        },
+        {
+          "fieldFind": 92,
+          "originalFilename": "1000036217.jpg",
+          "sha256": "6d6bc6c40c392f93c7d48a81d8821ae40ec8b4fa166e1cea673a2def76bb7195",
+          "gitBlob": "f3f0e5cf3ebc2fdd3e67e51c84ea79cf15fe28d7",
+          "bytes": 447642,
+          "dimensions": [
+            2048,
+            1125
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-eastern-roof-edge-sun-stone/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view locating the roof in eastern Jaune Sector 6."
+        },
+        {
+          "fieldFind": 92,
+          "originalFilename": "1000036218.jpg",
+          "sha256": "d691c2fde1c8aafb2eba969a15b253df8853f376bdf312aa27d8726b41ce44a3",
+          "gitBlob": "644b304bc3541514506e29d10e510c64f2a644a3",
+          "bytes": 351840,
+          "dimensions": [
+            2048,
+            1114
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-eastern-roof-edge-sun-stone/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close view marking the southeast edge of the eastern building complex."
+        },
+        {
+          "fieldFind": 92,
+          "originalFilename": "1000036219.jpg",
+          "sha256": "ecc184cdbe3c809f37bf951ba7b2fb4d727b29969c964a18bbaf99cb3a220932",
+          "gitBlob": "55a8f4969450d7be88f4339de6e14b04e0dee9ef",
+          "bytes": 632203,
+          "dimensions": [
+            2048,
+            1132
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-6-eastern-roof-edge-sun-stone/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Sun Stone ×1 at the roof edge."
+        }
+      ]
+    },
+    {
+      "id": "wz11-northwest-canal-roof-colorful-screw",
+      "fieldFind": 93,
+      "category": "screw",
+      "name": "Colorful Screw",
+      "title": "Colorful Screw — roof northwest of Wild Zone 11",
+      "location": "Roof by Saison Canal at the northwest corner of Wild Zone 11, near Jaune Sector 10",
+      "level": "Roof",
+      "notes": "Look on the pale rooftop beside the northwest corner of Wild Zone 11, overlooking Saison Canal. The purple beam is near the roof edge, beyond the pink Mega Shard clusters. The last photo confirms Colorful Screw ×1. This is the existing Atlas Screw #69; the photos show the roof and pickup, not the full route up from street level.",
+      "research": [
+        {
+          "url": "https://www.gamerguides.com/pokemon-legends-z-a/checklists/colorful-screw-locations/",
+          "note": "The checklist identifies the rooftop near the northwest corner of Wild Zone 11 as Screw #69, matching the existing Atlas row."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "relatedChecklistHref": "index.html?screw=69#items",
+      "photos": [
+        {
+          "fieldFind": 93,
+          "originalFilename": "1000036220.jpg",
+          "sha256": "3470b77b821e0d2c803de515ce51739a0279fa5ef6433f97e6105175f755de97",
+          "gitBlob": "d77837dc1e970e6f627537c50d4b19179a387b6c",
+          "bytes": 503148,
+          "dimensions": [
+            2048,
+            1122
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Purple pickup beam on a pale roof with pink Mega Shard clusters."
+        },
+        {
+          "fieldFind": 93,
+          "originalFilename": "1000036221.jpg",
+          "sha256": "b6dc75877c3392b462d3592ae300f1a97e36debceb627b22d9c2849f4faf4e94",
+          "gitBlob": "095786d9202305080206247a324944f111320184",
+          "bytes": 497584,
+          "dimensions": [
+            2048,
+            1073
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City view showing the player northwest of Wild Zone 11."
+        },
+        {
+          "fieldFind": 93,
+          "originalFilename": "1000036222.jpg",
+          "sha256": "93143d538ef5127201278bac28ad7f8bd68418ae72b8c0b6cef1c7da855158e8",
+          "gitBlob": "40ec1ba94d1a2e5ffd11985bb45250c4082ec561",
+          "bytes": 444978,
+          "dimensions": [
+            2048,
+            1080
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map showing the building by the north bank of Saison Canal."
+        },
+        {
+          "fieldFind": 93,
+          "originalFilename": "1000036223.jpg",
+          "sha256": "620046efe3bcde4ebc953b12b99e6e19d9f169b134fe8e30fd986d8e9ce9dbdd",
+          "gitBlob": "d1315bfd05e580f0863990d0b2d005c72c405d63",
+          "bytes": 313578,
+          "dimensions": [
+            2048,
+            1056
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close view of the roof beside the northwest corner of Wild Zone 11."
+        },
+        {
+          "fieldFind": 93,
+          "originalFilename": "1000036225.jpg",
+          "sha256": "86811c97167b0e5be7000888a5db3248d4c7e05b29b143a5273f973b4021cbba",
+          "gitBlob": "fadd091caa2e39af2e352eaeae33e801ce621fe0",
+          "bytes": 616691,
+          "dimensions": [
+            2048,
+            1114
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Colorful Screw ×1 at the roof edge overlooking the canal."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-le-nah-stairwall-potion",
+      "fieldFind": 94,
+      "category": "item",
+      "name": "Potion",
+      "title": "Potion — Vert Sector 6 stairway west of Le Nah",
+      "location": "Eastern grassy area of Vert Sector 6, west of Restaurant Le Nah",
+      "level": "Ground level",
+      "notes": "From Restaurant Le Nah, look in the grassy area just west of the restaurant. At the foot of the short stone stairs, check the lower corner where the gray retaining walls meet. The pickup is on the grass, not the red beam on the higher path above the wall. The final photo confirms Potion ×1.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The sector survey identifies a Potion beside the stairwell in the eastern grassy area."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 94,
+          "originalFilename": "1000036226.jpg",
+          "sha256": "1c9b856c48d214936f7897aaa7cec5c6f2153a5a4f52df22b4e77ba9a2aa202f",
+          "gitBlob": "1f0dcb154102e6487c46ad44c8918b3df1e4adba",
+          "bytes": 774287,
+          "dimensions": [
+            2048,
+            1140
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red beam down on the grass beside the gray stairway wall; the beam above the wall is separate."
+        },
+        {
+          "fieldFind": 94,
+          "originalFilename": "1000036227.jpg",
+          "sha256": "abe7cd8fc711eda8ba03459734368217de564be80adb4c4ee3de8cd8ab583363",
+          "gitBlob": "190f4f6886b3a72cc963ae04a6d1dbd31a047bcf",
+          "bytes": 456064,
+          "dimensions": [
+            2048,
+            1139
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map showing the player south of Wild Zone 11 near Le Nah."
+        },
+        {
+          "fieldFind": 94,
+          "originalFilename": "1000036228.jpg",
+          "sha256": "b48e385f9d7ecd37b4d126adbb09481e204eecb6fbbcfde0834b8722917d90e8",
+          "gitBlob": "c13817c27fe81c7e94919de42e642b130ccf0b10",
+          "bytes": 401502,
+          "dimensions": [
+            2048,
+            1130
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view showing the player west of Restaurant Le Nah in Vert Sector 6."
+        },
+        {
+          "fieldFind": 94,
+          "originalFilename": "1000036229.jpg",
+          "sha256": "1ad636a41dba4f39dfcfe0ca013aad8bbe6b665f5044d94d0c2a541951943530",
+          "gitBlob": "907a5b13de5eaf5935a67c18311b846582db4afb",
+          "bytes": 315936,
+          "dimensions": [
+            2048,
+            1107
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map view placing the player in the eastern grassy area west of Restaurant Le Nah."
+        },
+        {
+          "fieldFind": 94,
+          "originalFilename": "1000036230.jpg",
+          "sha256": "25f7c7c58febbd05a6c8704c3cb0221ef6f56ede41f7c60abcba0853a5b56525",
+          "gitBlob": "713f1a585eeedf7f45fe172e3d00b4afb80bb975",
+          "bytes": 639628,
+          "dimensions": [
+            2048,
+            1106
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stairwall-potion/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Potion ×1 in the lower stone-wall corner."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-le-nah-stair-fence-burn-heal",
+      "fieldFind": 95,
+      "category": "item",
+      "name": "Burn Heal",
+      "title": "Burn Heal — Vert Sector 6 upper grass by the Le Nah stairs",
+      "location": "Eastern grassy area of Vert Sector 6, west of Restaurant Le Nah",
+      "level": "Upper grass by the stair railing",
+      "notes": "In the grassy area just west of Restaurant Le Nah, go up the short stone stairs beside the gray retaining wall. Look in the corner at the iron railing on the raised grass. This is the upper red beam; the lower pickup on the grass at the wall is the separate Potion. The final photo confirms Burn Heal ×1.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The independent sector survey lists Burn Heal and Potion as separate corners by the eastern grassy-area stairwell."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 95,
+          "originalFilename": "1000036231.jpg",
+          "sha256": "b2b7b681f5f248bc417eb7db88b9e3ea65edf2906dbe44d6ecec95965cde05c1",
+          "gitBlob": "1074d823e081fa9b52a0549fca6adbd90959f117",
+          "bytes": 841737,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "The red beam is on the upper grass behind the iron railing beside the stairs."
+        },
+        {
+          "fieldFind": 95,
+          "originalFilename": "1000036232.jpg",
+          "sha256": "b6a31002bda2976c7f761797428b54984e9c278934156b2e201b5e654cf4bf28",
+          "gitBlob": "68bd1bc54ad36a4ce772f715c173e711cc6bf0ad",
+          "bytes": 451687,
+          "dimensions": [
+            2048,
+            1127
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map showing the player south of Wild Zone 11 and west of Le Nah."
+        },
+        {
+          "fieldFind": 95,
+          "originalFilename": "1000036233.jpg",
+          "sha256": "0f710ff311f15684acb376c91367e9733943e350a3d064948db823cc68c48a9f",
+          "gitBlob": "01fb1b99e088b421a79de06fe3de7cdc3c758522",
+          "bytes": 394069,
+          "dimensions": [
+            2048,
+            1129
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view of Restaurant Le Nah and the Vert Sector 6 green space."
+        },
+        {
+          "fieldFind": 95,
+          "originalFilename": "1000036234.jpg",
+          "sha256": "47e6987bae6d2a255057f895cd554e02d94a5ee560f113310c0f0b70f75f99ba",
+          "gitBlob": "4109d26d3a6c73aa7bd8626bab4cfacb0fc8be0f",
+          "bytes": 321708,
+          "dimensions": [
+            2048,
+            1138
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map locating the stairway in the eastern grassy area."
+        },
+        {
+          "fieldFind": 95,
+          "originalFilename": "1000036235.jpg",
+          "sha256": "b7146f35500ce8902b392a095ad7b875d066b59895df0cb2a14ec7c9a289d748",
+          "gitBlob": "3c32d97cc0f0c3bb7cc390a7cea658446ab8120f",
+          "bytes": 513597,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Burn Heal ×1 at the corner of the iron railing."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-south-gazebo-fence-paralyze-heal",
+      "fieldFind": 96,
+      "category": "item",
+      "name": "Paralyze Heal",
+      "title": "Paralyze Heal — Vert Sector 6 fence south of the gazebo",
+      "location": "Vert Sector 6 grass strip south of the gazebo, north of Wild Zone 17",
+      "level": "Ground-level terrace",
+      "notes": "Go just south of the gazebo in the Vert Sector 6 green space. Find the bench by the iron railing, then look at the foot of the square stone corner post behind the bench. The final photo confirms Paralyze Heal ×1. This is separate from the Paralyze Heal in the alley off South Boulevard.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The independent sector survey distinguishes the Paralyze Heal south of the gazebo from the alley pickup."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 96,
+          "originalFilename": "1000036236.jpg",
+          "sha256": "cb5d0253b9c33042e385c232b0b028bcb7351d9768f065ef9213885822b825b8",
+          "gitBlob": "d55d8a467e171f62c9b5a53425f55c5216f2e0bc",
+          "bytes": 856801,
+          "dimensions": [
+            2048,
+            1240
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-gazebo-fence-paralyze-heal/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam at the stone post where the iron fence turns, behind the bench."
+        },
+        {
+          "fieldFind": 96,
+          "originalFilename": "1000036237.jpg",
+          "sha256": "b1bdf717a7c5c3a6e02e5087841ccf2225451bdf610648ee58f756405d0f2f32",
+          "gitBlob": "ae73e0181c04eef8b2f7d703fc2d90948630a1be",
+          "bytes": 487148,
+          "dimensions": [
+            2048,
+            1189
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-gazebo-fence-paralyze-heal/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City view showing the player south of Wild Zone 11 and north of Wild Zone 17."
+        },
+        {
+          "fieldFind": 96,
+          "originalFilename": "1000036238.jpg",
+          "sha256": "ab1b2404d8f163a558bc147cde5dc6f9ed88b612fbcc3c41568500b85f0946b9",
+          "gitBlob": "b1c04580f538ce2ba7b3760e8a00f8b65b75b5b9",
+          "bytes": 429960,
+          "dimensions": [
+            2048,
+            1197
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-gazebo-fence-paralyze-heal/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view placing the player southwest of Restaurant Le Nah."
+        },
+        {
+          "fieldFind": 96,
+          "originalFilename": "1000036239.jpg",
+          "sha256": "11a8dc258c9e00a25523cf15976b54d698b0824ef2a4a18f6b690a517f4606b4",
+          "gitBlob": "a427a978a947edf2d6d52344499a5b44d7e5245e",
+          "bytes": 387902,
+          "dimensions": [
+            2048,
+            1207
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-gazebo-fence-paralyze-heal/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map placing the pickup south of the Vert Sector 6 gazebo."
+        },
+        {
+          "fieldFind": 96,
+          "originalFilename": "1000036240.jpg",
+          "sha256": "ca517b913a4b11a22929e33f9eb160c1d7d3ee6ea99ae2c5de1d58caad379abc",
+          "gitBlob": "3772a13337d0519ac438a6635543037e4e2b547b",
+          "bytes": 701107,
+          "dimensions": [
+            2048,
+            1187
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-gazebo-fence-paralyze-heal/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Paralyze Heal ×1 at the stone corner post."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-west-steps-nest-ball",
+      "fieldFind": 97,
+      "category": "item",
+      "name": "Nest Ball",
+      "title": "Nest Ball — Vert Sector 6 west steps by the fence post",
+      "location": "West side of the Vert Sector 6 green space, by the short stairs",
+      "level": "Ground-level terrace",
+      "notes": "Find the short stairs leading from the west side of the grassy area to the paved terrace. The Nest Ball is in the grass at the foot of the square stone post where the iron fence ends. The other red beam farther across the terrace is the separate Poké Ball.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The sector inventory places the Nest Ball on the west side of the grass near the staircase."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 97,
+          "originalFilename": "1000036241.jpg",
+          "sha256": "efcddfb1b3d4c3f3ef9932c48a8f580fe324195814e8973ca633829bded728ba",
+          "gitBlob": "16529acbfad2e01abf16e743b6491bac2836f176",
+          "bytes": 662487,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-steps-nest-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Two red beams are visible: the nearer one at the stone post for the Nest Ball and the farther one beside the terrace planter for the Poké Ball."
+        },
+        {
+          "fieldFind": 97,
+          "originalFilename": "1000036242.jpg",
+          "sha256": "3681964f0d64fd0afdf994f21b011d16c89a3199ac569637c72db0b6ea624622",
+          "gitBlob": "cb012e8a12dca1656ccf7ab2dfdb7b13327a2ed1",
+          "bytes": 541976,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-steps-nest-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map showing the player south of Wild Zone 11."
+        },
+        {
+          "fieldFind": 97,
+          "originalFilename": "1000036243.jpg",
+          "sha256": "95b9388dffea04f01e4c1c19107ba81e5a88f6266d2c4ae1583e9e7a38384001",
+          "gitBlob": "45f3a2868063ae005651176e5d4266b39742b00d",
+          "bytes": 521403,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-steps-nest-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map showing the west edge of the Vert Sector 6 green space."
+        },
+        {
+          "fieldFind": 97,
+          "originalFilename": "1000036244.jpg",
+          "sha256": "475ae896b726e018f3e8887ab1235a37e1d85433ee27a1c97c024d1678be9e8b",
+          "gitBlob": "9b6d29157f91ae893a5070e28cd609746cdab46b",
+          "bytes": 439416,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-steps-nest-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map showing the player near the west-side steps."
+        },
+        {
+          "fieldFind": 97,
+          "originalFilename": "1000036245.jpg",
+          "sha256": "5c6cb7d3c4047106c0dbdd3fdf5158767803ce83a000363ecc8265bcc7b636b6",
+          "gitBlob": "da33468480df75dfa23b436198a73a7347912062",
+          "bytes": 719620,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-steps-nest-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Nest Ball ×1 beside the stone post."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-west-terrace-planter-poke-ball",
+      "fieldFind": 98,
+      "category": "item",
+      "name": "Poké Ball",
+      "title": "Poké Ball — Vert Sector 6 west terrace planter",
+      "location": "Northwest edge of the Vert Sector 6 green space, on the same terrace route as the Nest Ball",
+      "level": "Ground-level terrace",
+      "notes": "From the Nest Ball at the stone post, cross the paved terrace toward the dark-brick building. The Poké Ball is next to the tall square planter and black lamppost by the low railing. The final photo confirms Poké Ball ×1.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The sector inventory lists a Poké Ball by the small building in the northwest."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "sharedApproach": "assets/atlas/collectibles/vert-6-west-steps-nest-ball/approach.jpg",
+      "photos": [
+        {
+          "fieldFind": 98,
+          "originalFilename": "1000036246.jpg",
+          "sha256": "7b38d8bf513ef9970d1e540efe5785e7e6a042df68f8c1f09234da0f100682c0",
+          "gitBlob": "10f10fe5375324136a621695555ac6c7b987983d",
+          "bytes": 580502,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-terrace-planter-poke-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the player near Wild Zone 11's southwest approach."
+        },
+        {
+          "fieldFind": 98,
+          "originalFilename": "1000036247.jpg",
+          "sha256": "f0c98d3170dad01630e7d9b42cfc00857757b6ce2bd31d2b19276134f31dd6d8",
+          "gitBlob": "f78ad1de271b37c24c26ebd916b4ffbfa3015f1d",
+          "bytes": 540476,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-terrace-planter-poke-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map places the terrace on the northwest edge of Vert Sector 6."
+        },
+        {
+          "fieldFind": 98,
+          "originalFilename": "1000036248.jpg",
+          "sha256": "6f9e37c7d19114dfc7017a0783614fc1ecf12a9493de0040458ae0f7579e11fc",
+          "gitBlob": "860aaa6ab87c3b37512b523b2e4f5d58e5d62c40",
+          "bytes": 437022,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-terrace-planter-poke-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map shows the player by the terrace building."
+        },
+        {
+          "fieldFind": 98,
+          "originalFilename": "1000036249.jpg",
+          "sha256": "7854c04894c1f53e023e8803309bba8dd1307aafcc4b1767782644329e16176c",
+          "gitBlob": "18db2e7affcd7564fd7e1b2f3f2231a48933e637",
+          "bytes": 727902,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-west-terrace-planter-poke-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Poké Ball ×1 beside the planter and lamppost."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-north-stream-rock-great-ball",
+      "fieldFind": 99,
+      "category": "item",
+      "name": "Great Ball",
+      "title": "Great Ball — Vert Sector 6 stream rock south of Wild Zone 11",
+      "location": "Northern Vert Sector 6, in the stream just south of the Wild Zone 11 boundary",
+      "level": "Stream rock",
+      "notes": "In the north part of the Vert Sector 6 green space, look for the shallow stream at the base of the rocky slope just south of Wild Zone 11. The red beam is on a low rock in the water. The final photo confirms Great Ball ×1. This is not the separate Great Ball under the Coulant Waterway bridge.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The sector inventory lists a Great Ball on a rock in the river."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 99,
+          "originalFilename": "1000036250.jpg",
+          "sha256": "3e82f747bd7247d87a82d6022aacc3e0a2911c704b34fd2edace006a44d076cf",
+          "gitBlob": "a8e4f6973036b046fe055526a7b2154a14d62017",
+          "bytes": 719756,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam on a low rock in the stream by the grassy bank."
+        },
+        {
+          "fieldFind": 99,
+          "originalFilename": "1000036251.jpg",
+          "sha256": "14f706cb94157b71e199a0b037220f1bdc08f0ad264b885080966842c021436c",
+          "gitBlob": "303b96fad8dbec1f480319e6c6d67559561b6754",
+          "bytes": 522590,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview shows the player immediately south of Wild Zone 11."
+        },
+        {
+          "fieldFind": 99,
+          "originalFilename": "1000036252.jpg",
+          "sha256": "bbb13ea84465040bb982c3f36e67c5d4594e38384e1fc3065ac914ac760af930",
+          "gitBlob": "4732435b817ed321b412253b3c2290b95b8ad8fb",
+          "bytes": 486537,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map shows the stream at the north edge of Vert Sector 6."
+        },
+        {
+          "fieldFind": 99,
+          "originalFilename": "1000036253.jpg",
+          "sha256": "8bc2907c630956b09d1fe5d1680875feadaf2f2d953ff3afb266ed0fcdc5ee9c",
+          "gitBlob": "e5b74d91a2fe7233421df6bd938decac3559049a",
+          "bytes": 415066,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map locates the pickup just outside the green Wild Zone 11 boundary."
+        },
+        {
+          "fieldFind": 99,
+          "originalFilename": "1000036254.jpg",
+          "sha256": "f783e71fcdf935142cb6bc0a87fcf16a4d60441e6be2341b45c4cddfd2a470b1",
+          "gitBlob": "446a183f4e2d68ea9434eb4c8aaa1ce332237f9b",
+          "bytes": 719736,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Great Ball ×1 on the stream rock."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
-    "sourceHead": "78ef3dcccddb82a71f2cec69c1e2d319ebe4070d",
+    "sourceHead": "fc36cfe91712a413a170b4b92c391382260dc1ff",
     "finds": [
-      76,
-      88
+      89,
+      99
     ],
-    "photos": 63,
-    "verifiedOriginalGitBlobMatches": 63,
+    "photos": 54,
+    "verifiedOriginalGitBlobMatches": 54,
     "sourcePRRemainsOpen": true
   }
 }
