@@ -411,7 +411,13 @@ try {
         const row=document.activeElement;
         const rect=row.getBoundingClientRect();
         return !!row.querySelector('[data-screw="'+n+'"]') && rect.top>=0 && rect.bottom<=innerHeight;
-      },n);
+      },n).catch(async error => {
+        const observed=await box.evaluate(el=>{
+          const row=el.closest('.screw-row'), rect=row.getBoundingClientRect();
+          return {number:el.dataset.screw, focused:document.activeElement===row, focus:document.activeElement?.tagName, top:rect.top, bottom:rect.bottom, viewport:innerHeight, scrollY};
+        });
+        throw new Error('Screw deep-link focus/viewport: '+JSON.stringify(observed),{cause:error});
+      });
       assert.equal(await box.isChecked(),checked);
       assert.equal(await screwState(),"[4]");
     }

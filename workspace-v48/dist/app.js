@@ -55,6 +55,7 @@ function sideTarget(hash){
   return /^#sidequests:quest-([1-9]|[1-9]\d|1\d\d|200|EX[1-3])$/.exec(hash)?.[1] || '';
 }
 let pendingScrew;
+let itemLayoutReady=false;
 function showLocation(initial=false){
   const screw=new URLSearchParams(location.search).get('screw')||'';
   const quest=sideTarget(location.hash);
@@ -306,17 +307,26 @@ function renderItems(){
   bindPickups($('#itemResults'));updateItemProgress();
 }
 $('#itemSearch').addEventListener('input',renderItems);
+function revealPendingScrew(){
+ if(!itemLayoutReady||!pendingScrew)return;
+ const n=pendingScrew;
+ const target=$('#screwList').querySelector(`[data-screw="${n}"]`)?.closest('.screw-row');
+ if(!target)return;
+ // The item rows above the screw list load asynchronously. Wait until they
+ // and the browser's fragment navigation have settled before placing focus.
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(pendingScrew!==n||!target.isConnected||!target.getClientRects().length)return;
+  pendingScrew=null;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'center',behavior:'instant'});
+ }));
+}
 function renderScrews(){
  makeTabs($('#screwTabs'),['All','Vert','Rouge','Bleu','Jaune','Magenta'],screwDistrict,d=>{screwDistrict=d;renderScrews()});
  $('#screwProgress').textContent=`${screwsDone.size} / 100 found`;
  const rows=screwAreas.filter(r=>screwDistrict==='All'||r.district===screwDistrict);
  $('#screwList').innerHTML=rows.map(r=>`<label tabindex="-1" class="screw-row ${screwsDone.has(r.number)?'checked':''}"><input type="checkbox" data-screw="${r.number}" ${screwsDone.has(r.number)?'checked':''}><span class="screw-number">${pad(r.number)}</span><span><b>${escape(r.district)}</b><small>${escape(r.location)}</small></span></label>`).join('')||'<p>Loading the district checklist…</p>';
- const target=pendingScrew&&$('#screwList').querySelector(`[data-screw="${pendingScrew}"]`)?.closest('.screw-row');
- if(target){
-  pendingScrew=null;
-  target.focus({preventScroll:true});
-  target.scrollIntoView({block:'center',behavior:'instant'});
- }
+ revealPendingScrew();
  $('#screwList').querySelectorAll('[data-screw]').forEach(box=>box.addEventListener('change',()=>{const n=Number(box.dataset.screw);box.checked?screwsDone.add(n):screwsDone.delete(n);try{localStorage.setItem('lumiose-atlas-screws',JSON.stringify([...screwsDone]))}catch{}renderScrews()}));
 }
 function renderLegends(){
@@ -330,7 +340,7 @@ $('#legendSearch').addEventListener('input',renderLegends);
 $('#secretGrid').innerHTML=secrets.map(([title,note,href],i)=>`<article class="secret-card"><span class="secret-number">${pad(i+1)}</span><h3>${escape(title)}</h3><p>${escape(note)}</p>${href?`<a class="secret-more" href="${href}">Read the full field note</a>`:''}</article>`).join('');
 fetch('map-items.json').then(r=>r.ok?r.json():Promise.reject(Error('Map pins unavailable'))).then(data=>{mappedItems=data;renderMap();renderMissions()}).catch(()=>{});
 initDonuts();
-fetch('zone-items.json').then(r=>{if(!r.ok)throw Error('Item atlas unavailable');return r.json()}).then(data=>{zoneItems=data;renderItems();renderMap();renderMissions()}).catch(()=>{$('#itemResults').innerHTML='<div class="empty">Item data could not be loaded. Refresh to retry.</div>'});
+fetch('zone-items.json').then(r=>{if(!r.ok)throw Error('Item atlas unavailable');return r.json()}).then(data=>{zoneItems=data;renderItems();renderMap();renderMissions()}).catch(()=>{$('#itemResults').innerHTML='<div class="empty">Item data could not be loaded. Refresh to retry.</div>'}).finally(()=>{itemLayoutReady=true;revealPendingScrew()});
 Promise.all(['zone-rosters.json','map-access.json','screw-areas.json'].map(path=>fetch(path).then(r=>{if(!r.ok)throw Error(path);return r.json()}))).then(([rosters,access,screwList])=>{zoneRosters=rosters;accessRoutes=access;screwAreas=screwList;renderMap();renderMissions();renderDex();renderScrews()}).catch(()=>{$('#screwList').textContent='The roof fieldbook could not load. Refresh to retry.'});
 
 renderMissions();renderBosses();renderAlphas();renderBerries();renderMap();renderScrews();renderLegends();updateProgress();showLocation(true);
