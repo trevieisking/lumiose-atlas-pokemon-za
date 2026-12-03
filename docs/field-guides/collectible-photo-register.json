@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 20,
+    "item": 21,
     "screw": 27,
     "access": 1,
-    "collectibleFinds": 75,
-    "photos": 371
+    "collectibleFinds": 76,
+    "photos": 376
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -5242,17 +5242,118 @@
           "description": "The game awards Earth Power ×1 beside the hedge on the rooftop."
         }
       ]
+    },
+    {
+      "id": "hibernal-avenue-academie-etoile-poke-ball",
+      "fieldFind": 76,
+      "category": "item",
+      "name": "Poké Ball",
+      "title": "Poké Ball — Hibernal Avenue outside Académie Étoile",
+      "location": "Hibernal Avenue, outside Académie Étoile near Hibernal Pokémon Center and Café Kizuna",
+      "level": "Street level",
+      "notes": "From Hibernal Pokémon Center, cross Hibernal Avenue toward Académie Étoile. Follow the pavement along the Académie’s outer wall toward the end opposite Café Kizuna. The red pickup beam is in a gap between the low hedges beneath the tall blue-trimmed windows. It’s at street level; no roof or Holovator is needed. The final shot confirms Poké Ball ×1. The map photos locate the approach, not a calibrated Atlas coordinate.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/hibernal-avenue.html",
+          "note": "Independent item survey lists a Poké Ball along the Hibernal Avenue side of Académie Étoile."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 76,
+          "originalFilename": "1000036136.jpg",
+          "sha256": "2d88720cb7eaf092a8621eb9db8bec8c34a06d414de13efc2cc1cd87922450d5",
+          "gitBlob": "c98e453dccddddcc7dcbce630dcb12f6131f16d0",
+          "bytes": 681594,
+          "dimensions": [
+            2048,
+            1142
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hibernal-avenue-academie-etoile-poke-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam in a gap between the low hedges at the foot of the Académie’s outer wall."
+        },
+        {
+          "fieldFind": 76,
+          "originalFilename": "1000036138.jpg",
+          "sha256": "5aaa5b3b4c14760edea26e8a63d71f93e88c4da82388c85e80a446f36bb6b29e",
+          "gitBlob": "1e8e93aaae48ef556b1b140bf69bb2b268deba31",
+          "bytes": 484139,
+          "dimensions": [
+            2048,
+            1127
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hibernal-avenue-academie-etoile-poke-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map showing Académie Étoile east of Wild Zone 3."
+        },
+        {
+          "fieldFind": 76,
+          "originalFilename": "1000036139.jpg",
+          "sha256": "c4bef6bdb5878c9546c3672c0d30a0c47beb94d47721a116fec2038a4b157e09",
+          "gitBlob": "5c64ee5f60c24862c41db7b6403c47f18179b4b9",
+          "bytes": 481947,
+          "dimensions": [
+            2048,
+            1108
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hibernal-avenue-academie-etoile-poke-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Hibernal Avenue overview showing the Académie opposite the Café Kizuna block, near Hibernal Pokémon Center."
+        },
+        {
+          "fieldFind": 76,
+          "originalFilename": "1000036140.jpg",
+          "sha256": "aa18837ab94e29a2a01fa1b1eb03b22434ad5fd4b717ce6219ece8c6d7b79c9f",
+          "gitBlob": "ad958cf2f6d6b67c600b230984bb0fbe4f05f09e",
+          "bytes": 339071,
+          "dimensions": [
+            2048,
+            1144
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hibernal-avenue-academie-etoile-poke-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map showing the player marker on the Hibernal Avenue side of the Académie."
+        },
+        {
+          "fieldFind": 76,
+          "originalFilename": "1000036141.jpg",
+          "sha256": "6d6099fe0b6173f286ad1bee824964fd9fba296e23b6c13f5f25e46ada53ae62",
+          "gitBlob": "dc9ceee2f1e2ad967b7d7fe11d5318deb8d3f4c7",
+          "bytes": 616589,
+          "dimensions": [
+            2048,
+            1104
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hibernal-avenue-academie-etoile-poke-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game awards Poké Ball ×1 in the hedge gap along the stone wall."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      75,
-      75
+      76,
+      76
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "69efe3184f9d666b98879e7cd9c8a9cd075be74b"
+    "previousHead": "3626d0c6423dcb3abcb95a7c9067df60127392c7"
   }
 }

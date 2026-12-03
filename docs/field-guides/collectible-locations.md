@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 371 photographs across 75 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 371 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 376 photographs across 76 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 376 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1499,3 +1499,17 @@ Collectible find 75. From Hibernal Avenue, take the Holovator unlocked by Side M
 | [Map neighbourhood](../../assets/atlas/collectibles/wz15-cafe-ultimo-rooftop-earth-power/map-neighbourhood.jpg) | Neighbourhood map showing Café Ultimo by Hibernal Avenue and Wild Zone 15. | `1000036130.jpg` |
 | [Map close](../../assets/atlas/collectibles/wz15-cafe-ultimo-rooftop-earth-power/map-close.jpg) | Close map showing the player’s position by Café Ultimo inside the Wild Zone 15 outline. | `1000036131.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/wz15-cafe-ultimo-rooftop-earth-power/pickup-confirmation.jpg) | The game awards Earth Power ×1 beside the hedge on the rooftop. | `1000036132.jpg` |
+
+## Poké Ball — Hibernal Avenue outside Académie Étoile
+
+Collectible find 76. From Hibernal Pokémon Center, cross Hibernal Avenue toward Académie Étoile. Follow the pavement along the Académie’s outer wall toward the end opposite Café Kizuna. The red pickup beam is in a gap between the low hedges beneath the tall blue-trimmed windows. It’s at street level; no roof or Holovator is needed. The final shot confirms Poké Ball ×1. The map photos locate the approach, not a calibrated Atlas coordinate.
+
+[Hibernal Avenue item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/hibernal-avenue.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/hibernal-avenue-academie-etoile-poke-ball/approach.jpg) | Red pickup beam in a gap between the low hedges at the foot of the Académie’s outer wall. | `1000036136.jpg` |
+| [Map wide](../../assets/atlas/collectibles/hibernal-avenue-academie-etoile-poke-ball/map-wide.jpg) | City map showing Académie Étoile east of Wild Zone 3. | `1000036138.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/hibernal-avenue-academie-etoile-poke-ball/map-neighbourhood.jpg) | Hibernal Avenue overview showing the Académie opposite the Café Kizuna block, near Hibernal Pokémon Center. | `1000036139.jpg` |
+| [Map close](../../assets/atlas/collectibles/hibernal-avenue-academie-etoile-poke-ball/map-close.jpg) | Close map showing the player marker on the Hibernal Avenue side of the Académie. | `1000036140.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/hibernal-avenue-academie-etoile-poke-ball/pickup-confirmation.jpg) | The game awards Poké Ball ×1 in the hedge gap along the stone wall. | `1000036141.jpg` |
