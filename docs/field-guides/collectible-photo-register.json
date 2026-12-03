@@ -7,10 +7,10 @@
   "counts": {
     "tm": 28,
     "item": 35,
-    "screw": 29,
+    "screw": 30,
     "access": 1,
-    "collectibleFinds": 92,
-    "photos": 454
+    "collectibleFinds": 93,
+    "photos": 459
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -6940,17 +6940,119 @@
           "description": "The game confirms Sun Stone ×1 at the roof edge."
         }
       ]
+    },
+    {
+      "id": "wz11-northwest-canal-roof-colorful-screw",
+      "fieldFind": 93,
+      "category": "screw",
+      "name": "Colorful Screw",
+      "title": "Colorful Screw — roof northwest of Wild Zone 11",
+      "location": "Roof by Saison Canal at the northwest corner of Wild Zone 11, near Jaune Sector 10",
+      "level": "Roof",
+      "notes": "Look on the pale rooftop beside the northwest corner of Wild Zone 11, overlooking Saison Canal. The purple beam is near the roof edge, beyond the pink Mega Shard clusters. The last photo confirms Colorful Screw ×1. This is the existing Atlas Screw #69; the photos show the roof and pickup, not the full route up from street level.",
+      "research": [
+        {
+          "url": "https://www.gamerguides.com/pokemon-legends-z-a/checklists/colorful-screw-locations/",
+          "note": "The checklist identifies the rooftop near the northwest corner of Wild Zone 11 as Screw #69, matching the existing Atlas row."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "relatedChecklistHref": "index.html?screw=69#items",
+      "photos": [
+        {
+          "fieldFind": 93,
+          "originalFilename": "1000036220.jpg",
+          "sha256": "3470b77b821e0d2c803de515ce51739a0279fa5ef6433f97e6105175f755de97",
+          "gitBlob": "d77837dc1e970e6f627537c50d4b19179a387b6c",
+          "bytes": 503148,
+          "dimensions": [
+            2048,
+            1122
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Purple pickup beam on a pale roof with pink Mega Shard clusters."
+        },
+        {
+          "fieldFind": 93,
+          "originalFilename": "1000036221.jpg",
+          "sha256": "b6dc75877c3392b462d3592ae300f1a97e36debceb627b22d9c2849f4faf4e94",
+          "gitBlob": "095786d9202305080206247a324944f111320184",
+          "bytes": 497584,
+          "dimensions": [
+            2048,
+            1073
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City view showing the player northwest of Wild Zone 11."
+        },
+        {
+          "fieldFind": 93,
+          "originalFilename": "1000036222.jpg",
+          "sha256": "93143d538ef5127201278bac28ad7f8bd68418ae72b8c0b6cef1c7da855158e8",
+          "gitBlob": "40ec1ba94d1a2e5ffd11985bb45250c4082ec561",
+          "bytes": 444978,
+          "dimensions": [
+            2048,
+            1080
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map showing the building by the north bank of Saison Canal."
+        },
+        {
+          "fieldFind": 93,
+          "originalFilename": "1000036223.jpg",
+          "sha256": "620046efe3bcde4ebc953b12b99e6e19d9f169b134fe8e30fd986d8e9ce9dbdd",
+          "gitBlob": "d1315bfd05e580f0863990d0b2d005c72c405d63",
+          "bytes": 313578,
+          "dimensions": [
+            2048,
+            1056
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close view of the roof beside the northwest corner of Wild Zone 11."
+        },
+        {
+          "fieldFind": 93,
+          "originalFilename": "1000036225.jpg",
+          "sha256": "86811c97167b0e5be7000888a5db3248d4c7e05b29b143a5273f973b4021cbba",
+          "gitBlob": "fadd091caa2e39af2e352eaeae33e801ce621fe0",
+          "bytes": 616691,
+          "dimensions": [
+            2048,
+            1114
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Colorful Screw ×1 at the roof edge overlooking the canal."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      92,
-      92
+      93,
+      93
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "8601b388fdbf1740311e09533ef1650f6f91a292"
+    "previousHead": "481ab398a183dd3f1f54a02f6888ae0b9db3b4d2"
   }
 }

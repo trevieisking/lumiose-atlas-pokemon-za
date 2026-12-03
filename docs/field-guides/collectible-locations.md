@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 454 photographs across 92 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 454 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 459 photographs across 93 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 459 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1739,3 +1739,17 @@ Collectible find 92. On the eastern building complex roof in Jaune Sector 6, loo
 | [Map neighbourhood](../../assets/atlas/collectibles/jaune-6-eastern-roof-edge-sun-stone/map-neighbourhood.jpg) | Neighbourhood view locating the roof in eastern Jaune Sector 6. | `1000036217.jpg` |
 | [Map close](../../assets/atlas/collectibles/jaune-6-eastern-roof-edge-sun-stone/map-close.jpg) | Close view marking the southeast edge of the eastern building complex. | `1000036218.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/jaune-6-eastern-roof-edge-sun-stone/pickup-confirmation.jpg) | The game confirms Sun Stone ×1 at the roof edge. | `1000036219.jpg` |
+
+## Colorful Screw — roof northwest of Wild Zone 11
+
+Collectible find 93. Look on the pale rooftop beside the northwest corner of Wild Zone 11, overlooking Saison Canal. The purple beam is near the roof edge, beyond the pink Mega Shard clusters. The last photo confirms Colorful Screw ×1. This is the existing Atlas Screw #69; the photos show the roof and pickup, not the full route up from street level.
+
+[Atlas Screw #69](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/index.html?screw=69#items)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/approach.jpg) | Purple pickup beam on a pale roof with pink Mega Shard clusters. | `1000036220.jpg` |
+| [Map wide](../../assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/map-wide.jpg) | City view showing the player northwest of Wild Zone 11. | `1000036221.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/map-neighbourhood.jpg) | Neighbourhood map showing the building by the north bank of Saison Canal. | `1000036222.jpg` |
+| [Map close](../../assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/map-close.jpg) | Close view of the roof beside the northwest corner of Wild Zone 11. | `1000036223.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/wz11-northwest-canal-roof-colorful-screw/pickup-confirmation.jpg) | The game confirms Colorful Screw ×1 at the roof edge overlooking the canal. | `1000036225.jpg` |
