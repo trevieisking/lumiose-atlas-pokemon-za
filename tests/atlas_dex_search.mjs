@@ -229,3 +229,24 @@ for(const q of ["TM8","TM008","TM 008","where is thunder wave","Thunder Wave pho
  if(q.toLowerCase().startsWith('tm')) assert.ok(hits.some(r=>r.href==='items.html#tm-008'),q);
 }
 console.log('Thunder Wave photo lookups passed');
+
+for (const [id, queries] of [["topic-unlock-roto-glide",["roto glide","how to unlock roto glide","when do i get roto glide","how to glide in pokemon legends za"]],["topic-white-rooftop-web",["white web bridge","how to open white web bridge","what move opens spider webs"]]]) {
+  for (const q of queries) {
+    const hit = rank(rows,q)[0];
+    assert.equal(hit?.id,id,q);
+    assert.equal(hit.href,'walkthrough.html#mission-16',q);
+  }
+}
+const powerGemPhoto = 'collectible-fieldbook.html#vert-9-hotel-z-rooftop-power-gem';
+for (const [q,first] of [['Power Gem','items.html#tm-019'],['TM19',powerGemPhoto],['TM019',powerGemPhoto],['Power Gem photos',powerGemPhoto]]) {
+  const hits = rank(rows,q);
+  assert.equal(hits[0]?.href,first,q);
+  assert.match(hits[0].summary,/ladder.*Roto-Glide.*white web bridge/,q);
+  assert.ok(hits.some(hit=>hit.href===powerGemPhoto),q);
+  if (q !== 'Power Gem photos') assert.ok(hits.some(hit=>hit.href==='items.html#tm-019'),q);
+}
+for (const [q,href] of [
+  ['Main Mission 15','walkthrough.html#mission-15'],['Main Mission 16','walkthrough.html#mission-16'],
+  ['Side Mission 9','side-missions.html#quest-9'],['Screw 19','index.html?screw=19#items'],
+]) assert.equal(rank(rows,q)[0]?.href,href,q);
+console.log('Rooftop access and Power Gem lookups passed');

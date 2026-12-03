@@ -173,6 +173,13 @@ def build(dist):
         add(f'mission-{n}', 'mission', f'Main Mission {n:02}: {title}', route,
             f'walkthrough.html#mission-{n}', f'mission {n}', f'#{n:02}', 'story walkthrough', *headings)
 
+    add("topic-unlock-roto-glide", 'topic', "Unlock Roto-Glide",
+        "After the Main Mission 15 Hotel Z strategy meeting, climb the courtyard ladder and meet Urbain or Taunie at the start of the Beedrill route. Walk off a roof edge and press A while falling.",
+        'walkthrough.html#mission-16', "roto glide", "how to unlock roto glide", "when do i get roto glide", "how to glide in pokemon legends za")
+    add("topic-white-rooftop-web", 'topic', "Open white rooftop web bridges",
+        "Target the centre of a bunched rooftop web and hit it with a damaging ranged move. If the web is already stretched flat, walk across.",
+        'walkthrough.html#mission-16', "white web bridge", "how to open white web bridge", "what move opens spider webs")
+
     for record in load('side-guide.json'):
         n, name = record['number'],record['name']
         label = f'{int(n):03}' if n.isdigit() else n
@@ -426,12 +433,12 @@ def build(dist):
             continue
         if isinstance(note,list): note = ' '.join(note)
         add(f'photo-{p["id"]}', 'item', p.get('title') or join(name,area),
-            ('Rooftop west of Hotel Z toward the Stone Emporium. Photos show the white web crossing and confirm the Power Gem pickup.' if p['id'] == 'vert-9-hotel-z-rooftop-power-gem' else
-                acquisitions[PHOTO_TMS[p['id']]]['directions'] if p['id'] in PHOTO_TMS else
+            (acquisitions[PHOTO_TMS[p['id']]]['directions'] if p['id'] in PHOTO_TMS else
                 join(area,note) if note else join(area,'Open the verified photo location and approach notes.')),
             f'collectible-fieldbook.html#{p["id"]}', name,area,'photographs screenshot fieldbook',
             p.get('category'), 'photos gallery' if p.get('fieldFind') in (71, 72, 73) else '',
-            *(["where is thunder wave","Thunder Wave photos","Hotel Z courtyard TM"] if p['id'] == 'vert-8-hotel-z-courtyard-thunder-wave' else ()))
+            *(["where is thunder wave","Thunder Wave photos","Hotel Z courtyard TM"] if p['id'] == 'vert-8-hotel-z-courtyard-thunder-wave' else ()),
+            *(['Power Gem photos', 'Hotel Z rooftop TM'] if p['id'] == 'vert-9-hotel-z-rooftop-power-gem' else ()))
     for p in load('screw-areas.json'):
         n = p['number']
         add(f'screw-{n}','item',f'Colorful Screw #{n}',join(p.get('district'),p.get('location'),'Approximate checklist clue.'),

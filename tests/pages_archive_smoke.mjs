@@ -215,6 +215,7 @@ try {
       await page.locator("dialog[open]").getByRole("button",{name:"Close",exact:true}).click();
     }
     await page.goto(v48 + "items.html#tm-019");
+    assert.match(await page.locator("#tm-019").innerText(),/ladder.*Roto-Glide.*white web bridge/);
     await page.locator("#tm-019").getByRole("link",{name:"See Power Gem pickup photos"}).click();
     assert.equal(new URL(page.url()).hash,"#vert-9-hotel-z-rooftop-power-gem");
     for (const slug of ["vert-9-hotel-z-rooftop-power-gem","bleu-3-aymlis-park-scaffold-colorful-screw"]) {
@@ -226,6 +227,12 @@ try {
       await page.waitForFunction(() => document.querySelector("dialog[open] img")?.naturalWidth > 0);
       await page.locator("dialog[open]").getByRole("button",{name:"Close",exact:true}).click();
     }
+    await page.goto(v48 + "collectible-fieldbook.html#vert-9-hotel-z-rooftop-power-gem");
+    const powerGem = page.locator("#vert-9-hotel-z-rooftop-power-gem");
+    if (!(await powerGem.evaluate(el => el.open))) await powerGem.locator("summary").click();
+    await powerGem.getByRole("link",{name:"Glide and web bridge help"}).click();
+    await page.waitForURL("**/walkthrough.html#mission-16");
+    assert.match(await page.locator("#mission-16").innerText(),/bunched up.*damaging ranged move.*stretched flat/);
     for (const [n, name, slug, count] of [[8,"Thunder Wave","vert-8-hotel-z-courtyard-thunder-wave",5],[62,"Flamethrower","wz17-north-rooftop-flamethrower",5],[74,"Shadow Ball","coulant-waterway-rooftop-shadow-ball",5],[101,"Electroweb","bleu-7-courtyard-electroweb",4]]) {
       const tm = "tm-" + String(n).padStart(3,"0");
       await page.goto(v48 + "items.html#" + tm);
