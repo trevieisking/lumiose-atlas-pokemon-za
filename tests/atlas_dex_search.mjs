@@ -250,3 +250,11 @@ for (const [q,href] of [
   ['Side Mission 9','side-missions.html#quest-9'],['Screw 19','index.html?screw=19#items'],
 ]) assert.equal(rank(rows,q)[0]?.href,href,q);
 console.log('Rooftop access and Power Gem lookups passed');
+
+for(const q of ["TM52","TM052","TM 052","Earth Power photos","Wild Zone 15 Earth Power","where is earth power","Café Ultimo rooftop TM"]) {
+  const hits=rank(rows,q);
+  assert.equal(hits[0]?.href,'collectible-fieldbook.html#wz15-cafe-ultimo-rooftop-earth-power',q);
+  assert.match(hits[0].summary,/Holovator.*Side Mission 80.*upper Wild Zone 15 gate.*hedge/,q);
+  if(q.startsWith("TM")) assert.ok(hits.some(r=>r.href==='items.html#tm-052'),q);
+}
+console.log("Earth Power photo and rooftop lookups passed");

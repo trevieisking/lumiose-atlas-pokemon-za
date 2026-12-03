@@ -233,7 +233,7 @@ try {
     await powerGem.getByRole("link",{name:"Glide and web bridge help"}).click();
     await page.waitForURL("**/walkthrough.html#mission-16");
     assert.match(await page.locator("#mission-16").innerText(),/bunched up.*damaging ranged move.*stretched flat/);
-    for (const [n, name, slug, count] of [[8,"Thunder Wave","vert-8-hotel-z-courtyard-thunder-wave",5],[62,"Flamethrower","wz17-north-rooftop-flamethrower",5],[74,"Shadow Ball","coulant-waterway-rooftop-shadow-ball",5],[101,"Electroweb","bleu-7-courtyard-electroweb",4]]) {
+    for (const [n, name, slug, count] of [[8,"Thunder Wave","vert-8-hotel-z-courtyard-thunder-wave",5],[52,"Earth Power","wz15-cafe-ultimo-rooftop-earth-power",5],[62,"Flamethrower","wz17-north-rooftop-flamethrower",5],[74,"Shadow Ball","coulant-waterway-rooftop-shadow-ball",5],[101,"Electroweb","bleu-7-courtyard-electroweb",4]]) {
       const tm = "tm-" + String(n).padStart(3,"0");
       await page.goto(v48 + "items.html#" + tm);
       await page.locator("#" + tm).getByRole("link",{name:"See " + name + " photos",exact:true}).click();
@@ -248,9 +248,11 @@ try {
     }
     await page.goto(v48 + "sector-maps.html#vert-8");
     assert.equal(await page.locator("#vert-8").getByRole("link",{name:"TM008 Thunder Wave courtyard photos"}).getAttribute("href"),"collectible-fieldbook.html#vert-8-hotel-z-courtyard-thunder-wave");
+    await page.goto(v48 + "maps.html#zone-15");
+    assert.equal(await page.locator("#zone-15").getByRole("link",{name:"TM052 Earth Power rooftop photos"}).getAttribute("href"),"collectible-fieldbook.html#wz15-cafe-ultimo-rooftop-earth-power");
     const galleryData = await (await fetch(v48 + "collectible-photo-register.json")).json();
-    assert.equal(galleryData.counts.photos,366);
-    assert.equal(galleryData.counts.collectibleFinds,74);
+    assert.equal(galleryData.counts.photos,371);
+    assert.equal(galleryData.counts.collectibleFinds,75);
     assert.ok(galleryData.entries.slice(-5).every(e => e.atlasCoordinate === null && e.canonicalChecklistId === null));
     const galleryIndex = await (await fetch(v48 + "atlas-search-index.json")).json();
     assert.equal(galleryIndex.entries.find(e => e.id === "photo-vert-9-hotel-z-rooftop-power-gem").tmNumber,19);

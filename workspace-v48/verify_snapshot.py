@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 asset_paths = set()
 manifest = json.loads((DIST / "collectible-photo-register.json").read_text(encoding="utf-8"))
-assert manifest["counts"]["photos"] == 366 and len(manifest["entries"]) == 75
+assert manifest["counts"]["photos"] == 371 and len(manifest["entries"]) == 76
 fieldbook = (DIST / "collectible-fieldbook.html").read_text(encoding="utf-8")
 for entry in manifest["entries"]:
     assert entry.get("atlasCoordinate") is None
@@ -22,13 +22,13 @@ for entry in manifest["entries"]:
         assert (DIST / path).is_file() and path in fieldbook
         assert path not in asset_paths, path
         asset_paths.add(path)
-        if entry.get("fieldFind") in (66, 67, 68, 69, 70, 71, 72, 73, 74):
+        if entry.get("fieldFind") in (66, 67, 68, 69, 70, 71, 72, 73, 74, 75):
             assert entry["canonicalChecklistId"] is None
             assert sha256((DIST / path).read_bytes()).hexdigest() == image["sha256"], path
-assert len(asset_paths) == 366
+assert len(asset_paths) == 371
 baseline_assets = ROOT.parent / "assets/atlas/collectibles"
 if baseline_assets.is_dir():
-    new_asset_paths = {photo["path"] for entry in manifest["entries"] if entry.get("fieldFind") in (66, 67, 68, 69, 70, 71, 72, 73, 74) for photo in entry["photos"]}
+    new_asset_paths = {photo["path"] for entry in manifest["entries"] if entry.get("fieldFind") in (66, 67, 68, 69, 70, 71, 72, 73, 74, 75) for photo in entry["photos"]}
     assert len(new_asset_paths) == 43
     for path in asset_paths - new_asset_paths:
         assert (ROOT.parent / path).is_file() and (DIST / path).read_bytes() == (ROOT.parent / path).read_bytes(), path
@@ -128,7 +128,7 @@ side4 = next(q for q in json.loads((DIST / "side-guide.json").read_text(encoding
 assert len(side4["solution"]) == 2 and "Optional after the battle" in side4["solution"][1]
 for f in ("side-missions.html", "journey.html", "atlas-mission-guidance.js"):
     assert (DIST / f).read_text(encoding="utf-8").count(side4["solution"][1]) == 1, f
-for entry in (e for e in manifest["entries"] if e.get("fieldFind") in (66, 67, 68, 69, 70, 71, 72, 73, 74)):
+for entry in (e for e in manifest["entries"] if e.get("fieldFind") in (66, 67, 68, 69, 70, 71, 72, 73, 74, 75)):
     assert entry["evidenceStatus"] == ("gift_npc_photographed" if entry["fieldFind"] == 73 else "pickup_confirmed")
     slug = entry["id"]
     assert fieldbook.count('id="' + slug + '"') == 1
