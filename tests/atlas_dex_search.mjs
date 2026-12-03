@@ -115,7 +115,7 @@ for(const [query,id,answer] of [
 }
 
 const screwPhotos=rows.filter(r=>r.screwPhotoFind);
-assert.equal(screwPhotos.length,27);
+assert.equal(screwPhotos.length,29);
 for(const photo of screwPhotos){
   assert.doesNotMatch(photo.summary,/^Collectible find|^Pickup notification/i);
   assert.equal(rank(rows,'screw find '+photo.screwPhotoFind)[0]?.id,photo.id);
