@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 410 photographs across 83 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 410 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 419 photographs across 85 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 419 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1614,3 +1614,30 @@ Collectible find 83. From the Jaune Sector 4 Holovator on Hibernal Avenue, take 
 | [Map close](../../assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/map-close.jpg) | Close map showing the building just north of Jaune Plaza. | `1000036173.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/pickup-confirmation.jpg) | The game confirms Colorful Screw ×1 beside the stacked crates. | `1000036174.jpg` |
 | [Roof opening](../../assets/atlas/collectibles/jaune-5-roof-opening-colorful-screw/roof-opening.jpg) | View from the roof edge into the open rectangular courtyard; the ladder reaches up to the rim. | `1000036175.jpg` |
+
+## Jaune Sector 4 southwestern roof: Ultra Ball and Zinc
+
+[Jaune Sector 4 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-4.html). One ladder route, two pickups on different levels. These are not the Pokémon Center roof Ultra Ball or the Zinc below Protein on the scaffold.
+
+### Ultra Ball — tiled roof beside the ladder
+
+Collectible find 84. On the southwestern roof complex in Jaune Sector 4, across Hibernal Avenue from Restaurant Le Wow, look for the tiled terrace with a dark door and a wall ladder. Collect the Ultra Ball by the door on the tiled level before heading up to the Zinc. This is separate from the Ultra Ball on the Pokémon Center rooftop garden.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/jaune-4-southwest-roof-ultra-ball/approach.jpg) | Two pickup beams are visible near the door and ladder: one on the tiled terrace, and one higher up. | `1000036176.jpg` |
+| [Map wide](../../assets/atlas/collectibles/jaune-4-southwest-roof-ultra-ball/map-wide.jpg) | City overview showing Jaune Sector 4 north of Wild Zone 8. | `1000036177.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-4-southwest-roof-ultra-ball/map-neighbourhood.jpg) | Neighbourhood view showing the roof across Hibernal Avenue from Restaurant Le Wow. | `1000036178.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-4-southwest-roof-ultra-ball/map-close.jpg) | The marker is on the southwest building in Jaune Sector 4. | `1000036179.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-4-southwest-roof-ultra-ball/pickup-confirmation.jpg) | The game confirms Ultra Ball ×1 beside the dark door and lit window. | `1000036180.jpg` |
+
+### Zinc — upper roof above the tiled terrace
+
+Collectible find 85. Use the ladder from the tiled southwestern roof terrace by the dark door. The Zinc is on the higher roof. At the pickup, the blue-domed building is visible across the street. This is separate from the Zinc below Protein on the nearby Hibernal Avenue scaffold.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Map wide](../../assets/atlas/collectibles/jaune-4-southwest-upper-roof-zinc/map-wide.jpg) | City map showing the same southwestern Jaune Sector 4 block. | `1000036181.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/jaune-4-southwest-upper-roof-zinc/map-neighbourhood.jpg) | Neighbourhood map showing the player across from Restaurant Le Wow. | `1000036182.jpg` |
+| [Map close](../../assets/atlas/collectibles/jaune-4-southwest-upper-roof-zinc/map-close.jpg) | Close view places the player slightly southwest of the Ultra Ball on the same building. | `1000036183.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/jaune-4-southwest-upper-roof-zinc/pickup-confirmation.jpg) | The game confirms Zinc ×1 on the higher roof by its edge. | `1000036184.jpg` |

@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 26,
+    "item": 28,
     "screw": 29,
     "access": 1,
-    "collectibleFinds": 83,
-    "photos": 410
+    "collectibleFinds": 85,
+    "photos": 419
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -6046,17 +6046,204 @@
           "description": "View from the roof edge into the open rectangular courtyard; the ladder reaches up to the rim."
         }
       ]
+    },
+    {
+      "id": "jaune-4-southwest-roof-ultra-ball",
+      "fieldFind": 84,
+      "category": "item",
+      "name": "Ultra Ball",
+      "title": "Ultra Ball — Jaune Sector 4 southwestern tiled roof beside the ladder",
+      "location": "Jaune Sector 4 southwestern roof complex opposite Restaurant Le Wow",
+      "level": "tiled roof beside the ladder",
+      "notes": "On the southwestern roof complex in Jaune Sector 4, across Hibernal Avenue from Restaurant Le Wow, look for the tiled terrace with a dark door and a wall ladder. Collect the Ultra Ball by the door on the tiled level before heading up to the Zinc. This is separate from the Ultra Ball on the Pokémon Center rooftop garden.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-4.html",
+          "note": "The independent sector survey lists both Ultra Ball and Zinc on this southwestern roof as distinct from other nearby pickups."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 84,
+          "originalFilename": "1000036176.jpg",
+          "sha256": "d6dc6bd85ca61524f8f5f94ec62414124daf24242d5b12dfac7f227541d77a02",
+          "gitBlob": "f212122beed6803e159d9ead15257aa374790519",
+          "bytes": 495295,
+          "dimensions": [
+            2048,
+            1111
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-southwest-roof-ultra-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Two pickup beams are visible near the door and ladder: one on the tiled terrace, and one higher up."
+        },
+        {
+          "fieldFind": 84,
+          "originalFilename": "1000036177.jpg",
+          "sha256": "1f2f93f7b09e315fde70c14718592dcb53b2d290ef7b19a66e08b428f13f473a",
+          "gitBlob": "022869154127a5aa7a92bc60ae40733a46638f8c",
+          "bytes": 576043,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-southwest-roof-ultra-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview showing Jaune Sector 4 north of Wild Zone 8."
+        },
+        {
+          "fieldFind": 84,
+          "originalFilename": "1000036178.jpg",
+          "sha256": "d8c47cda331d75f92941980882dcd164dae697b082e164298ca0d71a28f4c2df",
+          "gitBlob": "d78d34a1a68c1a3c7909e2da292bd546be8289a7",
+          "bytes": 544172,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-southwest-roof-ultra-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view showing the roof across Hibernal Avenue from Restaurant Le Wow."
+        },
+        {
+          "fieldFind": 84,
+          "originalFilename": "1000036179.jpg",
+          "sha256": "f4f484c3dda1b0f6e3b1d32fc063130a9c13d5fb349b251d3ac076cc0300c49e",
+          "gitBlob": "d65094e1588856fdcad695ddbc6e5e1361ce51a5",
+          "bytes": 406271,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-southwest-roof-ultra-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "The marker is on the southwest building in Jaune Sector 4."
+        },
+        {
+          "fieldFind": 84,
+          "originalFilename": "1000036180.jpg",
+          "sha256": "7a748cad4d0352252252dcb1fd17bf50848c20ec7e70814412aeadbf2523ce51",
+          "gitBlob": "b305044ff48e3a3550ef03fc641a91ed1b8cf2d8",
+          "bytes": 421236,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-southwest-roof-ultra-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Ultra Ball ×1 beside the dark door and lit window."
+        }
+      ]
+    },
+    {
+      "id": "jaune-4-southwest-upper-roof-zinc",
+      "fieldFind": 85,
+      "category": "item",
+      "name": "Zinc",
+      "title": "Zinc — Jaune Sector 4 southwestern upper roof above the tiled terrace",
+      "location": "Jaune Sector 4 southwestern roof complex opposite Restaurant Le Wow",
+      "level": "upper roof above the tiled terrace",
+      "notes": "Use the ladder from the tiled southwestern roof terrace by the dark door. The Zinc is on the higher roof. At the pickup, the blue-domed building is visible across the street. This is separate from the Zinc below Protein on the nearby Hibernal Avenue scaffold.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/jaune-sector-4.html",
+          "note": "The independent sector survey lists both Ultra Ball and Zinc on this southwestern roof as distinct from other nearby pickups."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "sharedApproach": "assets/atlas/collectibles/jaune-4-southwest-roof-ultra-ball/approach.jpg",
+      "photos": [
+        {
+          "fieldFind": 85,
+          "originalFilename": "1000036181.jpg",
+          "sha256": "b263d5d3f5f560da46890896b0051db5e138a56283f66372eea864f53753e2d8",
+          "gitBlob": "81cf5d0aad5f347d49ab615b993e75075a88a044",
+          "bytes": 577065,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-southwest-upper-roof-zinc/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map showing the same southwestern Jaune Sector 4 block."
+        },
+        {
+          "fieldFind": 85,
+          "originalFilename": "1000036182.jpg",
+          "sha256": "f7e47cda4e613a1985f62b6d998ca95d55739a0827c15e9f8d3c0c4374f2153e",
+          "gitBlob": "2b570d960e095a6c7238eaec598ee060d228f872",
+          "bytes": 541158,
+          "dimensions": [
+            2048,
+            1119
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-southwest-upper-roof-zinc/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map showing the player across from Restaurant Le Wow."
+        },
+        {
+          "fieldFind": 85,
+          "originalFilename": "1000036183.jpg",
+          "sha256": "077d4c6cacbd79e43f6ac818c0f3539c7587343b45880ea320e6100aba49a580",
+          "gitBlob": "8bb4aa3b491194237b4ce785f3b089e261eca9ca",
+          "bytes": 401171,
+          "dimensions": [
+            2048,
+            1119
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-southwest-upper-roof-zinc/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close view places the player slightly southwest of the Ultra Ball on the same building."
+        },
+        {
+          "fieldFind": 85,
+          "originalFilename": "1000036184.jpg",
+          "sha256": "1da27652b8636f3b7142cc27a3e1c0f7b74906d157aa1b5a1ceef3c343dbc147",
+          "gitBlob": "6a6f8c4b6a75f636c82de245088e7c31e5010a3e",
+          "bytes": 748383,
+          "dimensions": [
+            2048,
+            1103
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/jaune-4-southwest-upper-roof-zinc/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Zinc ×1 on the higher roof by its edge."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      83,
-      83
+      84,
+      85
     ],
-    "photos": 6,
-    "verifiedOriginalGitBlobMatches": 6,
+    "photos": 9,
+    "verifiedOriginalGitBlobMatches": 9,
     "sourcePRRemainsOpen": true,
-    "previousHead": "4f35ab66cbc15d7112acbcf81a4cf2af2631ad27"
+    "previousHead": "4b6118b028d4d678e309e11158e8103286791a1a"
   }
 }
