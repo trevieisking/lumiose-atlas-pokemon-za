@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 469 photographs across 95 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 469 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 474 photographs across 96 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 474 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -1781,3 +1781,17 @@ Collectible find 95. In the grassy area just west of Restaurant Le Nah, go up th
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/map-neighbourhood.jpg) | Neighbourhood view of Restaurant Le Nah and the Vert Sector 6 green space. | `1000036233.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/map-close.jpg) | Close map locating the stairway in the eastern grassy area. | `1000036234.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-6-le-nah-stair-fence-burn-heal/pickup-confirmation.jpg) | The game confirms Burn Heal ×1 at the corner of the iron railing. | `1000036235.jpg` |
+
+## Paralyze Heal — Vert Sector 6 fence south of the gazebo
+
+Collectible find 96. Go just south of the gazebo in the Vert Sector 6 green space. Find the bench by the iron railing, then look at the foot of the square stone corner post behind the bench. The final photo confirms Paralyze Heal ×1. This is separate from the Paralyze Heal in the alley off South Boulevard.
+
+[Vert Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-6-south-gazebo-fence-paralyze-heal/approach.jpg) | Red pickup beam at the stone post where the iron fence turns, behind the bench. | `1000036236.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-6-south-gazebo-fence-paralyze-heal/map-wide.jpg) | City view showing the player south of Wild Zone 11 and north of Wild Zone 17. | `1000036237.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-6-south-gazebo-fence-paralyze-heal/map-neighbourhood.jpg) | Neighbourhood view placing the player southwest of Restaurant Le Nah. | `1000036238.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-6-south-gazebo-fence-paralyze-heal/map-close.jpg) | Close map placing the pickup south of the Vert Sector 6 gazebo. | `1000036239.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-south-gazebo-fence-paralyze-heal/pickup-confirmation.jpg) | The game confirms Paralyze Heal ×1 at the stone corner post. | `1000036240.jpg` |
