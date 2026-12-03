@@ -365,6 +365,30 @@ In the adjacent **100 Ultra Balls** card, keep the distinction from universal co
 **Evidence and acceptance:** [Gamepedia’s Japanese respawn guide](https://gamepedia.jp/pokemon-legends-z-a/archives/11555) lists fixed item balls and TMs among non-respawning pickups; its [Japanese TM instructions](https://gamepedia.jp/pokemon-legends-z-a/items/2619) confirm reuse. [Dexerto’s English gameplay guide](https://www.dexerto.com/wikis/pokemon-legends-z-a/how-to-teach-pokemon-new-moves/) confirms the Satchel’s TMs tab, and [Pokébip’s French Vert Plaza guide](https://www.pokebip.com/page/jeux-video/legendes-pokemon-z-a/guide-des-lieux/place-verte) separates fixed pickups from ground sparkles. Add one note beside the TM catalogue with a dedicated anchor; link it from the Fieldbook. Each of the four queries should open that note, while TM002, TM007 and Waterfall should still open their existing exact routes. No change to pickup locations or pins.
 
 
+### Separate Fieldbook photo order from in-game TM numbers
+
+**Verified 2026-12-03 23:56 UTC for the 4 December 00:00 UK scan · main `3499ba44f053b9e1c54d988bd4d66ceaa57f829f` · checked-in Item Atlas and Fieldbook, no new playtest.** The [X-Scissor photo card](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/collectible-fieldbook.html#wild-zone-13-x-scissor-rouge-7) calls it the “thirteenth Technical Machine (TM)” but its in-game number is [TM081](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/items.html#tm-081); [TM013 is Ice Beam](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/items.html#tm-013), whose card similarly says “fifth”. Counted 14 photo cards using this inventory wording; Dazzling Gleam already clarifies “in this photographic collection”, while 13 omit that qualifier. Use the in-game TM code next to the move name. Keep the Field catalogue find IDs unchanged and label any retained photo ordinal as collection order.
+
+| Photo find | Move | In-game code |
+| --- | --- | --- |
+| 020 | Dazzling Gleam | TM092 |
+| 021 | Bullet Seed | TM040 |
+| 022 | Night Slash | TM034 |
+| 023 | Power-Up Punch | TM018 |
+| 024 | Ice Beam | TM013 |
+| 025 | Work Up | TM103 |
+| 026 | Swift | TM027 |
+| 027 | Psychic | TM063 |
+| 028 | Water Pulse | TM041 |
+| 029 | Rock Tomb | TM036 |
+| 030 | Fire Spin | TM072 |
+| 031 | Aerial Ace | TM022 |
+| 032 | X-Scissor | TM081 |
+| 034 | Dragon Pulse | TM075 |
+
+**X-Scissor route text:** The Item Atlas already says to burn the brambles near the stumps, but the linked photo directions still call obstacle clearing unverified. Carry the short, source-backed cue into the photo card: in Wild Zone 13, look by the stumps on the grassy strip and clear the brambles with a Fire-type move to reach the gold ball. The five existing photos can stay; no reshoot or pin needed. [GameWith's Japanese illustrated TM081 route](https://gamewith.jp/pokemon-za/524676) and [Pokébip’s French CT081 list](https://www.pokebip.com/page/jeux-video/legendes-pokemon-z-a/liste-ct) both show or describe the brambles, and [Raider King’s English walkthrough](https://raiderking.com/pokemon-legends-z-a-all-tms-locations/#X-Scissor) confirms Fire works. **Acceptance:** TM081 and TM013 show the correct separate move numbers on their photo cards, all fourteen cards use the in-game numbers, and X-Scissor readers can see the bramble cue from either route.
+
+
 ## Research review — Wild Zone map links should open the selected zone
 
 1 December 2026. In v48 revision `080a4170df8ed16e3d6c4edc7af5516dcdeaa1ef`, all 20 “Show Poké Ball pins” links on the [Wild Zone overview](workspace-v48/dist/maps.html#zone-1) lead to the same `index.html#maps` address. On a fresh load, [the map app](workspace-v48/dist/app.js) has no zone selected and prompts “Choose a numbered zone”; it does not know which card the player tapped. Pass the zone number in the link, and on load select that zone and show its existing nearby pins. Check Zones 1, 12 and 20 from a fresh tab, and retain the generic map link as the unselected view. All 20 area-specific item checklist anchors and all 337 registered photo paths were present in this source pass. Do not change pin positions, evidence status, photos or progress keys.
