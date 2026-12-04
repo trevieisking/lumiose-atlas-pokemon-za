@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 56,
+    "item": 57,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 114,
-    "photos": 563
+    "collectibleFinds": 115,
+    "photos": 568
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -9152,17 +9152,118 @@
           "description": "The game confirms Poké Ball ×1 beside the railing opposite the dormer."
         }
       ]
+    },
+    {
+      "id": "vert-8-hotel-z-surrounding-roof-super-potion",
+      "fieldFind": 115,
+      "category": "item",
+      "name": "Super Potion",
+      "title": "Super Potion — Vert Sector 8 rooftop corner beside Hotel Z",
+      "location": "Vert Sector 8, paved roof corner northwest of the Hotel Z marker",
+      "level": "Roof of surrounding building, not the hotel roof itself",
+      "notes": "On the roof of the building that wraps around Hotel Z, go to the paved corner northwest of the hotel marker. Look where the outer ledge meets the tall sloping roof wall. The final photo confirms Super Potion ×1 at that corner. The sector field survey lists Roto-Glide for this northern rooftop pickup; the photos show the spot, not the route up. This is separate from the Poké Ball in the fenced rooftop garden and the nearby Hyper Potion on the green metal roof.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-8.html",
+          "note": "The firsthand sector survey lists a Super Potion on the north side of the roof surrounding Hotel Z, reached using Roto-Glide."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 115,
+          "originalFilename": "1000036367.jpg",
+          "sha256": "77031a8ee7b5c107d31e41c8b3d0906a713823909f0001b30d44ea6f7f6bbdcf",
+          "gitBlob": "95d969f634b0acb84c6ec24283b65faccb5f2807",
+          "bytes": 521986,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-surrounding-roof-super-potion/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red beam at the paved roof corner where the sloping wall meets the outer ledge."
+        },
+        {
+          "fieldFind": 115,
+          "originalFilename": "1000036368.jpg",
+          "sha256": "559cdc6df705ac3a6a03d3f3b5d4e08e9189f2842cc6a31d03c951ed5b958a54",
+          "gitBlob": "27d61aa418cc6c018b915e56e28014ce4e6485a4",
+          "bytes": 469859,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-surrounding-roof-super-potion/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City view places the player beside Hotel Z."
+        },
+        {
+          "fieldFind": 115,
+          "originalFilename": "1000036369.jpg",
+          "sha256": "10f25ca7bb3a4cb895d0f6a2f50ed8d7e98370a5ee767eb00ff705a9df80021d",
+          "gitBlob": "f6152ec779c9a38a26857e6981c5c02146e1b5e8",
+          "bytes": 507277,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-surrounding-roof-super-potion/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view locates the player northwest of the hotel marker in Vert Sector 8."
+        },
+        {
+          "fieldFind": 115,
+          "originalFilename": "1000036370.jpg",
+          "sha256": "32d9284c2a77ad6226bd94ab39088746395488ecf74905e0556cd8620266bb4a",
+          "gitBlob": "eb7f8f11fcdd82d34ce8811fc7880cdc9fb63562",
+          "bytes": 403569,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-surrounding-roof-super-potion/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close view shows the corner of the building that wraps around Hotel Z."
+        },
+        {
+          "fieldFind": 115,
+          "originalFilename": "1000036371.jpg",
+          "sha256": "8249f6e80a2fddab144ffddfbef73386189c632dbe0d656fb8eb72e074e5b3e2",
+          "gitBlob": "fb5eb8ee1b6560e12de84e5add3dfe166cdaa053",
+          "bytes": 577009,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-surrounding-roof-super-potion/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Super Potion ×1 beside the sloping wall."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      114,
-      114
+      115,
+      115
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "03225e0c3dce37c82e2fa7dd805711f160efa537"
+    "previousHead": "5095578cc225bae6d59f80e75c98bd332236c8b9"
   }
 }

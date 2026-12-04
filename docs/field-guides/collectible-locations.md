@@ -2046,3 +2046,17 @@ Collectible find 114. Look for the fenced rooftop garden immediately north of Ho
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-8-hotel-z-rooftop-garden-poke-ball/map-neighbourhood.jpg) | The neighbourhood map shows the garden on the north side of the hotel block, west of Vert Street. | `1000036364.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-8-hotel-z-rooftop-garden-poke-ball/map-close.jpg) | The close map shows the rooftop corner above the Hotel Z icon. | `1000036365.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-8-hotel-z-rooftop-garden-poke-ball/pickup-confirmation.jpg) | The game confirms Poké Ball ×1 beside the railing opposite the dormer. | `1000036366.jpg` |
+
+## Super Potion — Vert Sector 8 rooftop corner beside Hotel Z
+
+Collectible find 115. On the roof of the building that wraps around Hotel Z, go to the paved corner northwest of the hotel marker. Look where the outer ledge meets the tall sloping roof wall. The final photo confirms Super Potion ×1 at that corner. The sector field survey lists Roto-Glide for this northern rooftop pickup; the photos show the spot, not the route up. This is separate from the Poké Ball in the fenced rooftop garden and the nearby Hyper Potion on the green metal roof.
+
+[Vert Sector 8 field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-8.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-8-hotel-z-surrounding-roof-super-potion/approach.jpg) | Red beam at the paved roof corner where the sloping wall meets the outer ledge. | `1000036367.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-8-hotel-z-surrounding-roof-super-potion/map-wide.jpg) | City view places the player beside Hotel Z. | `1000036368.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-8-hotel-z-surrounding-roof-super-potion/map-neighbourhood.jpg) | Neighbourhood view locates the player northwest of the hotel marker in Vert Sector 8. | `1000036369.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-8-hotel-z-surrounding-roof-super-potion/map-close.jpg) | Close view shows the corner of the building that wraps around Hotel Z. | `1000036370.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-8-hotel-z-surrounding-roof-super-potion/pickup-confirmation.jpg) | The game confirms Super Potion ×1 beside the sloping wall. | `1000036371.jpg` |
