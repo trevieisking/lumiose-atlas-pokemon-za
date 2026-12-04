@@ -828,6 +828,59 @@ try {
       assert.match(await ivor.innerText(),/Rock Slide/);
     }
     assert.deepEqual([...new Set(failedLocal)], [], "Broken local requests including sewers");
+    // Use a disposable two-tab context: both pages load before either edits.
+    const progressContext = await browser.newContext({
+      viewport:{width,height}, isMobile:name==="phone", hasTouch:name==="phone"
+    });
+    try {
+      await progressContext.route("**/*", r =>
+        r.request().url().startsWith(base) ? r.continue() : r.abort());
+      const [tabA,tabB] = await Promise.all([progressContext.newPage(),progressContext.newPage()]);
+      const openBoth = async fragment => Promise.all([tabA,tabB].map(p =>
+        p.goto(v48 + "index.html#" + fragment, {waitUntil:"domcontentloaded"})));
+      const tick = async (p, selector, checked) => {
+        const box=p.locator(selector).first();
+        await box.waitFor({state:"visible"});
+        // Capture the user's intended value even in the simultaneous test.
+        await box.evaluate((el,checked)=>{
+          el.checked=checked;
+          el.dispatchEvent(new Event("change",{bubbles:true}));
+        },checked);
+      };
+      const keys = [
+        ["walkthrough","lumiose-atlas-progress","[data-check='1']","[data-check='2']",1,2],
+        ["sidequests","lumiose-atlas-side-progress","[data-side-check='8']","[data-side-check='12']","8","12"],
+        ["items","lumiose-atlas-items","[data-pickup='1-1']","[data-pickup='1-10']","1-1","1-10"],
+        ["items","lumiose-atlas-screws","[data-screw='69']","[data-screw='70']",69,70],
+        ["legends","lumiose-atlas-legends","[data-legend-check='Zygarde']","[data-legend-check='Xerneas']","Zygarde","Xerneas"]
+      ];
+      const saved=async (key, expected) => tabA.waitForFunction(({key,expected})=>{
+        const actual=JSON.parse(localStorage.getItem(key)||"[]");
+        return actual.length===expected.length&&expected.every(n=>actual.includes(n));
+      }, {key,expected}, {timeout:5000});
+      for (const [view,key,left,right,leftId,rightId] of keys) {
+        await openBoth(view);
+        await tick(tabA,left,true);
+        await saved(key,[leftId]);
+        await tick(tabB,right,true);
+        await saved(key,[leftId,rightId]);
+        await tabA.waitForFunction(sel=>document.querySelector(sel)?.checked,right,{timeout:5000});
+        await tick(tabA,left,false);
+        await saved(key,[rightId]);
+        await tabB.reload({waitUntil:"domcontentloaded"});
+        await tabB.waitForFunction(({left,right})=>document.querySelector(left)?.checked===false&&document.querySelector(right)?.checked===true,{left,right},{timeout:5000});
+      }
+      // Two client writes overlap, then an explicit reset clears only the main checklist.
+      await openBoth("walkthrough");
+      await Promise.all([tick(tabA,"[data-check='1']",true), tick(tabB,"[data-check='3']",true)]);
+      await saved("lumiose-atlas-progress",[1,2,3]);
+      tabA.once("dialog",d=>d.accept());
+      await tabA.locator("#clearProgress").click();
+      await saved("lumiose-atlas-progress",[]);
+      await tick(tabB,"[data-check='4']",true);
+      await saved("lumiose-atlas-progress",[4]);
+      await saved("lumiose-atlas-side-progress",["12"]);
+    } finally { await progressContext.close(); }
     await page.close();
   }
 } finally { await browser?.close();server.kill(); }
