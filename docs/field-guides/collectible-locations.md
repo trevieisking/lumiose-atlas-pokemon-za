@@ -1892,3 +1892,17 @@ Collectible find 103. From the area between Restaurant Le Nah and Racine Constru
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-6-south-park-scaffold-rare-candy/map-neighbourhood.jpg) | Neighbourhood map shows the scaffold west of South Boulevard, north of Racine Construction. | `1000036306.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-6-south-park-scaffold-rare-candy/map-close.jpg) | Close map locates the scaffold at the south side of the building complex beside the park. | `1000036307.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-6-south-park-scaffold-rare-candy/pickup-confirmation.jpg) | The game confirms Rare Candy ×1 on the raised scaffold platform. | `1000036308.jpg` |
+
+## Great Ball — Vert Sector 6 blue gazebo roof
+
+Collectible find 104. Find the blue-domed gazebo on the southwest side of the Vert Sector 6 park. Approach from the roof of the building complex southeast of the gazebo, then cross to the blue roof and check its centre. The last photo confirms Great Ball ×1. The photos show the roof-to-roof approach, not the full climb from the street. This is separate from the Great Ball on the stream rock south of Wild Zone 11 and the one under the Vert Sector 7 bridge.
+
+[Vert Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/approach.jpg) | From the nearby green roof, the red pickup beam is visible at the centre of the blue gazebo dome. | `1000036309.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/map-wide.jpg) | City map marks the player south of Wild Zone 11, on the south side of the Vert Sector 6 park. | `1000036310.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/map-neighbourhood.jpg) | Neighbourhood map places the gazebo below the centre of Vert Sector 6, southwest of Restaurant Le Nah. | `1000036311.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/map-close.jpg) | Close map places the pickup by the southwest edge of the grassy area, north of Wild Zone 17. | `1000036312.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/pickup-confirmation.jpg) | The game confirms Great Ball ×1 on top of the blue gazebo. | `1000036313.jpg` |

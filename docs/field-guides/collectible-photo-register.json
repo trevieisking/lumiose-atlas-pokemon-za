@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 45,
+    "item": 46,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 103,
-    "photos": 508
+    "collectibleFinds": 104,
+    "photos": 513
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -8037,17 +8037,122 @@
           "description": "The game confirms Rare Candy ×1 on the raised scaffold platform."
         }
       ]
+    },
+    {
+      "id": "vert-6-southwest-gazebo-roof-great-ball",
+      "fieldFind": 104,
+      "category": "item",
+      "name": "Great Ball",
+      "title": "Great Ball — Vert Sector 6 blue gazebo roof",
+      "location": "Southwest corner of the Vert Sector 6 park, on the blue gazebo roof",
+      "level": "Gazebo roof",
+      "notes": "Find the blue-domed gazebo on the southwest side of the Vert Sector 6 park. Approach from the roof of the building complex southeast of the gazebo, then cross to the blue roof and check its centre. The last photo confirms Great Ball ×1. The photos show the roof-to-roof approach, not the full climb from the street. This is separate from the Great Ball on the stream rock south of Wild Zone 11 and the one under the Vert Sector 7 bridge.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The played survey identifies the gazebo roof pickup and the approach from the roof immediately southeast."
+        },
+        {
+          "url": "https://www.serebii.net/pokearth/lumiosecity/vertdistrict.shtml",
+          "note": "The Vert District table independently identifies a Great Ball in the park gazebo."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 104,
+          "originalFilename": "1000036309.jpg",
+          "sha256": "213a28b21b195cc467bef1ce85d5020af9b2ff5da4e764969015bd01eebaa744",
+          "gitBlob": "1b509966350cd23e182a489192920edf54fca260",
+          "bytes": 501998,
+          "dimensions": [
+            2048,
+            1115
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "From the nearby green roof, the red pickup beam is visible at the centre of the blue gazebo dome."
+        },
+        {
+          "fieldFind": 104,
+          "originalFilename": "1000036310.jpg",
+          "sha256": "2b03fa40c6a15a72df695f20300e29fcdfe98e5e8e030fd869a63eed377b14e8",
+          "gitBlob": "545549b188892096fac515aae0b89ad7ad8ee82e",
+          "bytes": 457726,
+          "dimensions": [
+            2048,
+            1132
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map marks the player south of Wild Zone 11, on the south side of the Vert Sector 6 park."
+        },
+        {
+          "fieldFind": 104,
+          "originalFilename": "1000036311.jpg",
+          "sha256": "6f9b2a2665ec6e27a6dd3c0c7769035c08a5ffa9f88e450b85dd3c95440d9c0a",
+          "gitBlob": "a42282edf8ec0d0084fc7c6217b03a1d114bccf2",
+          "bytes": 427856,
+          "dimensions": [
+            2048,
+            1121
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map places the gazebo below the centre of Vert Sector 6, southwest of Restaurant Le Nah."
+        },
+        {
+          "fieldFind": 104,
+          "originalFilename": "1000036312.jpg",
+          "sha256": "6650c192e18e7f0d267d3393001c4964b84de9a0c48b4cd7feb93bbb04e2f740",
+          "gitBlob": "08b5bb3d333be0c7e59fcbf44aaee4c54af8073d",
+          "bytes": 350872,
+          "dimensions": [
+            2048,
+            1092
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map places the pickup by the southwest edge of the grassy area, north of Wild Zone 17."
+        },
+        {
+          "fieldFind": 104,
+          "originalFilename": "1000036313.jpg",
+          "sha256": "06f7c95fbdd960cd23dde20967ed8ec141e75a8250ee63dec0de280e9d39752d",
+          "gitBlob": "0f4177ae73a5192925c82415f4c2d7a6ea3dd0f9",
+          "bytes": 787684,
+          "dimensions": [
+            2048,
+            1123
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Great Ball ×1 on top of the blue gazebo."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      102,
-      103
+      104,
+      104
     ],
-    "photos": 10,
-    "verifiedOriginalGitBlobMatches": 10,
+    "photos": 5,
+    "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "b9199be4cac455e10a04a14b82810a89f9438496"
+    "previousHead": "7e9800f80054e5360147c536dcb189093dff8227"
   }
 }
