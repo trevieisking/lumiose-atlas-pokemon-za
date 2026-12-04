@@ -45,25 +45,32 @@ function syncProgress(name){
  state[name]=readProgressList(progressGroups[name],state[name]);
  paintProgress(name);
 }
+const pendingProgressWrites=new Set();
 function applyProgress(name,operation){
  const group=progressGroups[name];
- const write=()=>{
+ const write=(refresh=true)=>{
+  if(!pendingProgressWrites.delete(write))return;
   const list=readProgressList(group,state[name]);
   operation(list);
   state[name]=list;
   try{localStorage.setItem(group.key,JSON.stringify([...list]))}catch{}
-  paintProgress(name);
+  if(refresh)paintProgress(name);
  };
- // Same-origin tabs serialize a read and the single intended change where locks exist.
- let started=false;
+ pendingProgressWrites.add(write);
+ // Serialize the fresh read and single edit when tabs share Web Locks.
  try{
   if(navigator.locks?.request){
-   navigator.locks.request(group.key,()=>{started=true;write()}).catch(()=>{if(!started)write()});
+   navigator.locks.request(group.key,()=>write()).catch(()=>write());
    return;
   }
  }catch{}
  write();
 }
+// A tap followed by immediate reload/navigation must not discard a queued edit.
+// Flush once using a fresh list; a later lock callback becomes a no-op.
+window.addEventListener('pagehide',()=>{
+ for(const write of pendingProgressWrites)write(false);
+});
 function toggleProgress(name,id,checked){
  applyProgress(name,list=>checked?list.add(id):list.delete(id));
 }
