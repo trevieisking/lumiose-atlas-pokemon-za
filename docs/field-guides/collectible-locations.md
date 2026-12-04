@@ -2074,3 +2074,16 @@ Collectible find 116. From Hotel Z, head west toward the Stone Emporium. Check t
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-9-east-sidewalk-planter-poke-ball/map-neighbourhood.jpg) | The neighbourhood view places it between Hotel Z and the Stone Emporium. | `1000036374.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-9-east-sidewalk-planter-poke-ball/map-close.jpg) | The close view shows the street along the east edge of Vert Sector 9. | `1000036375.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-9-east-sidewalk-planter-poke-ball/pickup-confirmation.jpg) | The game confirms Poké Ball ×1 beside the planter and arched windows. | `1000036376.jpg` |
+
+## Pearl — Vert Sector 9 courtyard east exit
+
+Collectible find 117. In the large Vert Sector 9 courtyard west of Hotel Z, take the path out to the east, toward the hotel. Look beside the black lamppost and dark stone wall where the path meets the pale building with arched windows. The final photo confirms Pearl ×1. This is a separate pickup from the nearby sidewalk Poké Ball. Three map views and the pickup shot are available; the first attachment could not be opened.
+
+[Vert Sector 9 field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Map wide](../../assets/atlas/collectibles/vert-9-courtyard-east-exit-pearl/map-wide.jpg) | City map places the pickup west of Hotel Z and north of Wild Zone 1. | `1000036378.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-9-courtyard-east-exit-pearl/map-neighbourhood.jpg) | The neighbourhood view places the player beside the courtyard on the east side of Vert Sector 9. | `1000036379.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-9-courtyard-east-exit-pearl/map-close.jpg) | The close view shows the east exit of the large courtyard. | `1000036380.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-9-courtyard-east-exit-pearl/pickup-confirmation.jpg) | The game confirms Pearl ×1 beside the black lamppost and stone wall. | `1000036381.jpg` |

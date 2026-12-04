@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 58,
+    "item": 59,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 116,
-    "photos": 573
+    "collectibleFinds": 117,
+    "photos": 577
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -9354,17 +9354,102 @@
           "description": "The game confirms Poké Ball ×1 beside the planter and arched windows."
         }
       ]
+    },
+    {
+      "id": "vert-9-courtyard-east-exit-pearl",
+      "fieldFind": 117,
+      "category": "item",
+      "name": "Pearl",
+      "title": "Pearl — Vert Sector 9 courtyard east exit",
+      "location": "Vert Sector 9, path leaving the large courtyard east toward Hotel Z",
+      "level": "Ground-level path",
+      "notes": "In the large Vert Sector 9 courtyard west of Hotel Z, take the path out to the east, toward the hotel. Look beside the black lamppost and dark stone wall where the path meets the pale building with arched windows. The final photo confirms Pearl ×1. This is a separate pickup from the nearby sidewalk Poké Ball. Three map views and the pickup shot are available; the first attachment could not be opened.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html",
+          "note": "The firsthand sector survey records a Pearl on the eastern exit path from the large courtyard."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 117,
+          "originalFilename": "1000036378.jpg",
+          "sha256": "ed09f47670df35511aa9b04fa999d19386761148af9356ed8727fce3c8146463",
+          "gitBlob": "0669ee3a9954f81113935fc2393d2ea50828b5fb",
+          "bytes": 417765,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-east-exit-pearl/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the pickup west of Hotel Z and north of Wild Zone 1."
+        },
+        {
+          "fieldFind": 117,
+          "originalFilename": "1000036379.jpg",
+          "sha256": "40204e1f20235590fd88d09cca2042ddd47db4fc5408176285b62c095d7876f6",
+          "gitBlob": "2764456550065fc29de8c007917c883f8cc4c48e",
+          "bytes": 465037,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-east-exit-pearl/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "The neighbourhood view places the player beside the courtyard on the east side of Vert Sector 9."
+        },
+        {
+          "fieldFind": 117,
+          "originalFilename": "1000036380.jpg",
+          "sha256": "52095fe67d16282f2f336b9afaa3304dd3cd542814b0c642e6f95822b2e5b2f7",
+          "gitBlob": "7e958f3ee74c6701ea7b8b8dd6e52fc75216b953",
+          "bytes": 352812,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-east-exit-pearl/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "The close view shows the east exit of the large courtyard."
+        },
+        {
+          "fieldFind": 117,
+          "originalFilename": "1000036381.jpg",
+          "sha256": "4ec9fec775025c1b02890512c6c4bb870f612924d638de369c2ec6ef49c22088",
+          "gitBlob": "db6c123d2b2ec70b5cff0fbf5710af601c0b0f15",
+          "bytes": 524610,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-east-exit-pearl/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Pearl ×1 beside the black lamppost and stone wall."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      116,
-      116
+      117,
+      117
     ],
-    "photos": 5,
-    "verifiedOriginalGitBlobMatches": 5,
+    "photos": 4,
+    "verifiedOriginalGitBlobMatches": 4,
     "sourcePRRemainsOpen": true,
-    "previousHead": "6c79c6243e4bec1343ba295481c6e666680756d7"
+    "previousHead": "5710eba8418b36d0105853aaf9b64b455bd98ba8"
   }
 }
