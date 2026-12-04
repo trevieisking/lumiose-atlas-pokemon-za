@@ -2004,3 +2004,17 @@ Collectible find 111. In the enclosed Vert Sector 3 garden east of Vert Plaza, g
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-3-court-hedge-dive-ball/map-neighbourhood.jpg) | Neighbourhood map locates the court in the enclosed Vert Sector 3 garden. | `1000036347.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-3-court-hedge-dive-ball/map-close.jpg) | Close map locates the pickup at the northeastern side of the inner garden. | `1000036348.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-3-court-hedge-dive-ball/pickup-confirmation.jpg) | The game confirms Dive Ball ×1 next to the tall clipped topiary. | `1000036349.jpg` |
+
+## Antidote — Vert Sector 5 southeast brick passage
+
+Collectible find 112. From the map, find the larger building complex in Vert Sector 5, north of Hotel Z and west of Vert Street. In the passage on the southeast side of the complex, follow the tiled floor to the inside corner where dark brick walls meet beside a tall pale pillar. The final photo confirms Antidote ×1 in that corner. This is separate from the Vert Sector 3 terrace and Vert Sector 6 planter Antidotes.
+
+[Vert Sector 5 field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-5.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-5-southeast-brick-passage-antidote/approach.jpg) | The red pickup beam is in the tiled inside corner beside a tall pale pillar. | `1000036350.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-5-southeast-brick-passage-antidote/map-wide.jpg) | The city map places the player north of Hotel Z and south of Wild Zone 2. | `1000036351.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-5-southeast-brick-passage-antidote/map-neighbourhood.jpg) | The neighbourhood map places the player inside Vert Sector 5, west of Vert Street. | `1000036352.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-5-southeast-brick-passage-antidote/map-close.jpg) | The close map locates the player in the passage at the southeast side of the larger building complex. | `1000036353.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-5-southeast-brick-passage-antidote/pickup-confirmation.jpg) | The game confirms Antidote ×1 beside the pillar in the brick corner. | `1000036355.jpg` |

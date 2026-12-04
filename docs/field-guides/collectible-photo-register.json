@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 53,
+    "item": 54,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 111,
-    "photos": 548
+    "collectibleFinds": 112,
+    "photos": 553
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -8849,17 +8849,118 @@
           "description": "The game confirms Dive Ball ×1 next to the tall clipped topiary."
         }
       ]
+    },
+    {
+      "id": "vert-5-southeast-brick-passage-antidote",
+      "fieldFind": 112,
+      "category": "item",
+      "name": "Antidote",
+      "title": "Antidote — Vert Sector 5 southeast brick passage",
+      "location": "Southeast passage of the larger Vert Sector 5 building complex, north of Hotel Z",
+      "level": "Tiled passage, not a rooftop",
+      "notes": "From the map, find the larger building complex in Vert Sector 5, north of Hotel Z and west of Vert Street. In the passage on the southeast side of the complex, follow the tiled floor to the inside corner where dark brick walls meet beside a tall pale pillar. The final photo confirms Antidote ×1 in that corner. This is separate from the Vert Sector 3 terrace and Vert Sector 6 planter Antidotes.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-5.html",
+          "note": "The firsthand sector survey independently places the Antidote in the passage on the southeast side of the larger building complex."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 112,
+          "originalFilename": "1000036350.jpg",
+          "sha256": "6e9132d283ea72a5700dbe4d489e890f63732c9d35b0466438002133c2569e06",
+          "gitBlob": "e199acf4ff9713162ec4cfe69bcd23a9759bf836",
+          "bytes": 423526,
+          "dimensions": [
+            2048,
+            1149
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-5-southeast-brick-passage-antidote/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "The red pickup beam is in the tiled inside corner beside a tall pale pillar."
+        },
+        {
+          "fieldFind": 112,
+          "originalFilename": "1000036351.jpg",
+          "sha256": "7255a1041c72e3eb94ef244011e9676f0faf18afa4fed674e58bd8b1988d2e1f",
+          "gitBlob": "bf27de34f50b76e73d05fbca039cb1e87190fb18",
+          "bytes": 513964,
+          "dimensions": [
+            2048,
+            1138
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-5-southeast-brick-passage-antidote/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "The city map places the player north of Hotel Z and south of Wild Zone 2."
+        },
+        {
+          "fieldFind": 112,
+          "originalFilename": "1000036352.jpg",
+          "sha256": "6fa72677e6032f7c3f0c79fa52e0339a214d90fcebfddb4c7710209b8f6d157c",
+          "gitBlob": "a8cbfacffb3793e32f92d978095b900f1bc88482",
+          "bytes": 585602,
+          "dimensions": [
+            2048,
+            1203
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-5-southeast-brick-passage-antidote/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "The neighbourhood map places the player inside Vert Sector 5, west of Vert Street."
+        },
+        {
+          "fieldFind": 112,
+          "originalFilename": "1000036353.jpg",
+          "sha256": "1f52a4470c990fbdcbc32b0ebb91b642eb0fa60b713733e7d13c846ed7d59f0b",
+          "gitBlob": "19990344abb712e60a9319eedefda7a16a7ff872",
+          "bytes": 446488,
+          "dimensions": [
+            2048,
+            1234
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-5-southeast-brick-passage-antidote/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "The close map locates the player in the passage at the southeast side of the larger building complex."
+        },
+        {
+          "fieldFind": 112,
+          "originalFilename": "1000036355.jpg",
+          "sha256": "17d5a06fa4b32488ee6ad6e22cb77ecd0a20d9992ac1ca6ddb9701140d4e9b14",
+          "gitBlob": "0e45155fd3fcafd0467dcbd532ee33af22e8593c",
+          "bytes": 416227,
+          "dimensions": [
+            2048,
+            1193
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-5-southeast-brick-passage-antidote/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Antidote ×1 beside the pillar in the brick corner."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      111,
-      111
+      112,
+      112
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "e6c877d0aa5854b9801974a5cfdca2d4fd67be80"
+    "previousHead": "bf80eb6caecff9f9badab839d22ef891c118f2be"
   }
 }
