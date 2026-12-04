@@ -16,16 +16,76 @@ import {zones,missionZones,missionFocus,legends,secrets} from './atlas-data.js';
 const $=s=>document.querySelector(s);
 const views=['home','walkthrough','sidequests','dimension','bosses','alphas','maps','items','legends','secrets','rewards','battles','berries','starters','pokedex','essentials','sources'];
 const state={missionFilter:'All',sideFilter:'All',bossFilter:'All',alphaFilter:'All',berryFilter:'All',dexFilter:'All',dexSource:readDexAddress(location.search).source||'Lumiose',district:'All',zoneSelected:null,itemZone:'All',legendFilter:'All',completed:new Set(),sideCompleted:new Set(),itemsDone:new Set(),legendsDone:new Set()};
-try{state.completed=new Set(JSON.parse(localStorage.getItem('lumiose-atlas-progress')||'[]').filter(x=>Number.isInteger(x)&&x>=1&&x<=42))}catch{}
-try{state.sideCompleted=new Set(JSON.parse(localStorage.getItem('lumiose-atlas-side-progress')||'[]').filter(x=>/^(?:[1-9]|[1-9]\d|1\d\d|200|EX[1-3])$/.test(x)))}catch{}
-try{state.itemsDone=new Set(JSON.parse(localStorage.getItem('lumiose-atlas-items')||'[]'))}catch{}
-try{state.legendsDone=new Set(JSON.parse(localStorage.getItem('lumiose-atlas-legends')||'[]'))}catch{}
+const progressGroups={
+ completed:{key:'lumiose-atlas-progress',accept:n=>Number.isInteger(n)&&n>=1&&n<=42,attr:'check',id:Number,card:'.mission',cls:'done',refresh:updateProgress},
+ sideCompleted:{key:'lumiose-atlas-side-progress',accept:id=>/^(?:[1-9]|[1-9]\d|1\d\d|200|EX[1-3])$/.test(id),attr:'side-check',card:'.side-quest',cls:'done',refresh:updateSideProgress},
+ itemsDone:{key:'lumiose-atlas-items',attr:'pickup',card:'.pickup',cls:'checked',refresh:updateItemProgress},
+ screwsDone:{key:'lumiose-atlas-screws',accept:n=>Number.isInteger(n)&&n>=1&&n<=100,attr:'screw',id:Number,card:'.screw-row',cls:'checked',refresh:updateScrewProgress},
+ legendsDone:{key:'lumiose-atlas-legends',attr:'legend-check',card:'.legend-card',cls:'obtained',refresh:updateLegendProgress}
+};
+function readProgressList(group,fallback){
+ try{
+  const raw=localStorage.getItem(group.key);
+  const values=raw===null?[]:JSON.parse(raw);
+  if(Array.isArray(values))return new Set(group.accept?values.filter(group.accept):values);
+ }catch{}
+ return new Set(fallback);
+}
+for(const [name,group] of Object.entries(progressGroups))state[name]=readProgressList(group,[]);
+function paintProgress(name){
+ const group=progressGroups[name],list=state[name];
+ document.querySelectorAll(`[data-${group.attr}]`).forEach(box=>{
+  const value=box.getAttribute(`data-${group.attr}`);
+  box.checked=list.has(group.id?group.id(value):value);
+  box.closest(group.card)?.classList.toggle(group.cls,box.checked);
+ });
+ group.refresh();
+}
+function syncProgress(name){
+ state[name]=readProgressList(progressGroups[name],state[name]);
+ paintProgress(name);
+}
+const pendingProgressWrites=new Set();
+function applyProgress(name,operation){
+ const group=progressGroups[name];
+ const write=(refresh=true)=>{
+  if(!pendingProgressWrites.delete(write))return;
+  const list=readProgressList(group,state[name]);
+  operation(list);
+  state[name]=list;
+  try{localStorage.setItem(group.key,JSON.stringify([...list]))}catch{}
+  if(refresh)paintProgress(name);
+ };
+ pendingProgressWrites.add(write);
+ // Serialize the fresh read and single edit when tabs share Web Locks.
+ try{
+  if(navigator.locks?.request){
+   navigator.locks.request(group.key,()=>write()).catch(()=>write());
+   return;
+  }
+ }catch{}
+ write();
+}
+// A tap followed by immediate reload/navigation must not discard a queued edit.
+// Flush once using a fresh list; a later lock callback becomes a no-op.
+window.addEventListener('pagehide',()=>{
+ for(const write of pendingProgressWrites)write(false);
+});
+function toggleProgress(name,id,checked){
+ applyProgress(name,list=>checked?list.add(id):list.delete(id));
+}
+window.addEventListener('storage',event=>{
+ if(event.storageArea!==localStorage)return;
+ for(const [name,group] of Object.entries(progressGroups))if(event.key===null||event.key===group.key)syncProgress(name);
+});
+window.addEventListener('pageshow',event=>{
+ if(event.persisted)for(const name of Object.keys(progressGroups))syncProgress(name);
+});
 let areaUI=null;
 let zoneItems={};
 let mappedItems=[];
 let zoneRosters={},accessRoutes=[],screwAreas=[],acquisition={base:{},hyper:{}};
-let screwDistrict='All',screwsDone=new Set();
-try{screwsDone=new Set(JSON.parse(localStorage.getItem('lumiose-atlas-screws')||'[]').filter(n=>Number.isInteger(n)&&n>=1&&n<=100))}catch{}
+let screwDistrict='All';
 const sprite=id=>`art/${id}.png`;
 const art=id=>`art/${id}.webp`;
 const itemIcon=url=>{const file=String(url||'').split('/').pop();return `items/${/^tm(?:158|159|160)\.png$/.test(file)?'tm103.png':file}`};
@@ -93,7 +153,6 @@ window.addEventListener('hashchange',()=>showLocation());
 
 function makeTabs(el,labels,current,onClick){el.innerHTML=labels.map(label=>`<button type="button" class="${current===label?'active':''}" data-filter="${escape(label)}" aria-pressed="${current===label}">${escape(label)}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>onClick(b.dataset.filter)))}
 function updateProgress(){const n=state.completed.size,p=Math.round(n/42*100);$('#sideProgress').textContent=`${n} / 42 missions`;$('#sidePercent').textContent=p+'%';$('#sideMeter').style.width=p+'%';$('#progressText').textContent=`${n} of 42 missions complete`;$('#trackerMeter').style.width=p+'%'}
-function persistProgress(){try{localStorage.setItem('lumiose-atlas-progress',JSON.stringify([...state.completed]))}catch{}updateProgress()}
 const missionFilters=['All','Arrival','The Royale','Mega mysteries','Syndicate','Final climb','Finale','Postgame'];
 function missionPickupRows(m){
   const groups=missionZones[m.id]||[];
@@ -126,7 +185,7 @@ function renderMissions(){
   const q=$('#missionSearch').value.trim().toLowerCase();
   const rows=missions.filter(m=>(state.missionFilter==='All'||m.phase===state.missionFilter)&&(!q||`${m.id} ${m.title} ${m.route} ${missionFocus[m.id]||''} ${mainGuidance[m.id].search}`.toLowerCase().includes(q)));
   $('#missionsList').innerHTML=rows.length?rows.map(m=>{let selected=missionZones[m.id]||[],featured=featuredPokemon[m.id];return `<article class="mission ${state.completed.has(m.id)?'done':''}" id="mission-${m.id}"><div class="mission-top"><input class="mission-check" type="checkbox" data-check="${m.id}" aria-label="Mark mission ${m.id} complete" ${state.completed.has(m.id)?'checked':''}><span class="mission-num">${pad(m.id)}</span><div class="mission-title"><strong>${escape(m.title)}</strong><span>${escape(m.phase)} · ${m.id>37?'postgame':'main story'}</span></div>${featured?`<img class="mission-portrait" src="${featured===659?'sprites/659.png':[716,717,718].includes(featured)?art(featured):sprite(featured)}" alt="" loading="lazy">`:''}<button class="mission-toggle" type="button" aria-expanded="false" data-expand="${m.id}">Open guide ↓</button></div><div class="mission-body">${obedienceNote(m.id)}<div class="mission-guide-grid"><div class="mission-guide-copy"><span class="kicker">MISSION ${pad(m.id)} · YOUR ROUTE</span>${mainGuidance[m.id].route}<div class="mission-practical"><b>PRACTICAL CHECKS</b>${mainGuidance[m.id].checks}</div><div class="field-tip"><b>FIELD TIP</b><span>${escape(mainGuidance[m.id].tip)}</span></div><a class="guide-link" href="walkthrough.html#mission-${m.id}">Full route on this site ↗</a>${[4,6,7,8,14,19,24,30,35].includes(m.id)?`<a class="guide-link" href="royale-guide.html#rank-${({4:'y',6:'x',7:'w',8:'v',14:'e',19:'d',24:'c',30:'b',35:'a'})[m.id]}">Promotion opponent, team and moves ↗</a>`:''}${[9,11,12,13,16,17,18,21,22,23,27,28,29,32,33,34].includes(m.id)?`<a class="guide-link" href="boss-guide.html#boss-${({9:'absol',11:'slowbro',12:'camerupt',13:'victreebel',16:'beedrill',17:'hawlucha',18:'banette',21:'mawile',22:'barbaracle',23:'ampharos',27:'froslass',28:'altaria',29:'venusaur',32:'dragonite',33:'tyranitar',34:'starmie'})[m.id]}">Boss counter, moves and attack tells ↗</a>`:''}</div><div class="mission-map-card"><div class="mission-map-image"><img loading="lazy" src="maps/lumiose-game-map.jpg" alt="Lumiose City map with the relevant district or Wild Zone markers overlaid">${missionOverlay(m)}${itemPins(selected)}</div><div class="mapped-item-info" aria-live="polite"><span class="pin-ball" aria-hidden="true"></span><span><b>${selected.length?`${mappedItems.filter(p=>selected.includes(p.zone)).length} approximate pickup leads nearby`:'Follow the mission marker'}</b><small>${selected.length?'Tap a Poké Ball for its item and height clue.':'Saved approximate pickup leads appear when a Wild Zone opens.'}</small></span></div><div class="mission-map-caption"><b>${escape(missionFocus[m.id]||'Lumiose City')}</b><span>${selected.length?'Tap a zone to see its full map and Alpha list.':/District|Sector|Prism Tower/.test(missionFocus[m.id]||'')?'District focus only. Follow the in-game marker for the exact arena.':'This objective moves across the city; follow its in-game marker.'}</span></div>${selected.length?`<div class="mission-zone-links">${selected.map(z=>`<button type="button" data-open-zone="${z}">Zone ${pad(z)} ↗</button>`).join('')}</div><div class="mission-closeups">${selected.map(id=>{const zone=zoneById(id);return `<details><summary>Open Zone ${pad(id)} close-up · items and climbs</summary>${zoneCloseup(zone)}${zoneRoster(zone)}${accessNotes(zone)}</details>`}).join('')}</div>`:''}</div></div>${journeyStops(m)}<div class="mission-collect"><div class="mission-collect-title"><span class="kicker">PICKUP SWEEP</span><h4>${selected.length?(m.id>=40?'Revisit the legendary zone':'Collect while these zones open'):'Check the way forward'}</h4></div>${missionPickupRows(m)}</div></div></article>`}).join(''):'<div class="empty">No missions match that search.</div>';
-  $('#missionsList').querySelectorAll('[data-check]').forEach(box=>box.addEventListener('change',()=>{const id=Number(box.dataset.check);box.checked?state.completed.add(id):state.completed.delete(id);box.closest('.mission').classList.toggle('done',box.checked);persistProgress()}));
+  $('#missionsList').querySelectorAll('[data-check]').forEach(box=>box.addEventListener('change',()=>{toggleProgress('completed',Number(box.dataset.check),box.checked)}));
   $('#missionsList').querySelectorAll('[data-expand]').forEach(button=>button.addEventListener('click',()=>{const article=button.closest('.mission');let open=article.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.textContent=open?'Close guide ↑':'Open guide ↓'}));
   bindPickups($('#missionsList'));bindMapItems($('#missionsList'));bindAccess($('#missionsList'));
   for (const {id} of rows) {
@@ -135,7 +194,7 @@ function renderMissions(){
   }
 }
 $('#missionSearch').addEventListener('input',renderMissions);
-$('#clearProgress').addEventListener('click',()=>{if(!state.completed.size)return;if(confirm('Clear all 42 mission checkmarks on this device?')){state.completed.clear();persistProgress();renderMissions()}});
+$('#clearProgress').addEventListener('click',()=>{if(!readProgressList(progressGroups.completed,state.completed).size)return;if(confirm('Clear all 42 mission checkmarks on this device?'))applyProgress('completed',list=>list.clear())});
 
 let sideQuests=[];
 function revealSideQuest(id){
@@ -154,7 +213,7 @@ function renderSideQuests(){
   const q=$('#sideSearch').value.trim().toLowerCase();
   let rows=sideQuests.filter(s=>{let n=Number(s.number);let category=s.number.startsWith('EX')?'EX':n<=119?'Base game':'Mega Dimension';return (state.sideFilter==='All'||state.sideFilter===category)&&(!q||`${s.number} ${s.name}`.toLowerCase().includes(q))});
   $('#sideList').innerHTML=rows.length?rows.map(s=>`<article id="tracker-quest-${escape(s.number)}" tabindex="-1" class="side-quest ${state.sideCompleted.has(s.number)?'done':''}"><input type="checkbox" data-side-check="${escape(s.number)}" aria-label="Mark side mission ${escape(s.number)} complete" ${state.sideCompleted.has(s.number)?'checked':''}><span class="side-quest-number">#${escape(s.number)}</span><strong>${escape(s.name)}</strong><details class="side-route"><summary>Field notes ↓</summary><div>${sideGuidance[s.number]}<a href="side-missions.html#quest-${escape(s.number)}">Read this quest on our guide ↗</a></div></details></article>`).join(''):'<div class="empty">No side missions match that search.</div>';
-  $('#sideList').querySelectorAll('[data-side-check]').forEach(box=>box.addEventListener('change',()=>{const id=box.dataset.sideCheck;box.checked?state.sideCompleted.add(id):state.sideCompleted.delete(id);box.closest('.side-quest').classList.toggle('done',box.checked);try{localStorage.setItem('lumiose-atlas-side-progress',JSON.stringify([...state.sideCompleted]))}catch{}updateSideProgress()}));
+  $('#sideList').querySelectorAll('[data-side-check]').forEach(box=>box.addEventListener('change',()=>{toggleProgress('sideCompleted',box.dataset.sideCheck,box.checked)}));
   for (const [index, quest] of rows.entries()) {
     const card = $('#sideList').children[index];
     appendSideMissionLinks(card.querySelector('.side-route > div'), quest.number, quest.location);
@@ -278,7 +337,7 @@ $('#dexSearch').addEventListener('input',()=>{state.dexFocused=null;setDexAddres
 document.querySelectorAll('[data-dex-source]').forEach(b=>b.addEventListener('click',()=>{state.dexSource=b.dataset.dexSource;state.dexFilter='All';state.dexFocused=null;$('#dexSearch').value='';setDexAddress(state.dexSource,'');renderDex()}));
 Promise.all(['dex.json','hyperdex.json','dex-locations.json','alpha-guide-data.json'].map(path=>fetch(path).then(r=>{if(!r.ok)throw Error('Guide data unavailable');return r.json()}))).then(([base,hyper,locations,alpha])=>{dexLumiose=base;dexHyperspace=hyper;acquisition=locations;alphaGuide=alpha;renderDex();renderAlphas();renderAlphaExtras();renderMap();const target=readDexAddress(location.search);if(target.name)openDex(target.name,target.source)}).catch(()=>{$('#dexGrid').innerHTML='<div class="empty">The guide data could not be loaded. Refresh the page to retry.</div>';$('#alphaGrid').innerHTML='<div class="empty">Alpha data could not be loaded. Refresh the page to retry.</div>'});
 
-function bindPickups(root){root.querySelectorAll('[data-pickup]').forEach(box=>box.addEventListener('change',()=>{let key=box.dataset.pickup;box.checked?state.itemsDone.add(key):state.itemsDone.delete(key);try{localStorage.setItem('lumiose-atlas-items',JSON.stringify([...state.itemsDone]))}catch{}document.querySelectorAll(`[data-pickup="${key}"]`).forEach(other=>{other.checked=box.checked;other.closest('.pickup')?.classList.toggle('checked',box.checked)});updateItemProgress()}))}
+function bindPickups(root){root.querySelectorAll('[data-pickup]').forEach(box=>box.addEventListener('change',()=>{toggleProgress('itemsDone',box.dataset.pickup,box.checked)}))}
 function updateItemProgress(){const total=Object.values(zoneItems).reduce((a,b)=>a+b.length,0);$('#itemProgress').textContent=`${state.itemsDone.size} of ${total} listed pickups checked`}
 function renderMap(){
   $('#districtButtons').innerHTML=['All','Vert','Bleu','Rouge','Jaune','Magenta','Centrico'].map(d=>`<button type="button" data-district="${d}" class="${state.district===d?'active':''}">${d}</button>`).join('');
@@ -321,19 +380,20 @@ function revealPendingScrew(){
   target.scrollIntoView({block:'center',behavior:'instant'});
  }));
 }
+function updateScrewProgress(){$('#screwProgress').textContent=`${state.screwsDone.size} / 100 found`}
 function renderScrews(){
  makeTabs($('#screwTabs'),['All','Vert','Rouge','Bleu','Jaune','Magenta'],screwDistrict,d=>{screwDistrict=d;renderScrews()});
- $('#screwProgress').textContent=`${screwsDone.size} / 100 found`;
+ updateScrewProgress();
  const rows=screwAreas.filter(r=>screwDistrict==='All'||r.district===screwDistrict);
- $('#screwList').innerHTML=rows.map(r=>`<label tabindex="-1" class="screw-row ${screwsDone.has(r.number)?'checked':''}"><input type="checkbox" data-screw="${r.number}" ${screwsDone.has(r.number)?'checked':''}><span class="screw-number">${pad(r.number)}</span><span><b>${escape(r.district)}</b><small>${escape(r.location)}</small></span></label>`).join('')||'<p>Loading the district checklist…</p>';
+ $('#screwList').innerHTML=rows.map(r=>`<label tabindex="-1" class="screw-row ${state.screwsDone.has(r.number)?'checked':''}"><input type="checkbox" data-screw="${r.number}" ${state.screwsDone.has(r.number)?'checked':''}><span class="screw-number">${pad(r.number)}</span><span><b>${escape(r.district)}</b><small>${escape(r.location)}</small></span></label>`).join('')||'<p>Loading the district checklist…</p>';
  revealPendingScrew();
- $('#screwList').querySelectorAll('[data-screw]').forEach(box=>box.addEventListener('change',()=>{const n=Number(box.dataset.screw);box.checked?screwsDone.add(n):screwsDone.delete(n);try{localStorage.setItem('lumiose-atlas-screws',JSON.stringify([...screwsDone]))}catch{}renderScrews()}));
+ $('#screwList').querySelectorAll('[data-screw]').forEach(box=>box.addEventListener('change',()=>{toggleProgress('screwsDone',Number(box.dataset.screw),box.checked)}));
 }
 function renderLegends(){
   makeTabs($('#legendTabs'),['All','Base story','Gift mission','Mega Dimension','Special Scan'],state.legendFilter,v=>{state.legendFilter=v;renderLegends()});
   const q=$('#legendSearch').value.trim().toLowerCase();const rows=legends.filter(p=>(state.legendFilter==='All'||p.group===state.legendFilter)&&(!q||`${p.name} ${p.group} ${p.where} ${p.route}`.toLowerCase().includes(q)));
   $('#legendGrid').innerHTML=rows.length?rows.map(p=>`<article class="legend-card ${state.legendsDone.has(p.name)?'obtained':''}"><div class="legend-art"><img loading="lazy" src="${art(p.id)}" alt="${escape(p.name)} official artwork" onerror="this.style.display='none'"><span class="legend-art-label">NATIONAL #${p.id}</span></div><div class="legend-card-body"><div class="legend-card-top"><span class="kicker">${escape(p.group)}</span><label><input type="checkbox" data-legend-check="${escape(p.name)}" ${state.legendsDone.has(p.name)?'checked':''}> Obtained</label></div><h3>${escape(p.name)}</h3><div class="legend-place">⌖ ${escape(p.where)}</div><p>${escape(p.route)}</p><div class="legend-tip">${escape(p.tip)}</div><div class="legend-actions">${p.zone?`<button type="button" data-open-zone="${p.zone}">Find zone ${p.zone} ↗</button>`:''}<a href="legendaries.html#legend-${p.name.toLowerCase()}">Complete rare encounter fieldbook ↗</a></div></div></article>`).join(''):'<div class="empty">No route matches your search.</div>';
-  $('#legendGrid').querySelectorAll('[data-legend-check]').forEach(box=>box.addEventListener('change',()=>{const name=box.dataset.legendCheck;box.checked?state.legendsDone.add(name):state.legendsDone.delete(name);box.closest('.legend-card').classList.toggle('obtained',box.checked);try{localStorage.setItem('lumiose-atlas-legends',JSON.stringify([...state.legendsDone]))}catch{}updateLegendProgress()}));updateLegendProgress();
+  $('#legendGrid').querySelectorAll('[data-legend-check]').forEach(box=>box.addEventListener('change',()=>{toggleProgress('legendsDone',box.dataset.legendCheck,box.checked)}));updateLegendProgress();
 }
 function updateLegendProgress(){const n=state.legendsDone.size;$('#legendProgress').textContent=`${n} of ${legends.length} obtained`;$('#legendMeter').style.width=Math.round(n/legends.length*100)+'%'}
 $('#legendSearch').addEventListener('input',renderLegends);
