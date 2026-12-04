@@ -1,5 +1,9 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 4 December: Checkmarks across Atlas tabs (v86)
+
+[PR #285](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/285) preserves the five existing checklists when players open two tabs on the same Atlas address. Phone and desktop browser QA [47329021784](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47329021784) covered alternating and simultaneous changes, reload after a tick, and main-mission reset isolation. Exact runtime blob `4137826eec12a325625a91c2ab4f86288133010b`; squash `dbc6a98e50cbb7412705e6a60984c727c36df7e1`. GitHub Pages [47329766165](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47329766165) published an unchanged runtime from docs-only successor `6f76a207c3154822ce445165e24ea324838b0d32`. Native v86 published at the same address from `a1c7d0687d9afe5a28bca44090450cf3b5905185`, rollback v85. No progress migration, changes to saved keys, cross-site sync, photos, map pins, reports, or analytics changes. Reload tabs already open when the update shipped.
+
 ## 3 December: Owner-only country reach (v85)
 
 Native v85 adds approximate **Views by country** under the existing owner-only Page analytics panel for 7, 30 and 90 days. It counts new page views, not people. The saved geography is a daily country total, without IP addresses or visitor IDs. Small country totals are grouped, and past or unlocated views are shown as not recorded. No changes to public guide content, saved progress, feedback privacy or the GitHub Pages build. Native v84 is the rollback. Validation covered owner access, restricted database permissions, historical and small groups, and failure fallback; no fake production traffic was added.
