@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 asset_paths = set()
 manifest = json.loads((DIST / "collectible-photo-register.json").read_text(encoding="utf-8"))
-assert manifest["counts"]["photos"] == 488 and len(manifest["entries"]) == 100
+assert manifest["counts"]["photos"] == 543 and len(manifest["entries"]) == 111
 fieldbook = (DIST / "collectible-fieldbook.html").read_text(encoding="utf-8")
 for entry in manifest["entries"]:
     assert entry.get("atlasCoordinate") is None
@@ -22,14 +22,22 @@ for entry in manifest["entries"]:
         assert (DIST / path).is_file() and path in fieldbook
         assert path not in asset_paths, path
         asset_paths.add(path)
-        if entry.get("fieldFind") in range(66, 100):
+        if entry.get("fieldFind") in range(66, 111):
             assert entry["canonicalChecklistId"] is None
             assert sha256((DIST / path).read_bytes()).hexdigest() == image["sha256"], path
-assert len(asset_paths) == 488
+assert len(asset_paths) == manifest["counts"]["photos"]
+assert '>' + str(manifest["counts"]["photos"]) + ' photographs<' in fieldbook
+counts = manifest["counts"]
+assert f'>{counts["tm"]} TMs · {counts["item"]} items · {counts["screw"]} Screws · {counts["access"]} access survey<' in fieldbook
+assert f'Technical Machines (TMs) · {counts["tm"]}</h2>' in fieldbook
+registered_galleries = {entry["id"]: [photo["path"] for photo in entry["photos"]] for entry in manifest["entries"]}
+rendered_galleries = dict((slug, findall(r'<img\b[^>]*\bsrc="([^"]+)"', card)) for slug, card in findall(r'<details class="field-find" id="([^"]+)"[^>]*>([\s\S]*?)</details>', fieldbook))
+assert registered_galleries == rendered_galleries
+assert fieldbook.count('class="field-trim"') == 4
 baseline_assets = ROOT.parent / "assets/atlas/collectibles"
 if baseline_assets.is_dir():
-    new_asset_paths = {photo["path"] for entry in manifest["entries"] if entry.get("fieldFind") in range(66, 100) for photo in entry["photos"]}
-    assert len(new_asset_paths) == 165
+    new_asset_paths = {photo["path"] for entry in manifest["entries"] if entry.get("fieldFind") in range(66, 111) for photo in entry["photos"]}
+    assert len(new_asset_paths) == 220
     for path in asset_paths - new_asset_paths:
         assert (ROOT.parent / path).is_file() and (DIST / path).read_bytes() == (ROOT.parent / path).read_bytes(), path
 # Keep the exact tested accessibility engine; content edits do not require changing it.
