@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 48,
+    "item": 49,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 106,
-    "photos": 523
+    "collectibleFinds": 107,
+    "photos": 528
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -8344,17 +8344,118 @@
           "description": "The game confirms Potion ×1 while the player stands among the shrubs facing the gazebo."
         }
       ]
+    },
+    {
+      "id": "vert-6-coulant-railing-awakening",
+      "fieldFind": 107,
+      "category": "item",
+      "name": "Awakening",
+      "title": "Awakening — Vert Sector 6 upper Coulant Waterway railing",
+      "location": "West side of Vert Sector 6 beside Coulant Waterway, grassy corner at the upper stone railing",
+      "level": "Upper street level, above the canal path",
+      "notes": "At the west edge of Vert Sector 6, stay on the upper path by the canal crossing. Look for a grassy corner with a tree and a stone railing overlooking the lower Coulant Waterway path, with the green bridge ahead. The red pickup is by the railing. It is not down at the water. The last photo confirms Awakening ×1.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The played survey corroborates an Awakening in Vert Sector 6. Its landmarks are phrased differently, so use the owner’s confirmed photos and close map for this route without assigning a checklist match."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 107,
+          "originalFilename": "1000036324.jpg",
+          "sha256": "39c01c25de022fcebe7dc37b58f23fe138d20486dc9732f20d58ec780a7977a3",
+          "gitBlob": "3ff0bd9292e4a408e2bbafb4e69b261f87148af2",
+          "bytes": 781605,
+          "dimensions": [
+            2048,
+            1158
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-coulant-railing-awakening/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam by the stone railing at the end of a grassy corner, with the green bridge beyond."
+        },
+        {
+          "fieldFind": 107,
+          "originalFilename": "1000036325.jpg",
+          "sha256": "ade22bac0e5dd8eed19791b60c176ba97810555e9960ab1b697d80fdb4d5e5b8",
+          "gitBlob": "65cf60b4ea046f81068ab07fa0567a1a729f0e95",
+          "bytes": 455030,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-coulant-railing-awakening/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the player southwest of Wild Zone 11 and north of Wild Zone 17."
+        },
+        {
+          "fieldFind": 107,
+          "originalFilename": "1000036326.jpg",
+          "sha256": "13ea0ec78a1fdbbd1a954552bbfd0bb0071883da4919d7c93232706780bae0d6",
+          "gitBlob": "104674d19993dfe62e0b47f43419c4e377919435",
+          "bytes": 455063,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-coulant-railing-awakening/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map marks the west edge of Vert Sector 6 near Coulant Waterway."
+        },
+        {
+          "fieldFind": 107,
+          "originalFilename": "1000036327.jpg",
+          "sha256": "d254879c91dc8eb8387a8d3f2462f56daf19155a9141c7d318a94e94ab89066d",
+          "gitBlob": "057d02f5aa1232099101d46b4cc826b157536970",
+          "bytes": 356843,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-coulant-railing-awakening/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map locates the player at the west end of the building block beside the canal crossing."
+        },
+        {
+          "fieldFind": 107,
+          "originalFilename": "1000036328.jpg",
+          "sha256": "7a45f1e839b7c0e810321be7e6b3c58691f90f44089f31890d9d1d0a14d31889",
+          "gitBlob": "0b3b6c050dbdb5dcfe77f347532d00822a5ec9b7",
+          "bytes": 692446,
+          "dimensions": [
+            2048,
+            1136
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-coulant-railing-awakening/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Awakening ×1 while the player stands on the grass above the lower canal path."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      106,
-      106
+      107,
+      107
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "960d162cf020c375a967dc59e87358027d79188a"
+    "previousHead": "c77b083dc6f13397f8083178ba568010e20ae1f1"
   }
 }

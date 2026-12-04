@@ -1934,3 +1934,17 @@ Collectible find 106. In the centre of Vert Sector 6, find the blue gazebo and l
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-6-upper-pool-islet-potion/map-neighbourhood.jpg) | Neighbourhood map marks the central park west of Restaurant Le Nah. | `1000036321.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-6-upper-pool-islet-potion/map-close.jpg) | Close map places the player at the pool north of the gazebo. | `1000036322.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-6-upper-pool-islet-potion/pickup-confirmation.jpg) | The game confirms Potion ×1 while the player stands among the shrubs facing the gazebo. | `1000036323.jpg` |
+
+## Awakening — Vert Sector 6 upper Coulant Waterway railing
+
+Collectible find 107. At the west edge of Vert Sector 6, stay on the upper path by the canal crossing. Look for a grassy corner with a tree and a stone railing overlooking the lower Coulant Waterway path, with the green bridge ahead. The red pickup is by the railing. It is not down at the water. The last photo confirms Awakening ×1.
+
+[Vert Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-6-coulant-railing-awakening/approach.jpg) | Red pickup beam by the stone railing at the end of a grassy corner, with the green bridge beyond. | `1000036324.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-6-coulant-railing-awakening/map-wide.jpg) | City map places the player southwest of Wild Zone 11 and north of Wild Zone 17. | `1000036325.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-6-coulant-railing-awakening/map-neighbourhood.jpg) | Neighbourhood map marks the west edge of Vert Sector 6 near Coulant Waterway. | `1000036326.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-6-coulant-railing-awakening/map-close.jpg) | Close map locates the player at the west end of the building block beside the canal crossing. | `1000036327.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-coulant-railing-awakening/pickup-confirmation.jpg) | The game confirms Awakening ×1 while the player stands on the grass above the lower canal path. | `1000036328.jpg` |
