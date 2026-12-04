@@ -850,7 +850,7 @@ try {
       const keys = [
         ["walkthrough","lumiose-atlas-progress","[data-check='1']","[data-check='2']",1,2],
         ["sidequests","lumiose-atlas-side-progress","[data-side-check='8']","[data-side-check='12']","8","12"],
-        ["items","lumiose-atlas-items","[data-pickup='1-1']","[data-pickup='1-10']","1-1","1-10"],
+        ["items","lumiose-atlas-items","#itemResults [data-pickup='1-1']","#itemResults [data-pickup='1-10']","1-1","1-10"],
         ["items","lumiose-atlas-screws","[data-screw='69']","[data-screw='70']",69,70],
         ["legends","lumiose-atlas-legends","[data-legend-check='Zygarde']","[data-legend-check='Xerneas']","Zygarde","Xerneas"]
       ];
