@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 4 December: Private Admin engagement analytics
+
+[The existing owner dashboard](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/feedback-admin) now shows existing recorded guide likes, device share hand-offs and completed copies from the Atlas Share button. The 7/30/90-day UTC filters cover the most-shared pages and daily counts. Tracking starts with this deployment for shares; a browser hand-off does not establish delivery. There is no new IP, recipient, URL-query or visitor-ID collection. Public feedback intake, the owner inbox, views by country, ratings, saved progress and original photos are unchanged; photo PR #226 remains open.
+
+Native v95 published at 22:41 UTC from `8fc7af232904460b60a7f3e2c7b4894adf9c4503` (deployment `appgdep_6b134167d254819181545d96f29de49e`, rollback v94). The private engagement aggregate uses the existing analytics owner check; anonymous and ordinary signed-in roles cannot execute it. Production service-role reads passed for all three ranges; the recorded-like total was checked against its source. Local phone and desktop previews used sample data and checked filters, owner gate, feedback and sign-out; the production Admin sign-in page was verified without opening private reports. The public GitHub edition does not ship the private owner dashboard and needs no runtime change.
+
 ## 4 December: Spritzee berry shops and the Director’s mission order
 
 [PR #293](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/293) adds a shopping route to Side Mission 112 and its Journey answer: buy 20 Cheri at ₽80 in Vert Sector 6 (or at Magenta Street), then 5 Tamato and 5 Occa from two Wild Zone 8 stalls at ₽200 each, for ₽3,600 if starting empty. The Director’s requests now link 55 → 105 → 115. Mission 105 requires 55 and speaking to AZ at Hotel Z after Lysandre Labs in Main Mission 35; the nighttime Wild Zone 13 catch avoids a Trevenant trade. Canari is a known availability checkpoint for 55, not a claim about its earliest unlock.
