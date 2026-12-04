@@ -1,5 +1,9 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 4 December: Vert Sector 3 and 6 gallery batch
+
+[PR #286](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/286) published 11 finds with 55 unchanged originals, bringing GitHub Pages to 543 photos and 110 finds plus one survey. Browser QA 47359161214 and Pages deployment 47359904176 passed. Four thumbnails have display-only trims. Source intake #226 remains open and was frozen at `e6c877d0aa5854b9801974a5cfdca2d4fd67be80`. Native remains on v86: both the packaged update and remote source build exceeded the 256 MiB input limit. No native files were removed, no player progress was reset, and the original live URL remains unchanged. Native parity is pending a size-safe asset path.
+
 ## 4 December: Checkmarks across Atlas tabs (v86)
 
 [PR #285](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/285) preserves the five existing checklists when players open two tabs on the same Atlas address. Phone and desktop browser QA [47329021784](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47329021784) covered alternating and simultaneous changes, reload after a tick, and main-mission reset isolation. Exact runtime blob `4137826eec12a325625a91c2ab4f86288133010b`; squash `dbc6a98e50cbb7412705e6a60984c727c36df7e1`. GitHub Pages [47329766165](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47329766165) published an unchanged runtime from docs-only successor `6f76a207c3154822ce445165e24ea324838b0d32`. Native v86 published at the same address from `a1c7d0687d9afe5a28bca44090450cf3b5905185`, rollback v85. No progress migration, changes to saved keys, cross-site sync, photos, map pins, reports, or analytics changes. Reload tabs already open when the update shipped.
