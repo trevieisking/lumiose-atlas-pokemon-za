@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 51,
+    "item": 52,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 109,
-    "photos": 538
+    "collectibleFinds": 110,
+    "photos": 543
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -8647,17 +8647,118 @@
           "description": "The game confirms Great Ball ×1 beside the fountain basin."
         }
       ]
+    },
+    {
+      "id": "vert-3-courtyard-hedge-super-potion",
+      "fieldFind": 110,
+      "category": "item",
+      "name": "Super Potion",
+      "title": "Super Potion — Vert Sector 3 courtyard hedge nook",
+      "location": "Western side of the inner Vert Sector 3 courtyard garden, east of Vert Plaza",
+      "level": "Ground level, between hedges",
+      "notes": "East of Vert Plaza, enter the Vert Sector 3 courtyard garden. On its western side, check the narrow grassy dead end between the clipped hedges beside the cone-shaped topiary. The final photo confirms Super Potion ×1. This is separate from the Super Potion by the balustrade overlooking Wild Zone 11 and the one by the waterway tree.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-3.html",
+          "note": "The sector survey lists a Super Potion among the courtyard hedges."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 110,
+          "originalFilename": "1000036340.jpg",
+          "sha256": "2de9f7ffb7f72fb591ce7389520b0c0c1e0bdfc9c0bc3ecf5c20d9c81b50e57c",
+          "gitBlob": "77e20125e6f23f16eefbf838486cb2200745d6f3",
+          "bytes": 741193,
+          "dimensions": [
+            2048,
+            1181
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-hedge-super-potion/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "The red pickup beam is visible at the back of a narrow grassy nook between low hedges."
+        },
+        {
+          "fieldFind": 110,
+          "originalFilename": "1000036341.jpg",
+          "sha256": "3a4ebb78719fea4110b7a266f1bd40f62134efe94518581b81878e6665e8bc79",
+          "gitBlob": "aeca7cfacb4169c2e02328e0ccf9f344a4f8fab4",
+          "bytes": 589479,
+          "dimensions": [
+            2048,
+            1160
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-hedge-super-potion/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the player east of Vert Plaza and west of Wild Zone 11."
+        },
+        {
+          "fieldFind": 110,
+          "originalFilename": "1000036342.jpg",
+          "sha256": "47f212ed8355d87a8b7fb407e8cc62c4b5b547306f93d054ad654f77d256d3ec",
+          "gitBlob": "9183c8e7cc2fd6a48a900540c79cc0daf77b2474",
+          "bytes": 568703,
+          "dimensions": [
+            2048,
+            1159
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-hedge-super-potion/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map locates the garden within the main Vert Sector 3 courtyard."
+        },
+        {
+          "fieldFind": 110,
+          "originalFilename": "1000036343.jpg",
+          "sha256": "a5767bb2993e941718e4611723183f1716b528b98d513372f950c6f93e8cba3a",
+          "gitBlob": "0ce9ef399e5668ab3e28addea17a7fccb6afc53b",
+          "bytes": 417124,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-hedge-super-potion/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map marks the western side of the inner garden."
+        },
+        {
+          "fieldFind": 110,
+          "originalFilename": "1000036344.jpg",
+          "sha256": "97e55c9ea88cbe09a7dca23fbf8cead4e92753f86c315441458981e59d0af459",
+          "gitBlob": "6ab974a6522f51eddd14abb31007cf4c96a8fda8",
+          "bytes": 846500,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-hedge-super-potion/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Super Potion ×1 inside the hedge nook."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      109,
-      109
+      110,
+      110
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "4f7f2433375771a0b3f3f621500cf4c98c4e6799"
+    "previousHead": "ef7b25aea46babf7784a1fe91ee88719839cdde3"
   }
 }
