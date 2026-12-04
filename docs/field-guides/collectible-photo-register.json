@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 47,
+    "item": 48,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 105,
-    "photos": 518
+    "collectibleFinds": 106,
+    "photos": 523
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -8243,17 +8243,118 @@
           "description": "The game confirms Iron ×1 on the pale roof."
         }
       ]
+    },
+    {
+      "id": "vert-6-upper-pool-islet-potion",
+      "fieldFind": 106,
+      "category": "item",
+      "name": "Potion",
+      "title": "Potion — Vert Sector 6 upper pool islet",
+      "location": "Central Vert Sector 6 park, on the low grassy patch in the upper pool north of the blue gazebo",
+      "level": "Ground-level pool islet",
+      "notes": "In the centre of Vert Sector 6, find the blue gazebo and look at the pool on its north side. Check among the shrubs on the low grassy patch in the water, facing the gazebo. The final photo confirms Potion ×1. This is a different pickup from the Potion at the stairs west of Restaurant Le Nah.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The sector survey corroborates a Potion on the rock in the highest pool; the photos show the grassy top and the gazebo landmark."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 106,
+          "originalFilename": "1000036319.jpg",
+          "sha256": "2cec0f76476af6486e8583070e6308eac9ff3cccbbe39c48d910fa139352dcaa",
+          "gitBlob": "44f43359517b28f6663b49392b07d1d559059db0",
+          "bytes": 870812,
+          "dimensions": [
+            2048,
+            1106
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-upper-pool-islet-potion/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red beam among shrubs on the grassy patch in the pool, with the blue gazebo beyond."
+        },
+        {
+          "fieldFind": 106,
+          "originalFilename": "1000036320.jpg",
+          "sha256": "9cdd17fa9285fea3f35d6f055ca4c5f83abada616b24eb10a9b89927136ff20c",
+          "gitBlob": "8ee050416ce55b4df27fb2784d43902d2f35c8b4",
+          "bytes": 460425,
+          "dimensions": [
+            2048,
+            1102
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-upper-pool-islet-potion/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map locates the pickup in Vert Sector 6 south of Wild Zone 11."
+        },
+        {
+          "fieldFind": 106,
+          "originalFilename": "1000036321.jpg",
+          "sha256": "a4520b35a52ff26f03a2f0ea487e0e7908054b507047b5b27d9582740551a76e",
+          "gitBlob": "166b459b14cb76b007bdc5563b9cfb1d028d7425",
+          "bytes": 427903,
+          "dimensions": [
+            2048,
+            1119
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-upper-pool-islet-potion/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map marks the central park west of Restaurant Le Nah."
+        },
+        {
+          "fieldFind": 106,
+          "originalFilename": "1000036322.jpg",
+          "sha256": "851e5e7f45cd5bcab7ca54bd4ad0f6b284c0ead531d3e3cb1e69f7ff9111aa42",
+          "gitBlob": "dff8e072de43b2cf47f4b7de6ea65a61a4052e2f",
+          "bytes": 354209,
+          "dimensions": [
+            2048,
+            1113
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-upper-pool-islet-potion/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map places the player at the pool north of the gazebo."
+        },
+        {
+          "fieldFind": 106,
+          "originalFilename": "1000036323.jpg",
+          "sha256": "6647d6747a1415830228dfc1a52a7f3a2c1c561a42858ca942cdb78c995c7afd",
+          "gitBlob": "0f111fef245789fbfba16fe02ef5c19f1ebdce09",
+          "bytes": 870908,
+          "dimensions": [
+            2048,
+            1115
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-upper-pool-islet-potion/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Potion ×1 while the player stands among the shrubs facing the gazebo."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      105,
-      105
+      106,
+      106
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "984a429e7fa07816012cada9a607de6d713c13c4"
+    "previousHead": "960d162cf020c375a967dc59e87358027d79188a"
   }
 }

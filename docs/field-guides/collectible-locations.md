@@ -1920,3 +1920,17 @@ Collectible find 105. Look on the pale rooftop of the long building complex on t
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-6-southeast-park-roof-iron/map-neighbourhood.jpg) | Neighbourhood map places the pickup on the southeast side of the Vert Sector 6 park. | `1000036316.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-6-southeast-park-roof-iron/map-close.jpg) | Close map shows the position on the long building complex southwest of Restaurant Le Nah. | `1000036317.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-6-southeast-park-roof-iron/pickup-confirmation.jpg) | The game confirms Iron ×1 on the pale roof. | `1000036318.jpg` |
+
+## Potion — Vert Sector 6 upper pool islet
+
+Collectible find 106. In the centre of Vert Sector 6, find the blue gazebo and look at the pool on its north side. Check among the shrubs on the low grassy patch in the water, facing the gazebo. The final photo confirms Potion ×1. This is a different pickup from the Potion at the stairs west of Restaurant Le Nah.
+
+[Vert Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-6-upper-pool-islet-potion/approach.jpg) | Red beam among shrubs on the grassy patch in the pool, with the blue gazebo beyond. | `1000036319.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-6-upper-pool-islet-potion/map-wide.jpg) | City map locates the pickup in Vert Sector 6 south of Wild Zone 11. | `1000036320.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-6-upper-pool-islet-potion/map-neighbourhood.jpg) | Neighbourhood map marks the central park west of Restaurant Le Nah. | `1000036321.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-6-upper-pool-islet-potion/map-close.jpg) | Close map places the player at the pool north of the gazebo. | `1000036322.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-upper-pool-islet-potion/pickup-confirmation.jpg) | The game confirms Potion ×1 while the player stands among the shrubs facing the gazebo. | `1000036323.jpg` |
