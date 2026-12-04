@@ -1864,3 +1864,31 @@ Collectible find 101. From Restaurant Le Nah, head south along South Boulevard t
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-6-south-boulevard-planter-antidote/map-neighbourhood.jpg) | Neighbourhood map puts the pickup between Restaurant Le Nah and Racine Construction. | `1000036296.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-6-south-boulevard-planter-antidote/map-close.jpg) | Close map shows the pickup on the inside of the South Boulevard curve near the end of the block. | `1000036297.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-6-south-boulevard-planter-antidote/pickup-confirmation.jpg) | The game confirms Antidote ×1 while the player stands beside the wall. | `1000036298.jpg` |
+
+## Shiny Stone — Vert Sector 6 small green roof
+
+Collectible find 102. Between Restaurant Le Nah and Racine Construction, look for the small green roof on the inside of South Boulevard. On that roof, check beside the chimney at the end facing the blue-edged scaffolding. The last photo confirms Shiny Stone ×1. The photos show the roof, not the full climb from street level. The Rare Candy is on the neighbouring scaffold, not on this roof.
+
+[Vert Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-6-south-boulevard-roof-shiny-stone/approach.jpg) | Red pickup beam beside the chimney on the green roof, facing the scaffold. | `1000036299.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-6-south-boulevard-roof-shiny-stone/map-wide.jpg) | City overview places the player south of Wild Zone 11 and northeast of Wild Zone 17. | `1000036300.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-6-south-boulevard-roof-shiny-stone/map-neighbourhood.jpg) | Neighbourhood map shows the roof between Restaurant Le Nah and Racine Construction. | `1000036301.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-6-south-boulevard-roof-shiny-stone/map-close.jpg) | Close map identifies the small roadside building on the inner side of South Boulevard. | `1000036302.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-south-boulevard-roof-shiny-stone/pickup-confirmation.jpg) | The game confirms Shiny Stone ×1 beside the chimney. | `1000036303.jpg` |
+
+## Rare Candy — Vert Sector 6 scaffold south of the park
+
+Collectible find 103. From the area between Restaurant Le Nah and Racine Construction, look for the blue-edged scaffolding on the south side of the building complex southeast of the park. The red beam is on a raised scaffold platform below roof level. Use the ground approach photo to spot the scaffold and its sloping access ramp. The last photo confirms Rare Candy ×1. This is separate from the small-roof Shiny Stone and the Vert Sector 7 waterway Rare Candy.
+
+[Vert Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-6-south-park-scaffold-rare-candy/approach.jpg) | Street-level approach shows the blue-edged scaffold, sloping ramp and pickup beam uphill from the pavement. | `1000036304.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-6-south-park-scaffold-rare-candy/map-wide.jpg) | City overview locates the pickup south of Wild Zone 11 and northeast of Wild Zone 17. | `1000036305.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-6-south-park-scaffold-rare-candy/map-neighbourhood.jpg) | Neighbourhood map shows the scaffold west of South Boulevard, north of Racine Construction. | `1000036306.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-6-south-park-scaffold-rare-candy/map-close.jpg) | Close map locates the scaffold at the south side of the building complex beside the park. | `1000036307.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-south-park-scaffold-rare-candy/pickup-confirmation.jpg) | The game confirms Rare Candy ×1 on the raised scaffold platform. | `1000036308.jpg` |
