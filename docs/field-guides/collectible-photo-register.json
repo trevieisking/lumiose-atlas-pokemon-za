@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 57,
+    "item": 58,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 115,
-    "photos": 568
+    "collectibleFinds": 116,
+    "photos": 573
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -9253,17 +9253,118 @@
           "description": "The game confirms Super Potion ×1 beside the sloping wall."
         }
       ]
+    },
+    {
+      "id": "vert-9-east-sidewalk-planter-poke-ball",
+      "fieldFind": 116,
+      "category": "item",
+      "name": "Poké Ball",
+      "title": "Poké Ball — Vert Sector 9 east sidewalk planter",
+      "location": "Vert Sector 9 eastern sidewalk, between Hotel Z and Stone Emporium",
+      "level": "Street level beside the planter",
+      "notes": "From Hotel Z, head west toward the Stone Emporium. Check the street on the eastern edge of Vert Sector 9. Look for the square dark planter with a small tree beside a pale building with tall arched windows. The red beam is on the sidewalk beside the planter. The final photo confirms Poké Ball ×1. No roof climb is needed; this is separate from the rooftop garden Poké Ball north of Hotel Z.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html",
+          "note": "The firsthand sector survey distinguishes an east-side Poké Ball near the building complex from a separate rooftop Poké Ball."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 116,
+          "originalFilename": "1000036372.jpg",
+          "sha256": "c361ccb536d1730f58e6ae1dc43e45b3fb84fc3b7fd8384c5185d95026d2670d",
+          "gitBlob": "e295fddea0b73e420810ec6316da2fb2877870e2",
+          "bytes": 503065,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-east-sidewalk-planter-poke-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "The red beam is on the sidewalk beside the dark planter across the street."
+        },
+        {
+          "fieldFind": 116,
+          "originalFilename": "1000036373.jpg",
+          "sha256": "6c995cce66cf5497e483d49b4ec18693a851173c0a6917d0724c1b1875ead7ba",
+          "gitBlob": "4c0746505c2e47b1a8620abffa575dce43808ebb",
+          "bytes": 410293,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-east-sidewalk-planter-poke-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the pickup west of Hotel Z and north of Wild Zone 1."
+        },
+        {
+          "fieldFind": 116,
+          "originalFilename": "1000036374.jpg",
+          "sha256": "543182aad2a90715cd6cb78b3244d717c19dd5ae35898dbe59a813af1ee7c48b",
+          "gitBlob": "284911351387e1ec1205bc69f5b56d78a415336e",
+          "bytes": 483058,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-east-sidewalk-planter-poke-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "The neighbourhood view places it between Hotel Z and the Stone Emporium."
+        },
+        {
+          "fieldFind": 116,
+          "originalFilename": "1000036375.jpg",
+          "sha256": "ba2936b045528e5e7b807e6253924778189ca3fc543f8a57bc415981a7935c4f",
+          "gitBlob": "6107174b51adaccf617f9f1ec99ebc676300102b",
+          "bytes": 348905,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-east-sidewalk-planter-poke-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "The close view shows the street along the east edge of Vert Sector 9."
+        },
+        {
+          "fieldFind": 116,
+          "originalFilename": "1000036376.jpg",
+          "sha256": "3533cd0866cfabe36c447a0ee0983ed1b2810de1347d1a088925c5d92a1782f2",
+          "gitBlob": "685e6ec1ec511afcfc9c1f9de63c101eaae39408",
+          "bytes": 504064,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-east-sidewalk-planter-poke-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Poké Ball ×1 beside the planter and arched windows."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      115,
-      115
+      116,
+      116
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "5095578cc225bae6d59f80e75c98bd332236c8b9"
+    "previousHead": "6c79c6243e4bec1343ba295481c6e666680756d7"
   }
 }

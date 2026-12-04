@@ -2060,3 +2060,17 @@ Collectible find 115. On the roof of the building that wraps around Hotel Z, go 
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-8-hotel-z-surrounding-roof-super-potion/map-neighbourhood.jpg) | Neighbourhood view locates the player northwest of the hotel marker in Vert Sector 8. | `1000036369.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-8-hotel-z-surrounding-roof-super-potion/map-close.jpg) | Close view shows the corner of the building that wraps around Hotel Z. | `1000036370.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-8-hotel-z-surrounding-roof-super-potion/pickup-confirmation.jpg) | The game confirms Super Potion ×1 beside the sloping wall. | `1000036371.jpg` |
+
+## Poké Ball — Vert Sector 9 east sidewalk planter
+
+Collectible find 116. From Hotel Z, head west toward the Stone Emporium. Check the street on the eastern edge of Vert Sector 9. Look for the square dark planter with a small tree beside a pale building with tall arched windows. The red beam is on the sidewalk beside the planter. The final photo confirms Poké Ball ×1. No roof climb is needed; this is separate from the rooftop garden Poké Ball north of Hotel Z.
+
+[Vert Sector 9 field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-9-east-sidewalk-planter-poke-ball/approach.jpg) | The red beam is on the sidewalk beside the dark planter across the street. | `1000036372.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-9-east-sidewalk-planter-poke-ball/map-wide.jpg) | City map places the pickup west of Hotel Z and north of Wild Zone 1. | `1000036373.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-9-east-sidewalk-planter-poke-ball/map-neighbourhood.jpg) | The neighbourhood view places it between Hotel Z and the Stone Emporium. | `1000036374.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-9-east-sidewalk-planter-poke-ball/map-close.jpg) | The close view shows the street along the east edge of Vert Sector 9. | `1000036375.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-9-east-sidewalk-planter-poke-ball/pickup-confirmation.jpg) | The game confirms Poké Ball ×1 beside the planter and arched windows. | `1000036376.jpg` |
