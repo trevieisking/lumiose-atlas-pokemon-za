@@ -520,6 +520,19 @@ In the adjacent **100 Ultra Balls** card, keep the distinction from universal co
 **Acceptance:** The combined query shows both exchanges, the Seed-use and Plus Move questions open the Dojo service, the two purchase queries open the DLC trader with its priced-list link, and exact item, screw and Genesect Drives routes remain distinct.
 
 
+### Warn readers before the five one-time Mission 37 scaffold pickups
+
+**Verified 2026-12-04, 22:00 UK scan · main `fccbeb1731e1e9609ac72019fdd382777aa3562d` · checked-in mission pages and documented gameplay routes, no new playtest.** [Walkthrough → Operation Protect Lumiose](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/walkthrough.html#mission-37) and the [Journey checkpoint](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/journey.html#mission-37) tell readers to climb Tarragon’s temporary scaffold but do not warn them about the five fixed pickups. Put the warning at the climb entrance after Canari: **collect all five before dropping through the hole at the top.** That final drop is one-way, and the course is gone by the time free exploration returns. The **earlier** drop in the first section is part of the route, not the cutoff.
+
+- **Hyper Potion** — take the turn after the first uphill ramp and check its end.
+- **Max Revive** — after climbing the second ladder, look at the foot of the down ramp.
+- **Max Potion** — take the platform to the right after the first section's early drop.
+- **Rare Candy** — take the right turn before the third ladder and check the end.
+- **Exp. Candy M** — go straight past the third ladder into the dead end.
+
+**Evidence and acceptance:** [Bulbapedia’s Centrico Plaza item list](https://bulbapedia.bulbagarden.net/wiki/List_of_permanently_missable_items#Centrico_Plaza) records the five positions and the cutoff. [Thonky’s played Mission 37 walkthrough](https://www.thonky.com/pokemon-legends-z-a/main-mission-37-operation-protect-lumiose) and [SuperSoluce’s French illustrated route](https://www.supersoluce.com/soluce/legendes-pokemon-z/37-operation-sauvetage-d-illumis) corroborate the temporary scaffold and final hole. Both Atlas mission surfaces should show the checklist before the top-hole step. This is about these five item placements, not the availability of item types elsewhere. No replay, new owner photos, guessed pins, or changes to the separate Old Building Rare Candy guidance are required.
+
+
 ## Research review — Wild Zone map links should open the selected zone
 
 1 December 2026. In v48 revision `080a4170df8ed16e3d6c4edc7af5516dcdeaa1ef`, all 20 “Show Poké Ball pins” links on the [Wild Zone overview](workspace-v48/dist/maps.html#zone-1) lead to the same `index.html#maps` address. On a fresh load, [the map app](workspace-v48/dist/app.js) has no zone selected and prompts “Choose a numbered zone”; it does not know which card the player tapped. Pass the zone number in the link, and on load select that zone and show its existing nearby pins. Check Zones 1, 12 and 20 from a fresh tab, and retain the generic map link as the unselected view. All 20 area-specific item checklist anchors and all 337 registered photo paths were present in this source pass. Do not change pin positions, evidence status, photos or progress keys.
