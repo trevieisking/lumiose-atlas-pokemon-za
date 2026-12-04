@@ -31,3 +31,19 @@ test('the existing public speech boot remains active without mounting on report 
   for (const path of ['app.js','recovered-articles.js']) assert.match(read(path),/import\("\.\/atlas-read-aloud\.mjs"\)/);
   assert.match(read('atlas-read-aloud.mjs'),/'feedback-owner'/);
 });
+
+test('the Side/EX editor links both editable surfaces for the same 203 stable mission IDs',()=>{
+  const topic=topics.find(t=>t.id==='side');
+  assert.equal(topic.edit,'side-missions.html');
+  assert.deepEqual(topic.related,['src/sections/sidequests.html']);
+  const ids=(text,pattern)=>[...text.matchAll(pattern)].map(m=>m[1]).sort();
+  const standalone=ids(read(topic.edit),/data-quest-key="([^"]+)"/g);
+  const home=ids(read(topic.related[0]),/<article\b[^>]*id="quest-([^"]+)"/g);
+  assert.deepEqual(standalone,[...Array.from({length:200},(_,i)=>String(i+1)),'EX1','EX2','EX3'].sort());
+  assert.deepEqual(home,standalone.map(id=>id.startsWith('EX')?String(200+Number(id.slice(2))):id).sort());
+  for (const id of ['EX1','EX2','EX3']) assert.match(read(topic.edit),new RegExp('id="quest-'+id+'"'));
+  const editor=read('atlas-edit.mjs');
+  assert.match(editor,/'#quest-' \+ id/);
+  assert.match(editor,/card\.id !== sideCardId\(id\)/);
+  assert.doesNotMatch(editor,/localStorage|sessionStorage|supabase/);
+});

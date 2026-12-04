@@ -91,3 +91,5 @@ assert.equal(second.journeyCount.textContent,"56 of 56 mission cards shown");
 assert.equal(second["journey-mission-19"].scrolled,true,
  "Valid visible deep link must scroll to its mission after filter setup");
 console.log("PASS: 42 story + 14 DLC missions, 20 Wild Zones, 42 notes, 25-link menu, deep links, no-network filters and existing guide boundaries");
+
+import "./journey_side_parity.test.mjs";

@@ -51,4 +51,8 @@
   window.addEventListener("hashchange",revealHashTarget);
   update();
   revealHashTarget();
+  import("./journey-side-requests.mjs")
+    .then(({installJourneySideRequests}) => installJourneySideRequests())
+    .then(() => { if (search.value.trim()) update(); })
+    .catch(() => { /* The existing mission cards and index links stay available. */ });
 })();

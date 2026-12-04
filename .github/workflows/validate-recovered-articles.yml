@@ -2,6 +2,13 @@ name: Validate recovered Atlas article pages
 on:
   pull_request:
     paths:
+      - atlas-edit.html
+      - atlas-edit.mjs
+      - atlas-edit-topics.mjs
+      - journey-side-index.mjs
+      - journey-side-requests.mjs
+      - tests/atlas_editing_desk.test.mjs
+      - tests/journey_side_parity.test.mjs
       - atlas-read-aloud.mjs
       - atlas-read-aloud.css
       - tests/read_aloud_browser.mjs
@@ -199,7 +206,7 @@ jobs:
       - name: Verify Mission 37 Ivor/Gwynn three-Mega guidance and 17-section rebuild parity
         run: node --test tests/mission37_ally_wave.test.mjs
       - name: Verify all 203 saved side quests, EX links, filters, and read-only progress
-        run: node --test tests/side_missions_index.test.mjs
+        run: node --test tests/side_missions_index.test.mjs tests/journey_side_parity.test.mjs
       - name: Verify source-exact 14 Mega Dimension DLC mission routes
         run: node --test tests/mega_dimension_index.test.mjs
       - name: Validate sector map directory JavaScript syntax
