@@ -2032,3 +2032,17 @@ Collectible find 113. Look on the green metal roof immediately north of Hotel Z,
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-8-hotel-z-north-roof-hyper-potion/map-neighbourhood.jpg) | The marked roof lies south of the waterway and west of Vert Street. | `1000036358.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-8-hotel-z-north-roof-hyper-potion/map-close.jpg) | Close map shows the roof at the northern edge of the Hotel Z area. | `1000036359.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-8-hotel-z-north-roof-hyper-potion/pickup-confirmation.jpg) | The game confirms Hyper Potion ×1 on the roof facing the fenced terrace. | `1000036360.jpg` |
+
+## Poké Ball — Vert Sector 8 rooftop garden north of Hotel Z
+
+Collectible find 114. Look for the fenced rooftop garden immediately north of Hotel Z. Follow the tiled strip beside the grass to the corner railing opposite the blue-trimmed dormer window. The final photo confirms Poké Ball ×1 at that railing. The Vert Sector 8 field survey gives the ladder east of Hotel Z as the way up; the new photos document the rooftop and pickup rather than the climb. This is separate from the Hyper Potion on the nearby green metal roof.
+
+[Vert Sector 8 field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-8.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-8-hotel-z-rooftop-garden-poke-ball/approach.jpg) | The red pickup beam is on the tiled strip beside the grass and railing. | `1000036362.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-8-hotel-z-rooftop-garden-poke-ball/map-wide.jpg) | The city map locates the player immediately north of Hotel Z. | `1000036363.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-8-hotel-z-rooftop-garden-poke-ball/map-neighbourhood.jpg) | The neighbourhood map shows the garden on the north side of the hotel block, west of Vert Street. | `1000036364.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-8-hotel-z-rooftop-garden-poke-ball/map-close.jpg) | The close map shows the rooftop corner above the Hotel Z icon. | `1000036365.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-8-hotel-z-rooftop-garden-poke-ball/pickup-confirmation.jpg) | The game confirms Poké Ball ×1 beside the railing opposite the dormer. | `1000036366.jpg` |
