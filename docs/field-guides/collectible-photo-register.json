@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 52,
+    "item": 53,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 110,
-    "photos": 543
+    "collectibleFinds": 111,
+    "photos": 548
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -8748,17 +8748,118 @@
           "description": "The game confirms Super Potion ×1 inside the hedge nook."
         }
       ]
+    },
+    {
+      "id": "vert-3-court-hedge-dive-ball",
+      "fieldFind": 111,
+      "category": "item",
+      "name": "Dive Ball",
+      "title": "Dive Ball — Vert Sector 3 battle-court hedge",
+      "location": "Northeast side of the inner Vert Sector 3 garden, beside the marked court",
+      "level": "Ground level, between hedges",
+      "notes": "In the enclosed Vert Sector 3 garden east of Vert Plaza, go to the northeastern side of the marked court. Look between the hedges beside the tall cone-shaped topiary. The red beam is at the end of a short grassy gap. The final photo confirms Dive Ball ×1. This is separate from the Super Potion on the western side of the same courtyard.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-3.html",
+          "note": "The played sector survey lists a Dive Ball among the hedges of the northeast courtyard."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 111,
+          "originalFilename": "1000036345.jpg",
+          "sha256": "6db3cb60092b37a910ef7d7058876e73e108ed01263a31741ef4abc20f165e6b",
+          "gitBlob": "08b3a2820421911286277323e09f13c2f1bdbe19",
+          "bytes": 751330,
+          "dimensions": [
+            2048,
+            1135
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-court-hedge-dive-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "The red beam is at the closed end of a hedge gap beside the marked court."
+        },
+        {
+          "fieldFind": 111,
+          "originalFilename": "1000036346.jpg",
+          "sha256": "8ffc7efecb34580ec0003b05f07fe06244bc08cfed48bd19948f34eb9f2c97e3",
+          "gitBlob": "c49ab00cbf6747403d103fe7f2a1cd45d0e50285",
+          "bytes": 555545,
+          "dimensions": [
+            2048,
+            1126
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-court-hedge-dive-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map locates the player between Vert Plaza and Wild Zone 11."
+        },
+        {
+          "fieldFind": 111,
+          "originalFilename": "1000036347.jpg",
+          "sha256": "5acba97a03ec4cbe980bb75f9c1ec9671fe45cb9c8165cb8c6660c510ae21c40",
+          "gitBlob": "a1d3e46ca9a5ff13c4122178b5cb9b4742019faa",
+          "bytes": 542668,
+          "dimensions": [
+            2048,
+            1135
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-court-hedge-dive-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map locates the court in the enclosed Vert Sector 3 garden."
+        },
+        {
+          "fieldFind": 111,
+          "originalFilename": "1000036348.jpg",
+          "sha256": "fbba90c2820141348fa7541141e2d1c09c7577c65dd40c113999d368850cd94d",
+          "gitBlob": "8e34ef30a613cd1e4dc8b69908a0e6550988fc88",
+          "bytes": 403059,
+          "dimensions": [
+            2048,
+            1120
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-court-hedge-dive-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map locates the pickup at the northeastern side of the inner garden."
+        },
+        {
+          "fieldFind": 111,
+          "originalFilename": "1000036349.jpg",
+          "sha256": "2f79b64f2ed285f5d2dc271b9f78ad4def73d45bdff7f936ed41c929af768968",
+          "gitBlob": "32b2754a09329e019cf21002c3ea8811e5e7c698",
+          "bytes": 594374,
+          "dimensions": [
+            2048,
+            1117
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-court-hedge-dive-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Dive Ball ×1 next to the tall clipped topiary."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      110,
-      110
+      111,
+      111
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "ef7b25aea46babf7784a1fe91ee88719839cdde3"
+    "previousHead": "e6c877d0aa5854b9801974a5cfdca2d4fd67be80"
   }
 }

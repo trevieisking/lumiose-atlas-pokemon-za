@@ -1990,3 +1990,17 @@ Collectible find 110. East of Vert Plaza, enter the Vert Sector 3 courtyard gard
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-3-courtyard-hedge-super-potion/map-neighbourhood.jpg) | Neighbourhood map locates the garden within the main Vert Sector 3 courtyard. | `1000036342.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-3-courtyard-hedge-super-potion/map-close.jpg) | Close map marks the western side of the inner garden. | `1000036343.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-3-courtyard-hedge-super-potion/pickup-confirmation.jpg) | The game confirms Super Potion ×1 inside the hedge nook. | `1000036344.jpg` |
+
+## Dive Ball — Vert Sector 3 battle-court hedge
+
+Collectible find 111. In the enclosed Vert Sector 3 garden east of Vert Plaza, go to the northeastern side of the marked court. Look between the hedges beside the tall cone-shaped topiary. The red beam is at the end of a short grassy gap. The final photo confirms Dive Ball ×1. This is separate from the Super Potion on the western side of the same courtyard.
+
+[Vert Sector 3 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-3.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-3-court-hedge-dive-ball/approach.jpg) | The red beam is at the closed end of a hedge gap beside the marked court. | `1000036345.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-3-court-hedge-dive-ball/map-wide.jpg) | City map locates the player between Vert Plaza and Wild Zone 11. | `1000036346.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-3-court-hedge-dive-ball/map-neighbourhood.jpg) | Neighbourhood map locates the court in the enclosed Vert Sector 3 garden. | `1000036347.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-3-court-hedge-dive-ball/map-close.jpg) | Close map locates the pickup at the northeastern side of the inner garden. | `1000036348.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-3-court-hedge-dive-ball/pickup-confirmation.jpg) | The game confirms Dive Ball ×1 next to the tall clipped topiary. | `1000036349.jpg` |
