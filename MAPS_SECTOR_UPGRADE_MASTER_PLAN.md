@@ -416,6 +416,33 @@ In the adjacent **100 Ultra Balls** card, keep the distinction from universal co
 **Evidence and acceptance:** [Nintendo UK’s Switch 2 capture instructions](https://www.nintendo.com/en-gb/Support/Troubleshooting/How-to-Capture-and-Edit-Gameplay-Video-on-Nintendo-Switch-2-2892695.html) and [Nintendo France’s matching guide](https://www.nintendo.com/fr-fr/Assistance/Depannage/Comment-enregistrer-et-modifier-des-videos-de-jeu-sur-Nintendo-Switch-2-2892695.html) confirm the timing and controls. Add the short tip where Fieldbook contributors see it, link the English instructions, and leave existing photos, item confirmations and map pins unchanged.
 
 
+### Link the existing Vert 7 and Vert 3 pickup galleries from their maps
+
+**Verified 2026-12-04, 10:00 UK scan · main `858413cf6eb3326f104ad9384294c5a827968edb`.** [Vert Sector 7](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/sector-maps.html#vert-7) and [Vert Sector 3](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/sector-maps.html#vert-3) have no direct links to the 14 Fieldbook galleries below, although every target anchor and Search entry exists. This is 49 photos for Vert 7 and 20 for Vert 3. [GitHub Pages deployment 47294330840](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47294330840) succeeded for the checked commit; link audit is source-based, not a mobile click test.
+
+**Suggested change:** Follow the existing [Jaune Sector 4 pattern](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/sector-maps.html#jaune-4) with a small pickup-photos section. Name landmarks to separate the three Potions and two scaffold Screws; in Vert 3 distinguish the Wild Zone 11 boundary from the two Saison Canal elevations. These are links to current evidence, not new map pins.
+
+**Vert Sector 7.**
+- [Carbos — Vert Sector 7 scaffold platform by Coulant Waterway](workspace-v48/dist/collectible-fieldbook.html#vert-7-carbos-scaffold-platform)
+- [Dive Ball — Vert Sector 7 rooftop](workspace-v48/dist/collectible-fieldbook.html#vert-7-dive-ball-rooftop)
+- [Great Ball — Vert Sector 7 under the Coulant Waterway bridge](workspace-v48/dist/collectible-fieldbook.html#vert-7-great-ball-under-bridge)
+- [Hyper Potion — Vert Sector 7 rooftop](workspace-v48/dist/collectible-fieldbook.html#vert-7-hyper-potion-rooftop)
+- [Potion — Vert Sector 7 raised walkway by Coulant Waterway](workspace-v48/dist/collectible-fieldbook.html#vert-7-potion-raised-walkway)
+- [Potion — Vert Sector 7 scaffold planter by Coulant Waterway](workspace-v48/dist/collectible-fieldbook.html#vert-7-potion-scaffold-planter)
+- [Potion — Vert Sector 7 staircase](workspace-v48/dist/collectible-fieldbook.html#vert-7-potion-staircase)
+- [Rare Candy — Vert Sector 7 by Coulant Waterway](workspace-v48/dist/collectible-fieldbook.html#vert-7-rare-candy-waterway)
+- [Colorful Screw — Vert Sector 7 covered scaffold by Coulant Waterway](workspace-v48/dist/collectible-fieldbook.html#vert-7-colorful-screw-covered-scaffold)
+- [Colorful Screw — Vert Sector 7, Racine Construction scaffold](workspace-v48/dist/collectible-fieldbook.html#vert-7-racine-construction-colorful-screw-scaffold)
+
+**Vert Sector 3.**
+- [Antidote — Vert Sector 3 upper terrace overlooking Wild Zone 11](workspace-v48/dist/collectible-fieldbook.html#vert-3-antidote-wild-zone-11-terrace)
+- [Dusk Ball — Vert Sector 3 lower Saison Canal promenade by lamppost](workspace-v48/dist/collectible-fieldbook.html#vert-3-dusk-ball-saison-canal-lamppost)
+- [Revive — Vert Sector 3 raised Saison Canal walkway](workspace-v48/dist/collectible-fieldbook.html#vert-3-revive-saison-canal-raised-walkway)
+- [Super Potion — Vert Sector 3 Wild Zone 11 balustrade](workspace-v48/dist/collectible-fieldbook.html#vert-3-super-potion-wild-zone-11-balustrade)
+
+**Acceptance:** All 14 links use the exact Fieldbook anchors. On mobile, tap one link per sector and confirm the named route is reached and opens on tap if collapsed. Preserve the Hyper Potion’s contributor-only item identification; both screw links are unnumbered sector-level references, not links to canonical checklist IDs. No additional photos, modified search entries, pin coordinates, or progress changes needed.
+
+
 ## Research review — Wild Zone map links should open the selected zone
 
 1 December 2026. In v48 revision `080a4170df8ed16e3d6c4edc7af5516dcdeaa1ef`, all 20 “Show Poké Ball pins” links on the [Wild Zone overview](workspace-v48/dist/maps.html#zone-1) lead to the same `index.html#maps` address. On a fresh load, [the map app](workspace-v48/dist/app.js) has no zone selected and prompts “Choose a numbered zone”; it does not know which card the player tapped. Pass the zone number in the link, and on load select that zone and show its existing nearby pins. Check Zones 1, 12 and 20 from a fresh tab, and retain the generic map link as the unselected view. All 20 area-specific item checklist anchors and all 337 registered photo paths were present in this source pass. Do not change pin positions, evidence status, photos or progress keys.
