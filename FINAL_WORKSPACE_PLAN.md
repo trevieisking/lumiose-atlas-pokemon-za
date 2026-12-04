@@ -1,5 +1,9 @@
 # Pokémon Atlas final completion plan
 
+## 4 December: Timed Latias and Latios rooftop routes
+
+[PR #287](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/287) adds separate 5★ Unknown Zone routes for Latias and Latios and an exact-form Mega Stone check to the existing HOME gift card. Exact-head phone/desktop QA [47374806242](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47374806242) passed and GitHub Pages [47375757330](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47375757330) deployed `c4e937e4b1cea3ada6657a4646feaf82d75ccc67`. Native [Atlas v88](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/legendaries#legend-latias) is live at the original address from `da8f224a14f4222a43604fe1c5da2d0529244cd7` (deployment `appgdep_6b12e95819008191b0446e39304dde95`); rollback is v86. The live browser showed six Latias steps and seven Latios steps; preview Read Aloud entered playback. Progress, maps, photos and feedback are unchanged from the prior native live tree. Native v88 does not include the separate v87 photo batch; that gallery remains on GitHub Pages. Photo intake PR #226 remains open. HOME search aliases are separate, not shipped here.
+
 ## 4 December: Vert Sector 3 and 6 gallery batch
 
 [PR #286](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/286) published 11 finds with 55 unchanged originals, bringing GitHub Pages to 543 photos and 110 finds plus one survey. Browser QA 47359161214 and Pages deployment 47359904176 passed. Four thumbnails have display-only trims. Source intake #226 remains open and was frozen at `e6c877d0aa5854b9801974a5cfdca2d4fd67be80`. Native remains on v86: both the packaged update and remote source build exceeded the 256 MiB input limit. No native files were removed, no player progress was reset, and the original live URL remains unchanged. Native parity is pending a size-safe asset path.
