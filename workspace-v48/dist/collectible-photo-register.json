@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 41,
+    "item": 52,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 99,
-    "photos": 488
+    "collectibleFinds": 110,
+    "photos": 543
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -7641,17 +7641,1132 @@
           "description": "The game confirms Great Ball ×1 on the stream rock."
         }
       ]
+    },
+    {
+      "id": "vert-6-le-nah-rooftop-luxury-ball",
+      "fieldFind": 100,
+      "category": "item",
+      "name": "Luxury Ball",
+      "title": "Luxury Ball — Vert Sector 6 rooftop west of Restaurant Le Nah",
+      "location": "Vert Sector 6 rooftop terrace west-southwest of Restaurant Le Nah, near South Boulevard",
+      "level": "Rooftop",
+      "notes": "Find the tiled roof terrace just west-southwest of Restaurant Le Nah. The pickup is at the edge overlooking the courtyard, between the two short chimney stacks. The final photo confirms Luxury Ball ×1. These photos show the roof and pickup, not the way up from street level.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The played sector survey lists a Luxury Ball on the roof of the building complex west of Restaurant Le Nah."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 100,
+          "originalFilename": "1000036289.jpg",
+          "sha256": "e9873e98c3c31886a63ea32554da7fcf05eb0bf5425ac2d1bc53182e101def9e",
+          "gitBlob": "305d91551518a34fe4e97a5661014e570516f0c4",
+          "bytes": 601822,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam on the tiled terrace between the two short chimney stacks."
+        },
+        {
+          "fieldFind": 100,
+          "originalFilename": "1000036290.jpg",
+          "sha256": "145006e9d36d30c189b3ebac95ee3c44faeaef4b58bbe11aaaee19d54f450ce9",
+          "gitBlob": "20d5a4639f4cb2f0bbfddaaee4525aa40cf050d5",
+          "bytes": 471563,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview places the pickup south of Wild Zone 11, near the eastern edge of Vert Sector 6."
+        },
+        {
+          "fieldFind": 100,
+          "originalFilename": "1000036291.jpg",
+          "sha256": "d1fcbe0f58c1a1a812271a6773d748041e9f3d088985f9604ef6e0abf7f453ab",
+          "gitBlob": "f0a06fcee8e8e986f01d71faa3aa7323af972433",
+          "bytes": 460414,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view shows the roof west-southwest of Restaurant Le Nah near South Boulevard."
+        },
+        {
+          "fieldFind": 100,
+          "originalFilename": "1000036292.jpg",
+          "sha256": "bf7efa936874cf2808191f1df235de71e17111853de08f49738176dd515eadcd",
+          "gitBlob": "dbc548b98e0acd3d589ef1484bf3b7457747f51a",
+          "bytes": 379909,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map places the player at the end of the building complex overlooking the courtyard."
+        },
+        {
+          "fieldFind": 100,
+          "originalFilename": "1000036293.jpg",
+          "sha256": "75d16305c4232189fc3c27a59128ac148bf2c83646f0c9894f377204757d19a9",
+          "gitBlob": "9d26f0d66d8fbe55da6cb2d6a0068431ca6ba633",
+          "bytes": 671611,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Luxury Ball ×1 at the rooftop edge."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-south-boulevard-planter-antidote",
+      "fieldFind": 101,
+      "category": "item",
+      "name": "Antidote",
+      "title": "Antidote — Vert Sector 6 South Boulevard planter",
+      "location": "Vert Sector 6, South Boulevard street corner south of Restaurant Le Nah",
+      "level": "Street-level planter",
+      "notes": "From Restaurant Le Nah, head south along South Boulevard towards Racine Construction. On the inner side of the boulevard, look for a narrow raised flowerbed with red flowers against the stone wall at the corner. The pickup is tucked into the flowerbed. A ladder is visible on the building across the side street, but there is no climb for this Antidote. The final photo confirms Antidote ×1. This is separate from the Vert Sector 3 terrace Antidote.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The played survey lists an Antidote at the corner of the raised area near South Boulevard."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 101,
+          "originalFilename": "1000036294.jpg",
+          "sha256": "b9228bc3664953ee569fc80016936ea8f9b3583345fd95f2c1d25c836a872a64",
+          "gitBlob": "2d7fda74b527ccaceb69e153c0db6853ec1cc897",
+          "bytes": 792843,
+          "dimensions": [
+            2048,
+            1107
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-boulevard-planter-antidote/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "The red pickup beam sits in the planted strip at the stone-wall corner."
+        },
+        {
+          "fieldFind": 101,
+          "originalFilename": "1000036295.jpg",
+          "sha256": "a3ae2eef66716d2effb3445f4cb4bb82da82185ee0f05125a68e78a8dba61e6a",
+          "gitBlob": "b8cae45011cda42d2687b54bde18857cfcc8e855",
+          "bytes": 489825,
+          "dimensions": [
+            2048,
+            1104
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-boulevard-planter-antidote/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview marks the player south of Wild Zone 11, on the South Boulevard side of Vert Sector 6."
+        },
+        {
+          "fieldFind": 101,
+          "originalFilename": "1000036296.jpg",
+          "sha256": "4d2aab81b6b63980ea3d44fd6e18ff52bfccfb6080bf893285ed960d3ede94bb",
+          "gitBlob": "db62402ee20c8d7060c851859bc467a67ce36d67",
+          "bytes": 455706,
+          "dimensions": [
+            2048,
+            1119
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-boulevard-planter-antidote/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map puts the pickup between Restaurant Le Nah and Racine Construction."
+        },
+        {
+          "fieldFind": 101,
+          "originalFilename": "1000036297.jpg",
+          "sha256": "af2beb6755d3dc8eefe4195f7ec182fc9c8cc482819875df5957415a8fd204cd",
+          "gitBlob": "f6dd05132cc6a879ed971c60d6939a48ed85526e",
+          "bytes": 379299,
+          "dimensions": [
+            2048,
+            1106
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-boulevard-planter-antidote/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map shows the pickup on the inside of the South Boulevard curve near the end of the block."
+        },
+        {
+          "fieldFind": 101,
+          "originalFilename": "1000036298.jpg",
+          "sha256": "243bd8f140955a6d5b0318c893a1ed4226d6550d9898e0ecbb14c83a7ca34f33",
+          "gitBlob": "de32332f175c8131dfe7e9bcd6df850445620406",
+          "bytes": 707329,
+          "dimensions": [
+            2048,
+            1122
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-boulevard-planter-antidote/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Antidote ×1 while the player stands beside the wall."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-south-boulevard-roof-shiny-stone",
+      "fieldFind": 102,
+      "category": "item",
+      "name": "Shiny Stone",
+      "title": "Shiny Stone — Vert Sector 6 small green roof",
+      "location": "Southern Vert Sector 6, on the small green roof just inside South Boulevard, between Restaurant Le Nah and Racine Construction",
+      "level": "Rooftop",
+      "notes": "Between Restaurant Le Nah and Racine Construction, look for the small green roof on the inside of South Boulevard. On that roof, check beside the chimney at the end facing the blue-edged scaffolding. The last photo confirms Shiny Stone ×1. The photos show the roof, not the full climb from street level. The Rare Candy is on the neighbouring scaffold, not on this roof.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The played Vert Sector 6 survey places a Shiny Stone on the roof of the small square building in the south."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 102,
+          "originalFilename": "1000036299.jpg",
+          "sha256": "c5b638f1c5d3f5ec5281a7b457cad9563de40131c56b8f5306ba2ecf71c19a48",
+          "gitBlob": "38c9469d69754b4daa523fa61a7db61a3dbdb1eb",
+          "bytes": 693663,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-boulevard-roof-shiny-stone/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam beside the chimney on the green roof, facing the scaffold."
+        },
+        {
+          "fieldFind": 102,
+          "originalFilename": "1000036300.jpg",
+          "sha256": "8d56d8ea4e291cb58f30befbc9942b16ca44564bce3729732cb79239eee2012f",
+          "gitBlob": "6ac4cb4b1f2619c537e4833bda748d56dc0cb025",
+          "bytes": 427423,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-boulevard-roof-shiny-stone/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview places the player south of Wild Zone 11 and northeast of Wild Zone 17."
+        },
+        {
+          "fieldFind": 102,
+          "originalFilename": "1000036301.jpg",
+          "sha256": "0d1554bba6e637667907798b8f25bc7ba62cbd7fa59713ef5bf3104f5fe2f535",
+          "gitBlob": "5d227470aab65c3a13950c797e27792d2fe8405d",
+          "bytes": 409642,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-boulevard-roof-shiny-stone/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map shows the roof between Restaurant Le Nah and Racine Construction."
+        },
+        {
+          "fieldFind": 102,
+          "originalFilename": "1000036302.jpg",
+          "sha256": "e3365bd9b29245b32fd99d099ec87bb792c750f0308b9d9f08e5e1374c9147f0",
+          "gitBlob": "94e63cc07d565c572e7d3122d4d01f5c79892d0f",
+          "bytes": 343070,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-boulevard-roof-shiny-stone/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map identifies the small roadside building on the inner side of South Boulevard."
+        },
+        {
+          "fieldFind": 102,
+          "originalFilename": "1000036303.jpg",
+          "sha256": "26d8f1b4e620cac5ea4c30fff304ae793d600673c5592c489df6a67b02e80293",
+          "gitBlob": "d1bcf96515454ee8b76aacf673d95488eb3fe73f",
+          "bytes": 729450,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-boulevard-roof-shiny-stone/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Shiny Stone ×1 beside the chimney."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-south-park-scaffold-rare-candy",
+      "fieldFind": 103,
+      "category": "item",
+      "name": "Rare Candy",
+      "title": "Rare Candy — Vert Sector 6 scaffold south of the park",
+      "location": "Southern Vert Sector 6, on the scaffold alongside the building complex southeast of the green space",
+      "level": "Raised scaffold platform",
+      "notes": "From the area between Restaurant Le Nah and Racine Construction, look for the blue-edged scaffolding on the south side of the building complex southeast of the park. The red beam is on a raised scaffold platform below roof level. Use the ground approach photo to spot the scaffold and its sloping access ramp. The last photo confirms Rare Candy ×1. This is separate from the small-roof Shiny Stone and the Vert Sector 7 waterway Rare Candy.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The played survey lists a Rare Candy on the scaffold south of the building complex southeast of the grassy area."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 103,
+          "originalFilename": "1000036304.jpg",
+          "sha256": "e8b1902c7aef329ceed085ab7357918274585014d14f9e6423cb30afee4e6e19",
+          "gitBlob": "02a14e6f4484a0b1d18acb692acb821fd9e7ca0e",
+          "bytes": 730312,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-park-scaffold-rare-candy/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Street-level approach shows the blue-edged scaffold, sloping ramp and pickup beam uphill from the pavement."
+        },
+        {
+          "fieldFind": 103,
+          "originalFilename": "1000036305.jpg",
+          "sha256": "0c9a08c8867996fd41ce0b0253483d2e10740a3d15bc1d28487315559b9cb884",
+          "gitBlob": "e1ebddac03c69f10f830f888d674b328226ad1f4",
+          "bytes": 451133,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-park-scaffold-rare-candy/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview locates the pickup south of Wild Zone 11 and northeast of Wild Zone 17."
+        },
+        {
+          "fieldFind": 103,
+          "originalFilename": "1000036306.jpg",
+          "sha256": "2ef89f0a03e668b81870a054dcf13f72e8e0280139da2a1429605999b980f3a8",
+          "gitBlob": "2e20b2b5c9fb0a7d05b9a361ed999fbc0c38a147",
+          "bytes": 410102,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-park-scaffold-rare-candy/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map shows the scaffold west of South Boulevard, north of Racine Construction."
+        },
+        {
+          "fieldFind": 103,
+          "originalFilename": "1000036307.jpg",
+          "sha256": "37e4a5208c2a67e85c1ba9cfb81389878281436ee8491fb31dc88e8a6db19e01",
+          "gitBlob": "13e6bbd174cdbbb81480cd73a275900013b5dca7",
+          "bytes": 352309,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-park-scaffold-rare-candy/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map locates the scaffold at the south side of the building complex beside the park."
+        },
+        {
+          "fieldFind": 103,
+          "originalFilename": "1000036308.jpg",
+          "sha256": "ce105eb986f99af2a2174ce423a5ec9da8c24f46192aff78cb5db3094b61169e",
+          "gitBlob": "5953bdd9ce269c9e0d629cf5df9c59ccb80ab1c6",
+          "bytes": 556392,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-south-park-scaffold-rare-candy/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Rare Candy ×1 on the raised scaffold platform."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-southwest-gazebo-roof-great-ball",
+      "fieldFind": 104,
+      "category": "item",
+      "name": "Great Ball",
+      "title": "Great Ball — Vert Sector 6 blue gazebo roof",
+      "location": "Southwest corner of the Vert Sector 6 park, on the blue gazebo roof",
+      "level": "Gazebo roof",
+      "notes": "Find the blue-domed gazebo on the southwest side of the Vert Sector 6 park. Approach from the roof of the building complex southeast of the gazebo, then cross to the blue roof and check its centre. The last photo confirms Great Ball ×1. The photos show the roof-to-roof approach, not the full climb from the street. This is separate from the Great Ball on the stream rock south of Wild Zone 11 and the one under the Vert Sector 7 bridge.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The played survey identifies the gazebo roof pickup and the approach from the roof immediately southeast."
+        },
+        {
+          "url": "https://www.serebii.net/pokearth/lumiosecity/vertdistrict.shtml",
+          "note": "The Vert District table independently identifies a Great Ball in the park gazebo."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 104,
+          "originalFilename": "1000036309.jpg",
+          "sha256": "213a28b21b195cc467bef1ce85d5020af9b2ff5da4e764969015bd01eebaa744",
+          "gitBlob": "1b509966350cd23e182a489192920edf54fca260",
+          "bytes": 501998,
+          "dimensions": [
+            2048,
+            1115
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "From the nearby green roof, the red pickup beam is visible at the centre of the blue gazebo dome."
+        },
+        {
+          "fieldFind": 104,
+          "originalFilename": "1000036310.jpg",
+          "sha256": "2b03fa40c6a15a72df695f20300e29fcdfe98e5e8e030fd869a63eed377b14e8",
+          "gitBlob": "545549b188892096fac515aae0b89ad7ad8ee82e",
+          "bytes": 457726,
+          "dimensions": [
+            2048,
+            1132
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map marks the player south of Wild Zone 11, on the south side of the Vert Sector 6 park."
+        },
+        {
+          "fieldFind": 104,
+          "originalFilename": "1000036311.jpg",
+          "sha256": "6f9b2a2665ec6e27a6dd3c0c7769035c08a5ffa9f88e450b85dd3c95440d9c0a",
+          "gitBlob": "a42282edf8ec0d0084fc7c6217b03a1d114bccf2",
+          "bytes": 427856,
+          "dimensions": [
+            2048,
+            1121
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map places the gazebo below the centre of Vert Sector 6, southwest of Restaurant Le Nah."
+        },
+        {
+          "fieldFind": 104,
+          "originalFilename": "1000036312.jpg",
+          "sha256": "6650c192e18e7f0d267d3393001c4964b84de9a0c48b4cd7feb93bbb04e2f740",
+          "gitBlob": "08b5bb3d333be0c7e59fcbf44aaee4c54af8073d",
+          "bytes": 350872,
+          "dimensions": [
+            2048,
+            1092
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map places the pickup by the southwest edge of the grassy area, north of Wild Zone 17."
+        },
+        {
+          "fieldFind": 104,
+          "originalFilename": "1000036313.jpg",
+          "sha256": "06f7c95fbdd960cd23dde20967ed8ec141e75a8250ee63dec0de280e9d39752d",
+          "gitBlob": "0f4177ae73a5192925c82415f4c2d7a6ea3dd0f9",
+          "bytes": 787684,
+          "dimensions": [
+            2048,
+            1123
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Great Ball ×1 on top of the blue gazebo."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-southeast-park-roof-iron",
+      "fieldFind": 105,
+      "category": "item",
+      "name": "Iron",
+      "title": "Iron — Vert Sector 6 southeast park roof",
+      "location": "On the roof of the building complex southeast of the Vert Sector 6 park, southwest of Restaurant Le Nah",
+      "level": "Rooftop",
+      "notes": "Look on the pale rooftop of the long building complex on the southeast side of the Vert Sector 6 park. The red pickup beam is at the outer corner of a slightly raised roof section, looking out over the lower green roofs. The final photo confirms Iron ×1. This is on the roof, not the Rare Candy scaffold below, and the street-level climb is not shown.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The played survey lists Iron on the roof of the building complex at the southeast of the grassy area."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 105,
+          "originalFilename": "1000036314.jpg",
+          "sha256": "2d11d2017a47c3e492a8b65c951b907875da4616ce65af5f9533168610c529f6",
+          "gitBlob": "c1385068b1df605b34b04368d2f5afe324f60645",
+          "bytes": 501970,
+          "dimensions": [
+            2048,
+            1152
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southeast-park-roof-iron/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red beam on the outer corner of the slightly raised pale roof section, above the lower green roofs."
+        },
+        {
+          "fieldFind": 105,
+          "originalFilename": "1000036315.jpg",
+          "sha256": "2469acca7e380faa4266ece95f9d454ea7cb0254f745caf652fb807333971377",
+          "gitBlob": "c169357f1725d769726871c62027dc20cb2a9ef2",
+          "bytes": 432769,
+          "dimensions": [
+            2048,
+            1121
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southeast-park-roof-iron/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the player south of Wild Zone 11, between the park and South Boulevard."
+        },
+        {
+          "fieldFind": 105,
+          "originalFilename": "1000036316.jpg",
+          "sha256": "1bbafb9ac29d280272ddfb1b323f5c45aad7011198f8c7ee01a41e445b0603bd",
+          "gitBlob": "43165e282f0baec4397334d92e777b78c01c7a52",
+          "bytes": 407243,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southeast-park-roof-iron/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map places the pickup on the southeast side of the Vert Sector 6 park."
+        },
+        {
+          "fieldFind": 105,
+          "originalFilename": "1000036317.jpg",
+          "sha256": "026e7b66c6c3c124f5e52215ea88b52dfee5c7d433ff44b58e209b4ecba868e0",
+          "gitBlob": "240f26ab3b631e5486ef173df5173ab725121994",
+          "bytes": 329813,
+          "dimensions": [
+            2048,
+            1123
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southeast-park-roof-iron/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map shows the position on the long building complex southwest of Restaurant Le Nah."
+        },
+        {
+          "fieldFind": 105,
+          "originalFilename": "1000036318.jpg",
+          "sha256": "a5698fc16d48267408716b6058a133abc1aa4e38b4b8a91a7d04ab320aaf86ac",
+          "gitBlob": "01d31a440a1306ae8421fc7ff05f4a1a9ef92abc",
+          "bytes": 565280,
+          "dimensions": [
+            2048,
+            1140
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southeast-park-roof-iron/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Iron ×1 on the pale roof."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-upper-pool-islet-potion",
+      "fieldFind": 106,
+      "category": "item",
+      "name": "Potion",
+      "title": "Potion — Vert Sector 6 upper pool islet",
+      "location": "Central Vert Sector 6 park, on the low grassy patch in the upper pool north of the blue gazebo",
+      "level": "Ground-level pool islet",
+      "notes": "In the centre of Vert Sector 6, find the blue gazebo and look at the pool on its north side. Check among the shrubs on the low grassy patch in the water, facing the gazebo. The final photo confirms Potion ×1. This is a different pickup from the Potion at the stairs west of Restaurant Le Nah.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The sector survey corroborates a Potion on the rock in the highest pool; the photos show the grassy top and the gazebo landmark."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 106,
+          "originalFilename": "1000036319.jpg",
+          "sha256": "2cec0f76476af6486e8583070e6308eac9ff3cccbbe39c48d910fa139352dcaa",
+          "gitBlob": "44f43359517b28f6663b49392b07d1d559059db0",
+          "bytes": 870812,
+          "dimensions": [
+            2048,
+            1106
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-upper-pool-islet-potion/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red beam among shrubs on the grassy patch in the pool, with the blue gazebo beyond."
+        },
+        {
+          "fieldFind": 106,
+          "originalFilename": "1000036320.jpg",
+          "sha256": "9cdd17fa9285fea3f35d6f055ca4c5f83abada616b24eb10a9b89927136ff20c",
+          "gitBlob": "8ee050416ce55b4df27fb2784d43902d2f35c8b4",
+          "bytes": 460425,
+          "dimensions": [
+            2048,
+            1102
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-upper-pool-islet-potion/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map locates the pickup in Vert Sector 6 south of Wild Zone 11."
+        },
+        {
+          "fieldFind": 106,
+          "originalFilename": "1000036321.jpg",
+          "sha256": "a4520b35a52ff26f03a2f0ea487e0e7908054b507047b5b27d9582740551a76e",
+          "gitBlob": "166b459b14cb76b007bdc5563b9cfb1d028d7425",
+          "bytes": 427903,
+          "dimensions": [
+            2048,
+            1119
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-upper-pool-islet-potion/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map marks the central park west of Restaurant Le Nah."
+        },
+        {
+          "fieldFind": 106,
+          "originalFilename": "1000036322.jpg",
+          "sha256": "851e5e7f45cd5bcab7ca54bd4ad0f6b284c0ead531d3e3cb1e69f7ff9111aa42",
+          "gitBlob": "dff8e072de43b2cf47f4b7de6ea65a61a4052e2f",
+          "bytes": 354209,
+          "dimensions": [
+            2048,
+            1113
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-upper-pool-islet-potion/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map places the player at the pool north of the gazebo."
+        },
+        {
+          "fieldFind": 106,
+          "originalFilename": "1000036323.jpg",
+          "sha256": "6647d6747a1415830228dfc1a52a7f3a2c1c561a42858ca942cdb78c995c7afd",
+          "gitBlob": "0f111fef245789fbfba16fe02ef5c19f1ebdce09",
+          "bytes": 870908,
+          "dimensions": [
+            2048,
+            1115
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-upper-pool-islet-potion/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Potion ×1 while the player stands among the shrubs facing the gazebo."
+        }
+      ]
+    },
+    {
+      "id": "vert-6-coulant-railing-awakening",
+      "fieldFind": 107,
+      "category": "item",
+      "name": "Awakening",
+      "title": "Awakening — Vert Sector 6 upper Coulant Waterway railing",
+      "location": "West side of Vert Sector 6 beside Coulant Waterway, grassy corner at the upper stone railing",
+      "level": "Upper street level, above the canal path",
+      "notes": "At the west edge of Vert Sector 6, stay on the upper path by the canal crossing. Look for a grassy corner with a tree and a stone railing overlooking the lower Coulant Waterway path, with the green bridge ahead. The red pickup is by the railing. It is not down at the water. The last photo confirms Awakening ×1.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The played survey corroborates an Awakening in Vert Sector 6. Its landmarks are phrased differently, so use the owner’s confirmed photos and close map for this route without assigning a checklist match."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 107,
+          "originalFilename": "1000036324.jpg",
+          "sha256": "39c01c25de022fcebe7dc37b58f23fe138d20486dc9732f20d58ec780a7977a3",
+          "gitBlob": "3ff0bd9292e4a408e2bbafb4e69b261f87148af2",
+          "bytes": 781605,
+          "dimensions": [
+            2048,
+            1158
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-coulant-railing-awakening/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam by the stone railing at the end of a grassy corner, with the green bridge beyond."
+        },
+        {
+          "fieldFind": 107,
+          "originalFilename": "1000036325.jpg",
+          "sha256": "ade22bac0e5dd8eed19791b60c176ba97810555e9960ab1b697d80fdb4d5e5b8",
+          "gitBlob": "65cf60b4ea046f81068ab07fa0567a1a729f0e95",
+          "bytes": 455030,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-coulant-railing-awakening/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the player southwest of Wild Zone 11 and north of Wild Zone 17."
+        },
+        {
+          "fieldFind": 107,
+          "originalFilename": "1000036326.jpg",
+          "sha256": "13ea0ec78a1fdbbd1a954552bbfd0bb0071883da4919d7c93232706780bae0d6",
+          "gitBlob": "104674d19993dfe62e0b47f43419c4e377919435",
+          "bytes": 455063,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-coulant-railing-awakening/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map marks the west edge of Vert Sector 6 near Coulant Waterway."
+        },
+        {
+          "fieldFind": 107,
+          "originalFilename": "1000036327.jpg",
+          "sha256": "d254879c91dc8eb8387a8d3f2462f56daf19155a9141c7d318a94e94ab89066d",
+          "gitBlob": "057d02f5aa1232099101d46b4cc826b157536970",
+          "bytes": 356843,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-coulant-railing-awakening/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map locates the player at the west end of the building block beside the canal crossing."
+        },
+        {
+          "fieldFind": 107,
+          "originalFilename": "1000036328.jpg",
+          "sha256": "7a45f1e839b7c0e810321be7e6b3c58691f90f44089f31890d9d1d0a14d31889",
+          "gitBlob": "0b3b6c050dbdb5dcfe77f347532d00822a5ec9b7",
+          "bytes": 692446,
+          "dimensions": [
+            2048,
+            1136
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-coulant-railing-awakening/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Awakening ×1 while the player stands on the grass above the lower canal path."
+        }
+      ]
+    },
+    {
+      "id": "vert-3-coulant-west-bridge-lamp-great-ball",
+      "fieldFind": 108,
+      "category": "item",
+      "name": "Great Ball",
+      "title": "Great Ball — Vert Sector 3 west bridge lamppost",
+      "location": "Vert Sector 3 at the west end of the Coulant Waterway crossing into Vert Sector 6, north of Café Cyclone",
+      "level": "Street level",
+      "notes": "At the west end of the footbridge into Vert Sector 6, check the ground beside the black lamppost at the corner of the building with blue shutters, opposite the iron fence. The final photo confirms Great Ball ×1. Stay up on the street; this is not the Great Ball under the Vert Sector 7 bridge or either Vert Sector 6 Great Ball in the park.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-3.html",
+          "note": "The independent sector survey lists a Great Ball on the ground at the northeast corner of the southern building complex; the photos identify the lamppost and bridge crossing."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 108,
+          "originalFilename": "1000036329.jpg",
+          "sha256": "cacb9f9fcbfceb441027b09e3cf45aa86477ae47cd4dbd87273870bb3b32da86",
+          "gitBlob": "5a121a63dde7b8d4049c932c37eee34bed3bdba2",
+          "bytes": 644453,
+          "dimensions": [
+            2048,
+            1083
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-coulant-west-bridge-lamp-great-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam at the foot of the lamppost beside the building with blue shutters."
+        },
+        {
+          "fieldFind": 108,
+          "originalFilename": "1000036331.jpg",
+          "sha256": "945c4d171c5a692dd4663f374f456b75d013a5dec3bdb4d64b93662fd5baa5c3",
+          "gitBlob": "ca47635301ad7ba839115cd551cdc58783100072",
+          "bytes": 478383,
+          "dimensions": [
+            2048,
+            1104
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-coulant-west-bridge-lamp-great-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the player east of Vert Plaza and southwest of Wild Zone 11."
+        },
+        {
+          "fieldFind": 108,
+          "originalFilename": "1000036332.jpg",
+          "sha256": "d9335019869117f711bf099804b6231f8fbb3b4c6fb58aaf075819ac7192a2ce",
+          "gitBlob": "165f4ba94658b65e7e58193edd68ab490cbbb55a",
+          "bytes": 443089,
+          "dimensions": [
+            2048,
+            1102
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-coulant-west-bridge-lamp-great-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map shows the west side of the crossing near Vert Sector 3, north of Café Cyclone."
+        },
+        {
+          "fieldFind": 108,
+          "originalFilename": "1000036333.jpg",
+          "sha256": "dc7ce5a47370d174d59e33618708a4786e173f525660de0d8c61ad6b2581cc24",
+          "gitBlob": "b4f68bf83346a304e3db6922b31e77e2f6306540",
+          "bytes": 339855,
+          "dimensions": [
+            2048,
+            1098
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-coulant-west-bridge-lamp-great-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map places the pickup at the west end of the crossing into Vert Sector 6."
+        },
+        {
+          "fieldFind": 108,
+          "originalFilename": "1000036334.jpg",
+          "sha256": "ac9fddbf11bc2df9202f316056fa66b55020ebb68c9ca43af048a1fd0c778dfb",
+          "gitBlob": "09150ec9907e4ab5d3b9d3fb711e4ee5584e1f03",
+          "bytes": 625099,
+          "dimensions": [
+            2048,
+            1053
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-coulant-west-bridge-lamp-great-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Great Ball ×1 at the street corner beside the lamppost."
+        }
+      ]
+    },
+    {
+      "id": "vert-3-courtyard-fountain-great-ball",
+      "fieldFind": 109,
+      "category": "item",
+      "name": "Great Ball",
+      "title": "Great Ball — Vert Sector 3 courtyard fountain",
+      "location": "Southern end of the enclosed Vert Sector 3 courtyard garden, east of Vert Plaza",
+      "level": "Ground level, by fountain",
+      "notes": "East of Vert Plaza, look for the fenced garden at the southern end of the Vert Sector 3 courtyard. Follow the path between the clipped hedges and check at the base of the fountain statue. The final photo confirms Great Ball ×1. This is a separate pickup from the lamppost at the west bridge crossing.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-3.html",
+          "note": "The independent Vert Sector 3 survey identifies a Great Ball beside the fountain on the south side of the courtyard."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 109,
+          "originalFilename": "1000036335.jpg",
+          "sha256": "161f37b440f4d5e958dc39c76f7ca5d3439bc8a3571dfdf5951cb69ea1b25a08",
+          "gitBlob": "b2a69a24bdfa09cbd0c5a3964d80c1ac9a90ac3d",
+          "bytes": 668189,
+          "dimensions": [
+            2048,
+            1107
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "The red pickup beam is at the base of the fountain inside the fenced garden."
+        },
+        {
+          "fieldFind": 109,
+          "originalFilename": "1000036336.jpg",
+          "sha256": "5a7653d1aedd7e03bd0b6beeae35554bf303b182e7e48ca3b091e9f134a5feff",
+          "gitBlob": "e7dacac3099a7e8eec7a6f85e0ee22d5a21a4bc4",
+          "bytes": 489103,
+          "dimensions": [
+            2048,
+            1129
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the player east of Vert Plaza and southwest of Wild Zone 11."
+        },
+        {
+          "fieldFind": 109,
+          "originalFilename": "1000036337.jpg",
+          "sha256": "afe0f347311dc5e5a9397268db06ebd7f71da2d21e4643a207ed5d6924924547",
+          "gitBlob": "359c20287dc7610a78b54e9aefbbf467a201b19a",
+          "bytes": 482526,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map locates the garden at the south end of the Vert Sector 3 courtyard."
+        },
+        {
+          "fieldFind": 109,
+          "originalFilename": "1000036338.jpg",
+          "sha256": "bed42ca5a32863c93b535eaeb7e7829f07951520e3bd0b8642b06a924e59f7d2",
+          "gitBlob": "bee401247590295ceb718bfc48358dae51d36aa8",
+          "bytes": 348001,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map marks the garden just north of the west approach to the Coulant crossing."
+        },
+        {
+          "fieldFind": 109,
+          "originalFilename": "1000036339.jpg",
+          "sha256": "5eb5b4eccd17c11153691deebaaafbaff191d719fbe4d463ca96ed6a49814890",
+          "gitBlob": "7741bc182ece700d145a5af0bf348a9f48c21f84",
+          "bytes": 667961,
+          "dimensions": [
+            2048,
+            1129
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Great Ball ×1 beside the fountain basin."
+        }
+      ]
+    },
+    {
+      "id": "vert-3-courtyard-hedge-super-potion",
+      "fieldFind": 110,
+      "category": "item",
+      "name": "Super Potion",
+      "title": "Super Potion — Vert Sector 3 courtyard hedge nook",
+      "location": "Western side of the inner Vert Sector 3 courtyard garden, east of Vert Plaza",
+      "level": "Ground level, between hedges",
+      "notes": "East of Vert Plaza, enter the Vert Sector 3 courtyard garden. On its western side, check the narrow grassy dead end between the clipped hedges beside the cone-shaped topiary. The final photo confirms Super Potion ×1. This is separate from the Super Potion by the balustrade overlooking Wild Zone 11 and the one by the waterway tree.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-3.html",
+          "note": "The sector survey lists a Super Potion among the courtyard hedges."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 110,
+          "originalFilename": "1000036340.jpg",
+          "sha256": "2de9f7ffb7f72fb591ce7389520b0c0c1e0bdfc9c0bc3ecf5c20d9c81b50e57c",
+          "gitBlob": "77e20125e6f23f16eefbf838486cb2200745d6f3",
+          "bytes": 741193,
+          "dimensions": [
+            2048,
+            1181
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-hedge-super-potion/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "The red pickup beam is visible at the back of a narrow grassy nook between low hedges."
+        },
+        {
+          "fieldFind": 110,
+          "originalFilename": "1000036341.jpg",
+          "sha256": "3a4ebb78719fea4110b7a266f1bd40f62134efe94518581b81878e6665e8bc79",
+          "gitBlob": "aeca7cfacb4169c2e02328e0ccf9f344a4f8fab4",
+          "bytes": 589479,
+          "dimensions": [
+            2048,
+            1160
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-hedge-super-potion/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the player east of Vert Plaza and west of Wild Zone 11."
+        },
+        {
+          "fieldFind": 110,
+          "originalFilename": "1000036342.jpg",
+          "sha256": "47f212ed8355d87a8b7fb407e8cc62c4b5b547306f93d054ad654f77d256d3ec",
+          "gitBlob": "9183c8e7cc2fd6a48a900540c79cc0daf77b2474",
+          "bytes": 568703,
+          "dimensions": [
+            2048,
+            1159
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-hedge-super-potion/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map locates the garden within the main Vert Sector 3 courtyard."
+        },
+        {
+          "fieldFind": 110,
+          "originalFilename": "1000036343.jpg",
+          "sha256": "a5767bb2993e941718e4611723183f1716b528b98d513372f950c6f93e8cba3a",
+          "gitBlob": "0ce9ef399e5668ab3e28addea17a7fccb6afc53b",
+          "bytes": 417124,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-hedge-super-potion/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map marks the western side of the inner garden."
+        },
+        {
+          "fieldFind": 110,
+          "originalFilename": "1000036344.jpg",
+          "sha256": "97e55c9ea88cbe09a7dca23fbf8cead4e92753f86c315441458981e59d0af459",
+          "gitBlob": "6ab974a6522f51eddd14abb31007cf4c96a8fda8",
+          "bytes": 846500,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-hedge-super-potion/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Super Potion ×1 inside the hedge nook."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
-    "sourceHead": "fc36cfe91712a413a170b4b92c391382260dc1ff",
     "finds": [
-      89,
-      99
+      100,
+      110
     ],
-    "photos": 54,
-    "verifiedOriginalGitBlobMatches": 54,
-    "sourcePRRemainsOpen": true
+    "photos": 55,
+    "verifiedOriginalGitBlobMatches": 55,
+    "sourcePRRemainsOpen": true,
+    "sourceHead": "e6c877d0aa5854b9801974a5cfdca2d4fd67be80"
   }
 }
