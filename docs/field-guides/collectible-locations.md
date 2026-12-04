@@ -2018,3 +2018,17 @@ Collectible find 112. From the map, find the larger building complex in Vert Sec
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-5-southeast-brick-passage-antidote/map-neighbourhood.jpg) | The neighbourhood map places the player inside Vert Sector 5, west of Vert Street. | `1000036352.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-5-southeast-brick-passage-antidote/map-close.jpg) | The close map locates the player in the passage at the southeast side of the larger building complex. | `1000036353.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-5-southeast-brick-passage-antidote/pickup-confirmation.jpg) | The game confirms Antidote ×1 beside the pillar in the brick corner. | `1000036355.jpg` |
+
+## Hyper Potion — Vert Sector 8 rooftop north of Hotel Z
+
+Collectible find 113. Look on the green metal roof immediately north of Hotel Z, south of the waterway and west of Vert Street. On the roof, look past the row of dark chimney pots toward the fenced garden terrace with pink crystals. The red beam on the metal roof marks the Hyper Potion; the beam visible off to the left is a separate pickup. The final photo confirms Hyper Potion ×1. The photos show the roof and pickup but not the climb from street level. This roof is across Vert Street from the earlier Vert Sector 7 Hyper Potion.
+
+[Vert Sector 8 field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-8.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-8-hotel-z-north-roof-hyper-potion/approach.jpg) | The red beam is on the green metal roof beside the bank of chimney pots. | `1000036356.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-8-hotel-z-north-roof-hyper-potion/map-wide.jpg) | The city map places the player immediately north of Hotel Z. | `1000036357.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-8-hotel-z-north-roof-hyper-potion/map-neighbourhood.jpg) | The marked roof lies south of the waterway and west of Vert Street. | `1000036358.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-8-hotel-z-north-roof-hyper-potion/map-close.jpg) | Close map shows the roof at the northern edge of the Hotel Z area. | `1000036359.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-8-hotel-z-north-roof-hyper-potion/pickup-confirmation.jpg) | The game confirms Hyper Potion ×1 on the roof facing the fenced terrace. | `1000036360.jpg` |

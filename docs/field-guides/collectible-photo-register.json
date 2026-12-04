@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 54,
+    "item": 55,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 112,
-    "photos": 553
+    "collectibleFinds": 113,
+    "photos": 558
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -8950,17 +8950,118 @@
           "description": "The game confirms Antidote ×1 beside the pillar in the brick corner."
         }
       ]
+    },
+    {
+      "id": "vert-8-hotel-z-north-roof-hyper-potion",
+      "fieldFind": 113,
+      "category": "item",
+      "name": "Hyper Potion",
+      "title": "Hyper Potion — Vert Sector 8 rooftop north of Hotel Z",
+      "location": "Vert Sector 8, green roof immediately north of Hotel Z and south of the waterway",
+      "level": "Rooftop; street access not documented by these photos",
+      "notes": "Look on the green metal roof immediately north of Hotel Z, south of the waterway and west of Vert Street. On the roof, look past the row of dark chimney pots toward the fenced garden terrace with pink crystals. The red beam on the metal roof marks the Hyper Potion; the beam visible off to the left is a separate pickup. The final photo confirms Hyper Potion ×1. The photos show the roof and pickup but not the climb from street level. This roof is across Vert Street from the earlier Vert Sector 7 Hyper Potion.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-8.html",
+          "note": "The firsthand sector survey also records a Hyper Potion on the roof of the building complex south of the waterway."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 113,
+          "originalFilename": "1000036356.jpg",
+          "sha256": "af83988494749852661a5b240801fbb8c642a4393eb928071035402bd62aa145",
+          "gitBlob": "afd57cc04ffca6926604c26450f04b7e4b1ef8ab",
+          "bytes": 548495,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-north-roof-hyper-potion/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "The red beam is on the green metal roof beside the bank of chimney pots."
+        },
+        {
+          "fieldFind": 113,
+          "originalFilename": "1000036357.jpg",
+          "sha256": "53e361e506b6262be87935669aede3f77dd8484451438a84bb95dfbe09dcaa79",
+          "gitBlob": "651c65fa64749fc19c934aa1342168ff7a6599ea",
+          "bytes": 503626,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-north-roof-hyper-potion/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "The city map places the player immediately north of Hotel Z."
+        },
+        {
+          "fieldFind": 113,
+          "originalFilename": "1000036358.jpg",
+          "sha256": "67728815a43ddc176ae628ad5d0f98f1bbe6cc435513384f5424daea6b57abcb",
+          "gitBlob": "515960a466d5180e1b034fa817919013fe1c4d4d",
+          "bytes": 558010,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-north-roof-hyper-potion/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "The marked roof lies south of the waterway and west of Vert Street."
+        },
+        {
+          "fieldFind": 113,
+          "originalFilename": "1000036359.jpg",
+          "sha256": "fa1c1666f469758b19aee12d938892ea5fd7e1d9598653beb958a17212fd41d3",
+          "gitBlob": "c57a0ffb5ecd3f95d5894b81799cacf4ff319389",
+          "bytes": 419292,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-north-roof-hyper-potion/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map shows the roof at the northern edge of the Hotel Z area."
+        },
+        {
+          "fieldFind": 113,
+          "originalFilename": "1000036360.jpg",
+          "sha256": "3a78f6ddfccf9aa9a439a7df83696c5198ec451c9f79bd41bc6351d29e2cf22b",
+          "gitBlob": "60bb073a73b0ca98a6c0b7b0b0b60a3c9f2f3cb7",
+          "bytes": 645239,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-8-hotel-z-north-roof-hyper-potion/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Hyper Potion ×1 on the roof facing the fenced terrace."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      112,
-      112
+      113,
+      113
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "bf80eb6caecff9f9badab839d22ef891c118f2be"
+    "previousHead": "6a6d3779df899724e61c764ce4c11b1901222fbb"
   }
 }
