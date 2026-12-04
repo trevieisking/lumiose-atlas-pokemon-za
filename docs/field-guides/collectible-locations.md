@@ -1850,3 +1850,17 @@ Collectible find 100. Find the tiled roof terrace just west-southwest of Restaur
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/map-neighbourhood.jpg) | Neighbourhood view shows the roof west-southwest of Restaurant Le Nah near South Boulevard. | `1000036291.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/map-close.jpg) | Close map places the player at the end of the building complex overlooking the courtyard. | `1000036292.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/pickup-confirmation.jpg) | The game confirms Luxury Ball ×1 at the rooftop edge. | `1000036293.jpg` |
+
+## Antidote — Vert Sector 6 South Boulevard planter
+
+Collectible find 101. From Restaurant Le Nah, head south along South Boulevard towards Racine Construction. On the inner side of the boulevard, look for a narrow raised flowerbed with red flowers against the stone wall at the corner. The pickup is tucked into the flowerbed. A ladder is visible on the building across the side street, but there is no climb for this Antidote. The final photo confirms Antidote ×1. This is separate from the Vert Sector 3 terrace Antidote.
+
+[Vert Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-6-south-boulevard-planter-antidote/approach.jpg) | The red pickup beam sits in the planted strip at the stone-wall corner. | `1000036294.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-6-south-boulevard-planter-antidote/map-wide.jpg) | City overview marks the player south of Wild Zone 11, on the South Boulevard side of Vert Sector 6. | `1000036295.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-6-south-boulevard-planter-antidote/map-neighbourhood.jpg) | Neighbourhood map puts the pickup between Restaurant Le Nah and Racine Construction. | `1000036296.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-6-south-boulevard-planter-antidote/map-close.jpg) | Close map shows the pickup on the inside of the South Boulevard curve near the end of the block. | `1000036297.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-south-boulevard-planter-antidote/pickup-confirmation.jpg) | The game confirms Antidote ×1 while the player stands beside the wall. | `1000036298.jpg` |
