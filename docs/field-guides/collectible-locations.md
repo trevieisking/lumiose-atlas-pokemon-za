@@ -1906,3 +1906,17 @@ Collectible find 104. Find the blue-domed gazebo on the southwest side of the Ve
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/map-neighbourhood.jpg) | Neighbourhood map places the gazebo below the centre of Vert Sector 6, southwest of Restaurant Le Nah. | `1000036311.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/map-close.jpg) | Close map places the pickup by the southwest edge of the grassy area, north of Wild Zone 17. | `1000036312.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-6-southwest-gazebo-roof-great-ball/pickup-confirmation.jpg) | The game confirms Great Ball ×1 on top of the blue gazebo. | `1000036313.jpg` |
+
+## Iron — Vert Sector 6 southeast park roof
+
+Collectible find 105. Look on the pale rooftop of the long building complex on the southeast side of the Vert Sector 6 park. The red pickup beam is at the outer corner of a slightly raised roof section, looking out over the lower green roofs. The final photo confirms Iron ×1. This is on the roof, not the Rare Candy scaffold below, and the street-level climb is not shown.
+
+[Vert Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-6-southeast-park-roof-iron/approach.jpg) | Red beam on the outer corner of the slightly raised pale roof section, above the lower green roofs. | `1000036314.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-6-southeast-park-roof-iron/map-wide.jpg) | City map places the player south of Wild Zone 11, between the park and South Boulevard. | `1000036315.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-6-southeast-park-roof-iron/map-neighbourhood.jpg) | Neighbourhood map places the pickup on the southeast side of the Vert Sector 6 park. | `1000036316.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-6-southeast-park-roof-iron/map-close.jpg) | Close map shows the position on the long building complex southwest of Restaurant Le Nah. | `1000036317.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-southeast-park-roof-iron/pickup-confirmation.jpg) | The game confirms Iron ×1 on the pale roof. | `1000036318.jpg` |

@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 46,
+    "item": 47,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 104,
-    "photos": 513
+    "collectibleFinds": 105,
+    "photos": 518
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -8142,17 +8142,118 @@
           "description": "The game confirms Great Ball ×1 on top of the blue gazebo."
         }
       ]
+    },
+    {
+      "id": "vert-6-southeast-park-roof-iron",
+      "fieldFind": 105,
+      "category": "item",
+      "name": "Iron",
+      "title": "Iron — Vert Sector 6 southeast park roof",
+      "location": "On the roof of the building complex southeast of the Vert Sector 6 park, southwest of Restaurant Le Nah",
+      "level": "Rooftop",
+      "notes": "Look on the pale rooftop of the long building complex on the southeast side of the Vert Sector 6 park. The red pickup beam is at the outer corner of a slightly raised roof section, looking out over the lower green roofs. The final photo confirms Iron ×1. This is on the roof, not the Rare Candy scaffold below, and the street-level climb is not shown.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The played survey lists Iron on the roof of the building complex at the southeast of the grassy area."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 105,
+          "originalFilename": "1000036314.jpg",
+          "sha256": "2d11d2017a47c3e492a8b65c951b907875da4616ce65af5f9533168610c529f6",
+          "gitBlob": "c1385068b1df605b34b04368d2f5afe324f60645",
+          "bytes": 501970,
+          "dimensions": [
+            2048,
+            1152
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southeast-park-roof-iron/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red beam on the outer corner of the slightly raised pale roof section, above the lower green roofs."
+        },
+        {
+          "fieldFind": 105,
+          "originalFilename": "1000036315.jpg",
+          "sha256": "2469acca7e380faa4266ece95f9d454ea7cb0254f745caf652fb807333971377",
+          "gitBlob": "c169357f1725d769726871c62027dc20cb2a9ef2",
+          "bytes": 432769,
+          "dimensions": [
+            2048,
+            1121
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southeast-park-roof-iron/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the player south of Wild Zone 11, between the park and South Boulevard."
+        },
+        {
+          "fieldFind": 105,
+          "originalFilename": "1000036316.jpg",
+          "sha256": "1bbafb9ac29d280272ddfb1b323f5c45aad7011198f8c7ee01a41e445b0603bd",
+          "gitBlob": "43165e282f0baec4397334d92e777b78c01c7a52",
+          "bytes": 407243,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southeast-park-roof-iron/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map places the pickup on the southeast side of the Vert Sector 6 park."
+        },
+        {
+          "fieldFind": 105,
+          "originalFilename": "1000036317.jpg",
+          "sha256": "026e7b66c6c3c124f5e52215ea88b52dfee5c7d433ff44b58e209b4ecba868e0",
+          "gitBlob": "240f26ab3b631e5486ef173df5173ab725121994",
+          "bytes": 329813,
+          "dimensions": [
+            2048,
+            1123
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southeast-park-roof-iron/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map shows the position on the long building complex southwest of Restaurant Le Nah."
+        },
+        {
+          "fieldFind": 105,
+          "originalFilename": "1000036318.jpg",
+          "sha256": "a5698fc16d48267408716b6058a133abc1aa4e38b4b8a91a7d04ab320aaf86ac",
+          "gitBlob": "01d31a440a1306ae8421fc7ff05f4a1a9ef92abc",
+          "bytes": 565280,
+          "dimensions": [
+            2048,
+            1140
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-southeast-park-roof-iron/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Iron ×1 on the pale roof."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      104,
-      104
+      105,
+      105
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "7e9800f80054e5360147c536dcb189093dff8227"
+    "previousHead": "984a429e7fa07816012cada9a607de6d713c13c4"
   }
 }
