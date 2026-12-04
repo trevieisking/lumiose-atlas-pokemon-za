@@ -1836,3 +1836,17 @@ Collectible find 99. In the north part of the Vert Sector 6 green space, look fo
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/map-neighbourhood.jpg) | Neighbourhood map shows the stream at the north edge of Vert Sector 6. | `1000036252.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/map-close.jpg) | Close map locates the pickup just outside the green Wild Zone 11 boundary. | `1000036253.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-6-north-stream-rock-great-ball/pickup-confirmation.jpg) | The game confirms Great Ball ×1 on the stream rock. | `1000036254.jpg` |
+
+## Luxury Ball — Vert Sector 6 rooftop west of Restaurant Le Nah
+
+Collectible find 100. Find the tiled roof terrace just west-southwest of Restaurant Le Nah. The pickup is at the edge overlooking the courtyard, between the two short chimney stacks. The final photo confirms Luxury Ball ×1. These photos show the roof and pickup, not the way up from street level.
+
+[Vert Sector 6 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/approach.jpg) | Red pickup beam on the tiled terrace between the two short chimney stacks. | `1000036289.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/map-wide.jpg) | City overview places the pickup south of Wild Zone 11, near the eastern edge of Vert Sector 6. | `1000036290.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/map-neighbourhood.jpg) | Neighbourhood view shows the roof west-southwest of Restaurant Le Nah near South Boulevard. | `1000036291.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/map-close.jpg) | Close map places the player at the end of the building complex overlooking the courtyard. | `1000036292.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/pickup-confirmation.jpg) | The game confirms Luxury Ball ×1 at the rooftop edge. | `1000036293.jpg` |

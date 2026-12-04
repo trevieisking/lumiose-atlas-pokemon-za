@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 41,
+    "item": 42,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 99,
-    "photos": 488
+    "collectibleFinds": 100,
+    "photos": 493
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -7633,17 +7633,118 @@
           "description": "The game confirms Great Ball ×1 on the stream rock."
         }
       ]
+    },
+    {
+      "id": "vert-6-le-nah-rooftop-luxury-ball",
+      "fieldFind": 100,
+      "category": "item",
+      "name": "Luxury Ball",
+      "title": "Luxury Ball — Vert Sector 6 rooftop west of Restaurant Le Nah",
+      "location": "Vert Sector 6 rooftop terrace west-southwest of Restaurant Le Nah, near South Boulevard",
+      "level": "Rooftop",
+      "notes": "Find the tiled roof terrace just west-southwest of Restaurant Le Nah. The pickup is at the edge overlooking the courtyard, between the two short chimney stacks. The final photo confirms Luxury Ball ×1. These photos show the roof and pickup, not the way up from street level.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-6.html",
+          "note": "The played sector survey lists a Luxury Ball on the roof of the building complex west of Restaurant Le Nah."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 100,
+          "originalFilename": "1000036289.jpg",
+          "sha256": "e9873e98c3c31886a63ea32554da7fcf05eb0bf5425ac2d1bc53182e101def9e",
+          "gitBlob": "305d91551518a34fe4e97a5661014e570516f0c4",
+          "bytes": 601822,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam on the tiled terrace between the two short chimney stacks."
+        },
+        {
+          "fieldFind": 100,
+          "originalFilename": "1000036290.jpg",
+          "sha256": "145006e9d36d30c189b3ebac95ee3c44faeaef4b58bbe11aaaee19d54f450ce9",
+          "gitBlob": "20d5a4639f4cb2f0bbfddaaee4525aa40cf050d5",
+          "bytes": 471563,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City overview places the pickup south of Wild Zone 11, near the eastern edge of Vert Sector 6."
+        },
+        {
+          "fieldFind": 100,
+          "originalFilename": "1000036291.jpg",
+          "sha256": "d1fcbe0f58c1a1a812271a6773d748041e9f3d088985f9604ef6e0abf7f453ab",
+          "gitBlob": "f0a06fcee8e8e986f01d71faa3aa7323af972433",
+          "bytes": 460414,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood view shows the roof west-southwest of Restaurant Le Nah near South Boulevard."
+        },
+        {
+          "fieldFind": 100,
+          "originalFilename": "1000036292.jpg",
+          "sha256": "bf7efa936874cf2808191f1df235de71e17111853de08f49738176dd515eadcd",
+          "gitBlob": "dbc548b98e0acd3d589ef1484bf3b7457747f51a",
+          "bytes": 379909,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map places the player at the end of the building complex overlooking the courtyard."
+        },
+        {
+          "fieldFind": 100,
+          "originalFilename": "1000036293.jpg",
+          "sha256": "75d16305c4232189fc3c27a59128ac148bf2c83646f0c9894f377204757d19a9",
+          "gitBlob": "9d26f0d66d8fbe55da6cb2d6a0068431ca6ba633",
+          "bytes": 671611,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-6-le-nah-rooftop-luxury-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Luxury Ball ×1 at the rooftop edge."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      97,
-      99
+      100,
+      100
     ],
-    "photos": 14,
-    "verifiedOriginalGitBlobMatches": 14,
+    "photos": 5,
+    "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "92732d24a08314da48552d27f56fe08a86387d33"
+    "previousHead": "fc36cfe91712a413a170b4b92c391382260dc1ff"
   }
 }
