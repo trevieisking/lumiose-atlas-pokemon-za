@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 50,
+    "item": 51,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 108,
-    "photos": 533
+    "collectibleFinds": 109,
+    "photos": 538
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -8546,17 +8546,118 @@
           "description": "The game confirms Great Ball ×1 at the street corner beside the lamppost."
         }
       ]
+    },
+    {
+      "id": "vert-3-courtyard-fountain-great-ball",
+      "fieldFind": 109,
+      "category": "item",
+      "name": "Great Ball",
+      "title": "Great Ball — Vert Sector 3 courtyard fountain",
+      "location": "Southern end of the enclosed Vert Sector 3 courtyard garden, east of Vert Plaza",
+      "level": "Ground level, by fountain",
+      "notes": "East of Vert Plaza, look for the fenced garden at the southern end of the Vert Sector 3 courtyard. Follow the path between the clipped hedges and check at the base of the fountain statue. The final photo confirms Great Ball ×1. This is a separate pickup from the lamppost at the west bridge crossing.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-3.html",
+          "note": "The independent Vert Sector 3 survey identifies a Great Ball beside the fountain on the south side of the courtyard."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 109,
+          "originalFilename": "1000036335.jpg",
+          "sha256": "161f37b440f4d5e958dc39c76f7ca5d3439bc8a3571dfdf5951cb69ea1b25a08",
+          "gitBlob": "b2a69a24bdfa09cbd0c5a3964d80c1ac9a90ac3d",
+          "bytes": 668189,
+          "dimensions": [
+            2048,
+            1107
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "The red pickup beam is at the base of the fountain inside the fenced garden."
+        },
+        {
+          "fieldFind": 109,
+          "originalFilename": "1000036336.jpg",
+          "sha256": "5a7653d1aedd7e03bd0b6beeae35554bf303b182e7e48ca3b091e9f134a5feff",
+          "gitBlob": "e7dacac3099a7e8eec7a6f85e0ee22d5a21a4bc4",
+          "bytes": 489103,
+          "dimensions": [
+            2048,
+            1129
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the player east of Vert Plaza and southwest of Wild Zone 11."
+        },
+        {
+          "fieldFind": 109,
+          "originalFilename": "1000036337.jpg",
+          "sha256": "afe0f347311dc5e5a9397268db06ebd7f71da2d21e4643a207ed5d6924924547",
+          "gitBlob": "359c20287dc7610a78b54e9aefbbf467a201b19a",
+          "bytes": 482526,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map locates the garden at the south end of the Vert Sector 3 courtyard."
+        },
+        {
+          "fieldFind": 109,
+          "originalFilename": "1000036338.jpg",
+          "sha256": "bed42ca5a32863c93b535eaeb7e7829f07951520e3bd0b8642b06a924e59f7d2",
+          "gitBlob": "bee401247590295ceb718bfc48358dae51d36aa8",
+          "bytes": 348001,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map marks the garden just north of the west approach to the Coulant crossing."
+        },
+        {
+          "fieldFind": 109,
+          "originalFilename": "1000036339.jpg",
+          "sha256": "5eb5b4eccd17c11153691deebaaafbaff191d719fbe4d463ca96ed6a49814890",
+          "gitBlob": "7741bc182ece700d145a5af0bf348a9f48c21f84",
+          "bytes": 667961,
+          "dimensions": [
+            2048,
+            1129
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Great Ball ×1 beside the fountain basin."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      108,
-      108
+      109,
+      109
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "42df806758e9c689108bfc494089961b752bde53"
+    "previousHead": "4f7f2433375771a0b3f3f621500cf4c98c4e6799"
   }
 }

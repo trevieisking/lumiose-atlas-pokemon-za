@@ -1962,3 +1962,17 @@ Collectible find 108. At the west end of the footbridge into Vert Sector 6, chec
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-3-coulant-west-bridge-lamp-great-ball/map-neighbourhood.jpg) | Neighbourhood map shows the west side of the crossing near Vert Sector 3, north of Café Cyclone. | `1000036332.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-3-coulant-west-bridge-lamp-great-ball/map-close.jpg) | Close map places the pickup at the west end of the crossing into Vert Sector 6. | `1000036333.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-3-coulant-west-bridge-lamp-great-ball/pickup-confirmation.jpg) | The game confirms Great Ball ×1 at the street corner beside the lamppost. | `1000036334.jpg` |
+
+## Great Ball — Vert Sector 3 courtyard fountain
+
+Collectible find 109. East of Vert Plaza, look for the fenced garden at the southern end of the Vert Sector 3 courtyard. Follow the path between the clipped hedges and check at the base of the fountain statue. The final photo confirms Great Ball ×1. This is a separate pickup from the lamppost at the west bridge crossing.
+
+[Vert Sector 3 item survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-3.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach](../../assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/approach.jpg) | The red pickup beam is at the base of the fountain inside the fenced garden. | `1000036335.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/map-wide.jpg) | City map places the player east of Vert Plaza and southwest of Wild Zone 11. | `1000036336.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/map-neighbourhood.jpg) | Neighbourhood map locates the garden at the south end of the Vert Sector 3 courtyard. | `1000036337.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/map-close.jpg) | Close map marks the garden just north of the west approach to the Coulant crossing. | `1000036338.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-3-courtyard-fountain-great-ball/pickup-confirmation.jpg) | The game confirms Great Ball ×1 beside the fountain basin. | `1000036339.jpg` |
