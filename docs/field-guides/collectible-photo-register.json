@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 49,
+    "item": 50,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 107,
-    "photos": 528
+    "collectibleFinds": 108,
+    "photos": 533
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -8445,17 +8445,118 @@
           "description": "The game confirms Awakening ×1 while the player stands on the grass above the lower canal path."
         }
       ]
+    },
+    {
+      "id": "vert-3-coulant-west-bridge-lamp-great-ball",
+      "fieldFind": 108,
+      "category": "item",
+      "name": "Great Ball",
+      "title": "Great Ball — Vert Sector 3 west bridge lamppost",
+      "location": "Vert Sector 3 at the west end of the Coulant Waterway crossing into Vert Sector 6, north of Café Cyclone",
+      "level": "Street level",
+      "notes": "At the west end of the footbridge into Vert Sector 6, check the ground beside the black lamppost at the corner of the building with blue shutters, opposite the iron fence. The final photo confirms Great Ball ×1. Stay up on the street; this is not the Great Ball under the Vert Sector 7 bridge or either Vert Sector 6 Great Ball in the park.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-3.html",
+          "note": "The independent sector survey lists a Great Ball on the ground at the northeast corner of the southern building complex; the photos identify the lamppost and bridge crossing."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 108,
+          "originalFilename": "1000036329.jpg",
+          "sha256": "cacb9f9fcbfceb441027b09e3cf45aa86477ae47cd4dbd87273870bb3b32da86",
+          "gitBlob": "5a121a63dde7b8d4049c932c37eee34bed3bdba2",
+          "bytes": 644453,
+          "dimensions": [
+            2048,
+            1083
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-coulant-west-bridge-lamp-great-ball/approach.jpg",
+          "role": "approach",
+          "label": "Approach",
+          "description": "Red pickup beam at the foot of the lamppost beside the building with blue shutters."
+        },
+        {
+          "fieldFind": 108,
+          "originalFilename": "1000036331.jpg",
+          "sha256": "945c4d171c5a692dd4663f374f456b75d013a5dec3bdb4d64b93662fd5baa5c3",
+          "gitBlob": "ca47635301ad7ba839115cd551cdc58783100072",
+          "bytes": 478383,
+          "dimensions": [
+            2048,
+            1104
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-coulant-west-bridge-lamp-great-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map places the player east of Vert Plaza and southwest of Wild Zone 11."
+        },
+        {
+          "fieldFind": 108,
+          "originalFilename": "1000036332.jpg",
+          "sha256": "d9335019869117f711bf099804b6231f8fbb3b4c6fb58aaf075819ac7192a2ce",
+          "gitBlob": "165f4ba94658b65e7e58193edd68ab490cbbb55a",
+          "bytes": 443089,
+          "dimensions": [
+            2048,
+            1102
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-coulant-west-bridge-lamp-great-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Neighbourhood map shows the west side of the crossing near Vert Sector 3, north of Café Cyclone."
+        },
+        {
+          "fieldFind": 108,
+          "originalFilename": "1000036333.jpg",
+          "sha256": "dc7ce5a47370d174d59e33618708a4786e173f525660de0d8c61ad6b2581cc24",
+          "gitBlob": "b4f68bf83346a304e3db6922b31e77e2f6306540",
+          "bytes": 339855,
+          "dimensions": [
+            2048,
+            1098
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-coulant-west-bridge-lamp-great-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close map places the pickup at the west end of the crossing into Vert Sector 6."
+        },
+        {
+          "fieldFind": 108,
+          "originalFilename": "1000036334.jpg",
+          "sha256": "ac9fddbf11bc2df9202f316056fa66b55020ebb68c9ca43af048a1fd0c778dfb",
+          "gitBlob": "09150ec9907e4ab5d3b9d3fb711e4ee5584e1f03",
+          "bytes": 625099,
+          "dimensions": [
+            2048,
+            1053
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-3-coulant-west-bridge-lamp-great-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Great Ball ×1 at the street corner beside the lamppost."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      107,
-      107
+      108,
+      108
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "c77b083dc6f13397f8083178ba568010e20ae1f1"
+    "previousHead": "42df806758e9c689108bfc494089961b752bde53"
   }
 }
