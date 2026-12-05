@@ -203,13 +203,13 @@ const missionFilters=['All','Arrival','The Royale','Mega mysteries','Syndicate',
 function missionPickupRows(m){
   const groups=missionZones[m.id]||[];
   if(!groups.length)return '<p class="mission-no-pickups">No fixed Wild Zone opens in this mission. Follow the active in-game objective marker and collect any glowing item balls along your route.</p>';
-  return groups.map(zone=>{const rows=zoneItems[zone]||[];return `<div class="mission-pickup-group"><div class="mission-pickup-head"><b>Wild Zone ${pad(zone)} · ${escape(zoneById(zone)?.district||'Lumiose')}</b><button type="button" data-items-zone="${zone}">All pickups ↗</button></div><div class="mission-pickup-list">${rows.length?rows.map((r,i)=>pickupHTML(zone,i,r,true)).join(''):'<span class="muted">Loading zone item list…</span>'}</div></div>`}).join('');
+  return groups.map(zone=>{const rows=zoneItems[zone]||[];return `<div class="mission-pickup-group"><div class="mission-pickup-head"><b>Wild Zone ${pad(zone)} · ${escape(zoneById(zone)?.district||'Lumiose')}</b><button type="button" data-items-zone="${zone}">All pickups ↗</button></div><div class="mission-pickup-list">${rows.length?(Number(zone)===20?pickupZone20Groups(rows.map((r,i)=>({r,i})),entries=>entries.map(({r,i})=>pickupHTML(zone,i,r,true)).join('')):rows.map((r,i)=>pickupHTML(zone,i,r,true)).join('')):'<span class="muted">Loading zone item list…</span>'}</div></div>`}).join('');
 }
 function pickupHTML(zone,index,r,compact=false){
  const key=`${zone}-${index}`,checked=state.itemsDone.has(key),method=r.method||'Listed in this Wild Zone; compare the written clue and existing game landmarks';
  const photo=/^[a-z0-9-]+$/.test(r.photoAnchor||'')?`<a style="display:block" href="collectible-fieldbook.html#${r.photoAnchor}">Photo directions ↗</a>`:'';
  const tag=photo?'div':'label';
- return `<${tag} class="pickup ${compact?'compact':''} ${checked?'checked':''}"><input type="checkbox" data-pickup="${key}" ${checked?'checked':''} aria-label="Mark ${escape(r.name)} pickup ${index+1} in Wild Zone ${zone} collected"><span class="item-icon"><img loading="lazy" src="${escape(itemIcon(r.icon))}" alt="" onerror="this.style.display='none'"></span><span class="pickup-copy"><b>${escape(r.name)}${r.quantity?' × '+escape(r.quantity):''}</b><small>${escape(method)}</small>${photo}</span></${tag}>`;
+ return `<${tag} class="pickup ${compact?'compact':''} ${checked?'checked':''}"><input type="checkbox" data-pickup="${key}" ${checked?'checked':''} aria-label="Mark ${escape(r.name)} pickup ${index+1} in Wild Zone ${zone} collected"><span class="item-icon">${r.icon?`<img loading="lazy" src="${escape(itemIcon(r.icon))}" alt="" onerror="this.style.display='none'">`:''}</span><span class="pickup-copy"><b>${escape(r.name)}${r.quantity?' × '+escape(r.quantity):''}</b><small>${escape(method)}</small>${photo}</span></${tag}>`;
 }
 const routeWindows=[[5,1,3],[6,4,9],[7,10,16],[8,17,22],[10,23,29],[14,30,40],[15,41,43],[19,44,55],[20,56,69],[24,70,73],[26,74,85],[30,86,90],[31,91,94],[35,95,106],[38,107,116],[39,117,119]];
 const hyperWindows=[[1,121,130],[3,131,146],[6,147,150],[8,151,165],[9,166,174],[11,175,187],[14,188,200]];
@@ -407,11 +407,19 @@ function renderMap(){
   appendGuidePanel($('#mapZoneDetail'), 'Maps, photographs and written notes', zoneLinks(z.id));
 }
 $('#mapAll').addEventListener('click',()=>{state.district='All';state.zoneSelected=null;renderMap();areaUI?.clear({history:'replace'})});
+function pickupZone20Groups(rows,renderRows){
+ const groups=[
+   ['Fixed pickups and story gift',rows.filter(({i,r})=>i!==63&&!r.method.startsWith('Hidden')), 'Nine fixed pickups have photos. L’s Zygarde Cube is a separate story gift. The ordinary Poké Ball is unverified; it is not needed for the photo sweep.', '<p><a href="collectible-fieldbook.html#wild-zone-20-photo-sweep">See all nine photo routes</a></p>'],
+   ['Unverified pickup',rows.filter(({i})=>i===63),'',''],
+   ['Hidden farming drops',rows.filter(({r})=>r.method.startsWith('Hidden')), '56 possible hidden drops: 33 berries, 21 mints, Tiny Mushroom and Pretty Feather. These can respawn as different items and have no individual fixed pins.', '']
+ ];
+ return groups.filter(([,entries])=>entries.length).map(([name,entries,note,link])=>'<h4>'+name+'</h4>'+(note?'<p>'+note+'</p>':'')+link+'<div class="item-pickup-grid">'+renderRows(entries)+'</div>').join('');
+}
 function renderItems(){
   $('#itemZoneTabs').innerHTML=['All',...zones.map(z=>z.id)].map(z=>`<button type="button" class="${String(state.itemZone)===String(z)?'active':''}" data-item-zone="${z}">${z==='All'?'All zones':pad(z)}</button>`).join('');
   $('#itemZoneTabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state.itemZone=b.dataset.itemZone;if(itemZoneTarget(location.hash))history.replaceState(history.state,'','#items');renderItems()}));
   const q=$('#itemSearch').value.trim().toLowerCase().replace(/\btm\s+(?=\d)/g,'tm');let total=0;
-  $('#itemResults').innerHTML=zones.filter(z=>state.itemZone==='All'||String(z.id)===String(state.itemZone)).map(z=>{const rows=(zoneItems[z.id]||[]).map((r,i)=>({r,i})).filter(({r})=>!q||`${r.name} ${r.method} ${z.id} ${z.district}`.toLowerCase().includes(q));if(!rows.length)return '';total+=rows.length;return `<article class="item-zone"><div class="item-zone-head"><div><span class="zone-badge">${pad(z.id)}</span><div><span class="kicker">WILD ZONE ${pad(z.id)} · ${escape(z.district)}</span><h3>${rows.length} pickup${rows.length===1?'':'s'} to check</h3></div></div><button type="button" data-open-zone="${z.id}">Show on map ↗</button></div><div class="item-pickup-grid">${rows.map(({r,i})=>pickupHTML(z.id,i,r)).join('')}</div><button type="button" class="zone-source" data-open-zone="${z.id}">See its mapped pickups ↗</button></article>`}).join('')||'<div class="empty">No listed item matches your search.</div>';
+  $('#itemResults').innerHTML=zones.filter(z=>state.itemZone==='All'||String(z.id)===String(state.itemZone)).map(z=>{const rows=(zoneItems[z.id]||[]).map((r,i)=>({r,i})).filter(({r})=>!q||`${r.name} ${r.method} ${z.id} ${z.district}`.toLowerCase().includes(q));if(!rows.length)return '';total+=rows.length;const renderRows=rows=>rows.map(({r,i})=>pickupHTML(z.id,i,r)).join('');const zone20=Number(z.id)===20;const grouped=zone20?pickupZone20Groups(rows,renderRows):`<div class="item-pickup-grid">${renderRows(rows)}</div>`;return `<article class="item-zone"><div class="item-zone-head"><div><span class="zone-badge">${pad(z.id)}</span><div><span class="kicker">WILD ZONE ${pad(z.id)} · ${escape(z.district)}</span><h3>${rows.length} pickup${rows.length===1?'':'s'} to check</h3></div></div><button type="button" data-open-zone="${z.id}">Show on map ↗</button></div>${grouped}<button type="button" class="zone-source" data-open-zone="${z.id}">See its mapped pickups ↗</button></article>`}).join('')||'<div class="empty">No listed item matches your search.</div>';
   bindPickups($('#itemResults'));updateItemProgress();
 }
 $('#itemSearch').addEventListener('input',renderItems);
