@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 767 photographs across 156 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 767 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 777 photographs across 158 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 777 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -2596,3 +2596,31 @@ Collectible find 156. On the west side of the ruined tower, look where the paved
 | [Neighbourhood map](../../assets/atlas/collectibles/wild-zone-20-west-crates-bottle-cap/map-neighbourhood.jpg) | West of the tower marker, inside Wild Zone 20. | `1000036633.jpg` |
 | [Close map](../../assets/atlas/collectibles/wild-zone-20-west-crates-bottle-cap/map-close.jpg) | The blue player arrow shows the pickup area, not a calibrated Atlas pin. | `1000036634.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-20-west-crates-bottle-cap/pickup-confirmation.jpg) | The in-game receipt confirms Bottle Cap ×1. | `1000036636.jpg` |
+
+## Wild Zone 20: Seed of Mastery beside the northwest container
+
+Collectible find 157. Head to the paved northwest side of the ruined tower. Look where the stacked wooden crates meet the long blue-sided container. The receipt confirms Seed of Mastery ×1. This is the second Seed of Mastery, not the one by the rock just inside the south entrance.
+
+[Zone 20 field survey](https://www.pokemon-france.com/en/guides/pokemon-legends-z-a/wild-zones/)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/wild-zone-20-northwest-container-seed-of-mastery/approach.jpg) | Red beam beside stacked crates at the foot of a blue-sided container. | `1000036637.jpg` |
+| [City map](../../assets/atlas/collectibles/wild-zone-20-northwest-container-seed-of-mastery/map-wide.jpg) | City map showing Wild Zone 20 at Centrico Plaza. | `1000036638.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/wild-zone-20-northwest-container-seed-of-mastery/map-neighbourhood.jpg) | Northwest of the tower marker in Centrico Plaza. | `1000036639.jpg` |
+| [Close map](../../assets/atlas/collectibles/wild-zone-20-northwest-container-seed-of-mastery/map-close.jpg) | The blue player arrow shows the pickup area, not a calibrated Atlas pin. | `1000036640.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-20-northwest-container-seed-of-mastery/pickup-confirmation.jpg) | The in-game receipt confirms Seed of Mastery ×1. | `1000036641.jpg` |
+
+## Wild Zone 20: Rare Candy at the northeast tower base
+
+Collectible find 158. On the northeast side of the ruined tower, cross the grass toward the tangle of supports. Look at the base of the low moss-covered ledge beside the tree and shrubs. The receipt confirms Rare Candy ×1. The approach shows another beam farther away; these photos only identify the nearer pickup.
+
+[Zone 20 field survey](https://www.pokemon-france.com/en/guides/pokemon-legends-z-a/wild-zones/)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/wild-zone-20-prism-tower-northeast-rare-candy/approach.jpg) | Near red beam by a tree at the foot of a moss-covered ledge. | `1000036642.jpg` |
+| [City map](../../assets/atlas/collectibles/wild-zone-20-prism-tower-northeast-rare-candy/map-wide.jpg) | City map showing Wild Zone 20 at Centrico Plaza. | `1000036643.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/wild-zone-20-prism-tower-northeast-rare-candy/map-neighbourhood.jpg) | Northeast of the tower marker in Centrico Plaza. | `1000036644.jpg` |
+| [Close map](../../assets/atlas/collectibles/wild-zone-20-prism-tower-northeast-rare-candy/map-close.jpg) | The blue player arrow shows the pickup area, not a calibrated Atlas pin. | `1000036645.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-20-prism-tower-northeast-rare-candy/pickup-confirmation.jpg) | The in-game receipt confirms Rare Candy ×1. | `1000036646.jpg` |
