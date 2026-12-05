@@ -1,5 +1,13 @@
 # Pokémon Atlas final completion plan
 
+## 5 December — Interactive pickup and Alpha map navigation (v111)
+
+An explicit Wild Zone pickup jump clears stale item search and opens the complete selected list. Reload keeps the zone; Back from the Mission 42 list returns to the same button in the expanded mission. Map pickup buttons use the same action. The Alpha guide opens the selected map detail, and the address follows that zone rather than the previous selection. Manual item filtering and standalone links still work as before. No changes to saved IDs, progress handlers, Read Aloud, photos, or pins. Photo intake PR #226 remains open.
+
+Native Preview and browser QA verified Zone 20 after a Work Up search, reload and Back with focus returned, and Alpha Zone 20 after selecting Zone 12. Exact-head QA passed on phone and desktop including the pre-existing saved-progress reset on the same-head rerun.
+
+[PR #308](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/308), exact head `3659f7cd75c160bb382edaaf43e61e559ba19186`, [phone and desktop checks](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47564623896/job/145814219099), merged `3fd9056711ab9bd007e6962124785a99bec17986`, [Pages deployment](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47565282486). Original Site v111 source `6d0e5e070b9e5d98d70d5cacb9c5d6233ffedf33`, deployment `appgdep_6b147329630c81918e36752982911c64`, rollback v110.
+
 ## 5 December — Heatran and Nihil Light search (v110)
 
 Search now leads straight to the existing Nihil Light strategy for “night light” and the move’s official spelling. Fight questions and “Heatranite” lead to Trevor’s existing Heatran guide. Two generated topics were added to each host’s own index; every prior entry and the ranking code remain intact. No changes to battles, checkmarks, Read Aloud, photos or map pins. Photo intake PR #226 remains open.
