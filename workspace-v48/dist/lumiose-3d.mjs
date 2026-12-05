@@ -1,6 +1,6 @@
 import './items-data.js';
 import {buildCollectibleCatalog,buildCollectibleIndex} from './atlas-collectibles.mjs';
-import {centreSymbols,centres,photoFinds,sceneLabel,sceneHeight,projectCity,isOfficialPlacement,registeredStreetLabels} from './lumiose-3d-data.mjs';
+import {centreSymbols,centres,photoFinds,sceneLabel,sceneHeight,projectCity,isOfficialPlacement,registeredStreetLabels,namedCentreSymbols} from './lumiose-3d-data.mjs';
 const by=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
 const link=(href,text)=>{const node=el('a',text);node.href=href;return node;};
@@ -79,6 +79,7 @@ function build(){
  const kind=layer.value,q=norm(search.value.trim()),floor=floorFilter.value;
  by('floor-filter').hidden=kind!=='pickups';
  const matches=records.filter(x=>x.kind===kind&&!x.pinOnly&&(kind!=='pickups'||floor==='all'||floor===x.scene)&&(!q||norm([x.name,x.area,x.description,x.badge].join(' ')).includes(q)));
+ if(q)matches.sort((a,b)=>Number(norm(b.name)===q)-Number(norm(a.name)===q));
  list.replaceChildren();markerLayer.replaceChildren();stems.replaceChildren();currentPins=[];
  status.textContent=matches.length+' '+(matches.length===1?'result':'results')+(kind==='lifts'?' · approach areas, not exact lift pins':'');
  for(const row of matches){
@@ -89,8 +90,8 @@ function build(){
    b.addEventListener('click',()=>select(row,{mobileScroll:true}));const li=el('li');li.append(b);list.append(li);
   }
  }
- // The 9 photographed centre icons are kept visible regardless of a name filter.
- const rows=kind==='centres'?records.filter(r=>r.pinOnly):matches;
+ // Unmatched centre icons stay visible in the unfiltered view only.
+ const rows=kind==='centres'&&!q?[...matches,...records.filter(r=>r.pinOnly)]:matches;
  for(const row of rows){
   if(!xyOk(row.xy))continue;
   const b=el('button',row.symbol||row.name,'city-pin');b.type='button';b.dataset.kind=kind;b.dataset.cityId=row.id;
@@ -116,8 +117,15 @@ try{
  for(const z of map.zones)records.push({id:z.id,kind:'zone',name:z.name,area:z.district,xy:z.xy,href:z.link,badge:'Zone centre for orientation',symbol:String(z.number)});
  for(const a of map.holovators)records.push({id:a.id,kind:'lifts',name:a.name,area:a.area,xy:a.xy,description:a.directions,
   href:'atlas-explorer.html?place='+encodeURIComponent(a.id),badge:'Photographed approach area',symbol:'↑'});
- for(const [id,name,area] of centres)records.push({id:'center-'+id,kind:'centres',name:name+' Pokémon Center',area,href:'game-content.html#center-'+id,badge:'Named location in the city directory'});
- for(const [i,xy] of centreSymbols.entries())records.push({id:'centre-symbol-'+(i+1),kind:'centres',name:'Pokémon Center symbol '+(i+1),xy,pinOnly:true,symbol:'✚',badge:'In-game map symbol, not the door',href:'game-content.html#services'});
+ const matchedCentreIcons=new Set();
+ for(const [id,name,area] of centres){
+  const match=namedCentreSymbols[id];
+  if(match)matchedCentreIcons.add(match.icon);
+  records.push({id:'center-'+id,kind:'centres',name:name+' Pokémon Center',area,href:'game-content.html#center-'+id,
+   badge:match?'In-game map symbol, not the door':'Named location in the city directory',
+   xy:match?centreSymbols[match.icon]:null,photo:match?.photo,symbol:'✚'});
+ }
+ for(const [i,xy] of centreSymbols.entries())if(!matchedCentreIcons.has(i))records.push({id:'centre-symbol-'+(i+1),kind:'centres',name:'Pokémon Center symbol '+(i+1),xy,pinOnly:true,symbol:'✚',badge:'In-game map symbol, not the door',href:'game-content.html#services'});
  const streetGroups=new Map();
  for(const sector of map.sectors){
   const ref=sector.source_map_reference;

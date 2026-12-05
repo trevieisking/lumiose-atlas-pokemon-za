@@ -47,3 +47,12 @@ export const registeredStreetLabels = {'Jaune Street':{
  image:'assets/atlas/collectibles/wild-zone-20-prism-tower-southwest-full-restore/map-close.webp',
  note:'The southwest in-game close-up labels the canal west of Prism Tower. The map label is only a bearing.'
 }};
+
+// Name-to-symbol matches based on documented street references and matching
+// the in-game map landmarks. The coordinates are icons, never door locations.
+export const namedCentreSymbols = {
+ hibernal:{icon:1,photo:'assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/map-neighbourhood.jpg'},
+ jaune:{icon:2,photo:'assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/map-neighbourhood.jpg'},
+ centrico:{icon:3,photo:'assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/map-wide.jpg'},
+ magenta:{icon:4,photo:'assets/atlas/sector-streets/magenta/magenta-sector-8.png'}
+};

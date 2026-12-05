@@ -19,3 +19,7 @@ Use western and eastern Wild Zone 20 `map-close.webp` images in the photo regist
 | SW Full Restore | (383,60), (615,58), (616,315), (384,317) | same footprint |
 
 Jaune Street near the east junction registered to roughly (1179,876); Saison Canal west of the tower roughly (748,888). Label anchors are orientation markers, not road centerlines. Player rings near the pickups map to roughly (981,919) and (913,989), respectively. They are **research leads only**: a standing ring is not the item, and there is no official exact pickup location source to pair with them. Neither is shipped as a Poké Ball pin.
+
+## Pokémon Center name-matching pilot
+
+Hibernal (Académie Étoile), Jaune (North Boulevard beyond Wild Zone 19), and Centrico (just north of Prism Tower) are matched to the in-game Center symbols by the Hibernal Ultra Ball gallery’s three labelled zoom levels, native city overlay, and Atlas City Life names. Magenta is matched by the labelled Magenta Sector 8 gallery image next to the adjacent sewer access and waterway. All four name matches focus the map icons, not the building entrance. Five unmatched drawn symbols remain unnamed pending evidence. The directory lists all nine names separately and does not assign unsupported icons.
