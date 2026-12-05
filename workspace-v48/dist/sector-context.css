@@ -9,3 +9,9 @@
 .sector-context-detail .sector-source-map{margin:7px 0}
 
 .sector-context-detail .atlas-source-map{margin:7px 0}
+
+/* Put the calmer street view first, with a clear touch target for the older pin view. */
+.sector-context-photo figcaption{font-size:.875rem}
+.sector-context-detail>summary{display:list-item;box-sizing:border-box;padding:10px 12px;background:#f4effb;border:1px solid #d9cdea;border-radius:8px;font-size:.875rem}
+.sector-context-detail>summary:focus-visible{outline:3px solid #75549c;outline-offset:2px}
+.sector-context-detail>.extra-map{margin-top:10px}
