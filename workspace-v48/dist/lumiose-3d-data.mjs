@@ -1,0 +1,26 @@
+// Native XY below were digitised from the red symbols on the in-game map itself.
+// These mark the map icons, never a door, and are deliberately not matched to names.
+export const centreSymbols = [[437,66],[575,241],[758,288],[437,346],[91,288],[283,406],[408,654],[224,729],[625,726]].map(([x,y])=>[x*1920/850,y*1920/850]);
+export const centres = [
+ ['vert','Vert','Vert Sector 8 · South Boulevard'],['bleu','Bleu','Bleu Sector 7 · South Boulevard'],
+ ['vernal','Vernal','Aymlis Park · Bleu Sector 3 · Vernal Avenue'],['magenta','Magenta','Magenta Sector 8 · North Boulevard'],
+ ['magenta-plaza','Magenta Plaza','Magenta Sector 1 · Estival Avenue'],['rouge','Rouge','Rouge Sector 8 · North Boulevard'],
+ ['centrico','Centrico','Rouge Sector 2 · Centrico Plaza'],['jaune','Jaune','Jaune Street · North Boulevard'],
+ ['hibernal','Hibernal','Hibernal Avenue · Jaune District']
+];
+// The gallery verifies the named pickup and its scene, not an exact map XY.
+// Optional zone references frame a whole Wild Zone, without moving or placing a pin.
+export const photoFinds = [
+ ['wild-zone-20-prism-tower-northeast-rare-candy','Rare Candy','Wild Zone 20 · northeast tower base','ground',20,'approach.webp','Check the base of the low, mossy ledge near the tree and shrubs.'],
+ ['wild-zone-20-prism-tower-southwest-full-restore','Full Restore','Wild Zone 20 · southwest tower base','ground',20,'approach.webp','Look at the bottom of the dark boulder next to the tree.'],
+ ['vert-7-rare-candy-waterway','Rare Candy','Vert Sector 7 · Coulant Waterway','ground',null,'pickup-in-flower-bed.webp','Look for the flowerbed near the crossing by Café Cyclone.'],
+ ['bleu-8-old-building-rare-candy','Rare Candy','Bleu Sector 8 · Old Building','indoor',null,'pickup-warehouse.webp','In Main Mission 20, check the aisle near the green chair between boxes and shelves.'],
+ ['wz15-cafe-ultimo-rooftop-earth-power','TM052 Earth Power','Wild Zone 15 · Café Ultimo','roof',15,'map-close.jpg','Use the Hibernal Avenue Holovator that reopens after Side Mission 80. Follow the roof route and the web bridge.']
+];
+export const sceneLabel = {ground:'Ground level',roof:'Rooftop',indoor:'Inside a building',underground:'Underground',scaffold:'Scaffolding',bridge:'Bridge'};
+export const sceneHeight = {ground:0,roof:100,indoor:24,underground:-62,scaffold:60,bridge:35};
+export function projectCity([x,y],z,camera,size){
+ const angle=camera.yaw*Math.PI/180, pitch=camera.tilt?46*Math.PI/180:0;
+ const a=Math.sin(angle),b=Math.cos(angle), dx=x-960,dy=y-960,s=Math.min(size.width,size.height)*.96/1920*camera.zoom;
+ return [size.width/2+camera.x+(dx*b-dy*a)*s,size.height/2+camera.y+((dx*a+dy*b)*Math.cos(pitch)-z*Math.sin(pitch))*s];
+}
