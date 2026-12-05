@@ -1,5 +1,11 @@
 # Pokémon Atlas final completion plan
 
+## 5 December — Side Missions tracker Read Aloud repair (v100)
+
+The [interactive Side Missions tracker](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/#sidequests:quest-33) now puts Read Aloud inside its existing Field notes box. At desktop widths the notes previously covered the button. The spoken text, voice selection, checkmark handling and other guide views are unchanged. The fix passed real pointer clicks at phone and desktop widths, via both the menu and a direct link, with the daytime Magikarp and nighttime Staryu text captured by simulated speech synthesis. Native desktop Preview independently showed “Reading aloud” after a normal click on both entry paths. Physical device sound was not tested.
+
+[PR #297](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/297), exact head `338277f19485a109f8dd2b1e81ebd13bbec53d9c`, passed [browser and snapshot checks](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47510928922). Squash `66d99dbfd91e9939da36be4fee4591e1e0e87462` and [Pages deployment 47511297881](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47511297881) verified. Native v100 published at 10:49 UTC from `770496cf96c147eb28838f6ffe6fc197dde1679c`, deployment `appgdep_6b13ec2ff6ec8191b87a2e608228061d`; rollback v99. The reader blob matched between both editions. Photo intake PR #226 remains open.
+
 ## 5 December — Base-game replay routes and interactive map/photo shortcuts (v99)
 
 The [interactive Walkthrough](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/#walkthrough) now puts map or photo links near the start of 13 relevant story cards. Map links open the matching labelled in-game map or an area reference. Main Mission 20 links the exact Old Building Rare Candy and Canal Access Taunt galleries; Main Mission 37 links to the city overview for orientation only, not to a scaffold pin.
