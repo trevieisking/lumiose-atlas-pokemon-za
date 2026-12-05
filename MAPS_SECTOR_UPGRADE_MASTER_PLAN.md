@@ -1,5 +1,13 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 5 December — Wild Zone 12 and 14 pickup directions (v109)
+
+Mission 15 leads to Aymlis Park’s ten new ground-pickup directions. Mission 20 leads to five new Electrical Substation directions, including Trevor’s Calcium find 43 beside Saison Canal, and a clearer Seed of Mastery route. Both item views share the same methods. The area lists link straight to the existing Ice Beam, Discharge and Calcium photo guides. No new photos or pins; recorded item identities and order are unchanged. The disputed Zone 14 Nugget corner stays unverified. Original photo intake [PR #226](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/226) remains open.
+
+Evidence: [Aymlis Park field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/wild-zone-12.html), [substation field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/wild-zone-14.html), and [cross-check survey](https://www.pokemon-france.com/en/guides/pokemon-legends-z-a/wild-zones/). Trevor’s five Calcium photos confirm the location and pickup; the field survey specifies Rock Smash. The two patched files match the original Site package byte for byte. The changed rows, unchanged item identities, both mission links and three gallery destinations passed preflight checks.
+
+[PR #306](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/306) exact head `5a3e4b66fcd225ff1c141880810ab8c991ab89be` passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47550218938); merged `79ff834ad4362942295da15c7e1b313e10784784`, [Pages deployment](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47551179544). Original Site v109 source `766a2642a9787986ecf24c2e658a693bb0815f84`, deployment `appgdep_6b14516a27ec8191b54432975b73b287`, rollback v108. Next: review Wild Zone 9’s written clues separately.
+
 ## 5 December — Pictures at the exact walkthrough steps (v108)
 
 Main 19 now shows the existing Main Access Sewers schematic (not to scale) beside the locked-gate directions. Main 20 shows the existing Old Building Rare Candy and Canal Access TM095 Taunt pickup photos beside their respective steps. These appear in the interactive walkthrough, standalone walkthrough and Journey. The viewer zooms in place, and closing returns focus to the same step. Existing gallery links, saved progress and Read Aloud behaviour are preserved; no new pins or originals. Photo intake PR #226 remains open.
