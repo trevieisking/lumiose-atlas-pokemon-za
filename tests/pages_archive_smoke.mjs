@@ -399,6 +399,14 @@ try {
     await zygarde.getByRole("link",{name:/Wild Zone 20 pickup list/}).click();
     await page.waitForURL("**/items.html#zone-20");
     assert.match(await page.locator("#zone-20").innerText(), /WILD ZONE 20.*Zygarde Cube/s);
+    const finalZone = page.locator("#zone-20");
+    const fixedBeforeRandom=await finalZone.locator(".item-list > li").allTextContents();
+    assert.equal(fixedBeforeRandom.length,66);
+    assert.match(fixedBeforeRandom[1], /large rock just inside/);
+    assert.match(fixedBeforeRandom[8], /bench in the northeast/);
+    assert.match(fixedBeforeRandom[9], /Draco Meteor.*shipping container/);
+    assert.match(fixedBeforeRandom[10], /Hidden.*Chance/);
+    assert.equal(await page.locator("#field-item-zones article .item-list li > span > small").count(),264);
     assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-items")),pickupsBeforeJump);
     await page.goto(v48 + "walkthrough.html#mission-42");
     const battleVideo = zygarde.getByRole("link", {name:/Watch Trev.*Zygarde fight/});
