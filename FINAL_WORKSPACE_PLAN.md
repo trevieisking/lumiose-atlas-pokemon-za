@@ -1,5 +1,11 @@
 # Pokémon Atlas final completion plan
 
+## 5 December — Trev’s optional Nihil Light boss tip (v104)
+
+The Boss Guide now explains Zygardite, Core Enforcer, the half-HP Complete Forme trigger and the ready Mega gauge. The five existing Heatran copies include the same activation cue, with Ground still the recommended counter. The tip links to the Zygarde catch card. Preview showed Read Aloud starting and offering Pause and Stop. No progress, pinned locations, original images, or Main Mission 37 changes. Photo intake PR #226 remains open.
+
+[PR #301](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/301) exact head `c81f2a79c3bf0e4875e14c6f08ef33bcabc47de8` passed [CI 47532485696](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47532485696), merged at `076f12324f31c15b5d2a0a1907420f62183e4860`, and deployed in [GitHub Pages run 47533542929](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47533542929). Native v104 deployed from `0660ecf6bb426a8f26207082ab3caff06db900ba` as `appgdep_6b1426bcfc5c8191aa98c565215f04a5`; rollback v103. The existing public URL is unchanged.
+
 ## 5 December — Heatran’s story route and Trev’s tested battle plan (v103)
 
 Hyperspace Mission 9 directs players to Korrina at the Wild Zone 9 story distortion after 28,000 Survey Points. The mission, Heatran card and boss guide link to the route or map. The guide distinguishes the Lv. 180 Rogue Mega battle from the Lv. 80 catch, Heatranite from the gold Bonus Ball’s Hyperspace Butter, and Trevor’s optional Mega Zygarde strategy from the general Ground recommendation. No video, photos or permanent pins added; photo intake PR #226 remains open.
