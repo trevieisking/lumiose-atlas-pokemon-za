@@ -64,7 +64,11 @@ function initBerry(root){
  listen(root,'input',update);listen(root,'change',update);
  root.querySelector('[data-berry-preset]').addEventListener('click',()=>usePreset(false));
  root.querySelector('[data-berry-reset]').addEventListener('click',()=>usePreset(true));
- update();
+ if(new URLSearchParams(location.search).get('berry-order')==='112'&&location.hash==='#berries'){
+  usePreset(false);
+  // Explicit mission shortcut only. Do not persist calculator input or change guide progress.
+  requestAnimationFrame(()=>root.scrollIntoView({block:'start'}));
+ }else update();
 }
 if(typeof document!=='undefined'){
  const s=document.querySelector('[data-atlas-shiny-tool]'),b=document.querySelector('[data-atlas-berry-tool]');

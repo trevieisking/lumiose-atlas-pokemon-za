@@ -50,6 +50,32 @@ try {
       assert.equal(await archive.getByRole("link", {name:"official Season X notice"}).getAttribute("href"),"https://plza-news.pokemon-home.com/en/page/53.html");
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     }
+    // Mission-local next steps: verify coverage and actually follow the shopping shortcut.
+    await page.goto(v48 + "walkthrough.html#mission-3", {waitUntil:"domcontentloaded"});
+    await page.locator("#mission-3 [data-atlas-mission-next]").waitFor({state:"visible"});
+    assert.equal(await page.locator('[data-atlas-mission-next="story"]').count(),42);
+    assert.equal(await page.locator('#mission-3 [data-atlas-mission-next] a[href="walkthrough.html#mission-4"]').count(),1);
+    assert.equal(await page.locator('#mission-42 [data-atlas-mission-next] a[href$="#mission-43"]').count(),0);
+    await page.goto(v48 + "mega-dimension.html#hyper-12", {waitUntil:"domcontentloaded"});
+    await page.locator("#hyper-12 [data-atlas-mission-next]").waitFor({state:"visible"});
+    assert.equal(await page.locator('[data-atlas-mission-next="hyperspace"]').count(),14);
+    for(const id of [13,14]) assert.equal(await page.locator('#hyper-12 [data-atlas-mission-next] a[href="mega-dimension.html#hyper-'+id+'"]').count(),1);
+    await page.goto(v48 + "side-missions.html#quest-112", {waitUntil:"domcontentloaded"});
+    const nextBerry = page.locator("#quest-112 [data-atlas-mission-next]");
+    await nextBerry.waitFor({state:"visible"});
+    assert.equal(await page.locator('[data-atlas-mission-next="side"]').count(),203);
+    assert.equal(await page.locator('#quest-EX3 [data-atlas-mission-next] a[href="side-missions.html#quest-EX2"]').count(),1);
+    const progressBeforeNext = await page.evaluate(() => localStorage.getItem("lumiose-atlas-side-progress"));
+    await nextBerry.getByRole("link",{name:"Calculate what berries you still need to buy"}).click();
+    await page.waitForURL("**/index.html?berry-order=112#berries");
+    await page.locator('[data-berry-total]').waitFor({state:"visible"});
+    await page.waitForFunction(()=>document.querySelector('[data-berry-total]')?.textContent==="₽3,600");
+    await page.locator('[data-in-bag]').first().fill("8");
+    await page.waitForFunction(()=>document.querySelector('[data-berry-total]')?.textContent==="₽2,960");
+    assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-side-progress")),progressBeforeNext);
+    await page.goto(v48 + "index.html#sidequests:quest-112", {waitUntil:"domcontentloaded"});
+    await page.locator('#tracker-quest-112 [data-atlas-mission-next] a[href*="berry-order"]').waitFor({state:"visible"});
+
     const failedLocal = [];
     page.on("response", r => { if (r.url().startsWith(base) && r.status() >= 400) failedLocal.push(r.url()); });
     await page.addInitScript(() => {
@@ -1077,7 +1103,7 @@ try {
       await floette.click();
       await page.waitForURL("**/side-missions.html#quest-51");
       await page.goto(v48+"walkthrough.html#mission-19");
-      await page.locator('#mission-19 a[href="royale-guide.html#rank-d"]').click();
+      await page.locator('#mission-19 a.small-cta[href="royale-guide.html#rank-d"]').click();
       await page.waitForURL("**/royale-guide.html#rank-d");
       const ivor=page.locator("#rank-d");
       await ivor.getByText(/Air Slash and Moonblast both hit Medicham super effectively/).waitFor();
