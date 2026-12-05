@@ -615,6 +615,15 @@ In the adjacent **100 Ultra Balls** card, keep the distinction from universal co
 
 **Acceptance:** On every numbered sector card, place the matching labelled photo before the pin map and keep the photo’s full-size link. Put the approximate pin map under its own tap-to-open disclosure, following the pattern already used on the Wild Zone cards. Recheck at phone width on both surfaces, starting with Vert 1 and sampling each district. Preserve all original photos, pin coordinates, and saved progress. No change needed to the checks that passed in source: the 20 Wild Zone cards lead with matching numbered close-ups, all nine Hyperspace cards distinguish city references from active distortion locations, and the city overview precedes the separate Sewers map on both entry pages.
 
+### Vert Sector 8: use the two documented Hotel Z ladders
+
+**Checked:** 5 December 2026, 10:00 UK scan on main `ee74e86eabe7b7ce1eb364b7f073dc3af2f3a697`. [Vert Sector 8](workspace-v48/dist/sector-maps.html#vert-8) says no local ladder is verified and suggests a neighbouring Wild Zone route. Its own [five-photo TM008 gallery](workspace-v48/dist/collectible-fieldbook.html#vert-8-hotel-z-courtyard-thunder-wave) and the [independent Vert 8 field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-8.html) already establish the local approach.
+
+- Replace the generic line for **TM008 Thunder Wave** with: climb the ladder northeast of the Wild Zone 1 battle court, drop into the courtyard west of Hotel Z, then use a Fire-type move on the brambles by the blue-windowed wall. Keep the existing gallery link beside the cue.
+- Separately, when the already-photographed **north roof-garden Poké Ball** (intake find 114) is published, link its gallery from the card with the **outside ladder east of Hotel Z's entrance** cue. It is not the battle-court ladder or the hotel lift. The green-roof Hyper Potion ascent (find 113) remains unverified; do not copy this route to it or to the separate Super Potion (find 115).
+
+**Acceptance:** Keep the routes distinct and preserve the original photos. Scope this to Vert 8; no new pin, re-upload or replay. The staged archive still holds seven finds and 34 photos beyond the published register, so do not present the find 114 gallery as live until verified.
+
 ## Research review — Wild Zone map links should open the selected zone
 
 1 December 2026. In v48 revision `080a4170df8ed16e3d6c4edc7af5516dcdeaa1ef`, all 20 “Show Poké Ball pins” links on the [Wild Zone overview](workspace-v48/dist/maps.html#zone-1) lead to the same `index.html#maps` address. On a fresh load, [the map app](workspace-v48/dist/app.js) has no zone selected and prompts “Choose a numbered zone”; it does not know which card the player tapped. Pass the zone number in the link, and on load select that zone and show its existing nearby pins. Check Zones 1, 12 and 20 from a fresh tab, and retain the generic map link as the unselected view. All 20 area-specific item checklist anchors and all 337 registered photo paths were present in this source pass. Do not change pin positions, evidence status, photos or progress keys.
