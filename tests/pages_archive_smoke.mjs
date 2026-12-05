@@ -407,6 +407,7 @@ try {
     assert.match(fixedBeforeRandom[9], /Draco Meteor.*shipping container/);
     assert.match(fixedBeforeRandom[10], /Hidden.*Chance/);
     assert.equal(await page.locator("#field-item-zones article .item-list li > span > small").count(),264);
+    assert.match(await page.locator("#zone-6 .item-list").innerText(), /TM041.*Water Pulse.*rooftop terrace/s);
     assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-items")),pickupsBeforeJump);
     await page.goto(v48 + "walkthrough.html#mission-42");
     const battleVideo = zygarde.getByRole("link", {name:/Watch Trev.*Zygarde fight/});
