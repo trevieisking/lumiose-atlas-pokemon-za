@@ -2087,3 +2087,17 @@ Collectible find 117. In the large Vert Sector 9 courtyard west of Hotel Z, take
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-9-courtyard-east-exit-pearl/map-neighbourhood.jpg) | The neighbourhood view places the player beside the courtyard on the east side of Vert Sector 9. | `1000036379.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-9-courtyard-east-exit-pearl/map-close.jpg) | The close view shows the east exit of the large courtyard. | `1000036380.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-9-courtyard-east-exit-pearl/pickup-confirmation.jpg) | The game confirms Pearl ×1 beside the black lamppost and stone wall. | `1000036381.jpg` |
+
+## Potion — benches on the lane north of Wild Zone 1
+
+Collectible find 118. On the paved lane just north of Wild Zone 1, southwest of Hotel Z, look for the pale building with tall arched blue windows. The Potion is at ground level beside the square planter between two benches. The last photograph confirms Potion ×1. This is the bench pickup, not the Potion on a trash can or the one in the western part of the large courtyard. The red circle shows the player's location in their own game; no Atlas pin or checklist match has been assigned.
+
+[Vert Sector 9 firsthand field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Potion beside benches](../../assets/atlas/collectibles/wild-zone-1-north-bench-planter-potion/pickup-by-benches.jpg) | Ground-level red pickup beside a planter between benches against the pale façade. | `1000036400.jpg` |
+| [Map wide](../../assets/atlas/collectibles/wild-zone-1-north-bench-planter-potion/map-wide.jpg) | Wide map places the find at the north edge of Wild Zone 1. | `1000036401.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/wild-zone-1-north-bench-planter-potion/map-neighbourhood.jpg) | Hotel Z and the Wild Zone 1 battle court give the nearby landmarks. | `1000036402.jpg` |
+| [Map close](../../assets/atlas/collectibles/wild-zone-1-north-bench-planter-potion/map-close.jpg) | Player arrow marks the lane just north of Wild Zone 1, southwest of Hotel Z. | `1000036403.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-1-north-bench-planter-potion/pickup-confirmation.jpg) | The game displays Potion ×1 at the planter. | `1000036404.jpg` |
