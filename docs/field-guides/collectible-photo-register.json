@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 60,
+    "item": 62,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 118,
-    "photos": 582
+    "collectibleFinds": 120,
+    "photos": 591
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -9540,17 +9540,211 @@
           "description": "The game displays Potion ×1 at the planter."
         }
       ]
+    },
+    {
+      "fieldFind": 119,
+      "id": "vert-9-courtyard-blue-window-luxury-ball",
+      "name": "Luxury Ball",
+      "title": "Luxury Ball — Vert Sector 9 courtyard blue-window flowerbed",
+      "location": "Large Vert Sector 9 courtyard, southwest of Hotel Z, grassy flowerbed below the pale building's blue windows",
+      "notes": "Start in the large grassy courtyard southwest of Hotel Z, by the round fountain. Use the pale building with tall arched blue windows as the landmark. On the courtyard side, look in the shrubs below two ground-floor blue windows beside the dark stone corner, between the small red flowers and the blue-flowered shrub. The pickup screen confirms Luxury Ball ×1. This is a ground-level find, not the separate rooftop Luxury Ball west of Restaurant Le Nah.",
+      "category": "item",
+      "level": "Ground level",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html",
+          "note": "The firsthand sector survey lists Luxury Ball in the grassy part of the large courtyard. The original pickup photo identifies this specific flowerbed."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 119,
+          "originalFilename": "1000036405.jpg",
+          "sha256": "1a20e0a780d754705676c203d9eb5a280598fae9ad2beac57b9595b79dd1a012",
+          "gitBlob": "c879138c90ed598b3c0aaa15eb6a872a34e6dc7f",
+          "bytes": 793579,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-blue-window-luxury-ball/shared-fountain-start.jpg",
+          "role": "approach",
+          "label": "Shared fountain start",
+          "description": "Courtyard fountain and pale building with arched blue windows, shared starting view for finds 119 and 120."
+        },
+        {
+          "fieldFind": 119,
+          "originalFilename": "1000036406.jpg",
+          "sha256": "185750b44ee23a041134061c0fbc7c2c52024c2f1ddd363234e2ee881cd00b01",
+          "gitBlob": "d651bd1f9f88a64ead75fae4f412fc4eafba39f5",
+          "bytes": 394010,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-blue-window-luxury-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map locates the courtyard north of Wild Zone 1."
+        },
+        {
+          "fieldFind": 119,
+          "originalFilename": "1000036407.jpg",
+          "sha256": "47db0964b90dfcdf5bf84c0f3ca8f547917c6be69078654309347270bbe5e9a2",
+          "gitBlob": "1a9b5c813d5b95c09d78da7702ba4750c2f88109",
+          "bytes": 439665,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-blue-window-luxury-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Relative to Hotel Z, Stone Emporium and the northern side of Wild Zone 1."
+        },
+        {
+          "fieldFind": 119,
+          "originalFilename": "1000036408.jpg",
+          "sha256": "7087d4dd074ed80e20640364ac0a57725010141fab5880ae1938778917f6a314",
+          "gitBlob": "0c2508bb2f0a67b1bacab93b7d2433881048df45",
+          "bytes": 362988,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-blue-window-luxury-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Player arrow lies along the southeast side of the large Vert Sector 9 courtyard."
+        },
+        {
+          "fieldFind": 119,
+          "originalFilename": "1000036409.jpg",
+          "sha256": "1dc343f447222707a7adf8e276b15c290883ee716c4119567a65bd7cf5140347",
+          "gitBlob": "526ddbb13bb478c70e77783b9175f04c1f0783f9",
+          "bytes": 571857,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-blue-window-luxury-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game displays Luxury Ball ×1 in shrubs under the arched windows."
+        }
+      ]
+    },
+    {
+      "fieldFind": 120,
+      "id": "vert-9-courtyard-stone-edging-burn-heal",
+      "name": "Burn Heal",
+      "title": "Burn Heal — Vert Sector 9 courtyard stone-edged flowerbed",
+      "location": "Large Vert Sector 9 courtyard west of Hotel Z, beside the stone-edged flowerbed against the pale blue-windowed building",
+      "notes": "Start at the same round fountain in the large grassy courtyard. Head to the pale building with arched blue windows and look along the wall where the flowerbed meets a low stone divider, beside the blue blooms. The map places this pickup a little farther north in the courtyard than the separate Luxury Ball. The final photo confirms Burn Heal ×1 at ground level. This is not the Le Nah stairs or Saison Canal bridge Burn Heal.",
+      "category": "item",
+      "level": "Ground level",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html",
+          "note": "The firsthand sector survey lists Burn Heal in the grassy part of the large courtyard. The original pickup photo identifies this specific flowerbed."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 120,
+          "originalFilename": "1000036410.jpg",
+          "sha256": "7ceb9fed56d3c986a3104f3b982e6b0af226f0a8a0f629d56739e4f4a57e4d78",
+          "gitBlob": "c9ec49ff72d6a704e491553a57ea90ccf5b8cdff",
+          "bytes": 419278,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-stone-edging-burn-heal/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map locates the north-of-Wild-Zone-1 courtyard."
+        },
+        {
+          "fieldFind": 120,
+          "originalFilename": "1000036411.jpg",
+          "sha256": "3058cda34eb61724dadc7bcd6515d6d41392d7f1c181771eb399e57fa286c876",
+          "gitBlob": "dab3f2a2e976048488f8d7904dadd570504c89d7",
+          "bytes": 448769,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-stone-edging-burn-heal/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "The courtyard is west of Hotel Z and east of the Stone Emporium approach."
+        },
+        {
+          "fieldFind": 120,
+          "originalFilename": "1000036412.jpg",
+          "sha256": "bd32933ff2aaa9e8f443a3f9444d69325cd6aeae43c0d51cfd051c4958d69f57",
+          "gitBlob": "a99372ffe3301ffc530373c44a0c1ce8c5563449",
+          "bytes": 352857,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-stone-edging-burn-heal/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Player marker sits farther north in the same Vert Sector 9 courtyard than the Luxury Ball."
+        },
+        {
+          "fieldFind": 120,
+          "originalFilename": "1000036413.jpg",
+          "sha256": "647043c793d1200e2ad904eaa3ba063a435d877f25ef52d586de27e77e1787aa",
+          "gitBlob": "c1a4aff6621c150bd542606d6bfe6a4da089e7c0",
+          "bytes": 570729,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-stone-edging-burn-heal/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game displays Burn Heal ×1 beside the low stone edging and the blue-windowed wall."
+        }
+      ],
+      "sharedApproachPhotos": [
+        {
+          "fieldFind": 119,
+          "path": "assets/atlas/collectibles/vert-9-courtyard-blue-window-luxury-ball/shared-fountain-start.jpg",
+          "originalFilename": "1000036405.jpg",
+          "label": "Shared courtyard fountain starting view (orientation only)"
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      118,
-      118
+      119,
+      120
     ],
-    "photos": 5,
-    "verifiedOriginalGitBlobMatches": 5,
+    "photos": 9,
+    "verifiedOriginalGitBlobMatches": 9,
     "sourcePRRemainsOpen": true,
-    "previousHead": "76041d9618ba0337e1a0cc475f93acf5a246c3a2"
+    "previousHead": "a6fd651e8a3cbbdc1b3668b3ec2eb404df63e867"
   }
 }

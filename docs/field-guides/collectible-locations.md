@@ -2101,3 +2101,32 @@ Collectible find 118. On the paved lane just north of Wild Zone 1, southwest of 
 | [Map neighbourhood](../../assets/atlas/collectibles/wild-zone-1-north-bench-planter-potion/map-neighbourhood.jpg) | Hotel Z and the Wild Zone 1 battle court give the nearby landmarks. | `1000036402.jpg` |
 | [Map close](../../assets/atlas/collectibles/wild-zone-1-north-bench-planter-potion/map-close.jpg) | Player arrow marks the lane just north of Wild Zone 1, southwest of Hotel Z. | `1000036403.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-1-north-bench-planter-potion/pickup-confirmation.jpg) | The game displays Potion ×1 at the planter. | `1000036404.jpg` |
+
+## Luxury Ball — Vert Sector 9 courtyard blue-window flowerbed
+
+Collectible find 119. Start in the large grassy courtyard southwest of Hotel Z, by the round fountain. Use the pale building with tall arched blue windows as the landmark. On the courtyard side, look in the shrubs below two ground-floor blue windows beside the dark stone corner, between the small red flowers and the blue-flowered shrub. The pickup screen confirms Luxury Ball ×1. This is a ground-level find, not the separate rooftop Luxury Ball west of Restaurant Le Nah.
+
+[Vert Sector 9 firsthand field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Shared fountain start](../../assets/atlas/collectibles/vert-9-courtyard-blue-window-luxury-ball/shared-fountain-start.jpg) | Courtyard fountain and pale building with arched blue windows, shared starting view for finds 119 and 120. | `1000036405.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-9-courtyard-blue-window-luxury-ball/map-wide.jpg) | City map locates the courtyard north of Wild Zone 1. | `1000036406.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-9-courtyard-blue-window-luxury-ball/map-neighbourhood.jpg) | Relative to Hotel Z, Stone Emporium and the northern side of Wild Zone 1. | `1000036407.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-9-courtyard-blue-window-luxury-ball/map-close.jpg) | Player arrow lies along the southeast side of the large Vert Sector 9 courtyard. | `1000036408.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-9-courtyard-blue-window-luxury-ball/pickup-confirmation.jpg) | The game displays Luxury Ball ×1 in shrubs under the arched windows. | `1000036409.jpg` |
+
+## Burn Heal — Vert Sector 9 courtyard stone-edged flowerbed
+
+Collectible find 120. Start at the same round fountain in the large grassy courtyard. Head to the pale building with arched blue windows and look along the wall where the flowerbed meets a low stone divider, beside the blue blooms. The map places this pickup a little farther north in the courtyard than the separate Luxury Ball. The final photo confirms Burn Heal ×1 at ground level. This is not the Le Nah stairs or Saison Canal bridge Burn Heal.
+
+[Shared fountain starting view](../../assets/atlas/collectibles/vert-9-courtyard-blue-window-luxury-ball/shared-fountain-start.jpg) (orientation only; this original is stored once with find 119).
+
+[Vert Sector 9 firsthand field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Map wide](../../assets/atlas/collectibles/vert-9-courtyard-stone-edging-burn-heal/map-wide.jpg) | City map locates the north-of-Wild-Zone-1 courtyard. | `1000036410.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-9-courtyard-stone-edging-burn-heal/map-neighbourhood.jpg) | The courtyard is west of Hotel Z and east of the Stone Emporium approach. | `1000036411.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-9-courtyard-stone-edging-burn-heal/map-close.jpg) | Player marker sits farther north in the same Vert Sector 9 courtyard than the Luxury Ball. | `1000036412.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-9-courtyard-stone-edging-burn-heal/pickup-confirmation.jpg) | The game displays Burn Heal ×1 beside the low stone edging and the blue-windowed wall. | `1000036413.jpg` |
