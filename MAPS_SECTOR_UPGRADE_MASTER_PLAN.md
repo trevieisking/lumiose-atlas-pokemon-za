@@ -177,6 +177,17 @@ Keep the existing guide directory as the public book-style A–Z index. It reads
 
 **Earlier handoffs:** [Wild Zone pin links](#research-review--wild-zone-map-links-should-open-the-selected-zone) · [Search, Online Rewards and Floette links](#research-review--player-search-online-rewards-and-floette-links).
 
+
+### TM034 Night Slash: start at the southeast ladder
+
+**Checked 5 December 2026, 18:00 UTC · main `f11fa3f5a429f78f2b75b85c7ee14bfdb56b8920` · base game.** [Item Atlas TM034](workspace-v48/dist/items.html#tm-034) and the [photo card for find 022](workspace-v48/dist/collectible-fieldbook.html#bleu-10-night-slash-rooftop-terrace) already tell players to clear purple sludge with a move such as Confusion. Neither gives the approach from the street. Keep the existing five photos and add the ladder before the obstacle instructions.
+
+**Route wording:** Enter Wild Zone 10 from South Boulevard. Follow the passage to the ladder at the far end on the southeast side. Climb it and head west across the roofs, back towards the entrance side. On the middle rooftop terrace, clear the purple sludge beside the trimmed hedge and pick up TM034 Night Slash.
+
+**Evidence and limits:** [GameWith’s Japanese TM034 guide with location images](https://gamewith.jp/pokemon-za/524656) gives the South Boulevard entrance, ladder at the end, and return towards the entrance; [Gamepedia’s Japanese TM034 entry](https://gamepedia.jp/pokemon-legends-z-a/items/2647) independently describes the southeast ladder, westward roof path and sludge. [English gameplay chapter](https://www.youtube.com/watch?v=Ii-i1vW4mxI&t=223s) identifies the Wild Zone 10 pickup as TM034. The Atlas’s own hedge photo and item confirmation support the final landmark. This is a source-checked approach, not a new in-game walkthrough or pin survey. Don’t add a Glide requirement or a guaranteed Arbok claim.
+
+**Acceptance:** Starting from the South Boulevard gate, a reader can identify the correct ladder before going upstairs. Show the same ladder cue in the Wild Zone 10 item row, the numbered TM entry and the photo card. Keep the existing photo links and checkmarks; no new pin or retake.
+
 ### Alpha Fieldbook Pokémon links leave the Atlas
 
 **Verified 2026-12-01 12:44 UTC · revision `7587414619f1cc754cfb2774138b2ae2ec8ca72e` · source-level reproduction.** In [Alpha Fieldbook](workspace-v48/dist/alphas.html#fixed), 190 static species links (180 distinct targets) have `/?pokemon=…#pokedex` URLs. Pidgey under Zone 1 and Aerodactyl under Restored fossil Alphas reproduce it. With no base override, the leading slash resolves at the GitHub account root; Pidgey goes to `https://trevieisking.github.io/?pokemon=Pidgey#pokedex` rather than this Atlas edition. Use the existing [relative Pokédex URL helper](workspace-v48/dist/dex-navigation.mjs), e.g. `index.html?dex=lumiose&pokemon=Pidgey#pokedex`, and retain the appropriate regional Dex for Hyperspace species. **Acceptance:** Click Pidgey, Aerodactyl, Farfetch’d and one Hyperspace-only species in a fresh GitHub Pages tab. Each should remain under `/lumiose-atlas-pokemon-za/workspace-v48/dist/` and open the correct species and region. Check that the page no longer contains root-relative species links. No encounter or collection data change.
