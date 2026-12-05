@@ -1,5 +1,11 @@
 # Pokémon Atlas final completion plan
 
+## 5 December — Cleaner guide controls and optional 3D map (v115)
+
+Busy mission reference cards have Maps and Photos tabs and larger action buttons. Short reference lists, captions, original destinations, Read Aloud and saved checkmarks are unchanged. The 2D map is still the default: the map explorer and maps directory offer the separate [3D map preview](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/lumiose-3d.html). It includes nine Pokémon Centers, 21 approximate photographed lift areas, all 48 labelled sector references, two registered orientation labels and six pickup cards. Great Ball focuses the schematic blue gazebo with a rooftop label and linked photos. No exact pickup pins were added. Native has three compressed gallery copies; originals and photo PR #226 stay untouched.
+
+[PR #312](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/312) exact head `e6b53783fd148ce54feb71bc142a10657a1834ae` passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47579997407/job/145862042665). [GitHub Pages deployment](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47580624724) passed after merge `a0a44813886bdb901c8ddafac001cb39eb937f50`. Original Site v115 published from `0e9762ac1a3bf1c421d7e9d85be779fcb0f16d09` as `appgdep_6b149913edd88191a0f59260a58079b4`. Rollback: v114.
+
 ## 5 December — Mission-specific What’s next? links (v114)
 
 Up to three relevant shortcuts appear for the current mission in the walkthrough, journey, tracker and fieldbook. The release covers 42 Main, 203 Side/EX and 14 Hyperspace entries, with distinct branching logic for Hyperspace 12–14. Side Mission 112 opens the Berry Book with the three quantities filled in (₽3,600 from empty; ₽2,960 with eight Cheri). No progress writes, plot titles in next-mission links, or Read Aloud changes.
