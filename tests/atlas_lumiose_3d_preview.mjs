@@ -17,6 +17,6 @@ assert.ok(projectCity([960,960],sceneHeight.underground,cam,size)[1]>210);
 assert.deepEqual(projectCity([960,960],100,{...cam,tilt:false},size),[195,210]);
 assert.equal(isOfficialPlacement({id:'item:20-66',eligible:true,xy:[1,1],scene:'ground',sources:[]}),false);
 assert.ok(fs.existsSync(dir+'/'+registeredStreetLabels['Jaune Street'].image));
-assert.equal(new Set(Object.values(namedCentreSymbols).map(x=>x.icon)).size,4);
+assert.equal(new Set(Object.values(namedCentreSymbols).map(x=>x.icon)).size,9);
 for(const {icon,photo} of Object.values(namedCentreSymbols)){assert.ok(centreSymbols[icon]);if(photo)assert.ok(fs.existsSync(dir+'/'+photo),photo);}
 console.log('48 sectors, 21 approach records, 9 center icons and 5 evidence routes; floor projection passed.');

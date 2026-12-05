@@ -54,5 +54,10 @@ export const namedCentreSymbols = {
  hibernal:{icon:1,photo:'assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/map-neighbourhood.jpg'},
  jaune:{icon:2,photo:'assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/map-neighbourhood.jpg'},
  centrico:{icon:3,photo:'assets/atlas/collectibles/jaune-4-hibernal-pokemon-center-ultra-ball/map-wide.jpg'},
- magenta:{icon:4,photo:'assets/atlas/sector-streets/magenta/magenta-sector-8.png'}
+ magenta:{icon:4,photo:'assets/atlas/sector-streets/magenta/magenta-sector-8.png'},
+ rouge:{icon:0,photo:'assets/atlas/sector-context/20261126_142840.jpg'},
+ 'magenta-plaza':{icon:5,photo:'assets/atlas/sector-context/20261126_151459.jpg'},
+ vernal:{icon:6,photo:'assets/atlas/sector-context/20261126_160741.jpg'},
+ bleu:{icon:7,photo:'assets/atlas/sector-context/20261126_160741.jpg'},
+ vert:{icon:8,photo:'assets/atlas/sector-context/20261126_141757.jpg'}
 };
