@@ -142,7 +142,61 @@ function routePanel(host, refs, {kind,after,compact=false,note='',fallback=true}
   return panel;
 }
 
+// These are step evidence, not replacement area maps or new pickup pins.
+const stepPictures = {
+  19: [{
+    id:'main-access', path:'assets/atlas/sewers/main-access/sewer-map.svg', schematic:true, width:1770, height:2640,
+    alt:'Numbered schematic of the Main Access sewers',
+    caption:'Main Access sewers: numbered pickups. This schematic is not to scale.',
+    href:'sewers.html#sewer-map', label:'Open the full Main Access sewer guide',
+    match:'For the optional detour, open the'
+  }],
+  20: [{
+    id:'old-building-rare-candy', path:'assets/atlas/collectibles/bleu-8-old-building-rare-candy/pickup-warehouse.webp', width:1536, height:865,
+    alt:'Red pickup beam beside the green chair, shelves and boxes in the Old Building',
+    caption:'Rare Candy: look for the red beam in the aisle beside the green chair.',
+    href:'collectible-fieldbook.html#bleu-8-old-building-rare-candy', label:'See all Rare Candy photos',
+    match:'Rare Candy between the shelves and boxes beside the green chair'
+  },{
+    id:'canal-access-taunt', path:'assets/atlas/collectibles/sewers-canal-access-taunt/pickup-by-electrical-switches.webp', width:1536, height:865,
+    alt:'Gold TM pickup at the switches on the brick wall in Canal Access',
+    caption:'TM095 Taunt: in the Canal Access northwest chamber, beneath the switches on the west wall.',
+    href:'collectible-fieldbook.html#sewers-canal-access-taunt', label:'See all Taunt photos',
+    match:'Taunt beneath the electrical switches'
+  }]
+};
+
+function addStepPictures(host, number) {
+  const pictures=stepPictures[number];
+  const list=host?.querySelector(':scope > ol');
+  if(!pictures||!list)return;
+  const doc=host.ownerDocument;
+  for(const photo of pictures){
+    if(list.querySelector('[data-atlas-step-photo="'+photo.id+'"]'))continue;
+    const steps=[...list.children].filter(step=>step.tagName==='LI'&&step.textContent.includes(photo.match));
+    if(steps.length!==1)continue;
+    const step=steps[0], detail=photo.schematic?[...step.querySelectorAll('p')].find(p=>p.textContent.includes(photo.match)):null;
+    const figure=doc.createElement('figure'), zoom=doc.createElement('a'), img=doc.createElement('img'), caption=doc.createElement('figcaption'), more=doc.createElement('a');
+    figure.className='atlas-step-photo';
+    figure.dataset.atlasStepPhoto=photo.id;
+    zoom.href=photo.path;
+    zoom.setAttribute('aria-label','Enlarge: '+photo.alt);
+    zoom.setAttribute('data-read-aloud-skip','');
+    if(photo.schematic)zoom.setAttribute('data-atlas-step-schematic','');
+    img.alt=photo.alt; img.width=photo.width; img.height=photo.height;
+    img.loading='lazy'; img.decoding='async';
+    caption.textContent=photo.caption+' ';
+    more.href=photo.href; more.textContent=photo.label;
+    more.setAttribute('data-read-aloud-skip','');
+    caption.append(more); zoom.append(img); figure.append(zoom,caption);
+    img.addEventListener('error',()=>zoom.remove(),{once:true});
+    img.src=photo.path;
+    if(detail)detail.after(figure); else step.append(figure);
+  }
+}
+
 export function appendStoryRouteMap(host,number,focus,zones) {
+  addStepPictures(host,number);
   return routePanel(host,missionMapRefs(number,focus,zones),{kind:'story',
     after:host?.querySelector(':scope > ol'),
     note:number===37?'City and Prism Tower orientation only. The map does not show Tarragon’s temporary scaffold.':
