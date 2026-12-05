@@ -1,5 +1,13 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 5 December — Heatran and Nihil Light search (v110)
+
+Search now leads straight to the existing Nihil Light strategy for “night light” and the move’s official spelling. Fight questions and “Heatranite” lead to Trevor’s existing Heatran guide. Two generated topics were added to each host’s own index; every prior entry and the ranking code remain intact. No changes to battles, checkmarks, Read Aloud, photos or map pins. Photo intake PR #226 remains open.
+
+Production ranking replay passed 17 target phrases and 12 stable controls per host. Phone and desktop opened both exact guide headings and tested all four priority searches. The first run timed out on the existing progress-reset check after the new search checks; a full rerun of the same head passed, including the progress reset.
+
+[PR #307](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/307), exact head `60d8866fd64f3961cda3b48864903cc43618376d`, [phone and desktop checks](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47556044810/job/145787845924), merged `fc77cde6ca1390b836d2611f83c083e56cc5a6f0`, [Pages deployment](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47557532453). Original Site v110 source `f038f05b2babaec17bcaf9ba92b68fbf36b61e7a`, deployment `appgdep_6b14607c1c2c819195372d18f3fa8806`, rollback v109.
+
 ## 5 December — Wild Zone 12 and 14 pickup directions (v109)
 
 Mission 15 leads to Aymlis Park’s ten new ground-pickup directions. Mission 20 leads to five new Electrical Substation directions, including Trevor’s Calcium find 43 beside Saison Canal, and a clearer Seed of Mastery route. Both item views share the same methods. The area lists link straight to the existing Ice Beam, Discharge and Calcium photo guides. No new photos or pins; recorded item identities and order are unchanged. The disputed Zone 14 Nugget corner stays unverified. Original photo intake [PR #226](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/226) remains open.
