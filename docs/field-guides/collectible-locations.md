@@ -2397,3 +2397,28 @@ Collectible find 141. Look on the green roof west of Vert Street, across from Wi
 | [Neighbourhood map](../../assets/atlas/collectibles/vert-street-west-canal-facing-green-roof-dusk-ball/map-neighbourhood.jpg) | Places the pickup west of Vert Street beside the waterway, across from Wild Zone 17. | `1000036518.jpg` |
 | [Close map](../../assets/atlas/collectibles/vert-street-west-canal-facing-green-roof-dusk-ball/map-close.jpg) | Shows the player position at this building, not a calibrated pin. | `1000036519.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-street-west-canal-facing-green-roof-dusk-ball/pickup-confirmation.jpg) | In-game receipt confirms Dusk Ball ×1. | `1000036520.jpg` |
+
+## South end of Vert Street: rooftop Great Ball by the wall crystal
+
+Collectible find 142. Look on the tiled roof terrace across Vert Street from the southwest end of Wild Zone 17. The red beam is at the corner of the small rooftop structure, beside a patch of pink crystals on the wall and a potted shrub. The final photo confirms Great Ball ×1. This is not the Great Ball under the Coulant Waterway bridge (#5). The photos do not show the route up from the street.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/vert-street-south-roof-crystal-wall-great-ball/approach.jpg) | Red beam at the rooftop structure corner beside the wall crystal. | `1000036521.jpg` |
+| [City map](../../assets/atlas/collectibles/vert-street-south-roof-crystal-wall-great-ball/map-wide.jpg) | Shows the area near Station Front and Wild Zone 17. | `1000036522.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/vert-street-south-roof-crystal-wall-great-ball/map-neighbourhood.jpg) | Places the rooftop west of Vert Street just northwest of the Pokémon Center. | `1000036523.jpg` |
+| [Close map](../../assets/atlas/collectibles/vert-street-south-roof-crystal-wall-great-ball/map-close.jpg) | Shows the player position at the building; not a calibrated pin. | `1000036524.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-street-south-roof-crystal-wall-great-ball/pickup-confirmation.jpg) | In-game receipt confirms Great Ball ×1. | `1000036525.jpg` |
+
+## Vert Sector 7: Pearl String at the rooftop dish
+
+Collectible find 143. Look beside the large dark dish on the curved edge of the roof facing Station Front, just outside the railing. Trevor collected a Pearl String here; the location and pre-pickup beam are photographed, but no collection message was captured. The independent played Vert Sector 7 survey places a Pearl String beside the dish and identifies the Holovator unlocked by Side Mission 40, A Holovator Without Power, as the access route. The photos do not show the lift itself.
+
+[Played Vert Sector 7 survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-7.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/vert-7-station-front-roof-dish-pearl-string/approach.jpg) | Red beam beside the rooftop dish and curved railing. | `1000036526.jpg` |
+| [City map](../../assets/atlas/collectibles/vert-7-station-front-roof-dish-pearl-string/map-wide.jpg) | Shows the area near Station Front and Wild Zone 17. | `1000036527.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/vert-7-station-front-roof-dish-pearl-string/map-neighbourhood.jpg) | Places the pickup on the southern Vert Sector 7 building complex. | `1000036528.jpg` |
+| [Close map](../../assets/atlas/collectibles/vert-7-station-front-roof-dish-pearl-string/map-close.jpg) | Shows the player position at the building; not a calibrated pin. | `1000036529.jpg` |

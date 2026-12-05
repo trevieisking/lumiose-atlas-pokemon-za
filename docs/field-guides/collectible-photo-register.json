@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 82,
+    "item": 84,
     "screw": 31,
     "access": 1,
-    "collectibleFinds": 141,
-    "photos": 693
+    "collectibleFinds": 143,
+    "photos": 702
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -11745,17 +11745,197 @@
           "description": "In-game receipt confirms Dusk Ball ×1."
         }
       ]
+    },
+    {
+      "id": "vert-street-south-roof-crystal-wall-great-ball",
+      "fieldFind": 142,
+      "name": "Great Ball",
+      "title": "South end of Vert Street: rooftop Great Ball by the wall crystal",
+      "location": "Rooftop on the west side of Vert Street by its southern junction, northwest of the Station Front Pokémon Center",
+      "level": "Tiled rooftop terrace beside the rooftop structure",
+      "notes": "Look on the tiled roof terrace across Vert Street from the southwest end of Wild Zone 17. The red beam is at the corner of the small rooftop structure, beside a patch of pink crystals on the wall and a potted shrub. The final photo confirms Great Ball ×1. This is not the Great Ball under the Coulant Waterway bridge (#5). The photos do not show the route up from the street.",
+      "evidenceStatus": "pickup_confirmed",
+      "category": "item",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 142,
+          "originalFilename": "1000036521.jpg",
+          "sha256": "b5dac0568620d5bfcaae908ec0a719f1ff81b256b1f82dd2c44963777f16c6a5",
+          "gitBlob": "c868c4efbc0e78d867ef9e712052546dfe9f2769",
+          "bytes": 610700,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-street-south-roof-crystal-wall-great-ball/approach.jpg",
+          "role": "approach",
+          "label": "Pickup approach",
+          "description": "Red beam at the rooftop structure corner beside the wall crystal."
+        },
+        {
+          "fieldFind": 142,
+          "originalFilename": "1000036522.jpg",
+          "sha256": "142f096583179f22de5f2788ed88946b285a481c4dec6f4a24ce45017e2f6322",
+          "gitBlob": "9a18849545e166d45fea97297946907dc827405a",
+          "bytes": 453460,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-street-south-roof-crystal-wall-great-ball/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "Shows the area near Station Front and Wild Zone 17."
+        },
+        {
+          "fieldFind": 142,
+          "originalFilename": "1000036523.jpg",
+          "sha256": "edef60780c6836d9946ef3954dde92ae2fe0852ed0ae5ecd0ffe77a26b895066",
+          "gitBlob": "fc3abbb25eabf8621ca8dc55bd31821344317e4d",
+          "bytes": 463633,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-street-south-roof-crystal-wall-great-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Places the rooftop west of Vert Street just northwest of the Pokémon Center."
+        },
+        {
+          "fieldFind": 142,
+          "originalFilename": "1000036524.jpg",
+          "sha256": "f72146cd4eac922a6af400e009e91dccf38d03259d94bddcbbf4929b9fd344ed",
+          "gitBlob": "b8f9cf33b4842fa9d710c58050c9a271f4907261",
+          "bytes": 402149,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-street-south-roof-crystal-wall-great-ball/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Shows the player position at the building; not a calibrated pin."
+        },
+        {
+          "fieldFind": 142,
+          "originalFilename": "1000036525.jpg",
+          "sha256": "64c409476e8e2041d19fd721cc4fca5ce322a1884adb5d397d43b0e27b09b41d",
+          "gitBlob": "5b33a5a3d68caf7820531e452920e21a47486010",
+          "bytes": 567297,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-street-south-roof-crystal-wall-great-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt confirms Great Ball ×1."
+        }
+      ]
+    },
+    {
+      "id": "vert-7-station-front-roof-dish-pearl-string",
+      "fieldFind": 143,
+      "name": "Pearl String",
+      "title": "Vert Sector 7: Pearl String at the rooftop dish",
+      "location": "Roof of the southern Vert Sector 7 building complex above Station Front, northeast of the nearby Pokémon Center",
+      "level": "Curved rooftop edge beside the dish and railing",
+      "notes": "Look beside the large dark dish on the curved edge of the roof facing Station Front, just outside the railing. Trevor collected a Pearl String here; the location and pre-pickup beam are photographed, but no collection message was captured. The independent played Vert Sector 7 survey places a Pearl String beside the dish and identifies the Holovator unlocked by Side Mission 40, A Holovator Without Power, as the access route. The photos do not show the lift itself.",
+      "evidenceStatus": "contributor_identified",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-7.html",
+          "note": "Played survey lists Pearl String beside the rooftop satellite dish and reports Side Mission 40 as the access gate. This corroborates the location and contributor identification; it is not a pickup screenshot."
+        }
+      ],
+      "category": "item",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 143,
+          "originalFilename": "1000036526.jpg",
+          "sha256": "26e6d19586b3327cfdb642b60b0cd40ae6b5fdac948740555684cbdb730d2e26",
+          "gitBlob": "db0830f87c116bd350c2ea4e7d56435539e275fb",
+          "bytes": 588483,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-station-front-roof-dish-pearl-string/approach.jpg",
+          "role": "approach",
+          "label": "Pickup approach",
+          "description": "Red beam beside the rooftop dish and curved railing."
+        },
+        {
+          "fieldFind": 143,
+          "originalFilename": "1000036527.jpg",
+          "sha256": "c4d90760db70b99b68e8b07ea074c7d43ab77a0102cba355567d0558f0bb762c",
+          "gitBlob": "a85e50d77fbd4a64fe670338b0f490651ba5b2ee",
+          "bytes": 425711,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-station-front-roof-dish-pearl-string/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "Shows the area near Station Front and Wild Zone 17."
+        },
+        {
+          "fieldFind": 143,
+          "originalFilename": "1000036528.jpg",
+          "sha256": "1e22c9d086dc4b710227979f401c3e37872bd9d9f6a71bb5ce8efa43be241b9b",
+          "gitBlob": "8bb2397fe9a82319efae2707c5b5944cfd683aae",
+          "bytes": 420297,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-station-front-roof-dish-pearl-string/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Places the pickup on the southern Vert Sector 7 building complex."
+        },
+        {
+          "fieldFind": 143,
+          "originalFilename": "1000036529.jpg",
+          "sha256": "2308d869ef3911622753cb4ed7361ef72c11c542c12456ead7defad71ec67175",
+          "gitBlob": "c64b53d54631adaf4c621744ac7831d3dd663356",
+          "bytes": 347728,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-station-front-roof-dish-pearl-string/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Shows the player position at the building; not a calibrated pin."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      140,
-      141
+      142,
+      143
     ],
-    "photos": 10,
-    "verifiedOriginalGitBlobMatches": 10,
+    "photos": 9,
+    "verifiedOriginalGitBlobMatches": 9,
     "sourcePRRemainsOpen": true,
-    "previousHead": "3537700d3228475729ae7445ff2aea9a7688ce81"
+    "previousHead": "ccf25f728c3820b3d7311a0b3d6fff60be527efb"
   }
 }
