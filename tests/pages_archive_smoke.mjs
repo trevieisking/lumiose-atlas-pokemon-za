@@ -219,7 +219,9 @@ try {
     await itemSearch.fill("Work Up");
     await page.goto(mapAddress + "#maps");
     await mapDetail.getByRole("button",{name:/Show all .* pickups/}).click();
-    await page.waitForURL("**/index.html#items:zone-20");
+    await page.waitForURL(mapAddress + "#items:zone-20").catch(error => {
+      throw new Error("The map pickup jump should retain the map address and select the item zone; observed "+page.url(),{cause:error});
+    });
     await cube.waitFor();
     assert.equal(await itemSearch.inputValue(),"");
 
