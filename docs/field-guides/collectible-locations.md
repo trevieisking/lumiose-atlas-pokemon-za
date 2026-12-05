@@ -2277,3 +2277,27 @@ Collectible find 131. Look on the broad green rooftop west of Hotel Z, close to 
 | [Neighbourhood map](../../assets/atlas/collectibles/vert-9-hotel-z-west-green-roof-max-potion/map-neighbourhood.jpg) | Places the roof west of Hotel Z at the east side of Vert Sector 9. | `1000036463.jpg` |
 | [Close map](../../assets/atlas/collectibles/vert-9-hotel-z-west-green-roof-max-potion/map-close.jpg) | Shows the player marker over this roof; not a calibrated pin. | `1000036464.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-9-hotel-z-west-green-roof-max-potion/pickup-confirmation.jpg) | In-game receipt confirms Max Potion ×1. | `1000036465.jpg` |
+
+## Northern Vert Sector 9: grass-roof Colorful Screw
+
+Collectible find 132. Look on the paved roof edge beside the rectangular grass patch and a pale chimney base topped by dark pots. The purple beam is beside the grass. The map places this roof northwest of Hotel Z, by the street west of the triangular building. This is a rooftop Screw, not the one on the tall blue scaffold in the grassy pocket (Find #41). The pickup message confirms Colorful Screw ×1. Street access and the checklist number are not established by the photos.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Roof beside chimney pots](../../assets/atlas/collectibles/vert-9-north-grass-roof-chimney-colorful-screw/approach.jpg) | Purple beam at the edge of the rooftop grass beside the chimneys. | `1000036466.jpg` |
+| [City map](../../assets/atlas/collectibles/vert-9-north-grass-roof-chimney-colorful-screw/map-wide.jpg) | Shows the location in Lumiose relative to Hotel Z. | `1000036467.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/vert-9-north-grass-roof-chimney-colorful-screw/map-neighbourhood.jpg) | Places the roof north in the Vert Sector 9 area, northwest of Hotel Z. | `1000036468.jpg` |
+| [Close map](../../assets/atlas/collectibles/vert-9-north-grass-roof-chimney-colorful-screw/map-close.jpg) | Shows the player marker at the photographed roof; not a calibrated pin. | `1000036469.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-9-north-grass-roof-chimney-colorful-screw/pickup-confirmation.jpg) | In-game receipt confirms Colorful Screw ×1. | `1000036470.jpg` |
+
+## Northwest of Hotel Z: narrow green-roof Calcium
+
+Collectible find 133. Look along the narrow green roof strip that ends against the taller green-shingled roof, opposite the building with the tall decorative window. The red beam is near the end of that strip. The final photo confirms Calcium ×1. This is separate from the Calcium on the nearby tree-side scaffold platform (#127). Street-to-roof access is not shown.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Narrow green roof](../../assets/atlas/collectibles/hotel-z-northwest-narrow-green-roof-calcium/approach.jpg) | Red beam on the narrow roof strip where it meets the taller roof. | `1000036471.jpg` |
+| [City map](../../assets/atlas/collectibles/hotel-z-northwest-narrow-green-roof-calcium/map-wide.jpg) | Shows the location in Lumiose relative to Hotel Z. | `1000036472.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/hotel-z-northwest-narrow-green-roof-calcium/map-neighbourhood.jpg) | Places the player in the triangular building complex northwest of Hotel Z. | `1000036473.jpg` |
+| [Close map](../../assets/atlas/collectibles/hotel-z-northwest-narrow-green-roof-calcium/map-close.jpg) | Shows the player marker at the photographed roof; not a calibrated pin. | `1000036474.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-narrow-green-roof-calcium/pickup-confirmation.jpg) | In-game receipt confirms Calcium ×1. | `1000036475.jpg` |
