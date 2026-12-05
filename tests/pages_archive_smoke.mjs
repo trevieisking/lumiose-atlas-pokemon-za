@@ -212,6 +212,7 @@ try {
     await alphaJump.click();
     await mapDetail.getByText(/Wild Zone 20 · enlarged area/).waitFor();
     assert.match(await page.locator('#mapZones [data-select-zone="20"]').getAttribute("class"),/selected/);
+    assert.equal(new URL(page.url()).searchParams.get("area"),"wz-20");
     // The selected map’s equivalent pickup jump also clears any old filters.
     await page.goto(v48 + "index.html#items");
     await itemSearch.fill("Work Up");

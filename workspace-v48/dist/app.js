@@ -192,7 +192,7 @@ document.addEventListener('click',e=>{
   const dexGo=e.target.closest('[data-dex-name]');if(dexGo){e.preventDefault();openDex(dexGo.dataset.dexName,dexGo.dataset.dexSource);return}
   const go=e.target.closest('[data-go]');if(go){if(go.dataset.dexOpen){state.dexSource=go.dataset.dexOpen;renderDex()}setView(go.dataset.go,{mission:go.dataset.mission});return}
   const nav=e.target.closest('#sideNav a[data-view]');if(nav){e.preventDefault();setView(nav.dataset.view);return}
-  const mapGo=e.target.closest('[data-open-zone]');if(mapGo){state.district='All';state.zoneSelected=Number(mapGo.dataset.openZone);renderMap();setView('maps');$('#mapZoneDetail').scrollIntoView({behavior:'smooth',block:'center'});return}
+  const mapGo=e.target.closest('[data-open-zone]');if(mapGo){state.district='All';state.zoneSelected=Number(mapGo.dataset.openZone);renderMap();setView('maps');areaUI?.selectArea('wz-'+pad(state.zoneSelected),{focus:false,history:'replace'});$('#mapZoneDetail').scrollIntoView({behavior:'smooth',block:'center'});return}
   const itemGo=e.target.closest('[data-items-zone]');if(itemGo){openZonePickups(itemGo);return}
 });
 window.addEventListener('hashchange',()=>showLocation());
