@@ -2173,3 +2173,17 @@ Collectible find 123. On the paved part of the large Vert Sector 9 courtyard, he
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-9-courtyard-arch-hedge-great-ball/map-neighbourhood.jpg) | Player marker lies northwest of Hotel Z and northeast of the Stone Emporium. | `1000036425.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-9-courtyard-arch-hedge-great-ball/map-close.jpg) | Marker is near the northeastern corner of the large Vert Sector 9 courtyard. | `1000036426.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-9-courtyard-arch-hedge-great-ball/pickup-confirmation.jpg) | The game confirms Great Ball ×1 beside the hedge where the stone wall meets the pale façade. | `1000036427.jpg` |
+
+## Poké Ball — fenced battle court north of Vert Sector 9
+
+Collectible find 124. Look for the blue chain-link battle court southeast of Café Classe, north of Wild Zone 1. From the large painted emblem in the centre, look toward the far fence: the red pickup beam is tucked into the corner beside the black advertising boards. The last photo confirms Poké Ball ×1 from inside the court. This is separate from the Vert Sector 9 sidewalk planter Poké Ball at find 116.
+
+[Vert Sector 9 firsthand field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach from court centre](../../assets/atlas/collectibles/vert-9-fenced-battle-court-poke-ball/approach-from-centre.jpg) | Red pickup beam inside the far corner of the fenced blue battle court. | `1000036428.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-9-fenced-battle-court-poke-ball/map-wide.jpg) | City view places the player east of Aymlis Park and north of Wild Zone 1. | `1000036429.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-9-fenced-battle-court-poke-ball/map-neighbourhood.jpg) | The court is southeast of Café Classe and northwest of Hotel Z. | `1000036430.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-9-fenced-battle-court-poke-ball/map-close.jpg) | The close view locates the player by the court at the north end of the Vert Sector 9 area. | `1000036431.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-9-fenced-battle-court-poke-ball/pickup-confirmation.jpg) | The game confirms Poké Ball ×1 at the court fence corner. | `1000036432.jpg` |

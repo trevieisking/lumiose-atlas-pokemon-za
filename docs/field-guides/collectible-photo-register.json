@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 65,
+    "item": 66,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 123,
-    "photos": 605
+    "collectibleFinds": 124,
+    "photos": 610
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -10029,17 +10029,118 @@
           "description": "The game confirms Great Ball ×1 beside the hedge where the stone wall meets the pale façade."
         }
       ]
+    },
+    {
+      "id": "vert-9-fenced-battle-court-poke-ball",
+      "fieldFind": 124,
+      "category": "item",
+      "name": "Poké Ball",
+      "title": "Poké Ball — fenced battle court north of Vert Sector 9",
+      "location": "Fenced battle court north of Wild Zone 1, at the northern edge of the Vert Sector 9 area",
+      "level": "Court level",
+      "notes": "Look for the blue chain-link battle court southeast of Café Classe, north of Wild Zone 1. From the large painted emblem in the centre, look toward the far fence: the red pickup beam is tucked into the corner beside the black advertising boards. The last photo confirms Poké Ball ×1 from inside the court. This is separate from the Vert Sector 9 sidewalk planter Poké Ball at find 116.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html",
+          "note": "The firsthand Vert Sector 9 survey documents the battle court north of Wild Zone 1; the pickup and fence corner are established by the owner's original photographs."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 124,
+          "originalFilename": "1000036428.jpg",
+          "sha256": "83f6c5630daaceb8b028dd2a129fb406fb5cbb5a51c4b90099f90f86897f9d80",
+          "gitBlob": "af0f83ccf77ff520df37279c88972f4956935e7c",
+          "bytes": 602060,
+          "dimensions": [
+            2048,
+            1127
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-fenced-battle-court-poke-ball/approach-from-centre.jpg",
+          "role": "approach",
+          "label": "Approach from court centre",
+          "description": "Red pickup beam inside the far corner of the fenced blue battle court."
+        },
+        {
+          "fieldFind": 124,
+          "originalFilename": "1000036429.jpg",
+          "sha256": "8099bced670449550e7b4ace2f3040d5c5ec7c30217fd4b066fd4a42aca99dd7",
+          "gitBlob": "bb6fc26835c7fcd1c8180633236f91eb489085ee",
+          "bytes": 471370,
+          "dimensions": [
+            2048,
+            1119
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-fenced-battle-court-poke-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City view places the player east of Aymlis Park and north of Wild Zone 1."
+        },
+        {
+          "fieldFind": 124,
+          "originalFilename": "1000036430.jpg",
+          "sha256": "7b0f4ceaeecd1eb882c064f4d074c9562e494385569139a1caf845c92df3bb94",
+          "gitBlob": "89bce1be25c710fecc661b6c300bb22156f8a97d",
+          "bytes": 508093,
+          "dimensions": [
+            2048,
+            1124
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-fenced-battle-court-poke-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "The court is southeast of Café Classe and northwest of Hotel Z."
+        },
+        {
+          "fieldFind": 124,
+          "originalFilename": "1000036431.jpg",
+          "sha256": "06d3b76b418b3233357a1c99fbb0bc001d5991dcd1705e42253f544476ed0c20",
+          "gitBlob": "3b7f913ce088d2e18876e0529e6f050aacc8dcda",
+          "bytes": 339238,
+          "dimensions": [
+            2048,
+            1136
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-fenced-battle-court-poke-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "The close view locates the player by the court at the north end of the Vert Sector 9 area."
+        },
+        {
+          "fieldFind": 124,
+          "originalFilename": "1000036432.jpg",
+          "sha256": "ed9486e323ef35bd5785dd8b71933601a0a8675a03510e937fd8dfdac6f9b700",
+          "gitBlob": "30c8fc67a5c038062b49dbc13fbaee1466e167d3",
+          "bytes": 809112,
+          "dimensions": [
+            2048,
+            1123
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-fenced-battle-court-poke-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Poké Ball ×1 at the court fence corner."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      123,
-      123
+      124,
+      124
     ],
     "photos": 5,
     "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "17125267e8cfef95234c634aaa273c8b66d67aa0"
+    "previousHead": "14d613a412523c0b2e8a811c0c9ef649287986d2"
   }
 }
