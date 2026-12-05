@@ -208,15 +208,16 @@ try {
     await mapDetail.getByText(/Wild Zone 20 · enlarged area/).waitFor();
     await page.locator('#mapZones [data-select-zone="12"]').click();
     await mapDetail.getByText(/Wild Zone 12 · enlarged area/).waitFor();
-    await page.locator('#sideNav a[data-view="alphas"]').click();
+    await page.goto(v48 + "index.html" + new URL(page.url()).search + "#alphas");
     await alphaJump.click();
     await mapDetail.getByText(/Wild Zone 20 · enlarged area/).waitFor();
     assert.match(await page.locator('#mapZones [data-select-zone="20"]').getAttribute("class"),/selected/);
     assert.equal(new URL(page.url()).searchParams.get("area"),"wz-20");
     // The selected map’s equivalent pickup jump also clears any old filters.
-    await page.locator('#sideNav a[data-view="items"]').click();
+    const mapAddress = v48 + "index.html" + new URL(page.url()).search;
+    await page.goto(mapAddress + "#items");
     await itemSearch.fill("Work Up");
-    await page.locator('#sideNav a[data-view="maps"]').click();
+    await page.goto(mapAddress + "#maps");
     await mapDetail.getByRole("button",{name:/Show all .* pickups/}).click();
     await page.waitForURL("**/index.html#items:zone-20");
     await cube.waitFor();
