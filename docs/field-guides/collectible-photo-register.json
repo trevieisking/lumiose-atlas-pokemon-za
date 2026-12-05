@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 93,
+    "item": 95,
     "screw": 31,
     "access": 1,
-    "collectibleFinds": 152,
-    "photos": 747
+    "collectibleFinds": 154,
+    "photos": 757
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -12802,17 +12802,219 @@
           "description": "In-game receipt confirms Water Stone ×1."
         }
       ]
+    },
+    {
+      "id": "wild-zone-20-prism-tower-southeast-big-nugget",
+      "name": "Big Nugget",
+      "title": "Wild Zone 20: Big Nugget at the southeast base of the ruined Prism Tower",
+      "location": "Centrico Plaza, southeast side of the ruined Prism Tower’s footprint, inside Wild Zone 20",
+      "level": "Ground level, beside a mossy slab",
+      "notes": "In Wild Zone 20, head to the southeast side of the ruined Prism Tower. Look in the grass at the edge of a low mossy slab, by the bush and tangle of fallen metal supports. The last shot confirms Big Nugget ×1.",
+      "research": [
+        {
+          "url": "https://www.pokemon-france.com/en/guides/pokemon-legends-z-a/wild-zones/",
+          "note": "The Zone 20 field survey also places the Big Nugget at the southeast base of the ruined tower."
+        }
+      ],
+      "fieldFind": 153,
+      "category": "item",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 153,
+          "originalFilename": "1000036616.jpg",
+          "sha256": "8278dd57f3d2f67ac39c280cf51153cce102bf42cfdad3189f97c1e695696edd",
+          "gitBlob": "6ed23b0e269ffdeb10c06c08475fb439e19ac31a",
+          "bytes": 780548,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-prism-tower-southeast-big-nugget/approach.jpg",
+          "role": "approach",
+          "label": "Pickup approach",
+          "description": "Red pickup beam at the edge of a mossy slab under the tower wreckage."
+        },
+        {
+          "fieldFind": 153,
+          "originalFilename": "1000036617.jpg",
+          "sha256": "5636757bdfb21ac5197118c0aaca3ca3d334ad474e358ee35365226dbdd7df5d",
+          "gitBlob": "d84ce636968397d725ffe2a1e6816d91e2d2dbe9",
+          "bytes": 603439,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-prism-tower-southeast-big-nugget/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "City map showing Wild Zone 20 at Centrico Plaza."
+        },
+        {
+          "fieldFind": 153,
+          "originalFilename": "1000036618.jpg",
+          "sha256": "f08a3de0543fd7ea242b78371360c46fc4a520e79d197f1cb618e82360d9f894",
+          "gitBlob": "8a0d62279963ab3f5638281cd8466637d22ceab9",
+          "bytes": 512471,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-prism-tower-southeast-big-nugget/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Neighbourhood map showing the southeast side of the tower footprint."
+        },
+        {
+          "fieldFind": 153,
+          "originalFilename": "1000036619.jpg",
+          "sha256": "85d0e0156a73b247e4254b221930ae4d1822cf3aeb668280e397fef505f2077f",
+          "gitBlob": "4f2119a80870468b637b695dafe64c4e47547da1",
+          "bytes": 310416,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-prism-tower-southeast-big-nugget/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "The blue player arrow shows the pickup area beside the tower; it is not a calibrated Atlas pin."
+        },
+        {
+          "fieldFind": 153,
+          "originalFilename": "1000036620.jpg",
+          "sha256": "663cb59d83317dfef9f2b0055f2e811820356feca0591d527cdba2f14c183252",
+          "gitBlob": "b42d824fb3a4fbb68ad3ca8ded759326e71b4083",
+          "bytes": 690389,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-prism-tower-southeast-big-nugget/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The in-game receipt confirms Big Nugget ×1."
+        }
+      ]
+    },
+    {
+      "id": "wild-zone-20-south-entrance-seed-of-mastery",
+      "name": "Seed of Mastery",
+      "title": "Wild Zone 20: Seed of Mastery by the south entrance rock",
+      "location": "Inside the south entrance of Wild Zone 20, just north of the Centrico Plaza travel marker",
+      "level": "Ground level, beside a large rock by the paved path",
+      "notes": "Enter Wild Zone 20 from the Centrico Plaza side. Just inside the southern boundary, check the large dark rock beside the paved path and lamppost. The last shot confirms Seed of Mastery ×1. This is not the other Seed of Mastery in the northwest built-up area.",
+      "research": [
+        {
+          "url": "https://www.pokemon-france.com/en/guides/pokemon-legends-z-a/wild-zones/",
+          "note": "The Zone 20 field survey distinguishes this rock by the south entrance from the other Seed of Mastery behind a container."
+        }
+      ],
+      "fieldFind": 154,
+      "category": "item",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 154,
+          "originalFilename": "1000036621.jpg",
+          "sha256": "96a3cf2eb84a42a3aeb206a6a8195fce81b3432298981ebf5dfa06a3a8cce8ab",
+          "gitBlob": "bbfec0f346e545ce2750c93903c7463087286094",
+          "bytes": 777600,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-south-entrance-seed-of-mastery/approach.jpg",
+          "role": "approach",
+          "label": "Pickup approach",
+          "description": "Red pickup beam against a large rock just inside the southern boundary."
+        },
+        {
+          "fieldFind": 154,
+          "originalFilename": "1000036622.jpg",
+          "sha256": "c927d7b878a48067e120c9c24ef9a4def6bc6a2222cbdbcf38057c07892254f4",
+          "gitBlob": "f227d8ebc1088f6d3e94fcfc5194c4f45da29db4",
+          "bytes": 591826,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-south-entrance-seed-of-mastery/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "City map showing Wild Zone 20 at Centrico Plaza."
+        },
+        {
+          "fieldFind": 154,
+          "originalFilename": "1000036623.jpg",
+          "sha256": "d6f4e735c8c6aacd9e63adf6794ca82914a1ac28b2a44559e0ef24b654125be0",
+          "gitBlob": "7f280d55c9f1dedae42d3345ba619d6917cdc3c9",
+          "bytes": 488708,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-south-entrance-seed-of-mastery/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Neighbourhood map showing the south side of the tower footprint, just inside the boundary."
+        },
+        {
+          "fieldFind": 154,
+          "originalFilename": "1000036624.jpg",
+          "sha256": "f9de8ef30831172816fe3a1dd2c4e586c0f6af1d934cbe128bcc31eb44c56174",
+          "gitBlob": "7a9665bc4cff18fa7dea530a19c7994de37d0263",
+          "bytes": 317075,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-south-entrance-seed-of-mastery/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "The blue player arrow shows the pickup area north of the Centrico Plaza travel icon; it is not a calibrated Atlas pin."
+        },
+        {
+          "fieldFind": 154,
+          "originalFilename": "1000036625.jpg",
+          "sha256": "0c86bf2148df73e6d660a8ccbb8d34e518ea941ab49c9b308c6c7c31414cfadb",
+          "gitBlob": "a4d079b910b94f07901e269d33304cf0e43bd2a9",
+          "bytes": 754019,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-south-entrance-seed-of-mastery/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The in-game receipt confirms Seed of Mastery ×1."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      151,
-      152
+      153,
+      154
     ],
     "photos": 10,
     "verifiedOriginalGitBlobMatches": 10,
     "sourcePRRemainsOpen": true,
-    "previousHead": "d4aed947a0e58f097482b15ed355fa18398ee952"
+    "previousHead": "e92fdfbcbd2eb715dab20fa92272d3c2cf6e525e"
   }
 }

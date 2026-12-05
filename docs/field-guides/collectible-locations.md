@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 488 photographs across 99 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 488 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 757 photographs across 154 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 757 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -2538,3 +2538,33 @@ Collectible find 152. Down at the water in southeast Vert Sector 5, look for the
 | [Neighbourhood map](../../assets/atlas/collectibles/vert-5-coulant-ice-bridge-water-stone/map-neighbourhood.jpg) | Lower waterside alley on the southeast edge of Vert Sector 5, west of Vert Street and across from Wild Zone 17. | `1000036572.jpg` |
 | [Close map](../../assets/atlas/collectibles/vert-5-coulant-ice-bridge-water-stone/map-close.jpg) | Shows the player position at the pickup area; not a calibrated pin. | `1000036573.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-5-coulant-ice-bridge-water-stone/pickup-confirmation.jpg) | In-game receipt confirms Water Stone ×1. | `1000036574.jpg` |
+
+## Wild Zone 20: Big Nugget at the southeast base of the ruined Prism Tower
+
+Collectible find 153. In Wild Zone 20, head to the southeast side of the ruined Prism Tower. Look in the grass at the edge of a low mossy slab, by the bush and tangle of fallen metal supports. The last shot confirms Big Nugget ×1. The photos match the location described in the existing Zone 20 checklist. Do not use the map arrow as a calibrated pin.
+
+[Zone 20 field survey](https://www.pokemon-france.com/en/guides/pokemon-legends-z-a/wild-zones/)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/wild-zone-20-prism-tower-southeast-big-nugget/approach.jpg) | Red pickup beam at the edge of a mossy slab under the tower wreckage. | `1000036616.jpg` |
+| [City map](../../assets/atlas/collectibles/wild-zone-20-prism-tower-southeast-big-nugget/map-wide.jpg) | City map showing Wild Zone 20 at Centrico Plaza. | `1000036617.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/wild-zone-20-prism-tower-southeast-big-nugget/map-neighbourhood.jpg) | Neighbourhood map showing the southeast side of the tower footprint. | `1000036618.jpg` |
+| [Close map](../../assets/atlas/collectibles/wild-zone-20-prism-tower-southeast-big-nugget/map-close.jpg) | The blue player arrow shows the pickup area beside the tower; it is not a calibrated Atlas pin. | `1000036619.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-20-prism-tower-southeast-big-nugget/pickup-confirmation.jpg) | The in-game receipt confirms Big Nugget ×1. | `1000036620.jpg` |
+
+Gallery note: trim the thin black strip at the bottom of the display copies if needed. The archived originals must stay unchanged.
+
+## Wild Zone 20: Seed of Mastery by the south entrance rock
+
+Collectible find 154. Enter Wild Zone 20 from the Centrico Plaza side. Just inside the southern boundary, check the large dark rock beside the paved path and lamppost. The last shot confirms Seed of Mastery ×1. This is not the other Seed of Mastery in the northwest built-up area. The photos match the location described in the existing Zone 20 checklist. Do not use the map arrow as a calibrated pin.
+
+[Zone 20 field survey](https://www.pokemon-france.com/en/guides/pokemon-legends-z-a/wild-zones/)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/wild-zone-20-south-entrance-seed-of-mastery/approach.jpg) | Red pickup beam against a large rock just inside the southern boundary. | `1000036621.jpg` |
+| [City map](../../assets/atlas/collectibles/wild-zone-20-south-entrance-seed-of-mastery/map-wide.jpg) | City map showing Wild Zone 20 at Centrico Plaza. | `1000036622.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/wild-zone-20-south-entrance-seed-of-mastery/map-neighbourhood.jpg) | Neighbourhood map showing the south side of the tower footprint, just inside the boundary. | `1000036623.jpg` |
+| [Close map](../../assets/atlas/collectibles/wild-zone-20-south-entrance-seed-of-mastery/map-close.jpg) | The blue player arrow shows the pickup area north of the Centrico Plaza travel icon; it is not a calibrated Atlas pin. | `1000036624.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-20-south-entrance-seed-of-mastery/pickup-confirmation.jpg) | The in-game receipt confirms Seed of Mastery ×1. | `1000036625.jpg` |
