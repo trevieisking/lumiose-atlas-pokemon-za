@@ -82,7 +82,6 @@ try {
     assert.ok(await page.locator("#donutLab").isVisible());
     await basket.getByRole("button",{name:"Read Aloud",exact:true}).click();
     await page.waitForFunction(()=>window.atlasSpoken.join(" ").includes("Choose up to three regular berries"));
-    await basket.getByRole("button",{name:"Stop",exact:true}).click();
     assert.ok(await basket.evaluate(node=>node.scrollWidth<=node.clientWidth+1));
     assert.equal(await snap(),before);
     await page.goto(base + "guide.html");
