@@ -2373,3 +2373,27 @@ Collectible find 139. From the green roof above Station Front, look down toward 
 | [Neighbourhood map](../../assets/atlas/collectibles/vert-7-station-front-red-parasol-hyper-potion/map-neighbourhood.jpg) | Places the terrace above Station Front near the Pokémon Center. | `1000036508.jpg` |
 | [Close map](../../assets/atlas/collectibles/vert-7-station-front-red-parasol-hyper-potion/map-close.jpg) | Shows the player position at this building, not a calibrated pin. | `1000036509.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-7-station-front-red-parasol-hyper-potion/pickup-confirmation.jpg) | In-game receipt confirms Hyper Potion ×1. | `1000036510.jpg` |
+
+## Vert Sector 5: blue-window fence-corner Super Potion
+
+Collectible find 140. Look on the paved terrace on the southwest side of Vert Sector 5. Follow the black iron fence along the pale building until it turns in front of the blue arched windows. The red beam is at the foot of that inside corner. The final photo confirms Super Potion ×1. This is not the separate rooftop Super Potion nearer Hotel Z (#115). The photos do not show the full approach to the terrace.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/vert-5-blue-window-fence-super-potion/approach.jpg) | Red beam at the inside corner of the iron fence in front of the blue windows. | `1000036511.jpg` |
+| [City map](../../assets/atlas/collectibles/vert-5-blue-window-fence-super-potion/map-wide.jpg) | Shows the location relative to Hotel Z and the nearby Wild Zones. | `1000036512.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/vert-5-blue-window-fence-super-potion/map-neighbourhood.jpg) | Places the terrace at the southwest edge of Vert Sector 5, east of Café Classe. | `1000036513.jpg` |
+| [Close map](../../assets/atlas/collectibles/vert-5-blue-window-fence-super-potion/map-close.jpg) | Shows the player position at this building, not a calibrated pin. | `1000036514.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-5-blue-window-fence-super-potion/pickup-confirmation.jpg) | In-game receipt confirms Super Potion ×1. | `1000036515.jpg` |
+
+## West of Vert Street: canal-facing green-roof Dusk Ball
+
+Collectible find 141. Look on the green roof west of Vert Street, across from Wild Zone 17. The red beam is at the end of a short raised strip of metal roof overlooking the waterway, with Prism Tower ahead and a pink crystal cluster beside the chimney to the right in the approach photo. The collected item is Dusk Ball ×1. The separate red beam still visible lower down after collection is not the Dusk Ball. This is on the opposite side of Vert Street from the earlier Hyper Potion roof (#1). Street-to-roof access is not shown.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/vert-street-west-canal-facing-green-roof-dusk-ball/approach.jpg) | Red beam at the end of the raised green roof strip, beside the chimney and pink crystals. | `1000036516.jpg` |
+| [City map](../../assets/atlas/collectibles/vert-street-west-canal-facing-green-roof-dusk-ball/map-wide.jpg) | Shows the location relative to Hotel Z and the nearby Wild Zones. | `1000036517.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/vert-street-west-canal-facing-green-roof-dusk-ball/map-neighbourhood.jpg) | Places the pickup west of Vert Street beside the waterway, across from Wild Zone 17. | `1000036518.jpg` |
+| [Close map](../../assets/atlas/collectibles/vert-street-west-canal-facing-green-roof-dusk-ball/map-close.jpg) | Shows the player position at this building, not a calibrated pin. | `1000036519.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-street-west-canal-facing-green-roof-dusk-ball/pickup-confirmation.jpg) | In-game receipt confirms Dusk Ball ×1. | `1000036520.jpg` |
