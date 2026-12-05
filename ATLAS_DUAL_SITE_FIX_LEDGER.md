@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 5 December — Written pickup clues and walkthrough link recheck (v106)
+
+The all-mission recheck found no missing internal targets among 143 distinct main walkthrough destinations and 129 literal Item Atlas destinations (static anchors, generated boss/promotion cards and named explorer places). Wild Zone 20 presents the Zygarde Cube and nine fixed pickups with written clues before the 56 random drops. Twelve existing TM routes were copied into their area pickup lists; 93 other blank methods now say the exact spot is not verified. No new photos, pins, item entries or checklist positions. Native preview confirmed Read Aloud started and local item search found the written Draco Meteor route.
+
+[PR #303](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/303) exact head `ed2dc00c4beecb1d8ba1f2c36f90c20aea6af0d4` passed [CI 47541978413](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47541978413), merged at `d82e366f8877fea36894a9d48dce97801d404120`, and deployed in [GitHub Pages run 47542292925](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47542292925). Native v106 deployed from `695b6b61101481a11d2c7ecb1c2a12020f104ac8` as `appgdep_6b143be511488191b3e6bb330f9b50ae`; rollback v105. Photo intake PR #226 remains open.
+
 ## 5 December — Walkthrough opens the right pickup lists (v105)
 
 Mission 42 now opens the Wild Zone 20 item list directly; the same misdirecting link was corrected on all 42 standalone cards. Numbered Wild Zones link to each listed area's pickups; Missions 19, 20 and 37 point to the right sewer list, pickup galleries or existing scaffold list. Cards without an established area list explicitly offer the general list. Existing maps, photos, Read Aloud and checkmark state were not changed. Preview checked Mission 42’s click and Back navigation, and exact-head phone and desktop tests checked the link and saved pickup state. Photo intake PR #226 remains open.
