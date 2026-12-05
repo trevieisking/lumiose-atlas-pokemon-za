@@ -169,6 +169,62 @@ try {
         assert.equal(await page.locator('#mission-20 [data-atlas-step-photo]').count(),2);
       }
     }
+    // Open a specific pickup list without stale filters or losing the mission.
+    await page.goto(v48 + "index.html#items");
+    const originalProgress=await page.evaluate(()=>localStorage.getItem("lumiose-atlas-progress"));
+    const itemSearch=page.locator("#itemSearch");
+    const cube=page.locator("#itemResults .pickup").filter({hasText:"Zygarde Cube"});
+    const zone20=page.locator('#itemZoneTabs [data-item-zone="20"]');
+    await itemSearch.fill("Work Up");
+    await page.locator("#itemResults .pickup").filter({hasText:"Work Up"}).first().waitFor();
+    await page.goto(v48 + "index.html#walkthrough");
+    const mission42=page.locator("#mission-42");
+    // Wait until the area data has arrived before opening the mission.
+    await mission42.locator('[data-pickup="20-0"]').waitFor({state:"attached"});
+    await mission42.locator("[data-expand]").click();
+    const pickupJump=mission42.locator('[data-items-zone="20"]');
+    await pickupJump.click();
+    await page.waitForURL("**/index.html#items:zone-20");
+    assert.match(await zone20.getAttribute("class"),/active/);
+    assert.equal(await itemSearch.inputValue(),"");
+    await cube.waitFor();
+    await page.reload();
+    await cube.waitFor();
+    assert.match(await zone20.getAttribute("class"),/active/);
+    await page.goBack();
+    await page.waitForURL("**/index.html#walkthrough:mission-42:pickups-20");
+    await pickupJump.waitFor();
+    assert.equal(await mission42.locator("[data-expand]").getAttribute("aria-expanded"),"true");
+    await page.waitForFunction(()=>document.activeElement===document.querySelector('#mission-42 [data-items-zone="20"]'));
+    assert.equal(await page.evaluate(()=>localStorage.getItem("lumiose-atlas-progress")),originalProgress);
+
+    // Alpha close-ups should select the right detail, even after Zone 12.
+    await page.goto(v48 + "index.html#alphas");
+    const alphaSearch=page.locator("#alphaSearch");
+    const alphaJump=page.locator('#alphaGrid [data-open-zone="20"]');
+    const mapDetail=page.locator("#mapZoneDetail");
+    await alphaSearch.fill("20");
+    await alphaJump.click();
+    await mapDetail.getByText(/Wild Zone 20 · enlarged area/).waitFor();
+    await page.locator('#mapZones [data-select-zone="12"]').click();
+    await mapDetail.getByText(/Wild Zone 12 · enlarged area/).waitFor();
+    await page.goto(v48 + "index.html" + new URL(page.url()).search + "#alphas");
+    await alphaJump.click();
+    await mapDetail.getByText(/Wild Zone 20 · enlarged area/).waitFor();
+    assert.match(await page.locator('#mapZones [data-select-zone="20"]').getAttribute("class"),/selected/);
+    assert.equal(new URL(page.url()).searchParams.get("area"),"wz-20");
+    // The selected map’s equivalent pickup jump also clears any old filters.
+    const mapAddress = v48 + "index.html" + new URL(page.url()).search;
+    await page.goto(mapAddress + "#items");
+    await itemSearch.fill("Work Up");
+    await page.goto(mapAddress + "#maps");
+    await mapDetail.getByRole("button",{name:/Show all .* pickups/}).click();
+    await page.waitForURL(mapAddress + "#items:zone-20").catch(error => {
+      throw new Error("The map pickup jump should retain the map address and select the item zone; observed "+page.url(),{cause:error});
+    });
+    await cube.waitFor();
+    assert.equal(await itemSearch.inputValue(),"");
+
     await page.goto(v48 + "side-missions.html#quest-33");
     await page.locator('#quest-33 [data-atlas-route-map="side"]').waitFor();
     assert.equal(await page.locator('[data-atlas-route-map="side"]').count(),203);

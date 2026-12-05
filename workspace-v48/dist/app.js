@@ -115,12 +115,46 @@ function bindAccess(scope){scope.querySelectorAll('[data-access-zone],[data-scre
 function sideTarget(hash){
   return /^#sidequests:quest-([1-9]|[1-9]\d|1\d\d|200|EX[1-3])$/.exec(hash)?.[1] || '';
 }
+function itemZoneTarget(hash){
+  return /^#items:zone-([1-9]|1\d|20)$/.exec(hash)?.[1] || '';
+}
+function missionPickupTarget(hash){
+  const match=/^#walkthrough:mission-([1-9]|[1-3]\d|4[0-2]):pickups-([1-9]|1\d|20)$/.exec(hash);
+  return match && (missionZones[Number(match[1])]||[]).includes(Number(match[2]))
+    ? {mission:Number(match[1]),zone:Number(match[2])} : null;
+}
+function showMissionPickup(target, focus=false){
+  const card=$('#mission-'+target.mission);
+  const button=card?.querySelector('[data-expand]');
+  const pickup=card?.querySelector('[data-items-zone="'+target.zone+'"]');
+  if(!button||!pickup)return;
+  card.classList.add('open');
+  button.setAttribute('aria-expanded','true');
+  button.textContent='Close guide ↑';
+  if(focus){
+    pickup.focus({preventScroll:true});
+    pickup.scrollIntoView({block:'center',behavior:'instant'});
+  }
+}
+function openZonePickups(button){
+  const zone=zoneById(button.dataset.itemsZone);
+  if(!zone)return;
+  const mission=Number(button.closest('.mission')?.querySelector('[data-expand]')?.dataset.expand);
+  if((missionZones[mission]||[]).includes(zone.id)){
+    const origin='#walkthrough:mission-'+mission+':pickups-'+zone.id;
+    if(location.hash!==origin)history.replaceState(history.state,'',origin);
+  }
+  const destination='#items:zone-'+zone.id;
+  if(location.hash!==destination)history.pushState(null,'',destination);
+  showLocation();
+}
 let pendingScrew;
 let itemLayoutReady=false;
 function showLocation(initial=false){
   const screw=new URLSearchParams(location.search).get('screw')||'';
-  const quest=sideTarget(location.hash);
-  setView(initial&&readDexAddress(location.search).name?'pokedex':location.hash.slice(1).split(':')[0]||'home',{sideQuest:quest,screw:/^(?:[1-9]|[1-9]\d|100)$/.test(screw)?Number(screw):null});
+  const quest=sideTarget(location.hash), itemZone=itemZoneTarget(location.hash);
+  const pickupReturn=missionPickupTarget(location.hash);
+  setView(initial&&readDexAddress(location.search).name?'pokedex':location.hash.slice(1).split(':')[0]||'home',{sideQuest:quest,itemZone,pickupReturn,screw:/^(?:[1-9]|[1-9]\d|100)$/.test(screw)?Number(screw):null});
 }
 function setView(name,options={}){
   if(!views.includes(name))name='home';
@@ -134,10 +168,21 @@ function setView(name,options={}){
   if(name!=='pokedex'&&(readDexAddress(location.search).name||readDexAddress(location.search).source))setDexAddress('','');
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===name));
   document.querySelectorAll('#sideNav a').forEach(el=>el.classList.toggle('active',el.dataset.view===name));
-  const hash=name==='sidequests'&&options.sideQuest?`#sidequests:quest-${options.sideQuest}`:`#${name}`;
+  const itemZone=name==='items'&&options.itemZone;
+  const pickupReturn=name==='walkthrough'&&options.pickupReturn;
+  const hash=name==='sidequests'&&options.sideQuest?'#sidequests:quest-'+options.sideQuest
+    :itemZone?'#items:zone-'+itemZone
+    :pickupReturn?'#walkthrough:mission-'+pickupReturn.mission+':pickups-'+pickupReturn.zone
+    :'#'+name;
   if(location.hash!==hash)history.replaceState(null,'',hash);
   if(name==='walkthrough'&&options.mission){state.missionFilter='All';$('#missionSearch').value='';renderMissions()}
   window.scrollTo({top:0,behavior:'instant'});
+  if(itemZone){
+    state.itemZone=String(itemZone);
+    $('#itemSearch').value='';
+    renderItems();
+  }
+  if(pickupReturn)showMissionPickup(pickupReturn,true);
   if(pendingScrew)renderScrews();
   if(options.mission){const target=document.querySelector(`#mission-${options.mission}`);if(target){target.classList.add('open');target.scrollIntoView({behavior:'smooth',block:'center'})}}
   if(name==='sidequests'&&options.sideQuest)revealSideQuest(options.sideQuest);
@@ -147,8 +192,8 @@ document.addEventListener('click',e=>{
   const dexGo=e.target.closest('[data-dex-name]');if(dexGo){e.preventDefault();openDex(dexGo.dataset.dexName,dexGo.dataset.dexSource);return}
   const go=e.target.closest('[data-go]');if(go){if(go.dataset.dexOpen){state.dexSource=go.dataset.dexOpen;renderDex()}setView(go.dataset.go,{mission:go.dataset.mission});return}
   const nav=e.target.closest('#sideNav a[data-view]');if(nav){e.preventDefault();setView(nav.dataset.view);return}
-  const mapGo=e.target.closest('[data-open-zone]');if(mapGo){state.district='All';state.zoneSelected=Number(mapGo.dataset.openZone);renderMap();setView('maps');$('#mapZoneDetail').scrollIntoView({behavior:'smooth',block:'center'});return}
-  const itemGo=e.target.closest('[data-items-zone]');if(itemGo){state.itemZone=String(itemGo.dataset.itemsZone);renderItems();setView('items');return}
+  const mapGo=e.target.closest('[data-open-zone]');if(mapGo){state.district='All';state.zoneSelected=Number(mapGo.dataset.openZone);renderMap();setView('maps');areaUI?.selectArea('wz-'+pad(state.zoneSelected),{focus:false,history:'replace'});$('#mapZoneDetail').scrollIntoView({behavior:'smooth',block:'center'});return}
+  const itemGo=e.target.closest('[data-items-zone]');if(itemGo){openZonePickups(itemGo);return}
 });
 window.addEventListener('hashchange',()=>showLocation());
 
@@ -182,6 +227,9 @@ function journeyStops(m){
   return `<div class="journey-inline">${circuit}${routeRequests(range)}${dlc}${preparation}<a href="journey.html#mission-${m.id}">Continue the complete route at Mission ${pad(m.id)}</a></div>`;
 }
 function renderMissions(){
+  const pickupReturn=missionPickupTarget(location.hash);
+  const oldPickup=pickupReturn&&$('#mission-'+pickupReturn.mission+' [data-items-zone="'+pickupReturn.zone+'"]');
+  const restorePickupFocus=!!oldPickup&&document.activeElement===oldPickup;
   makeTabs($('#missionTabs'),missionFilters,state.missionFilter,v=>{state.missionFilter=v;renderMissions()});
   const q=$('#missionSearch').value.trim().toLowerCase();
   const rows=missions.filter(m=>(state.missionFilter==='All'||m.phase===state.missionFilter)&&(!q||`${m.id} ${m.title} ${m.route} ${missionFocus[m.id]||''} ${mainGuidance[m.id].search}`.toLowerCase().includes(q)));
@@ -193,6 +241,7 @@ function renderMissions(){
     const card = $('#mission-'+id);
     appendStoryRouteMap(card.querySelector('.mission-guide-copy'), id, missionFocus[id], missionZones[id]);
   }
+  if(pickupReturn)showMissionPickup(pickupReturn,restorePickupFocus);
 }
 $('#missionSearch').addEventListener('input',renderMissions);
 $('#clearProgress').addEventListener('click',()=>{if(!readProgressList(progressGroups.completed,state.completed).size)return;if(confirm('Clear all 42 mission checkmarks on this device?'))applyProgress('completed',list=>list.clear())});
@@ -244,8 +293,7 @@ function renderAlphas(){
   const q=$('#alphaSearch').value.trim().toLowerCase();const range=state.alphaFilter==='Zones 1–6'?[1,6]:state.alphaFilter==='Zones 7–13'?[7,13]:state.alphaFilter==='Zones 14–20'?[14,20]:[1,20];
   const filtered=alphaGuide.zones.filter(z=>z.zone>=range[0]&&z.zone<=range[1]&&(!q||(/^\d{1,2}$/.test(q)?z.zone===Number(q):`${z.zone} zone ${z.entries.map(e=>e[0]).join(' ')} ${(z.ordinary||[]).join(' ')}`.toLowerCase().includes(q))));
   const target=([name,level,time])=>`<li><button type="button" data-dex-name="${escape(alphaSpecies(name))}">${escape(name)}</button><small>${level?`Lv. ${escape(level)}`:'Lv. 63–65'}${time?` · ${escape(time)}`:''}</small></li>`;
-  $('#alphaGrid').innerHTML=filtered.length?filtered.map(z=>{const first=alphaSpecies(z.entries[0][0]),p=dexLumiose.find(d=>d.name===first);return `<article class="alpha-card"><div class="zone-mark">${String(z.zone).padStart(2,'0')} <small>WILD ZONE</small></div>${p?`<img class="alpha-portrait" loading="lazy" src="dex-art/${p.national}.webp" alt="">`:''}<h3>Wild Zone ${z.zone}</h3>${z.rotating?`<p>Two random Alphas appear in the centre on each entry. The ${z.entries.length} species below are possible rolls. The outer ordinary spawns, including six starters, can also roll Alphas after the survey.</p><details class="alpha-pool"><summary>Show all ${z.entries.length} possible Alphas</summary><ul class="alpha-target-list">${z.entries.map(target).join('')}</ul></details>`:`<ul class="alpha-target-list">${z.entries.map(target).join('')}</ul>`}${z.zone===9?`<p>${meowsticRooftop}</p>`:""}<button type="button" data-map-zone="${z.zone}">Open close-up map</button></article>`}).join(''):'<div class="empty">No fixed Alpha zone matches. Try a city district below or the full fieldbook.</div>';
-  $('#alphaGrid').querySelectorAll('[data-map-zone]').forEach(b=>b.addEventListener('click',()=>{state.district='All';renderMap();setView('maps');document.querySelector(`#map-zone-${b.dataset.mapZone}`)?.scrollIntoView({behavior:'smooth',block:'center'})}));
+  $('#alphaGrid').innerHTML=filtered.length?filtered.map(z=>{const first=alphaSpecies(z.entries[0][0]),p=dexLumiose.find(d=>d.name===first);return `<article class="alpha-card"><div class="zone-mark">${String(z.zone).padStart(2,'0')} <small>WILD ZONE</small></div>${p?`<img class="alpha-portrait" loading="lazy" src="dex-art/${p.national}.webp" alt="">`:''}<h3>Wild Zone ${z.zone}</h3>${z.rotating?`<p>Two random Alphas appear in the centre on each entry. The ${z.entries.length} species below are possible rolls. The outer ordinary spawns, including six starters, can also roll Alphas after the survey.</p><details class="alpha-pool"><summary>Show all ${z.entries.length} possible Alphas</summary><ul class="alpha-target-list">${z.entries.map(target).join('')}</ul></details>`:`<ul class="alpha-target-list">${z.entries.map(target).join('')}</ul>`}${z.zone===9?`<p>${meowsticRooftop}</p>`:""}<button type="button" data-open-zone="${z.zone}">Open close-up map</button></article>`}).join(''):'<div class="empty">No fixed Alpha zone matches. Try a city district below or the full fieldbook.</div>';
 }
 $('#alphaSearch').addEventListener('input',renderAlphas);
 function renderAlphaExtras(){
@@ -361,7 +409,7 @@ function renderMap(){
 $('#mapAll').addEventListener('click',()=>{state.district='All';state.zoneSelected=null;renderMap();areaUI?.clear({history:'replace'})});
 function renderItems(){
   $('#itemZoneTabs').innerHTML=['All',...zones.map(z=>z.id)].map(z=>`<button type="button" class="${String(state.itemZone)===String(z)?'active':''}" data-item-zone="${z}">${z==='All'?'All zones':pad(z)}</button>`).join('');
-  $('#itemZoneTabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state.itemZone=b.dataset.itemZone;renderItems()}));
+  $('#itemZoneTabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state.itemZone=b.dataset.itemZone;if(itemZoneTarget(location.hash))history.replaceState(history.state,'','#items');renderItems()}));
   const q=$('#itemSearch').value.trim().toLowerCase().replace(/\btm\s+(?=\d)/g,'tm');let total=0;
   $('#itemResults').innerHTML=zones.filter(z=>state.itemZone==='All'||String(z.id)===String(state.itemZone)).map(z=>{const rows=(zoneItems[z.id]||[]).map((r,i)=>({r,i})).filter(({r})=>!q||`${r.name} ${r.method} ${z.id} ${z.district}`.toLowerCase().includes(q));if(!rows.length)return '';total+=rows.length;return `<article class="item-zone"><div class="item-zone-head"><div><span class="zone-badge">${pad(z.id)}</span><div><span class="kicker">WILD ZONE ${pad(z.id)} · ${escape(z.district)}</span><h3>${rows.length} pickup${rows.length===1?'':'s'} to check</h3></div></div><button type="button" data-open-zone="${z.id}">Show on map ↗</button></div><div class="item-pickup-grid">${rows.map(({r,i})=>pickupHTML(z.id,i,r)).join('')}</div><button type="button" class="zone-source" data-open-zone="${z.id}">See its mapped pickups ↗</button></article>`}).join('')||'<div class="empty">No listed item matches your search.</div>';
   bindPickups($('#itemResults'));updateItemProgress();
