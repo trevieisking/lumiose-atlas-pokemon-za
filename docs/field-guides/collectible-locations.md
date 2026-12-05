@@ -2130,3 +2130,32 @@ Collectible find 120. Start at the same round fountain in the large grassy court
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-9-courtyard-stone-edging-burn-heal/map-neighbourhood.jpg) | The courtyard is west of Hotel Z and east of the Stone Emporium approach. | `1000036411.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-9-courtyard-stone-edging-burn-heal/map-close.jpg) | Player marker sits farther north in the same Vert Sector 9 courtyard than the Luxury Ball. | `1000036412.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-9-courtyard-stone-edging-burn-heal/pickup-confirmation.jpg) | The game displays Burn Heal ×1 beside the low stone edging and the blue-windowed wall. | `1000036413.jpg` |
+
+## Antidote — Vert Sector 9 courtyard lamppost and benches
+
+Collectible find 121. Start on the paved terrace in the western part of the large Vert Sector 9 courtyard, east of the Stone Emporium. Face the pale building with blue windows as in the starting photo. Take the left-hand pickup beside the black lamppost and the benches, not the red beam in the hedge on the right. The final photo confirms Antidote ×1.
+
+[Vert Sector 9 firsthand field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Shared terrace starting view](../../assets/atlas/collectibles/vert-9-courtyard-lamppost-bench-antidote/shared-terrace-start.jpg) | Two red pickup beams; the left one is by the lamppost and benches and the right one is at the hedge. | `1000036414.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-9-courtyard-lamppost-bench-antidote/map-wide.jpg) | City view places the player east of Aymlis Park. | `1000036415.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-9-courtyard-lamppost-bench-antidote/map-neighbourhood.jpg) | The paved court lies east of the Stone Emporium and northwest of Hotel Z. | `1000036416.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-9-courtyard-lamppost-bench-antidote/map-close.jpg) | Player marker is on the paved western side of Vert Sector 9. | `1000036417.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-9-courtyard-lamppost-bench-antidote/pickup-confirmation.jpg) | Antidote ×1 appears beside the benches and black lamppost. | `1000036418.jpg` |
+
+## Potion — Vert Sector 9 courtyard cone-shaped hedge
+
+Collectible find 122. Use the same paved terrace start as the Antidote. Facing the pale building in the shared photo, go to the right-hand red beam in the raised-edge planting strip. Check beside the tall cone-shaped hedge and the lower square hedge, below the barred blue windows. The final photo confirms Potion ×1. This is not the bench Planter Potion north of Wild Zone 1 (#118).
+
+[Shared terrace starting view](../../assets/atlas/collectibles/vert-9-courtyard-lamppost-bench-antidote/shared-terrace-start.jpg) (orientation only; the original is stored once with find 121).
+
+[Vert Sector 9 firsthand field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Map wide](../../assets/atlas/collectibles/vert-9-courtyard-cone-hedge-potion/map-wide.jpg) | City view shows the player in Vert District, east of Aymlis Park. | `1000036419.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-9-courtyard-cone-hedge-potion/map-neighbourhood.jpg) | The pickup is in the western courtyard east of the Stone Emporium. | `1000036420.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-9-courtyard-cone-hedge-potion/map-close.jpg) | Close view locates the player on the courtyard edge just beyond the paved area. | `1000036421.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-9-courtyard-cone-hedge-potion/pickup-confirmation.jpg) | Potion ×1 appears beside the tall cone-shaped hedge and barred blue windows. | `1000036422.jpg` |

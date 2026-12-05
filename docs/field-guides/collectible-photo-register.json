@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 62,
+    "item": 64,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 120,
-    "photos": 591
+    "collectibleFinds": 122,
+    "photos": 600
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -9734,17 +9734,211 @@
           "label": "Shared courtyard fountain starting view (orientation only)"
         }
       ]
+    },
+    {
+      "id": "vert-9-courtyard-lamppost-bench-antidote",
+      "fieldFind": 121,
+      "category": "item",
+      "name": "Antidote",
+      "title": "Antidote — Vert Sector 9 courtyard lamppost and benches",
+      "location": "Paved western part of the large Vert Sector 9 courtyard, east of the Stone Emporium",
+      "level": "Ground level",
+      "notes": "Start on the paved terrace in the western part of the large Vert Sector 9 courtyard, east of the Stone Emporium. Face the pale building with blue windows as in the starting photo. Take the left-hand pickup beside the black lamppost and the benches, not the red beam in the hedge on the right. The final photo confirms Antidote ×1.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html",
+          "note": "Firsthand survey lists Antidote in the western part of the large Vert Sector 9 courtyard; the original pickup photo shows the specific landmark."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 121,
+          "originalFilename": "1000036414.jpg",
+          "sha256": "49e90d341ffc34b0d36451180d595ea14bc4c95b5b3eafd5256b678b52e722f4",
+          "gitBlob": "a1122df971a489c5f3908efa066079a14cf1ae1b",
+          "bytes": 768156,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-lamppost-bench-antidote/shared-terrace-start.jpg",
+          "role": "approach",
+          "label": "Shared terrace starting view",
+          "description": "Two red pickup beams; the left one is by the lamppost and benches and the right one is at the hedge."
+        },
+        {
+          "fieldFind": 121,
+          "originalFilename": "1000036415.jpg",
+          "sha256": "3c09a9e849765014e2184ee7fb0ee2ec745f196b407fa2bb36572f082144e958",
+          "gitBlob": "f60d74473b70e0d93142c1bb2aa6579bc12d1bf9",
+          "bytes": 423632,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-lamppost-bench-antidote/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City view places the player east of Aymlis Park."
+        },
+        {
+          "fieldFind": 121,
+          "originalFilename": "1000036416.jpg",
+          "sha256": "5eedbf28388713f4b02e20e364c1a5baa10b26479a729785ba227c29966e8b70",
+          "gitBlob": "da54ae1736db611a90f7fde48be686a83ec6d798",
+          "bytes": 486818,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-lamppost-bench-antidote/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "The paved court lies east of the Stone Emporium and northwest of Hotel Z."
+        },
+        {
+          "fieldFind": 121,
+          "originalFilename": "1000036417.jpg",
+          "sha256": "c250433e0f6bfc2de0f38b810b5b9533dc6a797b31c39975cd588fcc9e2a8e34",
+          "gitBlob": "33e8c7ca54765273be6e3c1c9c9c0707c2ef5850",
+          "bytes": 328805,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-lamppost-bench-antidote/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Player marker is on the paved western side of Vert Sector 9."
+        },
+        {
+          "fieldFind": 121,
+          "originalFilename": "1000036418.jpg",
+          "sha256": "14dfbd8df71f450a06ba50905dddc071d71e0a98100385465cdd35f00a9100cd",
+          "gitBlob": "8f37ec9fafa6abe6c394971e40eb50b90c344a17",
+          "bytes": 686416,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-lamppost-bench-antidote/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "Antidote ×1 appears beside the benches and black lamppost."
+        }
+      ]
+    },
+    {
+      "id": "vert-9-courtyard-cone-hedge-potion",
+      "fieldFind": 122,
+      "category": "item",
+      "name": "Potion",
+      "title": "Potion — Vert Sector 9 courtyard cone-shaped hedge",
+      "location": "Western part of the large Vert Sector 9 courtyard, planted corner beside the paved terrace east of the Stone Emporium",
+      "level": "Ground level",
+      "notes": "Use the same paved terrace start as the Antidote. Facing the pale building in the shared photo, go to the right-hand red beam in the raised-edge planting strip. Check beside the tall cone-shaped hedge and the lower square hedge, below the barred blue windows. The final photo confirms Potion ×1. This is not the bench Planter Potion north of Wild Zone 1 (#118).",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html",
+          "note": "Firsthand survey lists Potion in the western part of the large Vert Sector 9 courtyard; the original pickup photo shows the specific landmark."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 122,
+          "originalFilename": "1000036419.jpg",
+          "sha256": "2fa13ac483acda4f5c4255d1dc536f4d9fb08fcf02a3836549a0cddaf951228d",
+          "gitBlob": "4156225229439bb3225edbe119ae1bfd45a527be",
+          "bytes": 415678,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-cone-hedge-potion/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City view shows the player in Vert District, east of Aymlis Park."
+        },
+        {
+          "fieldFind": 122,
+          "originalFilename": "1000036420.jpg",
+          "sha256": "9f856842277d56c779950fe67a0c9003fb5783d41faffeb5ed497e0e0ec08e89",
+          "gitBlob": "aad40411e23475120d314acd7a23af4cbda26008",
+          "bytes": 490891,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-cone-hedge-potion/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "The pickup is in the western courtyard east of the Stone Emporium."
+        },
+        {
+          "fieldFind": 122,
+          "originalFilename": "1000036421.jpg",
+          "sha256": "ec4e96fe0de219ceec0939c5b64eb626c835ad6b4bb37b95377c4196b262be90",
+          "gitBlob": "041612c8dbb4d9f4bebf5aa961f5cdc5bda6c65f",
+          "bytes": 333616,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-cone-hedge-potion/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Close view locates the player on the courtyard edge just beyond the paved area."
+        },
+        {
+          "fieldFind": 122,
+          "originalFilename": "1000036422.jpg",
+          "sha256": "aadb3a598b3b54aef244264bfc777900faf177d87d5ea20d0dedad74cceb3e0f",
+          "gitBlob": "fe5e62795fda8f084b26a58f54382a102c6e49f4",
+          "bytes": 743573,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-cone-hedge-potion/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "Potion ×1 appears beside the tall cone-shaped hedge and barred blue windows."
+        }
+      ],
+      "sharedApproachPhotos": [
+        {
+          "fieldFind": 121,
+          "path": "assets/atlas/collectibles/vert-9-courtyard-lamppost-bench-antidote/shared-terrace-start.jpg",
+          "originalFilename": "1000036414.jpg",
+          "label": "Shared paved terrace starting view (orientation only)"
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      119,
-      120
+      121,
+      122
     ],
     "photos": 9,
     "verifiedOriginalGitBlobMatches": 9,
     "sourcePRRemainsOpen": true,
-    "previousHead": "a6fd651e8a3cbbdc1b3668b3ec2eb404df63e867"
+    "previousHead": "dabb01a79718949c0fc0abb07758a2a49773e968"
   }
 }
