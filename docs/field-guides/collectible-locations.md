@@ -2337,3 +2337,15 @@ Collectible find 136. In the same building block as the courtyard Hyper Potion (
 | [Neighbourhood map](../../assets/atlas/collectibles/hotel-z-northwest-raised-flower-bed-ultra-ball/map-neighbourhood.jpg) | Places the flower bed in the triangular block northwest of Hotel Z. | `1000036488.jpg` |
 | [Close map](../../assets/atlas/collectibles/hotel-z-northwest-raised-flower-bed-ultra-ball/map-close.jpg) | Shows the player marker inside the same block; not a calibrated pin. | `1000036489.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-raised-flower-bed-ultra-ball/pickup-confirmation.jpg) | In-game receipt confirms Ultra Ball ×1 while standing inside the flower bed. | `1000036490.jpg` |
+
+## Northwest of Hotel Z: roof-edge hedge Full Heal
+
+Collectible find 137. Look on the paved rooftop strip beside the long hedge planter, above the grassy pocket with the blue-edged scaffold and large tree. The red beam is by the inner edge of the planter where the paving meets the green roof panels. Stay on the roof terrace; this is not a ground or scaffold pickup. The final photograph confirms Full Heal ×1. The player collected it without activating the nearby side marker. Street-to-roof access is not shown, and the dawn banner is not a time requirement.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Roof-edge hedge planter](../../assets/atlas/collectibles/hotel-z-northwest-roof-edge-hedge-full-heal/approach.jpg) | Red beam beside the rooftop planter overlooking the large tree and scaffold. | `1000036496.jpg` |
+| [City map](../../assets/atlas/collectibles/hotel-z-northwest-roof-edge-hedge-full-heal/map-wide.jpg) | Shows the roof near Hotel Z in southern Lumiose. | `1000036497.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/hotel-z-northwest-roof-edge-hedge-full-heal/map-neighbourhood.jpg) | Places the player immediately northwest of Hotel Z. | `1000036498.jpg` |
+| [Close map](../../assets/atlas/collectibles/hotel-z-northwest-roof-edge-hedge-full-heal/map-close.jpg) | Shows the roof beside the grassy scaffold pocket; not a calibrated pin. | `1000036499.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-roof-edge-hedge-full-heal/pickup-confirmation.jpg) | In-game receipt confirms Full Heal ×1 beside the rooftop hedge. | `1000036500.jpg` |
