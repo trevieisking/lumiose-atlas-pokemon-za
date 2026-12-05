@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 78,
+    "item": 80,
     "screw": 31,
     "access": 1,
-    "collectibleFinds": 137,
-    "photos": 673
+    "collectibleFinds": 139,
+    "photos": 683
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -11365,17 +11365,207 @@
           "description": "In-game receipt confirms Full Heal ×1 beside the rooftop hedge."
         }
       ]
+    },
+    {
+      "id": "vert-7-wild-zone-17-green-roof-net-ball",
+      "fieldFind": 138,
+      "category": "item",
+      "name": "Net Ball",
+      "title": "Vert Sector 7: green-roof Net Ball by Wild Zone 17",
+      "location": "Vert Sector 7 rooftop immediately southeast of Wild Zone 17, southwest of the Racine Construction travel point",
+      "level": "Green rooftop, near the edge beside the chimney",
+      "notes": "Look on the broad green metal roof just southeast of Wild Zone 17. The red beam is at the roof edge, to the left of the square chimney with dark pots as seen in the approach photo, facing the pale building with blue-framed windows across the gap. The final gameplay photo confirms Net Ball ×1. The photos do not show how to reach this roof from the street.",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 138,
+          "originalFilename": "1000036501.jpg",
+          "sha256": "a60f6ca00fc7ea4e174f687b96456e1f28453f95161606003f368bba67f588d8",
+          "gitBlob": "60c0b170a0a0477bd306e271a2a5cdcda6493b03",
+          "bytes": 674618,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-wild-zone-17-green-roof-net-ball/approach.jpg",
+          "role": "approach",
+          "label": "Green roof and chimney",
+          "description": "Red beam at the roof edge left of the chimney."
+        },
+        {
+          "fieldFind": 138,
+          "originalFilename": "1000036502.jpg",
+          "sha256": "c4ea88959cb7a0800616536a79c378ccc0682dd7044ef488fe3e6e5af15cfb46",
+          "gitBlob": "87ba3dc47b76116c3afa0b8c68566a3e491b7b11",
+          "bytes": 434719,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-wild-zone-17-green-roof-net-ball/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "Shows the area around Wild Zone 17 in Lumiose."
+        },
+        {
+          "fieldFind": 138,
+          "originalFilename": "1000036503.jpg",
+          "sha256": "cafbfd24a1881f09ad5bdf585a0308b5f2b6b0511354fc14563c94961e9707a9",
+          "gitBlob": "717ce89225342dc017f9b7b4a0055eace75019b4",
+          "bytes": 434321,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-wild-zone-17-green-roof-net-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Places the roof southeast of Wild Zone 17 and southwest of Racine Construction."
+        },
+        {
+          "fieldFind": 138,
+          "originalFilename": "1000036504.jpg",
+          "sha256": "0beb88c49bf3aea026a1ef47d41b27186861d3e936d3d1da4801eaab382b8bc6",
+          "gitBlob": "9bdc6246db0fe25152eef3ba549da8dda0fa6766",
+          "bytes": 367814,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-wild-zone-17-green-roof-net-ball/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Shows the player position at this building, not a calibrated pin."
+        },
+        {
+          "fieldFind": 138,
+          "originalFilename": "1000036505.jpg",
+          "sha256": "fbff552aa8ea472b89ebe791955da587cf004a3759323823dff51eab8c8d629a",
+          "gitBlob": "9421c69a227147e90a6a2703ff2070650d7602ab",
+          "bytes": 731763,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-wild-zone-17-green-roof-net-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt confirms Net Ball ×1."
+        }
+      ]
+    },
+    {
+      "id": "vert-7-station-front-red-parasol-hyper-potion",
+      "fieldFind": 139,
+      "category": "item",
+      "name": "Hyper Potion",
+      "title": "Vert Sector 7: Station Front red-parasol Hyper Potion",
+      "location": "Vert Sector 7, rooftop terrace above Station Front, southwest of Wild Zone 17 and northeast of the nearby Pokémon Center map marker",
+      "level": "On top of the red parasol on the terrace below the adjoining green roof",
+      "notes": "From the green roof above Station Front, look down toward Gare de Lumiose for the red parasol on the tiled terrace. The beam is on the parasol canopy itself, not next to the café furniture. The final photo confirms Hyper Potion ×1 while standing on the canopy. This is separate from the Vert Street Hyper Potion (#1), which is on a raised section of metal roof. The photos show the approach from above, but do not establish a required glide or the street-to-roof route.",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 139,
+          "originalFilename": "1000036506.jpg",
+          "sha256": "aabf7e0409c6bdf36ea05f4e62366ddb6cb5a8a6e3d428e20d76e05478430e75",
+          "gitBlob": "b60b6bbf50d09c1a32bbb3170848278ef861a24d",
+          "bytes": 716894,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-station-front-red-parasol-hyper-potion/approach.jpg",
+          "role": "approach",
+          "label": "Red parasol below the roof",
+          "description": "Red beam on the parasol canopy overlooking the station."
+        },
+        {
+          "fieldFind": 139,
+          "originalFilename": "1000036507.jpg",
+          "sha256": "8cc12d408f8ab45d3720d50add63d003df3ab812366ca38a5fae4ad19612e282",
+          "gitBlob": "0e0ba74c6f6be07c4d9622a8cdfbcd1a5e402ae6",
+          "bytes": 452535,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-station-front-red-parasol-hyper-potion/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "Shows the area around Wild Zone 17 in Lumiose."
+        },
+        {
+          "fieldFind": 139,
+          "originalFilename": "1000036508.jpg",
+          "sha256": "70ed24a8a5bcc207e6c93c3e75ea484135a583d33e8e76428bc99380a8f35ec5",
+          "gitBlob": "96f16f8644e4b832785bcd439477a9acb9b0f233",
+          "bytes": 441672,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-station-front-red-parasol-hyper-potion/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Places the terrace above Station Front near the Pokémon Center."
+        },
+        {
+          "fieldFind": 139,
+          "originalFilename": "1000036509.jpg",
+          "sha256": "2e534f80bf4130274838dba7e5d0d560c96b8056a60c0acc5bb73c7a10b959c4",
+          "gitBlob": "9b682a0a1d8ed3abad48ac2a1701939f33d943ec",
+          "bytes": 357165,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-station-front-red-parasol-hyper-potion/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Shows the player position at this building, not a calibrated pin."
+        },
+        {
+          "fieldFind": 139,
+          "originalFilename": "1000036510.jpg",
+          "sha256": "9798fdaa1fd95008ab0da48ecc83b2977b8d8c513b058ea1f73b5df956fceeee",
+          "gitBlob": "ac1a96055be93db018d2e404c96bb748839258a3",
+          "bytes": 716732,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-station-front-red-parasol-hyper-potion/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt confirms Hyper Potion ×1."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      137,
-      137
+      138,
+      139
     ],
-    "photos": 5,
-    "verifiedOriginalGitBlobMatches": 5,
+    "photos": 10,
+    "verifiedOriginalGitBlobMatches": 10,
     "sourcePRRemainsOpen": true,
-    "previousHead": "383d4f3c123efa0e34fc4e0fad7b6be05ee879a0"
+    "previousHead": "376c27c6a13ad08bf2a154cf82b13201e0b75905"
   }
 }

@@ -2349,3 +2349,27 @@ Collectible find 137. Look on the paved rooftop strip beside the long hedge plan
 | [Neighbourhood map](../../assets/atlas/collectibles/hotel-z-northwest-roof-edge-hedge-full-heal/map-neighbourhood.jpg) | Places the player immediately northwest of Hotel Z. | `1000036498.jpg` |
 | [Close map](../../assets/atlas/collectibles/hotel-z-northwest-roof-edge-hedge-full-heal/map-close.jpg) | Shows the roof beside the grassy scaffold pocket; not a calibrated pin. | `1000036499.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-roof-edge-hedge-full-heal/pickup-confirmation.jpg) | In-game receipt confirms Full Heal ×1 beside the rooftop hedge. | `1000036500.jpg` |
+
+## Vert Sector 7: green-roof Net Ball by Wild Zone 17
+
+Collectible find 138. Look on the broad green metal roof just southeast of Wild Zone 17. The red beam is at the roof edge, to the left of the square chimney with dark pots as seen in the approach photo, facing the pale building with blue-framed windows across the gap. The final gameplay photo confirms Net Ball ×1. The photos do not show how to reach this roof from the street.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Green roof and chimney](../../assets/atlas/collectibles/vert-7-wild-zone-17-green-roof-net-ball/approach.jpg) | Red beam at the roof edge left of the chimney. | `1000036501.jpg` |
+| [City map](../../assets/atlas/collectibles/vert-7-wild-zone-17-green-roof-net-ball/map-wide.jpg) | Shows the area around Wild Zone 17 in Lumiose. | `1000036502.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/vert-7-wild-zone-17-green-roof-net-ball/map-neighbourhood.jpg) | Places the roof southeast of Wild Zone 17 and southwest of Racine Construction. | `1000036503.jpg` |
+| [Close map](../../assets/atlas/collectibles/vert-7-wild-zone-17-green-roof-net-ball/map-close.jpg) | Shows the player position at this building, not a calibrated pin. | `1000036504.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-7-wild-zone-17-green-roof-net-ball/pickup-confirmation.jpg) | In-game receipt confirms Net Ball ×1. | `1000036505.jpg` |
+
+## Vert Sector 7: Station Front red-parasol Hyper Potion
+
+Collectible find 139. From the green roof above Station Front, look down toward Gare de Lumiose for the red parasol on the tiled terrace. The beam is on the parasol canopy itself, not next to the café furniture. The final photo confirms Hyper Potion ×1 while standing on the canopy. This is separate from the Vert Street Hyper Potion (#1), which is on a raised section of metal roof. The photos show the approach from above, but do not establish a required glide or the street-to-roof route.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Red parasol below the roof](../../assets/atlas/collectibles/vert-7-station-front-red-parasol-hyper-potion/approach.jpg) | Red beam on the parasol canopy overlooking the station. | `1000036506.jpg` |
+| [City map](../../assets/atlas/collectibles/vert-7-station-front-red-parasol-hyper-potion/map-wide.jpg) | Shows the area around Wild Zone 17 in Lumiose. | `1000036507.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/vert-7-station-front-red-parasol-hyper-potion/map-neighbourhood.jpg) | Places the terrace above Station Front near the Pokémon Center. | `1000036508.jpg` |
+| [Close map](../../assets/atlas/collectibles/vert-7-station-front-red-parasol-hyper-potion/map-close.jpg) | Shows the player position at this building, not a calibrated pin. | `1000036509.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-7-station-front-red-parasol-hyper-potion/pickup-confirmation.jpg) | In-game receipt confirms Hyper Potion ×1. | `1000036510.jpg` |
