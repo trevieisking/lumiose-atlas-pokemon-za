@@ -3,7 +3,8 @@ import {hyperspaceRoute, hyperspaceStatNote} from "./atlas-hyperspace-routes.mjs
 import {captureGuides} from './dex-capture-guides.mjs';
 import {readDexAddress,dexCardHref,updateDexAddress,resolveDexSource} from './dex-navigation.mjs';
 import {mainSewerDexMarkup} from './dex-sewer-routes.mjs';
-import {appendGuidePanel, appendMissionLinks, appendSideMissionLinks, locationLinks, zoneLinks} from './atlas-guide-links.mjs';
+import {appendGuidePanel, zoneLinks} from './atlas-guide-links.mjs';
+import {appendStoryRouteMap, appendSideRouteMap, appendHyperspaceRouteMap} from './atlas-route-maps.mjs';
 import {meowsticRooftop} from './atlas-field-notes.mjs';
 import {obedienceNote} from './atlas-story-obedience.mjs';
 import {wildZoneFieldbookMarkup,wildZone18DexMarkup,wildZone18UnlockMarkup} from './wild-zone-fieldbook.mjs';
@@ -190,23 +191,7 @@ function renderMissions(){
   bindPickups($('#missionsList'));bindMapItems($('#missionsList'));bindAccess($('#missionsList'));
   for (const {id} of rows) {
     const card = $('#mission-'+id);
-    appendMissionLinks(card.querySelector('.mission-body'), id, missionFocus[id], missionZones[id]);
-    const route = card.querySelector('.mission-guide-copy');
-    const refs = [];
-    if (id === 20) refs.push(
-      {href:'collectible-fieldbook.html#bleu-8-old-building-rare-candy',label:'View photos: Old Building Rare Candy'},
-      {href:'collectible-fieldbook.html#sewers-canal-access-taunt',label:'View photos: Taunt in Canal Access'}
-    );
-    for (const link of locationLinks(missionFocus[id])) {
-      refs.push({href:link.href,label:link.label.replace('Area reference · ','View on map: ')});
-    }
-    for (const zone of missionZones[id] || []) {
-      refs.push({href:'maps.html#zone-'+zone,label:'View on map: Wild Zone '+zone});
-    }
-    if (id === 37) refs.push({href:'maps.html',label:'View on map: Lumiose and Prism Tower'});
-    const panel = appendGuidePanel(route,'Map and pickup photos',refs,
-      id === 37 ? 'The city map is for orientation only. It does not show Tarragon’s temporary scaffold.' : '');
-    if (panel) route.querySelector('.kicker').after(panel);
+    appendStoryRouteMap(card.querySelector('.mission-guide-copy'), id, missionFocus[id], missionZones[id]);
   }
 }
 $('#missionSearch').addEventListener('input',renderMissions);
@@ -232,7 +217,7 @@ function renderSideQuests(){
   $('#sideList').querySelectorAll('[data-side-check]').forEach(box=>box.addEventListener('change',()=>{toggleProgress('sideCompleted',box.dataset.sideCheck,box.checked)}));
   for (const [index, quest] of rows.entries()) {
     const card = $('#sideList').children[index];
-    appendSideMissionLinks(card.querySelector('.side-route > div'), quest.number, quest.location);
+    appendSideRouteMap(card.querySelector('.side-route > div'), quest.number, quest.location, {compact:true});
   }
   updateSideProgress();
 }
@@ -241,7 +226,7 @@ $('#sideSearch').addEventListener('input',renderSideQuests);
 fetch('side-guide.json').then(r=>{if(!r.ok)throw Error('Side mission index unavailable');return r.json()}).then(rows=>{sideQuests=rows;renderSideQuests();const target=sideTarget(location.hash);if(target)revealSideQuest(target);renderMissions();renderHyperRows()}).catch(()=>{$('#sideList').innerHTML='<div class="empty">The side mission index could not be loaded. Refresh to retry.</div>'});
 
 let hyperRows=[];
-function renderHyperRows(){if(!hyperRows.length)return;$('#hyperMissions').innerHTML=hyperRows.map(m=>`<article class="hyper-card"><div class="hyper-top"><span class="hyper-number">${String(m.number).padStart(2,'0')}</span><h3>${escape(m.name)}</h3></div>${hyperspaceGuidance[m.number]}<div class="journey-inline">${routeRequests(hyperWindows.find(r=>r[0]===m.number))}<a href="journey.html#hyper-${m.number}">Next steps in the complete DLC route</a> · <a href="hyperspace-maps.html">Hyperspace maps</a></div><button type="button" data-go="berries">Plan a Hyperspace donut ↗</button></article>`).join('')}
+function renderHyperRows(){if(!hyperRows.length)return;$('#hyperMissions').innerHTML=hyperRows.map(m=>`<article class="hyper-card"><div class="hyper-top"><span class="hyper-number">${String(m.number).padStart(2,'0')}</span><h3>${escape(m.name)}</h3></div>${hyperspaceGuidance[m.number]}<div class="journey-inline">${routeRequests(hyperWindows.find(r=>r[0]===m.number))}<a href="journey.html#hyper-${m.number}">Next steps in the complete DLC route</a> · <a href="hyperspace-maps.html">Hyperspace maps</a></div><button type="button" data-go="berries">Plan a Hyperspace donut ↗</button></article>`).join('');for(const card of $('#hyperMissions').querySelectorAll('.hyper-card'))appendHyperspaceRouteMap(card, Number(card.querySelector('.hyper-number')?.textContent));}
 fetch('hyper.json').then(r=>{if(!r.ok)throw Error('Hyperspace route unavailable');return r.json()}).then(rows=>{hyperRows=rows;renderHyperRows()}).catch(()=>{$('#hyperMissions').innerHTML='<div class="empty">The Hyperspace route could not be loaded. Refresh to retry.</div>'});
 
 function renderBosses(){

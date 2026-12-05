@@ -81,7 +81,7 @@ try {
       if (!direct) {
         await page.locator('#sideNav a[data-view="sidequests"]').click();
         await page.getByRole("searchbox", {name:"Search side missions"}).fill("Who Has the Bigger Magikarp");
-        await tracker.locator("summary").click();
+        await tracker.locator("details.side-route > summary").click();
       }
       const fieldNotes = tracker.locator("details.side-route");
       const controls = fieldNotes.locator(":scope > div > [data-atlas-speech-controls]");
@@ -119,7 +119,39 @@ try {
     await page.waitForFunction(() => document.querySelector("dialog[open] img")?.naturalWidth > 0);
     await page.locator("dialog[open]").getByRole("button",{name:"Close",exact:true}).click();
 
-    const reportRequests = [];
+    // Every guide route gets a nearby map link; only checked places get a photo.
+    await page.goto(v48 + "walkthrough.html");
+    await page.locator('#mission-42 [data-atlas-route-map="story"]').waitFor();
+    assert.equal(await page.locator('[data-atlas-route-map="story"]').count(),42);
+    const cityOnly = page.locator('#mission-37 [data-atlas-route-map="story"]');
+    assert.match(await cityOnly.innerText(),/does not show Tarragon/);
+    assert.equal(await cityOnly.locator("img").count(),0);
+    const rareMap = page.locator('#mission-20 [data-atlas-route-map="story"]');
+    assert.equal(await rareMap.getByRole("link",{name:"View photos: Taunt in Canal Access"}).count(),1);
+    assert.equal(await rareMap.locator('a[href^="sewers.html"]').count(),0);
+    await page.goto(v48 + "side-missions.html#quest-33");
+    await page.locator('#quest-33 [data-atlas-route-map="side"]').waitFor();
+    assert.equal(await page.locator('[data-atlas-route-map="side"]').count(),203);
+    const sideMap = page.locator('#quest-33 [data-atlas-route-map="side"]');
+    assert.match(await sideMap.locator("img").getAttribute("src"),/wild-zone-02-closeup/);
+    await sideMap.locator(".atlas-guide-link-row a").filter({hasText:"Wild Zone 2"}).click();
+    await page.waitForURL("**/maps.html#zone-2");
+    assert.equal(await page.locator("#zone-2 figure img").first().getAttribute("src"),"assets/atlas/wild-zones/wild-zone-02-closeup.png");
+    await page.goto(v48 + "index.html#sidequests:quest-33");
+    const localSide = page.locator('#tracker-quest-33 [data-atlas-route-map="side"]');
+    await localSide.waitFor({state:"visible"});
+    assert.equal(await localSide.locator("img").getAttribute("src"),null,"Do not load tracker thumbnails until requested");
+    await localSide.locator("summary").click();
+    await page.waitForFunction(() => document.querySelector('#tracker-quest-33 [data-atlas-route-map] img')?.naturalWidth > 0);
+    await page.goto(v48 + "journey.html");
+    await page.locator('#mission-42 [data-atlas-route-map="story"]').waitFor();
+    assert.equal(await page.locator('[data-atlas-route-map="side"]').count(),203);
+    assert.equal(await page.locator('[data-atlas-route-map="hyperspace"]').count(),14);
+    await page.goto(v48 + "index.html#dimension");
+    const dynamicHyper = page.locator('[data-atlas-route-map="hyperspace"]');
+    await dynamicHyper.first().waitFor();
+    assert.equal(await dynamicHyper.count(),14);
+        const reportRequests = [];
     const relayPattern = /^https:\/\/xzxqfrvqdgkzwujbkdbk\.supabase\.co\/functions\/v1\/lumiose-atlas-feedback(?:-github)?$/;
     await page.route(relayPattern, async route => {
       const req = route.request();

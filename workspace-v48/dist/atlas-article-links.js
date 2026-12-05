@@ -1,8 +1,9 @@
 import { missionFocus, missionZones } from "./atlas-data.js";
 import {
-  appendGuidePanel, appendMissionLinks, appendSideMissionLinks,
+  appendGuidePanel,
   sectorLinks, zoneLinks
 } from "./atlas-guide-links.mjs";
+import {appendStoryRouteMap, appendSideRouteMap, appendHyperspaceRouteMap, sideRouteStart} from "./atlas-route-maps.mjs";
 import {wildZoneFieldbookMarkup,wildZone18RouteMarkup} from "./wild-zone-fieldbook.mjs";
 
 // Sites serves the same article from its canonical extensionless route.
@@ -30,14 +31,29 @@ if (page === "sector-maps.html") {
 if (page === "walkthrough.html" || page === "journey.html") {
   for (const card of document.querySelectorAll("[id^='mission-']")) {
     const number = Number(card.id.slice(8));
-    if (number >= 1 && number <= 42) appendMissionLinks(card, number, missionFocus[number], missionZones[number]);
+    if (number >= 1 && number <= 42) appendStoryRouteMap(card, number, missionFocus[number], missionZones[number]);
   }
 }
 
 if (page === "side-missions.html") {
   for (const card of document.querySelectorAll("article[id^='quest-']")) {
-    const start = [...card.querySelectorAll("p")].find(p => p.querySelector("strong")?.textContent.trim() === "Start:");
-    appendSideMissionLinks(card, card.id.slice(6), start?.textContent ?? "");
+    appendSideRouteMap(card, card.id.slice(6), sideRouteStart(card));
+  }
+}
+
+
+if (page === "journey.html") {
+  for (const answer of document.querySelectorAll(".route-answer")) {
+    const row = answer.closest("li");
+    const link = row?.querySelector(':scope > a[href^="side-missions.html#quest-"]');
+    const start = row?.querySelector(":scope > small")?.textContent.split(" · ")[0] || "";
+    if (link) appendSideRouteMap(answer, link.getAttribute("href").split("#quest-")[1], start, {compact:true});
+  }
+}
+
+if (page === "journey.html" || page === "mega-dimension.html") {
+  for (const card of document.querySelectorAll('[id^="hyper-"]')) {
+    if (/^hyper-\d+$/.test(card.id)) appendHyperspaceRouteMap(card, Number(card.id.slice(6)));
   }
 }
 
