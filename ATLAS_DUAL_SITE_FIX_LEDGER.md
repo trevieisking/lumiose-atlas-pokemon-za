@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 5 December — Repair Side Mission 51 flower-colour links (v107)
+
+Side Mission 51’s standalone article, Journey and interactive tracker now link to the existing five-colour Flabébé guide. Collecting is optional and separate from Vivace’s battle; Flabébé evolves into Floette at level 19. Native preview opened all three links to the exact heading. Exact-head phone and desktop smoke checked the three destinations. No mission rewards, photos, pins or saved progress were changed. The photograph intake PR #226 stays open.
+
+[PR #304](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/304) exact head `3925294680d1f7eda9806438f1d51ed70d7fa418` passed [CI 47542866470](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47542866470), merged at `6605ecb8ec90892f2d6429b1df2ebf4ceb288c7f`, and deployed in [GitHub Pages run 47543280271](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47543280271). Native v107 deployed from `47f6165f02a310403c348ad49ae80f42715393e4` as `appgdep_6b143e44c30c81918ee9f3ef78a05fd4`; rollback v106.
+
 ## 5 December — Written pickup clues and walkthrough link recheck (v106)
 
 The all-mission recheck found no missing internal targets among 143 distinct main walkthrough destinations and 129 literal Item Atlas destinations (static anchors, generated boss/promotion cards and named explorer places). Wild Zone 20 presents the Zygarde Cube and nine fixed pickups with written clues before the 56 random drops. Twelve existing TM routes were copied into their area pickup lists; 93 other blank methods now say the exact spot is not verified. No new photos, pins, item entries or checklist positions. Native preview confirmed Read Aloud started and local item search found the written Draco Meteor route.
