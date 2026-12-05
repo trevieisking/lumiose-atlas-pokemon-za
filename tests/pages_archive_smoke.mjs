@@ -91,6 +91,7 @@ try {
     await page.locator("#city-floor").selectOption("roof");
     await page.locator("#city-list").getByRole("button",{name:/Great Ball/}).click();
     assert.match(await page.locator("#city-selection").innerText(),/Rooftop.*Vert Sector 6/s);
+    await page.locator("#city-models .gazebo-roof-0").first().waitFor({state:"attached"});
     assert.equal(await page.locator("#city-models .gazebo-roof-0").count(),4);
     assert.equal(await page.locator('#city-pins [data-kind="pickups"]').count(),0);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
