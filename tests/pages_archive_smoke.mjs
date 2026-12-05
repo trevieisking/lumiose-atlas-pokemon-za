@@ -390,6 +390,17 @@ try {
     assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-items")),'["1-10","1-1","16-0","16-1","15-4"]');
     await page.goto(v48 + "walkthrough.html#mission-42");
     const zygarde = page.locator("#mission-42");
+    assert.equal(await page.locator(".walkthrough-pickup-links").count(),42);
+    assert.equal(await page.getByRole("link",{name:/Open map and illustrated pickup list/}).count(),0);
+    assert.equal(await page.locator("#mission-5 .walkthrough-pickup-links a").count(),5);
+    assert.equal(await page.locator('#mission-19 .walkthrough-pickup-links a').getAttribute("href"),"sewers.html#pickup-heading");
+    assert.equal(await page.locator('#mission-37 .walkthrough-pickup-links a').getAttribute("href"),"#mission-37-pickups");
+    const pickupsBeforeJump=await page.evaluate(() => localStorage.getItem("lumiose-atlas-items"));
+    await zygarde.getByRole("link",{name:/Wild Zone 20 pickup list/}).click();
+    await page.waitForURL("**/items.html#zone-20");
+    assert.match(await page.locator("#zone-20").innerText(), /WILD ZONE 20.*Zygarde Cube/s);
+    assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-items")),pickupsBeforeJump);
+    await page.goto(v48 + "walkthrough.html#mission-42");
     const battleVideo = zygarde.getByRole("link", {name:/Watch Trev.*Zygarde fight/});
     assert.equal(await battleVideo.count(),1);
     assert.equal(await battleVideo.getAttribute("href"),"https://www.youtube.com/watch?v=fuNasrR4ZkQ");
