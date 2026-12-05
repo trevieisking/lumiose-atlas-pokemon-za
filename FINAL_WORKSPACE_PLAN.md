@@ -1,5 +1,11 @@
 # Pokémon Atlas final completion plan
 
+## 5 December — Pictures at the exact walkthrough steps (v108)
+
+Main 19 now shows the existing Main Access Sewers schematic (not to scale) beside the locked-gate directions. Main 20 shows the existing Old Building Rare Candy and Canal Access TM095 Taunt pickup photos beside their respective steps. These appear in the interactive walkthrough, standalone walkthrough and Journey. The viewer zooms in place, and closing returns focus to the same step. Existing gallery links, saved progress and Read Aloud behaviour are preserved; no new pins or originals. Photo intake PR #226 remains open.
+
+Phone and desktop Actions validation: [47544105473](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47544105473). [PR #305](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/305), reviewed head `402a6d412154074214543a6af73d8a5a352a3a46`, merged `539733d6fb839a778d2ab7103e4e34c4d33a3d7c`, Pages deployment [47544580519](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47544580519). Original Site v108 source `0a10a08dec969abbca6dd4d8a2108943d3ea957c` and deployment `appgdep_6b14417d601c8191aad3243230c8f2d8`; rollback v107. Next: verified Wild Zone 9 written pickup directions and boss-search discovery.
+
 ## 5 December — Repair Side Mission 51 flower-colour links (v107)
 
 Side Mission 51’s standalone article, Journey and interactive tracker now link to the existing five-colour Flabébé guide. Collecting is optional and separate from Vivace’s battle; Flabébé evolves into Floette at level 19. Native preview opened all three links to the exact heading. Exact-head phone and desktop smoke checked the three destinations. No mission rewards, photos, pins or saved progress were changed. The photograph intake PR #226 stays open.
