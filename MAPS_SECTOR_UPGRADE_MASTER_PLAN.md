@@ -1,5 +1,11 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 5 December — Sativa handoff: map placement only
+
+**Check at 02:00 UTC (02:00 UK time), or on the first scheduled scan after that.** Tonight’s priority is maps only. Compare the current public Atlas map cards with the original in-game evidence. On the 48 sector cards, check the heading against the visible sector label and nearby street names, ensure the labelled close-up comes first, and confirm the pickup-pin view still opens separately. Check Wild Zone cards 1–20 against their matching numbered zone and in-game photo, and keep City overview, Sewers Main Access, and Hyperspace layout references clearly separate. Hyperspace crops show corresponding city areas for orientation, not fixed distortion locations.
+
+For a mismatch, record the page and card link, expected place, what the map actually shows, and the supporting screenshot or map reference. If evidence is unclear, flag it rather than guessing. No non-map content, saved progress, live editing, or promotion from the research scan. Buddy will validate and promote verified map-only fixes separately.
+
 ## 4 December: Private Admin engagement analytics
 
 [The existing owner dashboard](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/feedback-admin) now shows existing recorded guide likes, device share hand-offs and completed copies from the Atlas Share button. The 7/30/90-day UTC filters cover the most-shared pages and daily counts. Tracking starts with this deployment for shares; a browser hand-off does not establish delivery. There is no new IP, recipient, URL-query or visitor-ID collection. Public feedback intake, the owner inbox, views by country, ratings, saved progress and original photos are unchanged; photo PR #226 remains open.
