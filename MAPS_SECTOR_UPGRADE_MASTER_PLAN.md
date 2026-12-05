@@ -3080,3 +3080,8 @@ The open [photo intake PR #226](https://github.com/trevieisking/lumiose-atlas-po
 ## 3 December: TM008 Thunder Wave and checklist navigation
 
 [PR #279](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/279) merged at `dd3de18402b00b9b95de4e0680dcc49221b4aaa9`. Exact phone/desktop and saved-progress QA: run 47104367116, head `5fd5b76285921084a7051f32ff9e0e8f8721d8b3`; GitHub Pages run 47104843557 deployed the same merged tree. Native Atlas v79 is live at the existing address; source `c4d29dc334f61bbae2f26759b9440abbb6df0c07`, deployment `appgdep_6b115fa479bc81919681bcbe26134e27`, rollback v78. The [Thunder Wave gallery](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/collectible-fieldbook.html#vert-8-hotel-z-courtyard-thunder-wave) includes five original photographs, the ladder and courtyard drop, and the Ember route. Item Atlas and Vert 8 link directly to it. The Screw checklist jump now waits for item layout before focusing the correct row; no change to saved values or IDs. Read Aloud engine, map pins and private report handling were unchanged. The public archive now references 366 originals across 74 finds and one access survey. Photo intake PR #226 remains open as draft, with the originals at `69efe3184f9d666b98879e7cd9c8a9cd075be74b`.
+
+
+### Heatran story route and player-tested boss tip
+
+See [Heatran route and boss strategy](docs/qa/AT350_HEATRAN_ROUTE_AND_BOSS_TIP.md). Exact levels and Wild Zone 9 story approach sourced independently; Trevor supplied the optional Mega Zygarde setup and dodging advice. Deploy only after the usual checks; no new video, permanent pin or progress-storage changes.
