@@ -38,8 +38,8 @@ export const hyperSteps={
   ],
   9:[
     'Return to Corbeau after the hotel scenes. Settle the joint challenge involving Canari and Ivor, then gather 28,000 Survey Points.',
-    'The new portal leads to Rogue Mega Heatran. Ground deals fourfold damage to Fire/Steel; move away from the magma orbs before its circular blast sets them off.',
-    'Defeat and catch Heatran, then collect its Mega Stone and Hyperspace Butter.'
+    'After the survey, meet Korrina beside the story distortion in Wild Zone 9. Bring a strong doughnut and enter the Hyperspace Infernal Arena. Ground hits Rogue Mega Heatran for four times damage; Water is a backup.',
+    'Defeat the level 180 Rogue Mega, then catch Heatran at level 80 and receive Heatranite. Hit the floating gold Bonus Ball with a move to get Hyperspace Butter.'
   ],
   10:[
     'When Lida’s shout wakes Hotel Z, go to her room. She is sleep dancing with a Mega Evolved Starmie.',
