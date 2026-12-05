@@ -23,15 +23,19 @@ document.addEventListener('click', event => {
   const thumbnail = link?.querySelector('img');
   if (!thumbnail || link.hasAttribute('download') || typeof dialog.showModal !== 'function') return;
   const url = new URL(link.href);
-  if (url.origin !== location.origin || !/\.(?:jpe?g|png|webp|gif|avif)$/i.test(url.pathname)) return;
+  const schematic = link.hasAttribute('data-atlas-step-schematic') &&
+    url.pathname === new URL('assets/atlas/sewers/main-access/sewer-map.svg', location.href).pathname;
+  if (url.origin !== location.origin || (!schematic && !/\.(?:jpe?g|png|webp|gif|avif)$/i.test(url.pathname))) return;
 
   event.preventDefault();
   opener = link;
+  dialog.querySelector('#atlas-photo-title').textContent = schematic ? 'Sewer map' : 'Photograph';
   status.textContent = 'Loading photograph…';
   status.hidden = false;
   const image = new Image();
   image.alt = thumbnail.alt || 'Original photograph';
   image.hidden = true;
+  if(schematic)image.setAttribute('data-atlas-step-schematic','');
   image.addEventListener('load', () => {
     if (!image.isConnected) return;
     image.hidden = false;

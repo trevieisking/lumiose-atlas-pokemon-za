@@ -129,6 +129,46 @@ try {
     const rareMap = page.locator('#mission-20 [data-atlas-route-map="story"]');
     assert.equal(await rareMap.getByRole("link",{name:"View photos: Taunt in Canal Access"}).count(),1);
     assert.equal(await rareMap.locator('a[href^="sewers.html"]').count(),0);
+    // The pickup figure is in its own step; zoom never navigates out of Atlas.
+    const figures = [
+      [19,"main-access","optional detour","sewers/main-access/sewer-map.svg"],
+      [20,"old-building-rare-candy","green chair","bleu-8-old-building-rare-candy/pickup-warehouse.webp"],
+      [20,"canal-access-taunt","electrical switches","sewers-canal-access-taunt/pickup-by-electrical-switches.webp"]
+    ];
+    for (const surface of ["walkthrough.html","journey.html","index.html#walkthrough"]) {
+      await page.goto(v48 + surface);
+      const interactive=surface.startsWith("index");
+      let prior;
+      for(const [mission,key,phrase,src] of figures) {
+        if(interactive && mission!==prior) {
+          const toggle=page.locator('button[data-expand="'+mission+'"]');
+          await toggle.click();
+        }
+        prior=mission;
+        const fig=page.locator('#mission-'+mission+' [data-atlas-step-photo="'+key+'"]');
+        assert.equal(await fig.count(),1);
+        assert.match(await fig.evaluate(el=>el.closest("li").textContent),new RegExp(phrase,"i"));
+        assert.ok((await fig.locator("img").getAttribute("src")).endsWith(src));
+        const thumb=fig.locator(":scope > a");
+        await thumb.scrollIntoViewIfNeeded();
+        await page.waitForFunction(sel=>document.querySelector(sel+' img')?.naturalWidth>0, '[data-atlas-step-photo="'+key+'"]');
+        const before=page.url();
+        await thumb.click();
+        const zoom=page.locator("dialog.atlas-photo-viewer[open]");
+        await zoom.waitFor({state:"visible"});
+        await page.waitForFunction(()=>document.querySelector("dialog.atlas-photo-viewer[open] img")?.naturalWidth>0);
+        await zoom.getByRole("button",{name:"Actual size",exact:true}).click();
+        await zoom.getByRole("button",{name:"Close",exact:true}).click();
+        await page.waitForFunction(sel=>document.activeElement===document.querySelector(sel), '[data-atlas-step-photo="'+key+'"] > a');
+        assert.equal(page.url(),before);
+      }
+      if(interactive){
+        const toggle=page.locator('button[data-expand="20"]');
+        await toggle.click();
+        await toggle.click();
+        assert.equal(await page.locator('#mission-20 [data-atlas-step-photo]').count(),2);
+      }
+    }
     await page.goto(v48 + "side-missions.html#quest-33");
     await page.locator('#quest-33 [data-atlas-route-map="side"]').waitFor();
     assert.equal(await page.locator('[data-atlas-route-map="side"]').count(),203);

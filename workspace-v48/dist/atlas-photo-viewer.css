@@ -54,3 +54,13 @@ html:has(.atlas-photo-viewer[open]) { overflow: hidden; }
   max-height: none;
 }
 .atlas-photo-status { margin: 0; padding: 10px 14px; color: inherit; }
+
+/* In-step evidence shares the existing photo viewer; the written step stays visible. */
+.atlas-step-photo { margin: .85rem 0 1rem; max-inline-size: 30rem; }
+.atlas-step-photo > a { display: block; border-radius: 8px; overflow: hidden; text-align: center; }
+.atlas-step-photo > a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.atlas-step-photo img { display: block; max-inline-size: 100%; inline-size: 100%; block-size: auto; margin: 0; border-radius: 8px; }
+.atlas-step-photo[data-atlas-step-photo="main-access"] { max-inline-size: 17rem; }
+.atlas-step-photo figcaption { padding-block: .5rem; font-size: .91rem; line-height: 1.5; }
+.atlas-step-photo figcaption a { display: inline-block; padding-block: .35rem; }
+.atlas-photo-frame.is-actual-size img[data-atlas-step-schematic] { width: 1770px; height: auto; }
