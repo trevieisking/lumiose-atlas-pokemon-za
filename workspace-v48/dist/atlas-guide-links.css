@@ -34,3 +34,20 @@
   margin: 8px 0 0;
   font-size: 0.8125rem;
 }
+
+/* Route originals are local, and the tracker loads its thumbnail only when requested. */
+.atlas-route-map-photo { margin: 10px 0 0; max-width: 34rem; }
+.atlas-route-map-photo a { display: block; padding: 0; margin: 0; border: 0; }
+.atlas-route-map-photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.atlas-route-map-photo .atlas-route-map-crop {
+  position: relative; overflow: hidden; display: block; aspect-ratio: 16 / 9; border-radius: 8px;
+}
+.atlas-route-map-photo .atlas-route-map-crop img {
+  position: absolute; max-width: none; height: auto; border-radius: 0;
+}
+.atlas-route-map-photo figcaption { margin-top: 6px; font-size: 0.875rem; line-height: 1.45; }
+.atlas-route-map-preview { margin-top: 8px; }
+.atlas-route-map-preview summary {
+  cursor: pointer; min-height: 44px; display: list-item; padding: 10px 2px;
+  color: inherit; font-weight: 700;
+}
