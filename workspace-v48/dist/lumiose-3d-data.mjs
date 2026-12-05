@@ -34,3 +34,16 @@ export function isOfficialPlacement(record) {
  return Array.isArray(record.xy)&&record.xy.length===2&&record.xy[0]===a.xy[0]&&record.xy[1]===a.xy[1]
   &&record.scene===a.scene&&record.sources.some(s=>s.reference===a.source);
 }
+
+// A label is a bearing, not a polyline and not an exact collectible position.
+// Fitted to four vertices of the in-game Prism Tower footprint and checked
+// against the pictured roadway. Apply an independent fit to each next label.
+export const registeredStreetLabels = {'Jaune Street':{
+ xy:[1179,876],source:'collectible-fieldbook.html#wild-zone-20-prism-tower-northeast-rare-candy',
+ image:'assets/atlas/collectibles/wild-zone-20-prism-tower-northeast-rare-candy/map-close.webp',
+ note:'The in-game close-up labels this road east of Prism Tower. The label is for orientation, not a surveyed road segment.'
+},'Saison Canal':{
+ xy:[748,888],source:'collectible-fieldbook.html#wild-zone-20-prism-tower-southwest-full-restore',
+ image:'assets/atlas/collectibles/wild-zone-20-prism-tower-southwest-full-restore/map-close.webp',
+ note:'The southwest in-game close-up labels the canal west of Prism Tower. The map label is only a bearing.'
+}};

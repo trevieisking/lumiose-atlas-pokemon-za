@@ -1,6 +1,6 @@
 import './items-data.js';
 import {buildCollectibleCatalog,buildCollectibleIndex} from './atlas-collectibles.mjs';
-import {centreSymbols,centres,photoFinds,sceneLabel,sceneHeight,projectCity,isOfficialPlacement} from './lumiose-3d-data.mjs';
+import {centreSymbols,centres,photoFinds,sceneLabel,sceneHeight,projectCity,isOfficialPlacement,registeredStreetLabels} from './lumiose-3d-data.mjs';
 const by=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
 const link=(href,text)=>{const node=el('a',text);node.href=href;return node;};
@@ -93,7 +93,7 @@ function build(){
  const rows=kind==='centres'?records.filter(r=>r.pinOnly):matches;
  for(const row of rows){
   if(!xyOk(row.xy))continue;
-  const b=el('button',row.symbol,'city-pin');b.type='button';b.dataset.kind=kind;b.dataset.cityId=row.id;
+  const b=el('button',row.symbol||row.name,'city-pin');b.type='button';b.dataset.kind=kind;b.dataset.cityId=row.id;
   b.setAttribute('aria-label',row.name+(row.badge?', '+row.badge:''));b.setAttribute('aria-pressed',String(row.id===selected));
   const tip=el('span',row.name,'tooltip');tip.setAttribute('aria-hidden','true');b.append(tip);b.addEventListener('click',()=>select(row));
   markerLayer.append(b);
@@ -129,6 +129,12 @@ try{
   }
   records.push({id:sector.id,kind:'street',name:sector.name,area:sector.street_bearing?.text,href:sector.link,
     badge:'Labelled sector reference',photo:ref.image_path,linkText:'Open the labelled sector map'});
+ }
+ for(const row of streetGroups.values()){
+  const confirmed=registeredStreetLabels[row.name];
+  if(!confirmed)continue;
+  Object.assign(row,{xy:confirmed.xy,description:confirmed.note,photo:confirmed.image,href:confirmed.source,
+   linkText:'Open the evidence map photo',badge:'Checked street label · orientation only'});
  }
  records.push(...[...streetGroups.values()].sort((a,b)=>a.name.localeCompare(b.name)));
  by('city-coverage').textContent=pickups.length+' exact pickup pins · '+photoFinds.length+' photographed pickups in this preview. More appear only when their positions are verified.';

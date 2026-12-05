@@ -3,8 +3,19 @@
 The standalone preview uses the existing 1920×1920 in-game map at the same native coordinates. It adds tilt, rotation, panning, pinch/dedicated zoom, automatic focus, keyboard controls and floor-tagged pickup evidence. Height offsets are schematic; this is not a full 3D mesh with measured building heights. No new service, asset upload, checkmark write or changes to the current Atlas map.
 
 - [Nintendo's in-game city map and Holovator feature](https://www.nintendo.com/us/store/products/pokemon-legends-z-a-nintendo-switch-2-edition-switch-2/) and [the official Pokémon city overview](https://legends.pokemon.com/en-gb/story-world/lumiose-city) support layout and lift behaviour. They are not a verified collectible-coordinate or building-height registry.
-- The nine centre symbols are digitised from the map image, not surveyed doors; the separate nine-name directory links to Atlas's street/sector references. The 21 Holovator points are labelled approximate approach areas. All 48 sector photographs stay available with their road labels. No guessed street-label position, moving portal, or building interior is drawn on the city plane.
+- The nine centre symbols are digitised from the map image, not surveyed doors; the separate nine-name directory links to Atlas's street/sector references. The 21 Holovator points are labelled approximate approach areas. All 48 sector photographs stay available with their road labels. Two reviewed orientation labels, Jaune Street and Saison Canal, are on the city plane. Other street names remain in the source-photo directory. No guessed road position, moving portal, or building interior is drawn.
 - Five primary gameplay photo sequences are available to try: Rare Candy and Full Restore around the tower in Wild Zone 20, Vert 7 Rare Candy, indoor Old Building Rare Candy, and rooftop TM052 Earth Power. Their photos establish the scene but do not approve exact city XY. Zone-backed examples focus on the relevant zone. The production placement register currently approves zero exact pickup pins; the 3D layer requires both the existing evidence validator and an explicit official-placement approval for the same ID, XY, scene and exact source. A generic official city map cannot approve a pickup.
 - Next evidence gate: register wide shots against stable crossings, canal bends, or multiple map control points. Match entrance, floor and pickup receipt without changing photo originals. Verify centre name-to-icon pairing and road labels against labelled in-game screenshots before putting those labels directly on the city plane. Only verified placements get a Poké Ball marker at their registered coordinate.
 
 Scope is a draft preview. No publication, no navigation changes, no asset replacement and no promotion of image PR #226.
+
+## Pilot map registration: Prism Tower area
+
+Use western and eastern Wild Zone 20 `map-close.webp` images in the photo register. Correspondences are in an 850px-wide photo copy, measured on the actual tower footprint, not badges. Fit a projective transform to the four beveled footprint corner points and check streets/canal geometry away from the controls. Native pixel mapping uses the original 1920×1920 city map.
+
+| Photo | Corner controls, NW/NE/SE/SW | Native reference |
+| --- | --- | --- |
+| NE Rare Candy | (246,173), (486,176), (487,446), (244,446) | (890,883), (1018,883), (1017,1034), (891,1034) |
+| SW Full Restore | (383,60), (615,58), (616,315), (384,317) | same footprint |
+
+Jaune Street near the east junction registered to roughly (1179,876); Saison Canal west of the tower roughly (748,888). Label anchors are orientation markers, not road centerlines. Player rings near the pickups map to roughly (981,919) and (913,989), respectively. They are **research leads only**: a standing ring is not the item, and there is no official exact pickup location source to pair with them. Neither is shipped as a Poké Ball pin.
