@@ -720,6 +720,15 @@ The Mission 19 registered Main Access schematic is an SVG. The viewer's current 
 
 **Regression check for Buddy:** Keep the numbered link/target comparison in future release QA. Add assertions for loaded destination headings, selected map/quest state, and the return path from mission pickups; don’t accept “the URL opened” as proof it opened the right place. No changes to the live walkthrough or saved progress in this audit.
 
+### Interactive follow-up: verify the content the button leaves selected
+
+**Checked 5 December 2026 at `0c052b032efc1d41f472e0157479b77c0df57d80`.** These are separate from the repaired standalone pickup links and [Floette PR #304](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/304). Reproduced by executing the checked-in handlers in isolation against current data, not by a hosted phone click.
+
+1. **Interactive Walkthrough → Mission 42 → Wild Zone 20 → All pickups.** First search `Work Up` in the interactive Item Atlas. The “All pickups” handler switches to Zone 20 but keeps the old search, so the target list appears empty (0 visible matches out of 66 actual entries). On an explicit “All pickups” jump, clear the stale search before rendering; leave ordinary manual filters and all checkmarks alone. At phone width assert Zone 20 selected and Zygarde Cube visible with no extra tap. Also check the map's equivalent “Show all … pickups” jump.
+2. **Interactive Alphas → Wild Zone 20 → Open close-up map.** First select Zone 12 on Maps. The Alpha button scrolls to Zone 20’s card but leaves the detail pane on Zone 12; from a clean start it leaves no selected detail. Use the existing `data-open-zone` action that sets the selected zone and opens the detail. At phone width assert Zone 20’s close-up and selected state after both a fresh start and a prior Zone 12 selection.
+
+Verify both on GitHub Pages and the ChatGPT Site, including reload/back where relevant. Verify visible content, not just the URL. [Shared actions](https://github.com/trevieisking/lumiose-atlas-pokemon-za/blob/0c052b032efc1d41f472e0157479b77c0df57d80/workspace-v48/dist/app.js#L145-L162) · [Alpha button](https://github.com/trevieisking/lumiose-atlas-pokemon-za/blob/0c052b032efc1d41f472e0157479b77c0df57d80/workspace-v48/dist/app.js#L245-L250).
+
 ## Research review — Wild Zone map links should open the selected zone
 
 1 December 2026. In v48 revision `080a4170df8ed16e3d6c4edc7af5516dcdeaa1ef`, all 20 “Show Poké Ball pins” links on the [Wild Zone overview](workspace-v48/dist/maps.html#zone-1) lead to the same `index.html#maps` address. On a fresh load, [the map app](workspace-v48/dist/app.js) has no zone selected and prompts “Choose a numbered zone”; it does not know which card the player tapped. Pass the zone number in the link, and on load select that zone and show its existing nearby pins. Check Zones 1, 12 and 20 from a fresh tab, and retain the generic map link as the unselected view. All 20 area-specific item checklist anchors and all 337 registered photo paths were present in this source pass. Do not change pin positions, evidence status, photos or progress keys.
