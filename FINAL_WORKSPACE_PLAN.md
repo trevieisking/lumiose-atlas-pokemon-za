@@ -1,5 +1,11 @@
 # Pokémon Atlas final completion plan
 
+## 5 December — Seven TM photo routes show the obstacle move (v102)
+
+Headbutt, Ice Beam and Discharge now mention Rock Smash on their photo approach cards; Psychic, Fire Spin and Dazzling Gleam give a Fire-type move such as Ember; Night Slash gives Confusion as an example for purple sludge. The photo register carries the same wording. This completes the seven-cue research note below. The Dazzling Gleam image still has partial pickup text and the separate red beam is not the TM; the Night Slash street entrance remains unverified. Photos, evidence levels, map coordinates, item IDs and saved progress are unchanged.
+
+[PR #299](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/299), exact head `5456ed4d66db65b44d92290c817a4aa1ec8823c4`, passed [phone/desktop and snapshot checks](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47514144778). Squash `31468c6d865cd0fb503d5eb98603445b022bb354` preserved the reviewed gallery and register blobs; [GitHub Pages deployment](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47514496099) succeeded. Native v102 published at 11:27 UTC from `2e0f6c0af2c8902ce6e7a0363ee069f497652e4c`, deployment `appgdep_6b13f4fcde148191a4d4f015ddf3e726`, rollback v101. All seven target sections were checked against each edition’s own photo register. Photo intake PR #226 remains open.
+
 ## 5 December — Map and photo references in all mission guides (v101)
 
 All 42 main, 203 side/EX and 14 Hyperspace routes receive links beside the directions across the interactive guide, standalone guides and Journey. Where the evidence helps, one existing labelled in-game image appears with the route; the Side Missions tracker loads it only on request. Desktop Preview counted 127 matching standalone Side Mission images. Unverified locations or moving objectives use orientation references, not exact pins. Main Mission 20 keeps its Canal Access photo gallery separate from Main Access. Side Mission 118’s Old Building photograph is marked as orientation, not a guaranteed Rare Candy reward.
