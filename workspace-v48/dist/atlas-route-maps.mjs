@@ -2,6 +2,7 @@
 import {appendGuidePanel, locationLinks} from './atlas-guide-links.mjs';
 import {sectorContextFor, sectorContextImageStyle} from './atlas-sector-context.mjs';
 import {wildZoneRecord} from './wild-zone-fieldbook.mjs';
+import {appendMissionNext} from './atlas-mission-next.mjs';
 
 const ref = (href, label, photo) => ({href, label, photo});
 const city = ref('maps.html', 'View on map: Lumiose city');
@@ -197,16 +198,22 @@ function addStepPictures(host, number) {
 
 export function appendStoryRouteMap(host,number,focus,zones) {
   addStepPictures(host,number);
-  return routePanel(host,missionMapRefs(number,focus,zones),{kind:'story',
+  const refs=missionMapRefs(number,focus,zones);
+  const panel=routePanel(host,refs,{kind:'story',
     after:host?.querySelector(':scope > ol'),
     note:number===37?'City and Prism Tower orientation only. The map does not show Tarragon’s temporary scaffold.':
       moving.has(number)?'The map shows fixed locations or general orientation. Follow the active battle zone or mission marker in your game.':''});
+  appendMissionNext(host,panel,'story',number,{refs,zones});
+  return panel;
 }
 
 export function appendSideRouteMap(host,id,location,{compact=false}={}) {
-  return routePanel(host,sideMapRefs(id,location),{kind:'side',compact,
+  const refs=sideMapRefs(id,location);
+  const panel=routePanel(host,refs,{kind:'side',compact,
     after:host?.querySelector(':scope > .answer-key, :scope > ol.answer-steps'),
     note:id==='118'?'Use the entrance photo for orientation. The Rare Candy was recorded during Main Mission 20.':''});
+  appendMissionNext(host,panel,'side',id,{refs});
+  return panel;
 }
 
 const hyperspaceBriefing = {
@@ -217,7 +224,9 @@ const hyperspaceBriefing = {
 };
 export function appendHyperspaceRouteMap(host, number) {
   const land=hyperspaceBriefing[number];
-  return routePanel(host,land?[hyper,land]:[hyper],{kind:'hyperspace',
+  const panel=routePanel(host,land?[hyper,land]:[hyper],{kind:'hyperspace',
     after:host?.querySelector(':scope > ol, :scope > .hyper-route'),
     note:'These maps show layouts and surface references, not active portal locations. Follow the distortion in your current game.'});
+  appendMissionNext(host,panel,'hyperspace',number);
+  return panel;
 }
