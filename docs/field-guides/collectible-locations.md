@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 757 photographs across 154 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 757 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 767 photographs across 156 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 767 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -2568,3 +2568,31 @@ Collectible find 154. Enter Wild Zone 20 from the Centrico Plaza side. Just insi
 | [Neighbourhood map](../../assets/atlas/collectibles/wild-zone-20-south-entrance-seed-of-mastery/map-neighbourhood.jpg) | Neighbourhood map showing the south side of the tower footprint, just inside the boundary. | `1000036623.jpg` |
 | [Close map](../../assets/atlas/collectibles/wild-zone-20-south-entrance-seed-of-mastery/map-close.jpg) | The blue player arrow shows the pickup area north of the Centrico Plaza travel icon; it is not a calibrated Atlas pin. | `1000036624.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-20-south-entrance-seed-of-mastery/pickup-confirmation.jpg) | The in-game receipt confirms Seed of Mastery ×1. | `1000036625.jpg` |
+
+## Wild Zone 20: Full Restore by the southwest tower base
+
+Collectible find 155. Go to the southwest side of the ruined Prism Tower. Look at the base of the large dark boulder next to the tree, just outside the tangle of mossy tower supports. The receipt confirms Full Restore ×1. This is a fixed pickup, separate from the Seed of Mastery by the south entrance.
+
+[Field survey](https://www.pokemon-france.com/en/guides/pokemon-legends-z-a/wild-zones/)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/wild-zone-20-prism-tower-southwest-full-restore/approach.jpg) | Red beam next to the dark boulder just beyond the tree. | `1000036626.jpg` |
+| [City map](../../assets/atlas/collectibles/wild-zone-20-prism-tower-southwest-full-restore/map-wide.jpg) | City map showing Wild Zone 20 at Centrico Plaza. | `1000036627.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/wild-zone-20-prism-tower-southwest-full-restore/map-neighbourhood.jpg) | Southwest of the tower marker, inside Wild Zone 20. | `1000036628.jpg` |
+| [Close map](../../assets/atlas/collectibles/wild-zone-20-prism-tower-southwest-full-restore/map-close.jpg) | The blue player arrow shows the pickup area, not a calibrated Atlas pin. | `1000036629.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-20-prism-tower-southwest-full-restore/pickup-confirmation.jpg) | The in-game receipt confirms Full Restore ×1. | `1000036630.jpg` |
+
+## Wild Zone 20: Bottle Cap behind the west-side crates
+
+Collectible find 156. On the west side of the ruined tower, look where the paved area meets the dry ground. Go down beside the short tiled wall and check behind the stack of wooden crates. The pickup receipt says Bottle Cap ×1. The wooden crates distinguish it from the Seed of Mastery by the container further northwest.
+
+[Field survey](https://www.gamerguides.com/pokemon-legends-z-a/database/items/other-items/bottle-cap)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/wild-zone-20-west-crates-bottle-cap/approach.jpg) | Red beam behind stacked wooden crates at the low tiled wall. | `1000036631.jpg` |
+| [City map](../../assets/atlas/collectibles/wild-zone-20-west-crates-bottle-cap/map-wide.jpg) | City map showing Wild Zone 20 at Centrico Plaza. | `1000036632.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/wild-zone-20-west-crates-bottle-cap/map-neighbourhood.jpg) | West of the tower marker, inside Wild Zone 20. | `1000036633.jpg` |
+| [Close map](../../assets/atlas/collectibles/wild-zone-20-west-crates-bottle-cap/map-close.jpg) | The blue player arrow shows the pickup area, not a calibrated Atlas pin. | `1000036634.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-20-west-crates-bottle-cap/pickup-confirmation.jpg) | The in-game receipt confirms Bottle Cap ×1. | `1000036636.jpg` |
