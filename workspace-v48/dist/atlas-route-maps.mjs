@@ -1,5 +1,5 @@
 /* Route references reuse registered originals. No new map coordinates or saves. */
-import {appendGuidePanel, locationLinks} from './atlas-guide-links.mjs';
+import {appendGuidePanel, locationLinks, enhanceGuideLinkTabs} from './atlas-guide-links.mjs';
 import {sectorContextFor, sectorContextImageStyle} from './atlas-sector-context.mjs';
 import {wildZoneRecord} from './wild-zone-fieldbook.mjs';
 import {appendMissionNext} from './atlas-mission-next.mjs';
@@ -137,6 +137,7 @@ function routePanel(host, refs, {kind,after,compact=false,note='',fallback=true}
     (!hasPlace?'City orientation only. Follow the active marker in your game.':'Use the labelled areas to get your bearings. The written route tells you where to go.'));
   if(!panel)return null;
   panel.dataset.atlasRouteMap=kind;
+  if(kind==='story'||kind==='side') enhanceGuideLinkTabs(panel);
   const matching=links.map(x=>[x,referencePhoto(x)]).find(([,photo])=>photo);
   if(matching)addPhoto(panel,...matching,compact);
   if(after?.parentElement===host)after.after(panel);
