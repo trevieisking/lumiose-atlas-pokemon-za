@@ -1,22 +1,47 @@
 import './items-data.js';
 import {buildCollectibleCatalog,buildCollectibleIndex} from './atlas-collectibles.mjs';
-import {centreSymbols,centres,photoFinds,sceneLabel,sceneHeight,projectCity,isOfficialPlacement,registeredStreetLabels,namedCentreSymbols} from './lumiose-3d-data.mjs';
+import {centreSymbols,centres,photoFinds,sceneLabel,sceneHeight,projectCity,isOfficialPlacement,registeredStreetLabels,namedCentreSymbols,gazebos} from './lumiose-3d-data.mjs';
 const by=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
 const link=(href,text)=>{const node=el('a',text);node.href=href;return node;};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
-const view=by('city-view'),surface=by('city-surface'),shadow=by('city-shadow'),markerLayer=by('city-pins'),stems=by('city-stems');
+const view=by('city-view'),surface=by('city-surface'),shadow=by('city-shadow'),markerLayer=by('city-pins'),stems=by('city-stems'),models=by('city-models');
 const search=by('city-search'),layer=by('city-layer'),floorFilter=by('city-floor'),list=by('city-list'),status=by('city-result-status'),details=by('city-selection');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const initial={zoom:1,yaw:0,tilt:true,x:0,y:0};let cam={...initial},size={width:view.clientWidth,height:view.clientHeight};
-let records=[],selected=null,currentPins=[],animation=0,focusAnchor=null;
+let records=[],selected=null,currentPins=[],animation=0,focusAnchor=null,selectedLandmark=null;
+const modelPolygons=Array.from({length:17},()=>{const p=document.createElementNS('http://www.w3.org/2000/svg','polygon');models.append(p);return p;});
 const project=(xy,z=0,camera=cam)=>projectCity(xy,z,camera,size);
 const clampZoom=z=>Math.max(.75,Math.min(7,z));
 const xyOk=p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=0&&v<=1920);
+function renderModel(){
+ const m=selectedLandmark;
+ models.style.display=m?'':'none';
+ if(!m)return;
+ const points=Array.from({length:8},(_,i)=>{
+  const a=(22.5+i*45)*Math.PI/180;
+  return [m.xy[0]+m.radius*Math.cos(a),m.xy[1]+m.radius*Math.sin(a)];
+ });
+ const foot=points.map(p=>project(p)),eaves=points.map(p=>project(p,m.eaves)),top=project(m.xy,m.roof);
+ const faces=[];
+ for(let i=0;i<8;i++){
+  const j=(i+1)%8;
+  faces.push({points:[foot[i],foot[j],eaves[j],eaves[i]],depth:(foot[i][1]+foot[j][1])/2,cls:'gazebo-wall'});
+ }
+ for(let i=0;i<8;i++){
+  const j=(i+1)%8;
+  faces.push({points:[eaves[i],eaves[j],top],depth:10000+(foot[i][1]+foot[j][1])/2,cls:'gazebo-roof-'+(i%2)});
+ }
+ faces.sort((a,b)=>a.depth-b.depth).unshift({points:foot,cls:'gazebo-foot'});
+ for(const [i,face] of faces.entries()){
+  modelPolygons[i].setAttribute('points',face.points.map(p=>p.join(',')).join(' '));
+  modelPolygons[i].setAttribute('class',face.cls);
+ }
+}
 function render(){
  const origin=project([0,0]),x=project([1,0]),y=project([0,1]);
  const matrix=(z)=>'matrix('+[x[0]-origin[0],x[1]-origin[1],y[0]-origin[0],y[1]-origin[1],...project([0,0],z)].join(',')+')';
- surface.style.transform=matrix(0);shadow.style.transform=matrix(-40);
+ surface.style.transform=matrix(0);shadow.style.transform=matrix(-40);renderModel();
  view.querySelector('.north').style.rotate=cam.yaw+'deg';
  for(const p of currentPins){
   const floor=p.row.scene?sceneHeight[p.row.scene]||0:0;
@@ -48,10 +73,10 @@ function zoom(f){
  animate(focusAnchor?centred({...cam,zoom:z},focusAnchor):{...cam,x:cam.x*z/cam.zoom,y:cam.y*z/cam.zoom,zoom:z});
 }
 function select(row,{mobileScroll=false}={}){
- selected=row.id;focusAnchor=null;renderDetail(row);
- if(xyOk(row.xy)||xyOk(row.areaXY)){
-  const n={...cam,zoom:row.areaXY?3.05:row.kind==='zone'?2.65:4.5};
-  focusAnchor={xy:row.xy||row.areaXY,height:row.xy?sceneHeight[row.scene]||0:0};
+ selected=row.id;focusAnchor=null;selectedLandmark=row.landmark||null;renderDetail(row);
+ if(xyOk(row.xy)||xyOk(row.areaXY)||xyOk(row.landmark?.xy)){
+  const n={...cam,zoom:row.landmark?7:row.areaXY?3.05:row.kind==='zone'?2.65:4.5};
+  focusAnchor={xy:row.xy||row.areaXY||row.landmark.xy,height:row.xy?sceneHeight[row.scene]||0:row.landmark?.roof||0};
   animate(centred(n,focusAnchor));
  }
  for(const b of document.querySelectorAll('[data-city-id]'))b.setAttribute('aria-pressed',String(b.dataset.cityId===selected));
@@ -68,11 +93,12 @@ function renderDetail(row){
  if(row.directions?.length){const ol=el('ol');ol.append(...row.directions.map(s=>el('li',s)));nodes.push(ol);}
  if(row.kind==='pickups'){
   nodes.push(el('p',row.xy?'Exact reviewed city placement. The raised layer is illustrative, not a measured height.':
+   row.landmark?'The map frames the gazebo footprint and shows an illustrative roof. This is a landmark model, not an exact item pin.':
    row.areaXY?'The map zooms to the Wild Zone, not to a guessed pickup pin. The photo shows the actual spot.':
    'The gallery shows the spot. No exact city-map coordinate has been verified.'));
  }
  let actions=el('p');if(row.href)actions.append(link(row.href,row.linkText||'Open the full Atlas reference'));
- if(row.xy||row.areaXY){if(actions.childNodes.length)actions.append(' · ');actions.append(link('#city-view','See the map focus'));}
+ if(row.xy||row.areaXY||row.landmark){if(actions.childNodes.length)actions.append(' · ');actions.append(link('#city-view','See the map focus'));}
  if(actions.childNodes.length)nodes.push(actions);details.replaceChildren(...nodes);
 }
 function build(){
@@ -113,7 +139,7 @@ try{
  const zones=new Map(map.zones.map(z=>[z.number,z]));
  for(const item of pickups)records.push({id:item.id,kind:'pickups',name:item.name,xy:item.xy,scene:item.scene,area:item.floor,description:item.unlock,directions:item.directions,href:item.link,symbol:'●',badge:'Collectible #'+item.number});
  for(const [id,name,area,scene,zone,photo,description] of photoFinds)records.push({id,name,area,scene,description,kind:'pickups',
-  areaXY:zones.get(zone)?.xy,photo:'assets/atlas/collectibles/'+id+'/'+photo,href:'collectible-fieldbook.html#'+id,linkText:'Open original pickup photographs'});
+  areaXY:zones.get(zone)?.xy,landmark:gazebos[id],photo:'assets/atlas/collectibles/'+id+'/'+photo,href:'collectible-fieldbook.html#'+id,linkText:'Open original pickup photographs'});
  for(const z of map.zones)records.push({id:z.id,kind:'zone',name:z.name,area:z.district,xy:z.xy,href:z.link,badge:'Zone centre for orientation',symbol:String(z.number)});
  for(const a of map.holovators)records.push({id:a.id,kind:'lifts',name:a.name,area:a.area,xy:a.xy,description:a.directions,
   href:'atlas-explorer.html?place='+encodeURIComponent(a.id),badge:'Photographed approach area',symbol:'↑'});
@@ -148,7 +174,7 @@ try{
  by('city-coverage').textContent=pickups.length+' exact pickup pins · '+photoFinds.length+' photographed pickups in this preview. More appear only when their positions are verified.';
  build();
 }catch(e){status.textContent='Map references could not load. The existing interactive Atlas is still available.';}
-search.addEventListener('input',build);floorFilter.addEventListener('change',build);layer.addEventListener('change',()=>{selected=null;focusAnchor=null;details.replaceChildren(el('p','Choose a result to see the route, evidence and floor.'));build();});
+search.addEventListener('input',build);floorFilter.addEventListener('change',build);layer.addEventListener('change',()=>{selected=null;focusAnchor=null;selectedLandmark=null;details.replaceChildren(el('p','Choose a result to see the route, evidence and floor.'));build();});
 new ResizeObserver(()=>{size={width:view.clientWidth,height:view.clientHeight};if(focusAnchor)cam=centred(cam,focusAnchor);render();}).observe(view);
 document.querySelector('.bar').addEventListener('click',e=>{
  const button=e.target.closest('[data-action]');if(!button)return;
@@ -156,7 +182,7 @@ document.querySelector('.bar').addEventListener('click',e=>{
   case 'in':zoom(1.35);break;case 'out':zoom(1/1.35);break;
   case 'left':case 'right':{const next={...cam,yaw:cam.yaw+(button.dataset.action==='left'?-30:30)};animate(focusAnchor?centred(next,focusAnchor):next);break;}
   case 'tilt':{const next={...cam,tilt:!cam.tilt};button.setAttribute('aria-pressed',String(next.tilt));animate(focusAnchor?centred(next,focusAnchor):next);break;}
-  case 'reset':focusAnchor=null;animate({...initial});document.querySelector('[data-action=tilt]').setAttribute('aria-pressed','true');break;
+  case 'reset':focusAnchor=null;selectedLandmark=null;animate({...initial});document.querySelector('[data-action=tilt]').setAttribute('aria-pressed','true');break;
  }
 });
 view.addEventListener('keydown',e=>{

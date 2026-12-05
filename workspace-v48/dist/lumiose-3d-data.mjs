@@ -15,6 +15,7 @@ export const photoFinds = [
  ['wild-zone-20-prism-tower-southwest-full-restore','Full Restore','Wild Zone 20 · southwest tower base','ground',20,'approach.webp','Look at the bottom of the dark boulder next to the tree.'],
  ['vert-7-rare-candy-waterway','Rare Candy','Vert Sector 7 · Coulant Waterway','ground',null,'pickup-in-flower-bed.webp','Look for the flowerbed near the crossing by Café Cyclone.'],
  ['bleu-8-old-building-rare-candy','Rare Candy','Bleu Sector 8 · Old Building','indoor',null,'pickup-warehouse.webp','In Main Mission 20, check the aisle near the green chair between boxes and shelves.'],
+ ['vert-6-southwest-gazebo-roof-great-ball','Great Ball','Vert Sector 6 · southwest blue gazebo','roof',null,'approach.jpg','From the rooftop southeast of the gazebo, cross to the blue dome and check its centre. The full climb from the street is not shown.'],
  ['wz15-cafe-ultimo-rooftop-earth-power','TM052 Earth Power','Wild Zone 15 · Café Ultimo','roof',15,'map-close.jpg','Use the Hibernal Avenue Holovator that reopens after Side Mission 80. Follow the roof route and the web bridge.']
 ];
 export const sceneLabel = {ground:'Ground level',roof:'Rooftop',indoor:'Inside a building',underground:'Underground',scaffold:'Scaffolding',bridge:'Bridge'};
@@ -61,3 +62,9 @@ export const namedCentreSymbols = {
  bleu:{icon:7,photo:'assets/atlas/sector-context/20261126_160741.jpg'},
  vert:{icon:8,photo:'assets/atlas/sector-context/20261126_141757.jpg'}
 };
+
+// Orientation geometry only. Footprint measured on the Atlas map image;
+// eaves and apex heights are illustrative (map-scale units, not game heights).
+export const gazebos = {
+  'vert-6-southwest-gazebo-roof-great-ball':{xy:[1555,1346],radius:11,roof:27,eaves:14}
+ };

@@ -19,4 +19,4 @@ assert.equal(isOfficialPlacement({id:'item:20-66',eligible:true,xy:[1,1],scene:'
 assert.ok(fs.existsSync(dir+'/'+registeredStreetLabels['Jaune Street'].image));
 assert.equal(new Set(Object.values(namedCentreSymbols).map(x=>x.icon)).size,9);
 for(const {icon,photo} of Object.values(namedCentreSymbols)){assert.ok(centreSymbols[icon]);if(photo)assert.ok(fs.existsSync(dir+'/'+photo),photo);}
-console.log('48 sectors, 21 approach records, 9 center icons and 5 evidence routes; floor projection passed.');
+console.log('48 sectors, 21 approach records, 9 center icons and 6 evidence routes; floor projection passed.');
