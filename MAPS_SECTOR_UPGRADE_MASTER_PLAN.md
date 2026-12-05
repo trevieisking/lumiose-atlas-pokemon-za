@@ -218,6 +218,17 @@ Keep the existing guide directory as the public book-style A–Z index. It reads
 
 **Acceptance:** Starting from the South Boulevard gate, a reader can identify the correct ladder before going upstairs. Show the same ladder cue in the Wild Zone 10 item row, the numbered TM entry and the photo card. Keep the existing photo links and checkmarks; no new pin or retake.
 
+
+### Wild Zone 9: the ladder for Power-Up Punch and Protein
+
+**Checked 5 December 2026, 21:38 UTC · main `7512891462a48246a0acf202c58ff50acf62931f` · base game.** For the planned Wild Zone 9 written-route batch: the [Wild Zone 9 item list](workspace-v48/dist/items.html#zone-9) and [TM018 entry](workspace-v48/dist/items.html#tm-018) identify the roof but skip the ascent; Protein says its spot is unverified. The [five-photo card for find 023](workspace-v48/dist/collectible-fieldbook.html#magenta-5-power-up-punch-rooftop) verifies the TM pickup and shows the player west of Café Rouleau, but currently omits the ascent.
+
+**Proposed written clue:** Enter Wild Zone 9 through the southeast gate by Café Rouleau. Take the ladder on your right and check the pale parapet on the southwest part of the eastern roof for Power-Up Punch. If rocks block the approach, use Rock Smash. The Protein is a separate pickup on that same southwest part of the roof; the TM photo is not a Protein receipt.
+
+**Evidence:** [GameWith’s Japanese TM018 guide](https://gamewith.jp/pokemon-za/524684) and [Prenoca’s Japanese TM table](https://prenoca.com/games/pokemon-legends-z-a/data/technical-machines/) both say southeast gate, then right-hand ladder. [Gamepedia’s Japanese TM018 entry](https://gamepedia.jp/pokemon-legends-z-a/items/2631) mentions rocks on its approach. [Altissimo’s Wild Zone 9 field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/wild-zone-9.html) and [Pokémon-France’s French area survey](https://www.pokemon-france.com/guides/legendes-pokemon-z-a/zones-sauvages/) list the TM and Protein on the same roof. Trevor's images establish the TM landmark only. Source-checked, not a fresh gameplay test; no Glide prerequisite established.
+
+**Acceptance:** Keep the same southeast gate and ladder wording in the two item views and TM photo card. Distinguish the two items, keep their current IDs, and reuse Trevor’s existing five images. No pin, extra photo request, or replay.
+
 ### Alpha Fieldbook Pokémon links leave the Atlas
 
 **Verified 2026-12-01 12:44 UTC · revision `7587414619f1cc754cfb2774138b2ae2ec8ca72e` · source-level reproduction.** In [Alpha Fieldbook](workspace-v48/dist/alphas.html#fixed), 190 static species links (180 distinct targets) have `/?pokemon=…#pokedex` URLs. Pidgey under Zone 1 and Aerodactyl under Restored fossil Alphas reproduce it. With no base override, the leading slash resolves at the GitHub account root; Pidgey goes to `https://trevieisking.github.io/?pokemon=Pidgey#pokedex` rather than this Atlas edition. Use the existing [relative Pokédex URL helper](workspace-v48/dist/dex-navigation.mjs), e.g. `index.html?dex=lumiose&pokemon=Pidgey#pokedex`, and retain the appropriate regional Dex for Hyperspace species. **Acceptance:** Click Pidgey, Aerodactyl, Farfetch’d and one Hyperspace-only species in a fresh GitHub Pages tab. Each should remain under `/lumiose-atlas-pokemon-za/workspace-v48/dist/` and open the correct species and region. Check that the page no longer contains root-relative species links. No encounter or collection data change.
