@@ -24,3 +24,13 @@ export function projectCity([x,y],z,camera,size){
  const a=Math.sin(angle),b=Math.cos(angle), dx=x-960,dy=y-960,s=Math.min(size.width,size.height)*.96/1920*camera.zoom;
  return [size.width/2+camera.x+(dx*b-dy*a)*s,size.height/2+camera.y+((dx*a+dy*b)*Math.cos(pitch)-z*Math.sin(pitch))*s];
 }
+
+// Each future approval binds the exact Atlas placement ID and XY to a reviewed
+// publisher/in-game coordinate source. Do not put a generic city-map URL here.
+const approvedXY = Object.freeze({});
+export function isOfficialPlacement(record) {
+ if(record?.eligible!==true||!Object.hasOwn(approvedXY,record.id))return false;
+ const a=approvedXY[record.id];
+ return Array.isArray(record.xy)&&record.xy.length===2&&record.xy[0]===a.xy[0]&&record.xy[1]===a.xy[1]
+  &&record.scene===a.scene&&record.sources.some(s=>s.reference===a.source);
+}

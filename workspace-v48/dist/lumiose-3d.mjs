@@ -1,6 +1,6 @@
 import './items-data.js';
 import {buildCollectibleCatalog,buildCollectibleIndex} from './atlas-collectibles.mjs';
-import {centreSymbols,centres,photoFinds,sceneLabel,sceneHeight,projectCity} from './lumiose-3d-data.mjs';
+import {centreSymbols,centres,photoFinds,sceneLabel,sceneHeight,projectCity,isOfficialPlacement} from './lumiose-3d-data.mjs';
 const by=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
 const link=(href,text)=>{const node=el('a',text);node.href=href;return node;};
@@ -108,7 +108,7 @@ const get=async name=>{const r=await fetch(name);if(!r.ok)throw Error(name);retu
 try{
  const [map,register]=await Promise.all([get('atlas-explorer-data.json'),get('atlas-collectibles-data.json')]);
  const catalogue=buildCollectibleIndex(buildCollectibleCatalog(window.ATLAS_ITEM_EVIDENCE),register);
- const pickups=catalogue.filter(r=>r.eligible===true&&xyOk(r.xy));
+ const pickups=catalogue.filter(r=>isOfficialPlacement(r)&&xyOk(r.xy));
  const zones=new Map(map.zones.map(z=>[z.number,z]));
  for(const item of pickups)records.push({id:item.id,kind:'pickups',name:item.name,xy:item.xy,scene:item.scene,area:item.floor,description:item.unlock,directions:item.directions,href:item.link,symbol:'●',badge:'Collectible #'+item.number});
  for(const [id,name,area,scene,zone,photo,description] of photoFinds)records.push({id,name,area,scene,description,kind:'pickups',
