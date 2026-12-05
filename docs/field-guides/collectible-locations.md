@@ -2301,3 +2301,27 @@ Collectible find 133. Look along the narrow green roof strip that ends against t
 | [Neighbourhood map](../../assets/atlas/collectibles/hotel-z-northwest-narrow-green-roof-calcium/map-neighbourhood.jpg) | Places the player in the triangular building complex northwest of Hotel Z. | `1000036473.jpg` |
 | [Close map](../../assets/atlas/collectibles/hotel-z-northwest-narrow-green-roof-calcium/map-close.jpg) | Shows the player marker at the photographed roof; not a calibrated pin. | `1000036474.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-narrow-green-roof-calcium/pickup-confirmation.jpg) | In-game receipt confirms Calcium ×1. | `1000036475.jpg` |
+
+## Northwest of Hotel Z: blue-roof Heal Ball
+
+Collectible find 134. Look on the broad blue roof at the triangular building block northwest of Hotel Z. The red pickup beam is against the pale chimney base with dark pots, facing the building with two dormer windows. The final photo confirms Heal Ball ×1. This is separate from the Colorful Screw on the nearby grass-edged terrace (#132). The street-to-roof route is not shown.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Blue roof and chimney](../../assets/atlas/collectibles/hotel-z-northwest-blue-roof-heal-ball/approach.jpg) | Red pickup beam against the pale chimney base on the blue roof. | `1000036476.jpg` |
+| [City map](../../assets/atlas/collectibles/hotel-z-northwest-blue-roof-heal-ball/map-wide.jpg) | Shows the location in Lumiose relative to Hotel Z. | `1000036477.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/hotel-z-northwest-blue-roof-heal-ball/map-neighbourhood.jpg) | Places the rooftop northwest of Hotel Z in the triangular building area. | `1000036478.jpg` |
+| [Close map](../../assets/atlas/collectibles/hotel-z-northwest-blue-roof-heal-ball/map-close.jpg) | Shows the player at the photographed building complex; not a calibrated pin. | `1000036479.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-blue-roof-heal-ball/pickup-confirmation.jpg) | In-game receipt confirms Heal Ball ×1. | `1000036480.jpg` |
+
+## Northwest of Hotel Z: inner courtyard Hyper Potion
+
+Collectible find 135. Look down into the enclosed courtyard of the triangular block from the roof edge. The red beam is below, beside a shrub and long planter under lit windows, close to pink crystals on the wall. The final photo confirms Hyper Potion ×1 on the courtyard floor. This is not the Hyper Potion on the green roof immediately north of Hotel Z (#113). The photos show the courtyard and the view from above, not a required drop or a street entrance.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [View down to the courtyard](../../assets/atlas/collectibles/hotel-z-northwest-triangular-courtyard-hyper-potion/approach.jpg) | Red beam below the roof edge beside the shrub and wall windows. | `1000036481.jpg` |
+| [City map](../../assets/atlas/collectibles/hotel-z-northwest-triangular-courtyard-hyper-potion/map-wide.jpg) | Shows the location in Lumiose relative to Hotel Z. | `1000036482.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/hotel-z-northwest-triangular-courtyard-hyper-potion/map-neighbourhood.jpg) | Places the pickup inside the triangular block northwest of Hotel Z. | `1000036483.jpg` |
+| [Close map](../../assets/atlas/collectibles/hotel-z-northwest-triangular-courtyard-hyper-potion/map-close.jpg) | Shows the player at the photographed building complex; not a calibrated pin. | `1000036484.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-triangular-courtyard-hyper-potion/pickup-confirmation.jpg) | In-game receipt confirms Hyper Potion ×1 by the courtyard planter. | `1000036485.jpg` |
