@@ -2422,3 +2422,27 @@ Collectible find 143. Look beside the large dark dish on the curved edge of the 
 | [City map](../../assets/atlas/collectibles/vert-7-station-front-roof-dish-pearl-string/map-wide.jpg) | Shows the area near Station Front and Wild Zone 17. | `1000036527.jpg` |
 | [Neighbourhood map](../../assets/atlas/collectibles/vert-7-station-front-roof-dish-pearl-string/map-neighbourhood.jpg) | Places the pickup on the southern Vert Sector 7 building complex. | `1000036528.jpg` |
 | [Close map](../../assets/atlas/collectibles/vert-7-station-front-roof-dish-pearl-string/map-close.jpg) | Shows the player position at the building; not a calibrated pin. | `1000036529.jpg` |
+
+## Station Front: Poké Ball by the blue taxi rank
+
+Collectible find 144. Follow the station-side pavement northeast from the Pokémon Center to the row of parked blue taxis. Look against the pale stone frontage by the dark bench and square shrub planters, below the barred windows. The final photo confirms Poké Ball ×1. This is a street pickup, not one of the rooftop balls.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/station-front-blue-taxis-wall-poke-ball/approach.jpg) | Red beam on the pavement against the pale stone frontage beside the parked blue taxis. | `1000036530.jpg` |
+| [City map](../../assets/atlas/collectibles/station-front-blue-taxis-wall-poke-ball/map-wide.jpg) | Shows the area in Lumiose. | `1000036531.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/station-front-blue-taxis-wall-poke-ball/map-neighbourhood.jpg) | Places the pickup on the station side of the street southeast of Racine Construction. | `1000036532.jpg` |
+| [Close map](../../assets/atlas/collectibles/station-front-blue-taxis-wall-poke-ball/map-close.jpg) | Shows the in-game player marker; not a calibrated pin. | `1000036533.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/station-front-blue-taxis-wall-poke-ball/pickup-confirmation.jpg) | In-game receipt confirms Poké Ball ×1. | `1000036534.jpg` |
+
+## Station-side taxi rank: Antidote by the lamppost
+
+Collectible find 145. Continue along the station-side taxi frontage past the Poké Ball spot. Look at the foot of the black lamppost in front of the tall brown-framed windows and doorway, beside the row of rounded bollards. The final photo confirms Antidote ×1. The taxi attendant is a landmark, not a required interaction. This is separate from the Antidote near Restaurant Le Nah (#101).
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/racine-station-front-taxi-lamppost-antidote/approach.jpg) | Red beam on the pavement beside the lamppost, near the blue taxi and storefront. | `1000036535.jpg` |
+| [City map](../../assets/atlas/collectibles/racine-station-front-taxi-lamppost-antidote/map-wide.jpg) | Shows the area in Lumiose. | `1000036536.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/racine-station-front-taxi-lamppost-antidote/map-neighbourhood.jpg) | Places the Antidote farther along the station-side frontage, east-southeast of Racine Construction. | `1000036537.jpg` |
+| [Close map](../../assets/atlas/collectibles/racine-station-front-taxi-lamppost-antidote/map-close.jpg) | Shows the in-game player marker; not a calibrated pin. | `1000036538.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/racine-station-front-taxi-lamppost-antidote/pickup-confirmation.jpg) | In-game receipt confirms Antidote ×1. | `1000036539.jpg` |

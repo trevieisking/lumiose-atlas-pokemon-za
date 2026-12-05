@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 84,
+    "item": 86,
     "screw": 31,
     "access": 1,
-    "collectibleFinds": 143,
-    "photos": 702
+    "collectibleFinds": 145,
+    "photos": 712
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -11925,17 +11925,207 @@
           "description": "Shows the player position at the building; not a calibrated pin."
         }
       ]
+    },
+    {
+      "id": "station-front-blue-taxis-wall-poke-ball",
+      "fieldFind": 144,
+      "category": "item",
+      "name": "Poké Ball",
+      "title": "Station Front: Poké Ball by the blue taxi rank",
+      "location": "Station-side pavement southeast of Racine Construction, northeast of the Station Front Pokémon Center",
+      "level": "Street level against the stone façade",
+      "notes": "Follow the station-side pavement northeast from the Pokémon Center to the row of parked blue taxis. Look against the pale stone frontage by the dark bench and square shrub planters, below the barred windows. The final photo confirms Poké Ball ×1. This is a street pickup, not one of the rooftop balls.",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 144,
+          "originalFilename": "1000036530.jpg",
+          "sha256": "962a3ea90de90053e378a5e43230fcf767fceb171d6f3f220e5eba2c2e784b6a",
+          "gitBlob": "87253aae34c0bc3d26359313ad584cd71c30bffa",
+          "bytes": 626580,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/station-front-blue-taxis-wall-poke-ball/approach.jpg",
+          "role": "approach",
+          "label": "Pickup approach",
+          "description": "Red beam on the pavement against the pale stone frontage beside the parked blue taxis."
+        },
+        {
+          "fieldFind": 144,
+          "originalFilename": "1000036531.jpg",
+          "sha256": "522bc2492fabe242b74c58cfb524debab939bf494eb093f993444e0908e134b7",
+          "gitBlob": "adc84499ed5e1535010ac2860706da1d85e52363",
+          "bytes": 410006,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/station-front-blue-taxis-wall-poke-ball/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "Shows the area in Lumiose."
+        },
+        {
+          "fieldFind": 144,
+          "originalFilename": "1000036532.jpg",
+          "sha256": "22d1a486bd4c0abac4732b3450a8bd34a5b320d917373cb5785ff9379b542a72",
+          "gitBlob": "12515b38954bc61b551638b903d78ab4b730070f",
+          "bytes": 414716,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/station-front-blue-taxis-wall-poke-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Places the pickup on the station side of the street southeast of Racine Construction."
+        },
+        {
+          "fieldFind": 144,
+          "originalFilename": "1000036533.jpg",
+          "sha256": "aa3e8ecdea59eadf29a4c0c453e25abe65a6bad55d2c211a07fbb80d4c046ae8",
+          "gitBlob": "6790086bc4be6c34157c215237c8c6f56a75f097",
+          "bytes": 326591,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/station-front-blue-taxis-wall-poke-ball/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Shows the in-game player marker; not a calibrated pin."
+        },
+        {
+          "fieldFind": 144,
+          "originalFilename": "1000036534.jpg",
+          "sha256": "75371b0b00c1bb1ff68f3d4e770b6042ccddafbc9e65143d438817ac7fc39a12",
+          "gitBlob": "80acb42be8adf45ffe918be1022052af651e3d82",
+          "bytes": 484840,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/station-front-blue-taxis-wall-poke-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt confirms Poké Ball ×1."
+        }
+      ]
+    },
+    {
+      "id": "racine-station-front-taxi-lamppost-antidote",
+      "fieldFind": 145,
+      "category": "item",
+      "name": "Antidote",
+      "title": "Station-side taxi rank: Antidote by the lamppost",
+      "location": "Outer station-side pavement east-southeast of Racine Construction, farther northeast along the frontage than the taxi-rank Poké Ball",
+      "level": "Street level beside the black lamppost",
+      "notes": "Continue along the station-side taxi frontage past the Poké Ball spot. Look at the foot of the black lamppost in front of the tall brown-framed windows and doorway, beside the row of rounded bollards. The final photo confirms Antidote ×1. The taxi attendant is a landmark, not a required interaction. This is separate from the Antidote near Restaurant Le Nah (#101).",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 145,
+          "originalFilename": "1000036535.jpg",
+          "sha256": "ab8ae03a0c5178c6b06ce978ec6f7bda583ca4ba339e3dafce14e1986bbb884f",
+          "gitBlob": "9a0eeef55f663d5bfcd6852e72542ea26e85b07c",
+          "bytes": 697729,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/racine-station-front-taxi-lamppost-antidote/approach.jpg",
+          "role": "approach",
+          "label": "Pickup approach",
+          "description": "Red beam on the pavement beside the lamppost, near the blue taxi and storefront."
+        },
+        {
+          "fieldFind": 145,
+          "originalFilename": "1000036536.jpg",
+          "sha256": "85e50a684f88c0fd42fcb9948d0f2ff35af0696b54a0b47875ee8aefa2ad215f",
+          "gitBlob": "d49e74d6aadebdec7fe9c12ba56a1ebd46191759",
+          "bytes": 413955,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/racine-station-front-taxi-lamppost-antidote/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "Shows the area in Lumiose."
+        },
+        {
+          "fieldFind": 145,
+          "originalFilename": "1000036537.jpg",
+          "sha256": "07cddefa2edb1fed058b8d1caeb253b8959bc19d51f5a4741754abb156319a32",
+          "gitBlob": "fdb88f6f11ccd3dd05126bb9a2cda60955547a32",
+          "bytes": 397221,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/racine-station-front-taxi-lamppost-antidote/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Places the Antidote farther along the station-side frontage, east-southeast of Racine Construction."
+        },
+        {
+          "fieldFind": 145,
+          "originalFilename": "1000036538.jpg",
+          "sha256": "eef598cfc1cc31f678a5533fb787e9442798b933203d64ef9803ab91622dc8ca",
+          "gitBlob": "98751f58cbb23b1affd8b0d010a5a52c0cb617d2",
+          "bytes": 311461,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/racine-station-front-taxi-lamppost-antidote/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Shows the in-game player marker; not a calibrated pin."
+        },
+        {
+          "fieldFind": 145,
+          "originalFilename": "1000036539.jpg",
+          "sha256": "029a806a75c779375e865778e368a55660b2865669479422a4c1b520d0aae1ae",
+          "gitBlob": "3d3defb8ee6f403ad3ad51aaf3dd6f82e8745fb5",
+          "bytes": 496840,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/racine-station-front-taxi-lamppost-antidote/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt confirms Antidote ×1."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      142,
-      143
+      144,
+      145
     ],
-    "photos": 9,
-    "verifiedOriginalGitBlobMatches": 9,
+    "photos": 10,
+    "verifiedOriginalGitBlobMatches": 10,
     "sourcePRRemainsOpen": true,
-    "previousHead": "ccf25f728c3820b3d7311a0b3d6fff60be527efb"
+    "previousHead": "5d7f6ce0f94d7c7ffebc2ecf6ea0401da75a2810"
   }
 }
