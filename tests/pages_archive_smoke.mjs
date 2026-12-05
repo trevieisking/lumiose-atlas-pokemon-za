@@ -308,11 +308,11 @@ try {
       ["TM103","wild-zone-1-work-up-rooftop-terrace"],["Swift","wild-zone-2-swift-central-island"],
       ["TM 027","wild-zone-2-swift-central-island"]]) {
       await fieldSearch.fill(query);
-      const link = page.getByRole("link",{name:/Photo directions/});
+      const link = page.locator("#field-item-zones").getByRole("link",{name:/Photo directions/});
       assert.equal(await link.count(),1);
       assert.equal(await link.getAttribute("href"),"collectible-fieldbook.html#"+anchor);
     }
-    await page.getByRole("link",{name:/Photo directions/}).click();
+    await page.locator("#field-item-zones").getByRole("link",{name:/Photo directions/}).click();
     assert.equal(new URL(page.url()).hash, "#wild-zone-2-swift-central-island");
     await page.evaluate(() => {
       localStorage.setItem("lumiose-atlas-side-progress",'["23","EX3"]');
