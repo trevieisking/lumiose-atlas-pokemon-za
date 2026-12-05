@@ -2187,3 +2187,28 @@ Collectible find 124. Look for the blue chain-link battle court southeast of Caf
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-9-fenced-battle-court-poke-ball/map-neighbourhood.jpg) | The court is southeast of Café Classe and northwest of Hotel Z. | `1000036430.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-9-fenced-battle-court-poke-ball/map-close.jpg) | The close view locates the player by the court at the north end of the Vert Sector 9 area. | `1000036431.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-9-fenced-battle-court-poke-ball/pickup-confirmation.jpg) | The game confirms Poké Ball ×1 at the court fence corner. | `1000036432.jpg` |
+
+## Poké Ball — tree at the foot of the scaffold northwest of Hotel Z
+
+Collectible find 125. Northwest of Hotel Z, find the blue-edged scaffold in the grassy pocket. At the foot of the short metal stairs, look beside the tree trunk on the grass. Collect Poké Ball ×1 here before climbing. The shared approach photo shows other red pickup beams higher up on the scaffold; they are not this one.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Shared ground-level scaffold view](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/shared-scaffold-start.jpg) | Blue-edged scaffold, tree and stairs; the ground pickup beam stands next to the tree. | `1000036433.jpg` |
+| [Map wide](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/map-wide.jpg) | City map shows the area north of Wild Zone 1. | `1000036434.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/map-neighbourhood.jpg) | Grassy block northwest of Hotel Z and around the Vert 8/9 side. | `1000036435.jpg` |
+| [Map close](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/map-close.jpg) | Player mark is close to the courtyard trees, across the street from Hotel Z. | `1000036436.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/pickup-confirmation.jpg) | Poké Ball ×1 appears beside the tree and scaffold stairs. | `1000036437.jpg` |
+
+## Exp. Candy S — raised scaffold platform northwest of Hotel Z
+
+Collectible find 126. Start at the same tree and blue-edged scaffold. Use the visible metal stairs and connected platforms to work upward. The Exp. Candy S pickup is on a raised platform beside the outer edge, facing the pale building across the lane. The last photo confirms Exp. Candy S ×1. This is not the item at the tree, and the images do not establish that it is the scaffold’s highest pickup.
+
+[Shared scaffold starting photo](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/shared-scaffold-start.jpg) (original stored once with find 125).
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Map wide](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-exp-candy-s/map-wide.jpg) | City view of the scaffold area northwest of Hotel Z. | `1000036438.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-exp-candy-s/map-neighbourhood.jpg) | The view places the player in the same grassy block as the tree pickup. | `1000036439.jpg` |
+| [Map close](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-exp-candy-s/map-close.jpg) | The close map shows the position within the block but not the level. | `1000036440.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-exp-candy-s/pickup-confirmation.jpg) | Exp. Candy S ×1 appears while standing at the edge of an elevated platform. | `1000036441.jpg` |

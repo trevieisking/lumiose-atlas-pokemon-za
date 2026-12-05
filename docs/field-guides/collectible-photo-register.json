@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 66,
+    "item": 68,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 124,
-    "photos": 610
+    "collectibleFinds": 126,
+    "photos": 619
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -10130,17 +10130,199 @@
           "description": "The game confirms Poké Ball ×1 at the court fence corner."
         }
       ]
+    },
+    {
+      "id": "hotel-z-northwest-scaffold-tree-poke-ball",
+      "fieldFind": 125,
+      "category": "item",
+      "name": "Poké Ball",
+      "title": "Poké Ball — tree at the foot of the scaffold northwest of Hotel Z",
+      "location": "Grassy pocket northwest of Hotel Z, on the Vert Sectors 8/9 side",
+      "level": "Ground level",
+      "notes": "Northwest of Hotel Z, find the blue-edged scaffold in the grassy pocket. At the foot of the short metal stairs, look beside the tree trunk on the grass. Collect Poké Ball ×1 here before climbing. The shared approach photo shows other red pickup beams higher up on the scaffold; they are not this one.",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 125,
+          "originalFilename": "1000036433.jpg",
+          "sha256": "881ab5d996228156cd092fb8cad064a35d4e1ca16a84a8a01e1029633105c2f5",
+          "gitBlob": "f6c9138602e231a87731de67f65cf965d6666b9d",
+          "bytes": 675603,
+          "dimensions": [
+            2048,
+            1123
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/shared-scaffold-start.jpg",
+          "role": "approach",
+          "label": "Shared ground-level scaffold view",
+          "description": "Blue-edged scaffold, tree and stairs; the ground pickup beam stands next to the tree."
+        },
+        {
+          "fieldFind": 125,
+          "originalFilename": "1000036434.jpg",
+          "sha256": "7152f16ad808a44cc542b8375d213abe17c3e20389ae812aac958d5f52abe106",
+          "gitBlob": "c31a6d0c68bdb8029438a199a8b292534f50196e",
+          "bytes": 482389,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map shows the area north of Wild Zone 1."
+        },
+        {
+          "fieldFind": 125,
+          "originalFilename": "1000036435.jpg",
+          "sha256": "bfb652416d9325fec494fc73b1219fcf4ecf86367b3011945a39580efec252a0",
+          "gitBlob": "d2c88ff336dcafc72a475215356386f4c845943e",
+          "bytes": 520125,
+          "dimensions": [
+            2048,
+            1107
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Grassy block northwest of Hotel Z and around the Vert 8/9 side."
+        },
+        {
+          "fieldFind": 125,
+          "originalFilename": "1000036436.jpg",
+          "sha256": "55422566d14a14b1aebaf422d8c55013d2859cb2b86be8f32df355003a049375",
+          "gitBlob": "d55a98097bfc9be7ce2f872c1648727337bf79a2",
+          "bytes": 385813,
+          "dimensions": [
+            2048,
+            1122
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Player mark is close to the courtyard trees, across the street from Hotel Z."
+        },
+        {
+          "fieldFind": 125,
+          "originalFilename": "1000036437.jpg",
+          "sha256": "27c1331e391bb29c810ec6b3349831e3c8c5e7fc500eb6de3f020b7abaedb4b1",
+          "gitBlob": "815de2bf0c64c52ef0ff099b18b5511a3f4f60ca",
+          "bytes": 687099,
+          "dimensions": [
+            2048,
+            1112
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "Poké Ball ×1 appears beside the tree and scaffold stairs."
+        }
+      ]
+    },
+    {
+      "id": "hotel-z-northwest-scaffold-exp-candy-s",
+      "fieldFind": 126,
+      "category": "item",
+      "name": "Exp. Candy S",
+      "title": "Exp. Candy S — raised scaffold platform northwest of Hotel Z",
+      "location": "Same grassy scaffold pocket northwest of Hotel Z as the Poké Ball",
+      "level": "Raised scaffold platform",
+      "notes": "Start at the same tree and blue-edged scaffold. Use the visible metal stairs and connected platforms to work upward. The Exp. Candy S pickup is on a raised platform beside the outer edge, facing the pale building across the lane. The last photo confirms Exp. Candy S ×1. This is not the item at the tree, and the images do not establish that it is the scaffold’s highest pickup.",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 126,
+          "originalFilename": "1000036438.jpg",
+          "sha256": "35af6da059e73c06b79ce6c61ad8066392b1ad83a3f6c51a74276dca3622a705",
+          "gitBlob": "33cc49c155a56679cc20cb92e25996dac4a9005e",
+          "bytes": 488896,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-exp-candy-s/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City view of the scaffold area northwest of Hotel Z."
+        },
+        {
+          "fieldFind": 126,
+          "originalFilename": "1000036439.jpg",
+          "sha256": "7078294273a3209f35e4c3c6e69dac8f9fd77ba9516209b22680f3ba150f5582",
+          "gitBlob": "43f190cd2f897b9dd24f27a89f5dcc24002c51ee",
+          "bytes": 552502,
+          "dimensions": [
+            2048,
+            1174
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-exp-candy-s/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "The view places the player in the same grassy block as the tree pickup."
+        },
+        {
+          "fieldFind": 126,
+          "originalFilename": "1000036440.jpg",
+          "sha256": "df539c8bf5343a480df009605b2ac85bda6d349bf986ef10c28980b03bce64e7",
+          "gitBlob": "6cc5cd323bcc0d08010cce782aad01d1e4a26edb",
+          "bytes": 409393,
+          "dimensions": [
+            2048,
+            1169
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-exp-candy-s/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "The close map shows the position within the block but not the level."
+        },
+        {
+          "fieldFind": 126,
+          "originalFilename": "1000036441.jpg",
+          "sha256": "a32558b158c4139893d44d47045f608cec3d8975b2d440fdfad73a1867d275c4",
+          "gitBlob": "6481e77738a582e8a5e6bf662e343cb282fe18de",
+          "bytes": 645029,
+          "dimensions": [
+            2048,
+            1127
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-exp-candy-s/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "Exp. Candy S ×1 appears while standing at the edge of an elevated platform."
+        }
+      ],
+      "sharedApproachPhotos": [
+        {
+          "fieldFind": 125,
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/shared-scaffold-start.jpg",
+          "originalFilename": "1000036433.jpg",
+          "label": "Shared scaffold starting photo"
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      124,
-      124
+      125,
+      126
     ],
-    "photos": 5,
-    "verifiedOriginalGitBlobMatches": 5,
+    "photos": 9,
+    "verifiedOriginalGitBlobMatches": 9,
     "sourcePRRemainsOpen": true,
-    "previousHead": "14d613a412523c0b2e8a811c0c9ef649287986d2"
+    "previousHead": "140202241628ec52f40bc5e6ff3ebd05c0cb1760"
   }
 }
