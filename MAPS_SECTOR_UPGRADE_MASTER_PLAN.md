@@ -1,5 +1,11 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 5 December — Walkthrough opens the right pickup lists (v105)
+
+Mission 42 now opens the Wild Zone 20 item list directly; the same misdirecting link was corrected on all 42 standalone cards. Numbered Wild Zones link to each listed area's pickups; Missions 19, 20 and 37 point to the right sewer list, pickup galleries or existing scaffold list. Cards without an established area list explicitly offer the general list. Existing maps, photos, Read Aloud and checkmark state were not changed. Preview checked Mission 42’s click and Back navigation, and exact-head phone and desktop tests checked the link and saved pickup state. Photo intake PR #226 remains open.
+
+[PR #302](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/302) exact head `fe246bd95cc8378a6ce22a6a54adf787d7466f4c` passed [CI 47540622627](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47540622627), merged at `6611659c01c74be5b3cab9cc460a4f4a8e04ebe3`, and deployed in [GitHub Pages run 47541143896](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47541143896). Native v105 deployed from `1dea82fe1eeb5b436cf3673aa7e5e6e752c17d09` as `appgdep_6b143929a6f08191aaf71fb733cab71a`; rollback v104.
+
 ## 5 December — Trev’s optional Nihil Light boss tip (v104)
 
 The Boss Guide now explains Zygardite, Core Enforcer, the half-HP Complete Forme trigger and the ready Mega gauge. The five existing Heatran copies include the same activation cue, with Ground still the recommended counter. The tip links to the Zygarde catch card. Preview showed Read Aloud starting and offering Pause and Stop. No progress, pinned locations, original images, or Main Mission 37 changes. Photo intake PR #226 remains open.
