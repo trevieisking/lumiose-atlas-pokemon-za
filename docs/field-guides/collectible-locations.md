@@ -2510,3 +2510,31 @@ Collectible find 150. Go below the crossing between Vert Sectors 7 and 6, near t
 | [Neighbourhood map](../../assets/atlas/collectibles/vert-7-6-coulant-bridge-stone-corner-pearl/map-neighbourhood.jpg) | Lower passage beneath the bridge at the northeast side of Wild Zone 17, between Vert Sectors 7 and 6. | `1000036562.jpg` |
 | [Close map](../../assets/atlas/collectibles/vert-7-6-coulant-bridge-stone-corner-pearl/map-close.jpg) | Shows the player position at the pickup area; not a calibrated pin. | `1000036563.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-7-6-coulant-bridge-stone-corner-pearl/pickup-confirmation.jpg) | In-game receipt confirms Pearl ×1. | `1000036564.jpg` |
+
+## Station Front: Poké Ball across from Café Introversion
+
+Collectible find 151. On Station Front, cross to the station side opposite Café Introversion. Look at the base of the corner building below its tall, lit, cross-braced windows, near the lamppost and grassy lane. The final photo confirms Poké Ball ×1. This is southwest of the station marker and separate from the taxi-rank Poké Ball (#144).
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/station-front-cafe-introversion-corner-poke-ball/approach.jpg) | Red beam against the corner façade below the lit windows. | `1000036565.jpg` |
+| [City map](../../assets/atlas/collectibles/station-front-cafe-introversion-corner-poke-ball/map-wide.jpg) | Shows the pickup area in Lumiose. | `1000036566.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/station-front-cafe-introversion-corner-poke-ball/map-neighbourhood.jpg) | Station-side pavement across from Café Introversion, southwest of Gare de Lumiose. | `1000036567.jpg` |
+| [Close map](../../assets/atlas/collectibles/station-front-cafe-introversion-corner-poke-ball/map-close.jpg) | Shows the player position at the pickup area; not a calibrated pin. | `1000036568.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/station-front-cafe-introversion-corner-poke-ball/pickup-confirmation.jpg) | In-game receipt confirms Poké Ball ×1. | `1000036569.jpg` |
+
+## Vert Sector 5: Water Stone across the ice bridge
+
+Collectible find 152. Down at the water in southeast Vert Sector 5, look for the short gap opposite the cobbled landing with the red beam against the stone wall. Cross on the ice bridge shown in the approach photo and collect the Water Stone on the far landing, not on the ice itself. The last photo confirms Water Stone ×1. The photos show the bridge already formed; they do not show the move that created it.
+
+[Field source](https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/evo-items.html)
+
+[Field source](https://www.gamerguides.com/pokemon-legends-z-a/database/items/other-items/water-stone/)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/vert-5-coulant-ice-bridge-water-stone/approach.jpg) | Ice bridge spans the water to the lower stone landing holding the red pickup beam. | `1000036570.jpg` |
+| [City map](../../assets/atlas/collectibles/vert-5-coulant-ice-bridge-water-stone/map-wide.jpg) | Shows the pickup area in Lumiose. | `1000036571.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/vert-5-coulant-ice-bridge-water-stone/map-neighbourhood.jpg) | Lower waterside alley on the southeast edge of Vert Sector 5, west of Vert Street and across from Wild Zone 17. | `1000036572.jpg` |
+| [Close map](../../assets/atlas/collectibles/vert-5-coulant-ice-bridge-water-stone/map-close.jpg) | Shows the player position at the pickup area; not a calibrated pin. | `1000036573.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-5-coulant-ice-bridge-water-stone/pickup-confirmation.jpg) | In-game receipt confirms Water Stone ×1. | `1000036574.jpg` |

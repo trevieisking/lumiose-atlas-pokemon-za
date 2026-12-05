@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 91,
+    "item": 93,
     "screw": 31,
     "access": 1,
-    "collectibleFinds": 150,
-    "photos": 737
+    "collectibleFinds": 152,
+    "photos": 747
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -12602,17 +12602,217 @@
           "description": "In-game receipt confirms Pearl ×1."
         }
       ]
+    },
+    {
+      "id": "station-front-cafe-introversion-corner-poke-ball",
+      "name": "Poké Ball",
+      "title": "Station Front: Poké Ball across from Café Introversion",
+      "location": "Station-side pavement across from Café Introversion, southwest of Gare de Lumiose",
+      "level": "Street level beside the corner building",
+      "notes": "On Station Front, cross to the station side opposite Café Introversion. Look at the base of the corner building below its tall, lit, cross-braced windows, near the lamppost and grassy lane. The final photo confirms Poké Ball ×1. This is southwest of the station marker and separate from the taxi-rank Poké Ball (#144).",
+      "fieldFind": 151,
+      "category": "item",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 151,
+          "originalFilename": "1000036565.jpg",
+          "sha256": "88765e8800b0a19c776b67db4ca60af3fbff35c84e5ce5ff8fe7fb279f1026fa",
+          "gitBlob": "b031e8961f9d22a39f995d29242d6d71e184d4c9",
+          "bytes": 675112,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/station-front-cafe-introversion-corner-poke-ball/approach.jpg",
+          "role": "approach",
+          "label": "Pickup approach",
+          "description": "Red beam against the corner façade below the lit windows."
+        },
+        {
+          "fieldFind": 151,
+          "originalFilename": "1000036566.jpg",
+          "sha256": "c54eaa654313c9b1f88c9f3031949895c72f5a8211498dadaa1bd7d6600302ed",
+          "gitBlob": "27589ec1b7f4ba9cebfa6a532016e7b9502a90ff",
+          "bytes": 460264,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/station-front-cafe-introversion-corner-poke-ball/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "Shows the pickup area in Lumiose."
+        },
+        {
+          "fieldFind": 151,
+          "originalFilename": "1000036567.jpg",
+          "sha256": "27edb504a03c3b61ece4e4bc02400dca3d0142abb0ac31dd0e23f9ab9d4cb74f",
+          "gitBlob": "db1309cd5b4dec959688307b7603a0758cd5fcf6",
+          "bytes": 385676,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/station-front-cafe-introversion-corner-poke-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Station-side pavement across from Café Introversion, southwest of Gare de Lumiose."
+        },
+        {
+          "fieldFind": 151,
+          "originalFilename": "1000036568.jpg",
+          "sha256": "2aaece3be5ab054e5c332d0b546d5b480bee50736ac8d6d767dd62767ba26506",
+          "gitBlob": "27fbafaad25813154f965375770a2658dd59990a",
+          "bytes": 339677,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/station-front-cafe-introversion-corner-poke-ball/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Shows the player position at the pickup area; not a calibrated pin."
+        },
+        {
+          "fieldFind": 151,
+          "originalFilename": "1000036569.jpg",
+          "sha256": "f5b7c2335b30b577d908e55225536d9d7f521f2c0c32c7d6bcfe22fa646aff05",
+          "gitBlob": "5b7ef1c61445931a53d089821803284859b9c966",
+          "bytes": 431613,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/station-front-cafe-introversion-corner-poke-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt confirms Poké Ball ×1."
+        }
+      ]
+    },
+    {
+      "id": "vert-5-coulant-ice-bridge-water-stone",
+      "name": "Water Stone",
+      "title": "Vert Sector 5: Water Stone across the ice bridge",
+      "location": "Lower waterside alley on the southeast edge of Vert Sector 5, west of Vert Street and across from Wild Zone 17",
+      "level": "Lower cobbled landing across the water, against the stone wall",
+      "notes": "Down at the water in southeast Vert Sector 5, look for the short gap opposite the cobbled landing with the red beam against the stone wall. Cross on the ice bridge shown in the approach photo and collect the Water Stone on the far landing, not on the ice itself. The last photo confirms Water Stone ×1. The photos show the bridge already formed; they do not show the move that created it.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/evo-items.html",
+          "note": "Played survey lists Water Stone in the southeast Vert Sector 5 waterside alley."
+        },
+        {
+          "url": "https://www.gamerguides.com/pokemon-legends-z-a/database/items/other-items/water-stone/",
+          "note": "Interactive pickup survey describes an ice-bridge route; Trevor's photo shows this crossing in place."
+        }
+      ],
+      "fieldFind": 152,
+      "category": "item",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 152,
+          "originalFilename": "1000036570.jpg",
+          "sha256": "33612ccc258b9b3eb8de75ebebea2dfc2fadebf983e5ce52df6a9dcddc041e33",
+          "gitBlob": "ec5fbbd1be8049012f29b3309bf5810f7ba41acd",
+          "bytes": 610581,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-5-coulant-ice-bridge-water-stone/approach.jpg",
+          "role": "approach",
+          "label": "Pickup approach",
+          "description": "Ice bridge spans the water to the lower stone landing holding the red pickup beam."
+        },
+        {
+          "fieldFind": 152,
+          "originalFilename": "1000036571.jpg",
+          "sha256": "b6d0cd2791af34a910c949fe8467a023fb3eb3e92123a206d4faf9a97974be11",
+          "gitBlob": "ee5720770c976e9344dfcd6a0feb0ab0b7833520",
+          "bytes": 500443,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-5-coulant-ice-bridge-water-stone/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "Shows the pickup area in Lumiose."
+        },
+        {
+          "fieldFind": 152,
+          "originalFilename": "1000036572.jpg",
+          "sha256": "dcbaaa50593279290be537d93fa85aa65ab2301105e73ee4ad88bb6e50cf5fe3",
+          "gitBlob": "d324f161e799e6a8be325de2c97cb8383dbf5106",
+          "bytes": 536824,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-5-coulant-ice-bridge-water-stone/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Lower waterside alley on the southeast edge of Vert Sector 5, west of Vert Street and across from Wild Zone 17."
+        },
+        {
+          "fieldFind": 152,
+          "originalFilename": "1000036573.jpg",
+          "sha256": "c63f1ceea22543fb96802f8cdab87b7e4de7be429a009663a1b0841bb72d61aa",
+          "gitBlob": "1ab8fd24025f6e957ea33170bc9f8cf27beaa8fd",
+          "bytes": 424659,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-5-coulant-ice-bridge-water-stone/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Shows the player position at the pickup area; not a calibrated pin."
+        },
+        {
+          "fieldFind": 152,
+          "originalFilename": "1000036574.jpg",
+          "sha256": "0f02b1f2df4a521da241b89b77acad5bc8f4d3a28838b5cb6d9450b1f177415f",
+          "gitBlob": "3f8a2cc189c74acd1c49b0a6d3d2e91becf0c44d",
+          "bytes": 661139,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-5-coulant-ice-bridge-water-stone/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt confirms Water Stone ×1."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      149,
-      150
+      151,
+      152
     ],
     "photos": 10,
     "verifiedOriginalGitBlobMatches": 10,
     "sourcePRRemainsOpen": true,
-    "previousHead": "bf48615402edec3608c77e3e6f4251818c355dab"
+    "previousHead": "d4aed947a0e58f097482b15ed355fa18398ee952"
   }
 }
