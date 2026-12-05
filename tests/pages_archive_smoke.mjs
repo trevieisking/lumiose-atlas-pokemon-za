@@ -1,4 +1,5 @@
 import './atlas_dex_search.mjs';
+import './atlas_calculators_unit.mjs';
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { spawn } from "node:child_process";
@@ -60,6 +61,27 @@ try {
         cancel() {}, addEventListener() {}, removeEventListener() {},
       }});
     });
+    // Calculators are intentionally read-only with respect to the saved guide.
+    await page.goto(v48 + "shiny-hunting.html#shiny-odds-calculator");
+    const hunt = page.locator("#shiny-odds-calculator");
+    await hunt.locator("[data-spawns]").fill("1000");
+    assert.equal(await hunt.locator("[data-shiny-chance]").innerText(),"21.66%");
+    await hunt.locator("[data-shiny-charm]").check();
+    assert.equal(await hunt.locator("[data-shiny-chance]").innerText(),"62.34%");
+    assert.ok(await hunt.locator("[data-shiny-per]").isVisible());
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
+    await page.goto(v48 + "index.html#berries");
+    const basket = page.locator("#berry-shopping-calculator");
+    await basket.getByRole("button",{name:"Load Side Mission 112"}).click();
+    assert.equal(await basket.locator("[data-berry-total]").innerText(),"₽3,600");
+    await basket.locator("[data-in-bag]").first().fill("8");
+    assert.equal(await basket.locator("[data-berry-total]").innerText(),"₽2,960");
+    assert.equal(await basket.locator("[data-berry-shopping] a").count(),3);
+    await basket.getByRole("button",{name:"Clear list"}).click();
+    assert.equal(await basket.locator("[data-berry-total]").innerText(),"₽0");
+    assert.ok(await page.locator("#donutLab").isVisible());
+    assert.ok(await basket.evaluate(node=>node.scrollWidth<=node.clientWidth+1));
+    assert.equal(await snap(),before);
     await page.goto(base + "guide.html");
     await page.getByRole("link", {name:/Full Atlas v48 guide/}).click();
     assert.ok(page.url().startsWith(v48));

@@ -1,0 +1,7 @@
+# Atlas calculator release
+
+This first batch adds a regular-berry shopping basket within the Ultimate Berry Book, and a shiny hunt odds calculator within Shiny Hunting. No changes to the existing Berry Book lookup, donut planner, Checklists, Read Aloud engine, feedback or assets. Calculator entries are not persisted. No external services.
+
+- The Mission 112 preset is 20 Cheri, 5 Tamato and 5 Occa, corroborated by [the played mission guide](https://www.thonky.com/pokemon-legends-z-a/side-mission-112-exploring-the-scents-of-spritzee). [Played stall survey](https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/berry-stalls.html) and [Wild Zone 8 stall table](https://www.serebii.net/pokearth/lumiosecity/wildzone8.shtml) support the listed prices and separate offers. Cost from empty: ₽3,600. With eight Cheri in bag: ₽2,960. Duplicated lines for a berry do not claim the same bag stock twice. Hyper Berries excluded.
+- [Game-derived shiny rates](https://rotomlabs.net/legends-z-a/shiny-rates): one roll out of 4,096, or four independent rolls with Shiny Charm. Show the chance of at least one shiny across fresh spawns, not already-rendered encounters counted again, plus the earliest number of checks reaching 50%, 90%, and 95%. No guarantees; no Hyperspace or scripted spawns modelled.
+- Check direct links, controls and narrow layout on phone and desktop. Existing save/navigation suite remains a release requirement.
