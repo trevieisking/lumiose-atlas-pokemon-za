@@ -88,11 +88,14 @@ try {
       await controls.waitFor({state:"visible"});
       assert.equal(await fieldNotes.locator(":scope > div").count(), 1);
       const play = controls.getByRole("button", {name:"Read Aloud",exact:true});
-      await play.scrollIntoViewIfNeeded();
-      assert.equal(await play.evaluate(node => {
+      // Bring the control clear of the fixed phone toolbar before testing the hit target.
+      await play.evaluate(node => node.scrollIntoView({block:"center", inline:"nearest", behavior:"instant"}));
+      const target = await play.evaluate(node => {
         const b = node.getBoundingClientRect();
-        return node.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2));
-      }), true, name + " tracker Read Aloud must receive pointer input");
+        const hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+        return {ok:node.contains(hit), hit:hit?.className, top:b.top, bottom:b.bottom, screen:innerHeight};
+      });
+      assert.ok(target.ok, name + " tracker Read Aloud must receive pointer input: " + JSON.stringify(target));
       const mark = tracker.getByRole("checkbox", {name:"Mark side mission 33 complete"});
       const beforeMark = await mark.isChecked();
       await play.click();
