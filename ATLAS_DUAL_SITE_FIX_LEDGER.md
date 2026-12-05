@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 5 December — Wild Zone 20 photographed pickup sweep (v112)
+
+Nine fixed pickups now have approach, close-map and in-game receipt views. Full Restore is confirmed beside the southwest tree and boulder and appended as key `20-66`; the previous 66 keys remain unchanged. The 56 random drops are separate from fixed pickups and L’s Zygarde Cube gift. The ordinary Poké Ball keeps key `20-63` as an unverified record, is not required for the photo sweep, and has no pin. Trevor checked the east side without finding it. [The Japanese item guide](https://gamepedia.jp/pokemon-legends-z-a/items/2286) gives the approximate east-centre clue but no confirmed receipt; the screenshot with a gold beam by containers on GameWith is Draco Meteor, not that ball. [Japanese Full Restore field notes](https://gamepedia.jp/pokemon-legends-z-a/items/2305) and [the mapped tree-and-boulder location](https://www.gamerguides.com/pokemon-legends-z-a/database/items/medicines/full-restore) corroborate Trevor’s pickup. No need to re-sweep the existing save.
+
+PR #309 reviewed head `258ea3d516e299e8333f51c75c0f48d6aaa99e08`, green phone/desktop run 47571443031, squash `a1e236f8334c9e6587de2e0e18b10ac77e1d38c8`. Original public Site v112 is live (source `329c3d983ed76af0b8edddf1157cf624359f165a`, deployment `appgdep_6b1483b242408191b3def1ca05cd5a5c`, rollback v111). GitHub Pages deployment separate and not yet verified. The 45 unedited originals are retained in open draft PR #226; the guide uses 27 display copies and no new pins. Saved marks survived reloading the preview. [QA and source register](docs/qa/WILD_ZONE_20_PHOTO_SWEEP.md).
+
 ## 5 December — Interactive pickup and Alpha map navigation (v111)
 
 An explicit Wild Zone pickup jump clears stale item search and opens the complete selected list. Reload keeps the zone; Back from the Mission 42 list returns to the same button in the expanded mission. Map pickup buttons use the same action. The Alpha guide opens the selected map detail, and the address follows that zone rather than the previous selection. Manual item filtering and standalone links still work as before. No changes to saved IDs, progress handlers, Read Aloud, photos, or pins. Photo intake PR #226 remains open.
