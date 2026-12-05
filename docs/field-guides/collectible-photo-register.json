@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 68,
+    "item": 71,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 126,
-    "photos": 619
+    "collectibleFinds": 129,
+    "photos": 633
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -10312,17 +10312,310 @@
           "label": "Shared scaffold starting photo"
         }
       ]
+    },
+    {
+      "id": "hotel-z-northwest-scaffold-calcium",
+      "fieldFind": 127,
+      "category": "item",
+      "name": "Calcium",
+      "title": "Hotel Z northwest scaffold: Calcium",
+      "location": "Blue-edged scaffold in the grassy pocket northwest of Hotel Z, on the Vert Sectors 8/9 side",
+      "level": "Raised scaffold platform on the tree side",
+      "notes": "Take the scaffold stairs in the grassy pocket northwest of Hotel Z. Look for the raised platform beside the large tree, facing the stone arch across the lane. This is above the ground-level Poké Ball (#125), not the separate platform with the Fire Stone. The pickup message confirms Calcium ×1.",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 127,
+          "originalFilename": "1000036442.jpg",
+          "sha256": "a634f0e326282e4dc279265994d7cbc783493209d9314d93069f6b862db394a8",
+          "gitBlob": "f4c3759ba8cae1fea74a67473062e1b398520f1c",
+          "bytes": 733038,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-calcium/upper-platform-approach.jpg",
+          "role": "approach",
+          "label": "Two scaffold platforms",
+          "description": "The raised-platform approach shows two item beams, one on the tree side and one across the gap."
+        },
+        {
+          "fieldFind": 127,
+          "originalFilename": "1000036443.jpg",
+          "sha256": "595bee5034f2b9ab7ba0a753adfbf8f6eb165e5c1dc8323ad981824fd32e7236",
+          "gitBlob": "fd50e150bc049d900f14dfe417eed000bae29539",
+          "bytes": 523149,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-calcium/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "City map shows the Hotel Z area."
+        },
+        {
+          "fieldFind": 127,
+          "originalFilename": "1000036444.jpg",
+          "sha256": "3c053cb49360bde74a53f7530f4e854c4bdc3a1c3a1e4ee4db1c71abd0f2433b",
+          "gitBlob": "94c0159da1e5ca811e79076d50e4e5caedacd3e8",
+          "bytes": 539505,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-calcium/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Neighbourhood view places the scaffold northwest of Hotel Z."
+        },
+        {
+          "fieldFind": 127,
+          "originalFilename": "1000036445.jpg",
+          "sha256": "9e01b1c4490b8becb0a77991d665b737a75b210e594e7616c422c6522e53cb73",
+          "gitBlob": "b043ffd55e23b3f46485c507d4f612a5a61478d8",
+          "bytes": 390508,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-calcium/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Close map shows the player's position in the scaffold pocket; not a calibrated pin."
+        },
+        {
+          "fieldFind": 127,
+          "originalFilename": "1000036446.jpg",
+          "sha256": "1437213e474d63b407644f3dc6d4ac4d98d1aa9a9481c485576cc705dd27e6eb",
+          "gitBlob": "dad8ad33d578f7e32f464d0a137c635998d4db8f",
+          "bytes": 677745,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-calcium/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt shows Calcium ×1."
+        }
+      ],
+      "sharedApproachPhotos": [
+        {
+          "fieldFind": 125,
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/shared-scaffold-start.jpg",
+          "originalFilename": "1000036433.jpg",
+          "label": "Shared scaffold approach photo"
+        }
+      ]
+    },
+    {
+      "id": "hotel-z-northwest-scaffold-fire-stone",
+      "fieldFind": 128,
+      "category": "item",
+      "name": "Fire Stone",
+      "title": "Hotel Z northwest scaffold: Fire Stone",
+      "location": "Blue-edged scaffold in the grassy pocket northwest of Hotel Z, on the Vert Sectors 8/9 side",
+      "level": "Separate raised scaffold platform facing the paved lane",
+      "notes": "From the shared scaffold approach, look for the separate raised platform across the gap from the tree-side Calcium, facing the pale building across the paved lane. The pickup message confirms Fire Stone ×1. The photos show the two platforms; they do not establish a required jump or glide.",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 128,
+          "originalFilename": "1000036447.jpg",
+          "sha256": "010d9e76a7d1dcaee80fc6e018d3d3c600724a31e164c9dd97372c9bc99c0f38",
+          "gitBlob": "c8a70dd4a560595ada5a7d0969545c9f84ff6ab2",
+          "bytes": 507209,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-fire-stone/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "City map shows the Hotel Z area."
+        },
+        {
+          "fieldFind": 128,
+          "originalFilename": "1000036448.jpg",
+          "sha256": "2dd461de0f3d4e1b80027aa666275c2ed4eb9627afdfa6e22f3c0a075c04fab5",
+          "gitBlob": "0534890d6ca2103f7e195d10095d89e87bb53bab",
+          "bytes": 521848,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-fire-stone/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Neighbourhood view places the scaffold northwest of Hotel Z."
+        },
+        {
+          "fieldFind": 128,
+          "originalFilename": "1000036449.jpg",
+          "sha256": "bda8637899afa9a5a8b2bc9c028c8954fd509b2eccfb9c18cdb2b053ce7223b7",
+          "gitBlob": "8c684c92c3628ceff09f68cfa2071fbc83506955",
+          "bytes": 395082,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-fire-stone/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Close map shows the player's position in the scaffold pocket; not a calibrated pin."
+        },
+        {
+          "fieldFind": 128,
+          "originalFilename": "1000036450.jpg",
+          "sha256": "c2cea68da7ea47dfec7b78a542fb3dc5648ad2d883fd1fff2177866fa0b4bf5e",
+          "gitBlob": "c0727e94956e2bb39f154c4fe92206c88a67fb8b",
+          "bytes": 593169,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-fire-stone/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt shows Fire Stone ×1."
+        }
+      ],
+      "sharedApproachPhotos": [
+        {
+          "fieldFind": 127,
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-calcium/upper-platform-approach.jpg",
+          "originalFilename": "1000036442.jpg",
+          "label": "Shared scaffold approach photo"
+        }
+      ]
+    },
+    {
+      "id": "hotel-z-northwest-scaffold-hidden-nest-ball",
+      "fieldFind": 129,
+      "category": "item",
+      "name": "Nest Ball",
+      "title": "Hotel Z northwest scaffold: hidden Nest Ball",
+      "location": "Blue-edged scaffold in the grassy pocket northwest of Hotel Z, on the Vert Sectors 8/9 side",
+      "level": "Lower interior scaffold platform below the connecting span",
+      "notes": "Once on the raised scaffold, look down into the gap between the two scaffold stacks. Drop onto the lower square platform beneath the connecting span, not all the way to the grass. The red pickup is beside a support on that platform. The pickup message confirms Nest Ball ×1. The nightfall banner records when the photo was taken, not a time requirement.",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 129,
+          "originalFilename": "1000036451.jpg",
+          "sha256": "96553bb13fc80ca91c315c8e5900d756c6393be3e2908714bcbcbcde5164bc1c",
+          "gitBlob": "d30fa851589552c9206c9691acac174c38d25142",
+          "bytes": 604637,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/lower-platform-pickup-beam.jpg",
+          "role": "approach",
+          "label": "Hidden lower platform",
+          "description": "The red beam and Pick Up prompt are visible on a recessed square platform between the supports."
+        },
+        {
+          "fieldFind": 129,
+          "originalFilename": "1000036452.jpg",
+          "sha256": "e0eea8d278c4e39d43e353176255886139e1972a2a78e9752b7d59345995d381",
+          "gitBlob": "917169b17ede4717c188cc881ae76972bd3d4955",
+          "bytes": 476679,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "City map shows the Hotel Z area."
+        },
+        {
+          "fieldFind": 129,
+          "originalFilename": "1000036453.jpg",
+          "sha256": "5d9c6375c59bcfb2e7f99fd4d4de415e6198bd4427abd747d14785400fde345d",
+          "gitBlob": "639331c50403d45971128ee799f19bd7a3ad9b62",
+          "bytes": 533637,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Neighbourhood view places the scaffold northwest of Hotel Z."
+        },
+        {
+          "fieldFind": 129,
+          "originalFilename": "1000036454.jpg",
+          "sha256": "8cfc91bba8ec84844e15be20be6364afad03fd8c3c6b845ec4157837973ef16d",
+          "gitBlob": "7368401b9f214e0b7319348953b344857bb84d0e",
+          "bytes": 390803,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Close map shows the player's position in the scaffold pocket; not a calibrated pin."
+        },
+        {
+          "fieldFind": 129,
+          "originalFilename": "1000036455.jpg",
+          "sha256": "6c9c938e6c9d660ed1655d345e0e12aed66f0c61c5767cc99fc0dab9f7f958b9",
+          "gitBlob": "ff2d0ac2b46660387bf2a64d47f17a8e8c8f9eff",
+          "bytes": 582156,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt shows Nest Ball ×1."
+        }
+      ],
+      "sharedApproachPhotos": [
+        {
+          "fieldFind": 125,
+          "path": "assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/shared-scaffold-start.jpg",
+          "originalFilename": "1000036433.jpg",
+          "label": "Shared scaffold approach photo"
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      125,
-      126
+      127,
+      129
     ],
-    "photos": 9,
-    "verifiedOriginalGitBlobMatches": 9,
+    "photos": 14,
+    "verifiedOriginalGitBlobMatches": 14,
     "sourcePRRemainsOpen": true,
-    "previousHead": "140202241628ec52f40bc5e6ff3ebd05c0cb1760"
+    "previousHead": "8f1a7031ee18355f7a434a6d12f11cc2505f745f"
   }
 }

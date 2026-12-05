@@ -2212,3 +2212,44 @@ Collectible find 126. Start at the same tree and blue-edged scaffold. Use the vi
 | [Map neighbourhood](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-exp-candy-s/map-neighbourhood.jpg) | The view places the player in the same grassy block as the tree pickup. | `1000036439.jpg` |
 | [Map close](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-exp-candy-s/map-close.jpg) | The close map shows the position within the block but not the level. | `1000036440.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-exp-candy-s/pickup-confirmation.jpg) | Exp. Candy S ×1 appears while standing at the edge of an elevated platform. | `1000036441.jpg` |
+
+## Hotel Z northwest scaffold: Calcium
+
+Collectible find 127. Take the scaffold stairs in the grassy pocket northwest of Hotel Z. Look for the raised platform beside the large tree, facing the stone arch across the lane. This is above the ground-level Poké Ball (#125), not the separate platform with the Fire Stone. The pickup message confirms Calcium ×1.
+
+[Shared scaffold approach photo](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/shared-scaffold-start.jpg) (original stored once with find 125).
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Two scaffold platforms](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-calcium/upper-platform-approach.jpg) | The raised-platform approach shows two item beams, one on the tree side and one across the gap. | `1000036442.jpg` |
+| [City map](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-calcium/map-wide.jpg) | City map shows the Hotel Z area. | `1000036443.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-calcium/map-neighbourhood.jpg) | Neighbourhood view places the scaffold northwest of Hotel Z. | `1000036444.jpg` |
+| [Close map](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-calcium/map-close.jpg) | Close map shows the player's position in the scaffold pocket; not a calibrated pin. | `1000036445.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-calcium/pickup-confirmation.jpg) | In-game receipt shows Calcium ×1. | `1000036446.jpg` |
+
+## Hotel Z northwest scaffold: Fire Stone
+
+Collectible find 128. From the shared scaffold approach, look for the separate raised platform across the gap from the tree-side Calcium, facing the pale building across the paved lane. The pickup message confirms Fire Stone ×1. The photos show the two platforms; they do not establish a required jump or glide.
+
+[Shared scaffold approach photo](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-calcium/upper-platform-approach.jpg) (original stored once with find 127).
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [City map](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-fire-stone/map-wide.jpg) | City map shows the Hotel Z area. | `1000036447.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-fire-stone/map-neighbourhood.jpg) | Neighbourhood view places the scaffold northwest of Hotel Z. | `1000036448.jpg` |
+| [Close map](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-fire-stone/map-close.jpg) | Close map shows the player's position in the scaffold pocket; not a calibrated pin. | `1000036449.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-fire-stone/pickup-confirmation.jpg) | In-game receipt shows Fire Stone ×1. | `1000036450.jpg` |
+
+## Hotel Z northwest scaffold: hidden Nest Ball
+
+Collectible find 129. Once on the raised scaffold, look down into the gap between the two scaffold stacks. Drop onto the lower square platform beneath the connecting span, not all the way to the grass. The red pickup is beside a support on that platform. The pickup message confirms Nest Ball ×1. The nightfall banner records when the photo was taken, not a time requirement.
+
+[Shared scaffold approach photo](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-tree-poke-ball/shared-scaffold-start.jpg) (original stored once with find 125).
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Hidden lower platform](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/lower-platform-pickup-beam.jpg) | The red beam and Pick Up prompt are visible on a recessed square platform between the supports. | `1000036451.jpg` |
+| [City map](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/map-wide.jpg) | City map shows the Hotel Z area. | `1000036452.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/map-neighbourhood.jpg) | Neighbourhood view places the scaffold northwest of Hotel Z. | `1000036453.jpg` |
+| [Close map](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/map-close.jpg) | Close map shows the player's position in the scaffold pocket; not a calibrated pin. | `1000036454.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/pickup-confirmation.jpg) | In-game receipt shows Nest Ball ×1. | `1000036455.jpg` |
