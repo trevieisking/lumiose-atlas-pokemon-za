@@ -137,6 +137,15 @@ try {
     await sideMap.locator(".atlas-guide-link-row a").filter({hasText:"Wild Zone 2"}).click();
     await page.waitForURL("**/maps.html#zone-2");
     assert.equal(await page.locator("#zone-2 figure img").first().getAttribute("src"),"assets/atlas/wild-zones/wild-zone-02-closeup.png");
+    for (const [path, scope] of [["side-missions.html#quest-51","#quest-51"],["index.html#sidequests:quest-51","#tracker-quest-51"],["journey.html",'li:has(> a[href="side-missions.html#quest-51"])']]) {
+      await page.goto(v48 + path);
+      const mission51=page.locator(scope);
+      if(path==="journey.html") await mission51.locator("summary").click();
+      const pickup=mission51.getByRole("link",{name:"where to catch each Flabébé colour",exact:true});
+      await pickup.click();
+      await page.waitForURL("**/hair-beauty-guide.html#flabebe-route");
+      assert.match(await page.locator("#flabebe-route h2").innerText(), /all five Flabébé colours/);
+    }
     await page.goto(v48 + "index.html#sidequests:quest-33");
     const localSide = page.locator('#tracker-quest-33 [data-atlas-route-map="side"]');
     await localSide.waitFor({state:"visible"});
