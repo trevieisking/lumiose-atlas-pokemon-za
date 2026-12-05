@@ -237,3 +237,5 @@
 /* AT-304 review: keep photo-provenance, guide and direct-location links distinct and tappable. */
 #aeSelected > a{display:block;width:fit-content;max-width:100%;padding:3px 0;margin:7px 0;line-height:1.5;overflow-wrap:anywhere}
 #aeSelected > a:focus-visible{outline:3px solid #eab963;outline-offset:2px;border-radius:4px}
+
+.ae-view-modes{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.8rem 0}.ae-view-modes span,.ae-view-modes a{display:inline-flex;align-items:center;min-height:44px;gap:.45rem;padding:.45rem .85rem;border-radius:.75rem;font-weight:750}.ae-view-modes span{border:1px solid #b6c9c6;background:#fff;color:#273e3b}.ae-view-modes a.small-cta{background:#24574d;color:#fff;border:1px solid #24574d}.ae-view-modes a small{color:#cde7d2;font-size:.75rem}.ae-view-modes a:focus-visible{outline:3px solid #cf862b;outline-offset:3px}

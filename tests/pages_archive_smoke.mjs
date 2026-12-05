@@ -76,6 +76,31 @@ try {
     await page.goto(v48 + "index.html#sidequests:quest-112", {waitUntil:"domcontentloaded"});
     await page.locator('#tracker-quest-112 [data-atlas-mission-next] a[href*="berry-order"]').waitFor({state:"visible"});
 
+    // New map is opt-in. Follow its actual navigation and verify no false pickup pin.
+    await page.goto(v48+"atlas-explorer.html",{waitUntil:"domcontentloaded"});
+    await page.getByRole("link",{name:/Open 3D map/}).click();
+    await page.waitForURL("**/lumiose-3d.html");
+    await page.getByRole("button",{name:"Pokémon Centers",exact:true}).click();
+    assert.match(await page.locator("#city-result-status").innerText(),/9 results/);
+    await page.locator("#city-search").fill("Vernal");
+    await page.locator("#city-list").getByRole("button",{name:/Vernal Pokémon Center/}).click();
+    assert.match(await page.locator("#city-selection").innerText(),/In-game map symbol/);
+    await page.getByRole("button",{name:"Holovators",exact:true}).click();
+    assert.match(await page.locator("#city-result-status").innerText(),/21 results.*approach/);
+    await page.getByRole("button",{name:"Pickups",exact:true}).click();
+    await page.locator("#city-floor").selectOption("roof");
+    await page.locator("#city-list").getByRole("button",{name:/Great Ball/}).click();
+    assert.match(await page.locator("#city-selection").innerText(),/Rooftop.*Vert Sector 6/s);
+    await page.locator("#city-models .gazebo-roof-0").first().waitFor({state:"attached"});
+    assert.equal(await page.locator("#city-models .gazebo-roof-0").count(),4);
+    assert.equal(await page.locator('#city-pins [data-kind="pickups"]').count(),0);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await page.getByRole("link",{name:"See pickup photos"}).click();
+    await page.waitForURL("**/collectible-fieldbook.html#vert-6-southwest-gazebo-roof-great-ball");
+    await page.locator("#vert-6-southwest-gazebo-roof-great-ball").waitFor({state:"visible"});
+    await page.locator("#vert-6-southwest-gazebo-roof-great-ball img").first().scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>document.querySelector("#vert-6-southwest-gazebo-roof-great-ball img")?.naturalWidth>0);
+
     const failedLocal = [];
     page.on("response", r => { if (r.url().startsWith(base) && r.status() >= 400) failedLocal.push(r.url()); });
     await page.addInitScript(() => {
@@ -178,6 +203,15 @@ try {
     assert.equal(await cityOnly.locator("img").count(),0);
     const rareMap = page.locator('#mission-20 [data-atlas-route-map="story"]');
     assert.equal(await rareMap.getByRole("link",{name:"View photos: Taunt in Canal Access"}).count(),1);
+    const refPhotos = rareMap.getByRole("tab",{name:"Photos",exact:true});
+    const refMaps = rareMap.getByRole("tab",{name:"Maps",exact:true});
+    assert.equal(await refPhotos.getAttribute("aria-selected"),"true");
+    await refMaps.click();
+    assert.equal(await refMaps.getAttribute("aria-selected"),"true");
+    assert.ok(await rareMap.getByRole("tabpanel",{name:"Maps",exact:true}).getByRole("link").first().isVisible());
+    await refMaps.press("ArrowRight");
+    assert.equal(await refPhotos.getAttribute("aria-selected"),"true");
+
     assert.equal(await rareMap.locator('a[href^="sewers.html"]').count(),0);
     // The pickup figure is in its own step; zoom never navigates out of Atlas.
     const figures = [

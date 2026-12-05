@@ -77,3 +77,71 @@ export function appendSideMissionLinks(host, id, location) {
   appendGuidePanel(host, "Map and written directions", links,
     "Use the map for area orientation. Follow the active in-game marker for changing locations.");
 }
+
+let routeTabSerial=0;
+
+// Only split busy mixed reference rows. Leave photos, captions and instructions
+// outside the tab panels, so selecting a category never changes the guide text.
+export function enhanceGuideLinkTabs(panel){
+  const row=panel?.querySelector(":scope > .atlas-guide-link-row");
+  if(!row || panel.dataset.atlasRouteTabs) return false;
+  const links=[...row.querySelectorAll(":scope > a[href]")];
+  if(links.length<3) return false;
+  const groups={maps:[],photos:[]};
+  for(const link of links){
+    const isPhoto=/(?:^|\/)collectible-fieldbook\.html(?:[?#]|$)/i.test(link.getAttribute("href")) ||
+      /^View photos:/i.test(link.textContent);
+    groups[isPhoto?"photos":"maps"].push(link);
+  }
+  if(!groups.maps.length || !groups.photos.length) return false;
+  const doc=panel.ownerDocument,id="atlas-route-tabs-"+(++routeTabSerial),tabs=[],panes=[];
+  const controls=doc.createElement("div");
+  controls.className="atlas-route-tabs";
+  controls.setAttribute("role","tablist");
+  controls.setAttribute("aria-label","Route references");
+  const bins=doc.createDocumentFragment();
+  for(const [key,label] of [["maps","Maps"],["photos","Photos"]]){
+    const button=doc.createElement("button"),pane=doc.createElement("div"),actions=doc.createElement("div");
+    button.type="button";
+    button.id=id+"-"+key+"-tab";
+    button.textContent=label;
+    button.setAttribute("role","tab");
+    button.setAttribute("aria-controls",id+"-"+key+"-panel");
+    pane.id=id+"-"+key+"-panel";
+    pane.className="atlas-route-tabpanel";
+    pane.setAttribute("role","tabpanel");
+    pane.setAttribute("aria-labelledby",button.id);
+    actions.className="atlas-guide-link-row";
+    actions.append(...groups[key]);
+    pane.append(actions);
+    controls.append(button);
+    bins.append(pane);
+    tabs.push(button);
+    panes.push(pane);
+  }
+  function activate(index,moveFocus=false){
+    for(const [i,tab] of tabs.entries()){
+      tab.setAttribute("aria-selected",String(i===index));
+      tab.tabIndex=i===index?0:-1;
+      panes[i].hidden=i!==index;
+    }
+    if(moveFocus) tabs[index].focus();
+  }
+  for(const [index,tab] of tabs.entries()){
+    tab.addEventListener("click",()=>activate(index));
+    tab.addEventListener("keydown",event=>{
+      let next;
+      if(event.key==="Home") next=0;
+      else if(event.key==="End") next=tabs.length-1;
+      else if(event.key==="ArrowLeft") next=(index+tabs.length-1)%tabs.length;
+      else if(event.key==="ArrowRight") next=(index+1)%tabs.length;
+      else return;
+      event.preventDefault();
+      activate(next,true);
+    });
+  }
+  row.replaceWith(controls,bins);
+  panel.dataset.atlasRouteTabs="true";
+  activate(groups.photos[0]===links[0]?1:0);
+  return true;
+}

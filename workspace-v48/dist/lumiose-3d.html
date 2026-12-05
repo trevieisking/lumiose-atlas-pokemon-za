@@ -1,0 +1,26 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Lumiose City 3D Map Preview · Atlas</title><meta name="description" content="Explore a tilted view of Lumiose City with a street directory, access references and pickup evidence."><link rel="icon" href="favicon.png"><link rel="stylesheet" href="lumiose-3d.css"><link rel="stylesheet" href="atlas-read-aloud.css"><script type="module" src="lumiose-3d.mjs"></script><script type="module" src="atlas-read-aloud.mjs"></script></head>
+<body><a class="skip" href="#city-results">Skip to places and pickups</a><header class="mast"><a href="atlas-explorer.html">← Back to the 2D map</a><p class="eyebrow">LUMIOSE ATLAS · EARLY ACCESS</p><h1>Lumiose City in 3D</h1><p>Explore the in-game city map at an angle. Choose a place or pickup below to see its location evidence and floor. Only exact, reviewed coordinates become city pickup pins.</p></header>
+<main>
+<section class="city-card" aria-label="Interactive map">
+ <div class="bar" role="group" aria-label="Map controls"><button type="button" data-action="in" aria-label="Zoom in">＋</button><button type="button" data-action="out" aria-label="Zoom out">−</button><button type="button" data-action="left" aria-label="Rotate left">↶</button><button type="button" data-action="right" aria-label="Rotate right">↷</button><button type="button" data-action="tilt" aria-pressed="true">Tilt</button><button type="button" data-action="reset">Reset view</button></div>
+ <div id="city-view" tabindex="0" role="region" aria-label="Lumiose City map. Use arrow keys to pan, plus or minus to zoom. Pin and place list follows.">
+  <div id="city-shadow" aria-hidden="true"></div>
+  <img id="city-surface" src="maps/lumiose-game-map.jpg" width="1920" height="1920" alt="In-game map of Lumiose, centered on Prism Tower">
+  <svg id="city-models" aria-hidden="true"></svg><svg id="city-stems" aria-hidden="true"></svg><div id="city-pins"></div><span class="north" aria-hidden="true">↑ N</span>
+ </div>
+ <p class="map-note" data-atlas-read-aloud>Drag to pan or pinch to zoom. This is a tilted map with schematic floor levels, not a surveyed building model.</p>
+</section>
+<div class="panes">
+<section id="city-results" class="city-card directory" aria-labelledby="directory-heading">
+ <h2 id="directory-heading">Find a place or pickup</h2>
+ <label for="city-search">Search by name, area or item</label><input id="city-search" type="search" placeholder="Try Rare Candy or Vernal Avenue">
+ <div class="city-layer-buttons" role="group" aria-label="Map layers"><button type="button" data-city-layer="pickups" aria-pressed="true">Pickups</button><button type="button" data-city-layer="centres" aria-pressed="false">Pokémon Centers</button><button type="button" data-city-layer="lifts" aria-pressed="false">Holovators</button><button type="button" data-city-layer="street" aria-pressed="false">Street names</button><button type="button" data-city-layer="zone" aria-pressed="false">Wild Zones</button></div><input type="hidden" id="city-layer" value="pickups">
+ <div id="floor-filter"><label for="city-floor">Floor</label><select id="city-floor"><option value="all">Any floor</option><option value="ground">Ground level</option><option value="roof">Rooftop</option><option value="indoor">Inside a building</option><option value="underground">Underground</option><option value="scaffold">Scaffolding</option><option value="bridge">Bridge</option></select></div>
+ <p id="city-result-status" role="status">Loading map references…</p><ul id="city-list"></ul>
+</section>
+<section class="city-card detail" aria-labelledby="selection-title">
+ <h2 id="selection-title">Selected location</h2><div id="city-selection" aria-live="polite"><p>Choose a result to see the route, evidence and floor.</p></div>
+ <p id="city-coverage"></p>
+</section></div>
+<details class="city-card evidence"><summary>How we verify a location</summary><p>Nintendo’s published map and gameplay material establish the city layout and how Holovators work. Our in-game photos can show a pickup and which floor it’s on, but a photo does not always line up to an exact point on the city map. We show those separately. No moving portals or guessed building interiors are pinned.</p><p><a href="https://www.nintendo.com/us/store/products/pokemon-legends-z-a-nintendo-switch-2-edition-switch-2/">Nintendo’s city map and Holovator reference</a> · <a href="https://legends.pokemon.com/en-gb/story-world/lumiose-city">Official Pokémon city overview</a></p></details>
+</main></body></html>
