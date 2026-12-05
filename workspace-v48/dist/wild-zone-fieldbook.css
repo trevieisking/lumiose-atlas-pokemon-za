@@ -21,3 +21,13 @@
 .wz-fieldbook a:focus-visible,.wz-alpha-pool summary:focus-visible{outline:3px solid #8056b1;outline-offset:2px}
 .wz-fieldbook [data-atlas-species]{display:inline-flex;align-items:center;min-height:34px}
 .wz-evidence{border-top:1px solid #e0d7e8;padding-top:10px}
+/* Wild Zone directory: the true zone photo leads; the approximate pin view remains available. */
+.wz-card-map{margin:12px 0 14px;min-width:0;overflow:hidden;border:1px solid #d9cdea;border-radius:10px;background:#f8f5fc}
+.wz-card-map>a{display:block}
+.wz-card-map img{display:block;width:100%;height:auto;aspect-ratio:1536/865;background:#e6ebee}
+.wz-card-map figcaption{padding:9px 11px;color:#533c6d;font-size:.875rem;line-height:1.5;overflow-wrap:anywhere}
+.wz-card-map>a:focus-visible{outline:3px solid #75549c;outline-offset:-3px}
+.wz-card-pins{margin:12px 0}
+.wz-card-pins>summary{box-sizing:border-box;min-height:44px;padding:10px 12px;background:#f4effb;border:1px solid #d9cdea;border-radius:8px;color:#593775;font-size:.875rem;font-weight:750;cursor:pointer}
+.wz-card-pins>summary:focus-visible{outline:3px solid #75549c;outline-offset:2px}
+.wz-card-pins>.static-zone-zoom{margin-top:10px}
