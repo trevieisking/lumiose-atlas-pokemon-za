@@ -2253,3 +2253,27 @@ Collectible find 129. Once on the raised scaffold, look down into the gap betwee
 | [Neighbourhood map](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/map-neighbourhood.jpg) | Neighbourhood view places the scaffold northwest of Hotel Z. | `1000036453.jpg` |
 | [Close map](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/map-close.jpg) | Close map shows the player's position in the scaffold pocket; not a calibrated pin. | `1000036454.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/pickup-confirmation.jpg) | In-game receipt shows Nest Ball ×1. | `1000036455.jpg` |
+
+## North of Wild Zone 1: rooftop terrace Poké Ball
+
+Collectible find 130. Look on the grassy rooftop terrace directly north of Wild Zone 1, near its north-side exit on the map. The red beam is by the black railing and the round patio tables and chairs, across from a green roof with dormer windows. This is not the separate Poké Ball in the rooftop garden north of Hotel Z (#114). The photos do not show how to get onto the terrace from the street.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Rooftop terrace](../../assets/atlas/collectibles/wild-zone-1-north-rooftop-terrace-poke-ball/approach.jpg) | Red beam beside the terrace railing and round patio furniture. | `1000036456.jpg` |
+| [City map](../../assets/atlas/collectibles/wild-zone-1-north-rooftop-terrace-poke-ball/map-wide.jpg) | Shows the location relative to Hotel Z and Wild Zone 1. | `1000036457.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/wild-zone-1-north-rooftop-terrace-poke-ball/map-neighbourhood.jpg) | Places the rooftop directly north of Wild Zone 1, southwest of Hotel Z. | `1000036458.jpg` |
+| [Close map](../../assets/atlas/collectibles/wild-zone-1-north-rooftop-terrace-poke-ball/map-close.jpg) | Shows the player marker over this roof; not a calibrated pin. | `1000036459.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-1-north-rooftop-terrace-poke-ball/pickup-confirmation.jpg) | In-game receipt confirms Poké Ball ×1. | `1000036460.jpg` |
+
+## Vert Sector 9: green-roof Max Potion west of Hotel Z
+
+Collectible find 131. Look on the broad green rooftop west of Hotel Z, close to the eastern edge of Vert Sector 9. The pickup is on the open green roof surface overlooking the lower roofs and the blue-shuttered building. The final photo confirms Max Potion ×1. The street-to-roof approach is not shown.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Green rooftop](../../assets/atlas/collectibles/vert-9-hotel-z-west-green-roof-max-potion/approach.jpg) | Red beam on the broad green roof with blue-shuttered buildings beyond. | `1000036461.jpg` |
+| [City map](../../assets/atlas/collectibles/vert-9-hotel-z-west-green-roof-max-potion/map-wide.jpg) | Shows the location relative to Hotel Z and Wild Zone 1. | `1000036462.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/vert-9-hotel-z-west-green-roof-max-potion/map-neighbourhood.jpg) | Places the roof west of Hotel Z at the east side of Vert Sector 9. | `1000036463.jpg` |
+| [Close map](../../assets/atlas/collectibles/vert-9-hotel-z-west-green-roof-max-potion/map-close.jpg) | Shows the player marker over this roof; not a calibrated pin. | `1000036464.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-9-hotel-z-west-green-roof-max-potion/pickup-confirmation.jpg) | In-game receipt confirms Max Potion ×1. | `1000036465.jpg` |

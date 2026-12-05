@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 71,
+    "item": 73,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 129,
-    "photos": 633
+    "collectibleFinds": 131,
+    "photos": 643
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -10605,17 +10605,207 @@
           "label": "Shared scaffold approach photo"
         }
       ]
+    },
+    {
+      "id": "wild-zone-1-north-rooftop-terrace-poke-ball",
+      "fieldFind": 130,
+      "category": "item",
+      "name": "Poké Ball",
+      "title": "North of Wild Zone 1: rooftop terrace Poké Ball",
+      "location": "Rooftop immediately north of Wild Zone 1, southwest of Hotel Z, on the Vert Sector 8/9 side",
+      "level": "Grassy rooftop terrace",
+      "notes": "Look on the grassy rooftop terrace directly north of Wild Zone 1, near its north-side exit on the map. The red beam is by the black railing and the round patio tables and chairs, across from a green roof with dormer windows. This is not the separate Poké Ball in the rooftop garden north of Hotel Z (#114). The photos do not show how to get onto the terrace from the street.",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 130,
+          "originalFilename": "1000036456.jpg",
+          "sha256": "e4f26663b2d3b8bc4d51fc6eb1342855eef6b30b060f8bab50025a77945190a6",
+          "gitBlob": "3f9d7eb2b7c5290ae9ba81ce74770a45a02d3c04",
+          "bytes": 682688,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-1-north-rooftop-terrace-poke-ball/approach.jpg",
+          "role": "approach",
+          "label": "Rooftop terrace",
+          "description": "Red beam beside the terrace railing and round patio furniture."
+        },
+        {
+          "fieldFind": 130,
+          "originalFilename": "1000036457.jpg",
+          "sha256": "b4b9446ba7f71949472d0d89435815f4c3fb550fbee3c2f90dbb7eeb3e7f7f01",
+          "gitBlob": "f3059c2e4746f3a200eeddd13f13f18bad09634a",
+          "bytes": 456196,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-1-north-rooftop-terrace-poke-ball/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "Shows the location relative to Hotel Z and Wild Zone 1."
+        },
+        {
+          "fieldFind": 130,
+          "originalFilename": "1000036458.jpg",
+          "sha256": "58dbc9ba2baa5e940f51ee20f2bc6b8bf49c602d5002b94f873753681666cef4",
+          "gitBlob": "d54b7b7ed6389087e465e0a53962ad4ecbb87291",
+          "bytes": 461791,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-1-north-rooftop-terrace-poke-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Places the rooftop directly north of Wild Zone 1, southwest of Hotel Z."
+        },
+        {
+          "fieldFind": 130,
+          "originalFilename": "1000036459.jpg",
+          "sha256": "6d5426592ff0ba858cd41c08a4645dda87ff97ce1c6a3f389d93c2af939e71a3",
+          "gitBlob": "cf4c0446ef5edfcd95c3105bcefd3ff626947753",
+          "bytes": 429631,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-1-north-rooftop-terrace-poke-ball/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Shows the player marker over this roof; not a calibrated pin."
+        },
+        {
+          "fieldFind": 130,
+          "originalFilename": "1000036460.jpg",
+          "sha256": "dd412d4ac4a1fec0534bda559a093b3792ffba2e4d558b3c580537cef4b2b5a9",
+          "gitBlob": "b361b36ab414b7888bd92d48ed539075f9a395b4",
+          "bytes": 682287,
+          "dimensions": [
+            2048,
+            1098
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-1-north-rooftop-terrace-poke-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt confirms Poké Ball ×1."
+        }
+      ]
+    },
+    {
+      "id": "vert-9-hotel-z-west-green-roof-max-potion",
+      "fieldFind": 131,
+      "category": "item",
+      "name": "Max Potion",
+      "title": "Vert Sector 9: green-roof Max Potion west of Hotel Z",
+      "location": "Eastern side of Vert Sector 9, immediately west of Hotel Z across the lane",
+      "level": "Broad green rooftop",
+      "notes": "Look on the broad green rooftop west of Hotel Z, close to the eastern edge of Vert Sector 9. The pickup is on the open green roof surface overlooking the lower roofs and the blue-shuttered building. The final photo confirms Max Potion ×1. The street-to-roof approach is not shown.",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 131,
+          "originalFilename": "1000036461.jpg",
+          "sha256": "d08bbdfbd55908199bb3229142970ef1a47b4b12912a1d57b8041a36d9c0e7b3",
+          "gitBlob": "ce30b4a18c8fd9fe93e959313334973880044319",
+          "bytes": 567441,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-hotel-z-west-green-roof-max-potion/approach.jpg",
+          "role": "approach",
+          "label": "Green rooftop",
+          "description": "Red beam on the broad green roof with blue-shuttered buildings beyond."
+        },
+        {
+          "fieldFind": 131,
+          "originalFilename": "1000036462.jpg",
+          "sha256": "742f45ce3fafddcc26c81091dee2732c76c92dced824beda4c0f5add32684a4c",
+          "gitBlob": "0cc469d8dc045ccc0b00b2194c5b927f2a5c6bec",
+          "bytes": 467180,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-hotel-z-west-green-roof-max-potion/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "Shows the location relative to Hotel Z and Wild Zone 1."
+        },
+        {
+          "fieldFind": 131,
+          "originalFilename": "1000036463.jpg",
+          "sha256": "5489295f618275e6f1184d017757f477bc8513d9bde78d9aec2276b7d54fff6b",
+          "gitBlob": "ce76fda4d1f60f57e321c7cea4322e2096d2687c",
+          "bytes": 521326,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-hotel-z-west-green-roof-max-potion/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Places the roof west of Hotel Z at the east side of Vert Sector 9."
+        },
+        {
+          "fieldFind": 131,
+          "originalFilename": "1000036464.jpg",
+          "sha256": "c365629a3d45c3a2500dcfcb653d39e45fc490b25e2c671ee474b8a70ec44f0d",
+          "gitBlob": "9b0fb6b3546063f589af4285bf73c4a976ee1837",
+          "bytes": 417896,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-hotel-z-west-green-roof-max-potion/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Shows the player marker over this roof; not a calibrated pin."
+        },
+        {
+          "fieldFind": 131,
+          "originalFilename": "1000036465.jpg",
+          "sha256": "65b74a7166391e30a7c607b59354726185e8383d433c542731027194ddf7457e",
+          "gitBlob": "f48ecfe57a39d93f4be5a3e578b3bc15e715985d",
+          "bytes": 649180,
+          "dimensions": [
+            2048,
+            1102
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-hotel-z-west-green-roof-max-potion/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt confirms Max Potion ×1."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      127,
-      129
+      130,
+      131
     ],
-    "photos": 14,
-    "verifiedOriginalGitBlobMatches": 14,
+    "photos": 10,
+    "verifiedOriginalGitBlobMatches": 10,
     "sourcePRRemainsOpen": true,
-    "previousHead": "8f1a7031ee18355f7a434a6d12f11cc2505f745f"
+    "previousHead": "066b3799dd489be571158bcf72034cb9c2518b1d"
   }
 }
