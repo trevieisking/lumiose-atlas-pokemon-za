@@ -1103,7 +1103,7 @@ try {
       await floette.click();
       await page.waitForURL("**/side-missions.html#quest-51");
       await page.goto(v48+"walkthrough.html#mission-19");
-      await page.locator('#mission-19 a[href="royale-guide.html#rank-d"]').click();
+      await page.locator('#mission-19 a.small-cta[href="royale-guide.html#rank-d"]').click();
       await page.waitForURL("**/royale-guide.html#rank-d");
       const ivor=page.locator("#rank-d");
       await ivor.getByText(/Air Slash and Moonblast both hit Medicham super effectively/).waitFor();
