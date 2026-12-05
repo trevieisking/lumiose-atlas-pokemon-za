@@ -81,7 +81,7 @@ try {
       if (!direct) {
         await page.locator('#sideNav a[data-view="sidequests"]').click();
         await page.getByRole("searchbox", {name:"Search side missions"}).fill("Who Has the Bigger Magikarp");
-        await tracker.locator("summary").click();
+        await tracker.locator("details.side-route > summary").click();
       }
       const fieldNotes = tracker.locator("details.side-route");
       const controls = fieldNotes.locator(":scope > div > [data-atlas-speech-controls]");
