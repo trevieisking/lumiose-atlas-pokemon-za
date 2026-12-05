@@ -2484,3 +2484,29 @@ Collectible find 148. On the block between Vert Street and Wild Zone 17, look fo
 | [Neighbourhood map](../../assets/atlas/collectibles/vert-7-wild-zone-17-west-alley-revive/map-neighbourhood.jpg) | Places the alley between Vert Street and Wild Zone 17. | `1000036552.jpg` |
 | [Close map](../../assets/atlas/collectibles/vert-7-wild-zone-17-west-alley-revive/map-close.jpg) | Shows the player position in the western building complex, not a calibrated pin. | `1000036553.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-7-wild-zone-17-west-alley-revive/pickup-confirmation.jpg) | In-game receipt confirms Revive ×1 at the alley dead end. | `1000036554.jpg` |
+
+## South of Café Cyclone: Potion by the canal-side tree
+
+Collectible find 149. On the tiled walkway just south of Café Cyclone, look down the canal-side steps for the tree in the narrow planted strip. The red pickup beam is at the foot of its trunk beside the walkway. The final photo confirms Potion ×1. This is not the Potion by the stone parapet on the other side of the crossing (#6) or the one by the scaffold shrub (#7).
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/cafe-cyclone-south-canal-tree-potion/approach.jpg) | Red beam at the base of the tree beside the tiled canal-side path. | `1000036555.jpg` |
+| [City map](../../assets/atlas/collectibles/cafe-cyclone-south-canal-tree-potion/map-wide.jpg) | Shows the pickup area relative to Wild Zone 17. | `1000036556.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/cafe-cyclone-south-canal-tree-potion/map-neighbourhood.jpg) | South of Café Cyclone by Vert Street, northwest of Wild Zone 17. | `1000036557.jpg` |
+| [Close map](../../assets/atlas/collectibles/cafe-cyclone-south-canal-tree-potion/map-close.jpg) | Shows the player position at the pickup area; not a calibrated pin. | `1000036558.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/cafe-cyclone-south-canal-tree-potion/pickup-confirmation.jpg) | In-game receipt confirms Potion ×1. | `1000036559.jpg` |
+
+## Vert Sectors 7 and 6: Pearl under the bridge
+
+Collectible find 150. Go below the crossing between Vert Sectors 7 and 6, near the northeast edge of Wild Zone 17. On the lower cobbles, look for the inside corner where the block retaining walls meet directly under the bridge beams. The pickup message confirms Pearl ×1. This is separate from the Pearl by the canal-side tree (#10) and the Great Ball under the other bridge near Café Cyclone (#5).
+
+[Played Vert Sector 7 survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-7.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/vert-7-6-coulant-bridge-stone-corner-pearl/approach.jpg) | Red beam at the foot of the stone wall under the bridge. | `1000036560.jpg` |
+| [City map](../../assets/atlas/collectibles/vert-7-6-coulant-bridge-stone-corner-pearl/map-wide.jpg) | Shows the pickup area relative to Wild Zone 17. | `1000036561.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/vert-7-6-coulant-bridge-stone-corner-pearl/map-neighbourhood.jpg) | Lower passage beneath the bridge at the northeast side of Wild Zone 17, between Vert Sectors 7 and 6. | `1000036562.jpg` |
+| [Close map](../../assets/atlas/collectibles/vert-7-6-coulant-bridge-stone-corner-pearl/map-close.jpg) | Shows the player position at the pickup area; not a calibrated pin. | `1000036563.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-7-6-coulant-bridge-stone-corner-pearl/pickup-confirmation.jpg) | In-game receipt confirms Pearl ×1. | `1000036564.jpg` |

@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 89,
+    "item": 91,
     "screw": 31,
     "access": 1,
-    "collectibleFinds": 148,
-    "photos": 727
+    "collectibleFinds": 150,
+    "photos": 737
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -12406,17 +12406,213 @@
           "description": "In-game receipt confirms Revive ×1 at the alley dead end."
         }
       ]
+    },
+    {
+      "id": "cafe-cyclone-south-canal-tree-potion",
+      "fieldFind": 149,
+      "category": "item",
+      "name": "Potion",
+      "title": "South of Café Cyclone: Potion by the canal-side tree",
+      "location": "South of Café Cyclone by Vert Street, northwest of Wild Zone 17",
+      "level": "Planted strip beside the paved walkway above Coulant Waterway",
+      "notes": "On the tiled walkway just south of Café Cyclone, look down the canal-side steps for the tree in the narrow planted strip. The red pickup beam is at the foot of its trunk beside the walkway. The final photo confirms Potion ×1. This is not the Potion by the stone parapet on the other side of the crossing (#6) or the one by the scaffold shrub (#7).",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 149,
+          "originalFilename": "1000036555.jpg",
+          "sha256": "ccbcdd0bf59f488de4ef8b56656db3758a3a0491f240488d019d4927401a1e9d",
+          "gitBlob": "48395c9348db13d77724640de1ebe5686862e217",
+          "bytes": 640755,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/cafe-cyclone-south-canal-tree-potion/approach.jpg",
+          "role": "approach",
+          "label": "Pickup approach",
+          "description": "Red beam at the base of the tree beside the tiled canal-side path."
+        },
+        {
+          "fieldFind": 149,
+          "originalFilename": "1000036556.jpg",
+          "sha256": "5c128c25585181de8e4b9900c3d8d76cf047918a1c1b54e5ea86183a721517fb",
+          "gitBlob": "9fccc7d2e55c4ea026e85a343ba70dba4c0f79e4",
+          "bytes": 508346,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/cafe-cyclone-south-canal-tree-potion/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "Shows the pickup area relative to Wild Zone 17."
+        },
+        {
+          "fieldFind": 149,
+          "originalFilename": "1000036557.jpg",
+          "sha256": "e36a61b0328e352be7ac791518f98598185295bc5de5b96e0d9de2f8155cba10",
+          "gitBlob": "c2fe83e8df2a5877bbf826c95ecdfb9e2e00021f",
+          "bytes": 545281,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/cafe-cyclone-south-canal-tree-potion/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "South of Café Cyclone by Vert Street, northwest of Wild Zone 17."
+        },
+        {
+          "fieldFind": 149,
+          "originalFilename": "1000036558.jpg",
+          "sha256": "267b13ae47dde649bbcb2a91d4323b8fbc02c2be76f28fe00c39897e24499fea",
+          "gitBlob": "ebc6166307a5e1e0a1c34b0fdb77754eb6a6ff06",
+          "bytes": 433714,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/cafe-cyclone-south-canal-tree-potion/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Shows the player position at the pickup area; not a calibrated pin."
+        },
+        {
+          "fieldFind": 149,
+          "originalFilename": "1000036559.jpg",
+          "sha256": "af99edca4fdd0fcd61f198a193d6ed5b99d2614a43c7b175945532310245d9f0",
+          "gitBlob": "0884e43eb7d90a805b70f4ad3c2ce0a5cb547d88",
+          "bytes": 786139,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/cafe-cyclone-south-canal-tree-potion/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt confirms Potion ×1."
+        }
+      ]
+    },
+    {
+      "id": "vert-7-6-coulant-bridge-stone-corner-pearl",
+      "fieldFind": 150,
+      "category": "item",
+      "name": "Pearl",
+      "title": "Vert Sectors 7 and 6: Pearl under the bridge",
+      "location": "Lower passage beneath the bridge at the northeast side of Wild Zone 17, between Vert Sectors 7 and 6",
+      "level": "Lower cobbled passage under the bridge beams",
+      "notes": "Go below the crossing between Vert Sectors 7 and 6, near the northeast edge of Wild Zone 17. On the lower cobbles, look for the inside corner where the block retaining walls meet directly under the bridge beams. The pickup message confirms Pearl ×1. This is separate from the Pearl by the canal-side tree (#10) and the Great Ball under the other bridge near Café Cyclone (#5).",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-7.html",
+          "note": "Played sector survey lists a separate Pearl beneath the bridge connecting Vert Sectors 7 and 6."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 150,
+          "originalFilename": "1000036560.jpg",
+          "sha256": "27c747d4076ceacc50198bb599fa391598123c95984b245d31fb852753057ad9",
+          "gitBlob": "83af409b29de1efa99dd8c39f9acd00dae3e4715",
+          "bytes": 593846,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-6-coulant-bridge-stone-corner-pearl/approach.jpg",
+          "role": "approach",
+          "label": "Pickup approach",
+          "description": "Red beam at the foot of the stone wall under the bridge."
+        },
+        {
+          "fieldFind": 150,
+          "originalFilename": "1000036561.jpg",
+          "sha256": "84db5681dd24b0a18e3982c56f305913cb099d172cabc37dcff60f7d8bc81fb1",
+          "gitBlob": "cd9df7b392a14149b8fed1435ea41c54acb42a08",
+          "bytes": 451266,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-6-coulant-bridge-stone-corner-pearl/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "Shows the pickup area relative to Wild Zone 17."
+        },
+        {
+          "fieldFind": 150,
+          "originalFilename": "1000036562.jpg",
+          "sha256": "097a1f970ede421b58e69af181f05efc6819782d2b603379f384d605eca2964a",
+          "gitBlob": "8ce813507e0e33e332c230a125eba3fd77cfd1cd",
+          "bytes": 459198,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-6-coulant-bridge-stone-corner-pearl/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Lower passage beneath the bridge at the northeast side of Wild Zone 17, between Vert Sectors 7 and 6."
+        },
+        {
+          "fieldFind": 150,
+          "originalFilename": "1000036563.jpg",
+          "sha256": "9d0ac6ee1dc28cbbe61f6baf35362e8bbf8ae381e2941cd77a6cd89dbddbcaf8",
+          "gitBlob": "f484a16f43fd5d6cafd7ea79b2bd3cfb47c99eab",
+          "bytes": 409195,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-6-coulant-bridge-stone-corner-pearl/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Shows the player position at the pickup area; not a calibrated pin."
+        },
+        {
+          "fieldFind": 150,
+          "originalFilename": "1000036564.jpg",
+          "sha256": "6a617731e0a7209bd6a8657e5f20ca7a8449dfb65230037ce8c440dd6d10e78e",
+          "gitBlob": "9d45c34d54df2c03e9868e0b1463a84a71f7f26e",
+          "bytes": 547585,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-6-coulant-bridge-stone-corner-pearl/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt confirms Pearl ×1."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      148,
-      148
+      149,
+      150
     ],
-    "photos": 5,
-    "verifiedOriginalGitBlobMatches": 5,
+    "photos": 10,
+    "verifiedOriginalGitBlobMatches": 10,
     "sourcePRRemainsOpen": true,
-    "previousHead": "f196be930c104bbb9fbc8be107ccda4a530cf79b"
+    "previousHead": "bf48615402edec3608c77e3e6f4251818c355dab"
   }
 }
