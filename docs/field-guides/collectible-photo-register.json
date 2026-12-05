@@ -5,12 +5,12 @@
   "sourceImportCommit": "f28dbc8659031435f4968a3a36cfcbd7a15ee95b",
   "sourceImportRun": 46063820562,
   "counts": {
-    "tm": 28,
+    "tm": 29,
     "item": 101,
     "screw": 31,
     "access": 1,
-    "collectibleFinds": 160,
-    "photos": 787
+    "collectibleFinds": 161,
+    "photos": 792
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -13610,17 +13610,117 @@
           "description": "The in-game receipt confirms Exp. Candy L ×1."
         }
       ]
+    },
+    {
+      "id": "wild-zone-20-northwest-container-draco-meteor",
+      "name": "Draco Meteor",
+      "title": "Wild Zone 20: TM054 Draco Meteor behind the northwest shipping container",
+      "location": "Northwest base of the ruined Prism Tower, inside Wild Zone 20",
+      "level": "Ground level on the paved side beside a shipping container and mossy ledge",
+      "notes": "Enter Wild Zone 20 from the north and head toward the large blue-gray shipping container on your right. Walk around to the tower-facing side and look for the gold beam on the pavement between the container and the low mossy stone edge. The final screenshot confirms Draco Meteor ×1. Do not confuse it with the Seed of Mastery by the stacked crates farther northwest.",
+      "research": [
+        {
+          "url": "https://gamerpillar.com/pokemon-legends-z-a-draco-meteor-tm-054-location/",
+          "note": "Played walkthrough shows the north entrance and the container route."
+        }
+      ],
+      "fieldFind": 161,
+      "category": "tm",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 161,
+          "originalFilename": "1000036658.jpg",
+          "sha256": "416581ddc62c6cf0cf67159ea1fa6bf5758f0b7c7cd37cbeacc3e08a29d7bde9",
+          "gitBlob": "77568c65a3ad44d36544a58747c1c6e699a5f90f",
+          "bytes": 676559,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-northwest-container-draco-meteor/approach.jpg",
+          "role": "approach",
+          "label": "Pickup approach",
+          "description": "Gold beam on the paved side of a shipping container, next to the mossy stone edge."
+        },
+        {
+          "fieldFind": 161,
+          "originalFilename": "1000036659.jpg",
+          "sha256": "b4bc25765eeab8c5bca201c307cc5fc5a4625a03898d2e99e78baea086d96ff1",
+          "gitBlob": "6fcdb69f1cdbe1781a6807d151f926e4bca1e05d",
+          "bytes": 598210,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-northwest-container-draco-meteor/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "City map showing Wild Zone 20 at Centrico Plaza."
+        },
+        {
+          "fieldFind": 161,
+          "originalFilename": "1000036660.jpg",
+          "sha256": "c468525424ffa074ea542f68e6e1303db080a247dbaa6bdb8f18fa75749cfa9b",
+          "gitBlob": "e64fd749b30ead885924c7fb00296acc132efa5a",
+          "bytes": 474770,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-northwest-container-draco-meteor/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Northwest of the tower marker, within Zone 20."
+        },
+        {
+          "fieldFind": 161,
+          "originalFilename": "1000036661.jpg",
+          "sha256": "7fc5e8cbd5824cf65c8cbc65aa7d722b6de55e2f50938695ff69c854811e3e38",
+          "gitBlob": "57eb9fb24057c61a6a3bbb5d2a8879d5e3d90d3a",
+          "bytes": 310371,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-northwest-container-draco-meteor/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "The blue player arrow marks the pickup area, not a calibrated Atlas pin."
+        },
+        {
+          "fieldFind": 161,
+          "originalFilename": "1000036662.jpg",
+          "sha256": "31bc7a0b7f48de628b145f0fbd48d162c9423f9e3cd891aec4db0f3d022c8ecd",
+          "gitBlob": "fb502d0716361feb26bfd8f22779632503b4d606",
+          "bytes": 621112,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/wild-zone-20-northwest-container-draco-meteor/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The in-game receipt confirms Draco Meteor ×1."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      159,
-      160
+      161
     ],
-    "photos": 10,
-    "verifiedOriginalGitBlobMatches": 10,
+    "photos": 5,
+    "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "d9ebff47e1f7a2077fbcf993f27152903e2d8cc3"
+    "previousHead": "e7ca8008ead8cc8e996c6b9dbef7ccfb7d63f40a"
   }
 }

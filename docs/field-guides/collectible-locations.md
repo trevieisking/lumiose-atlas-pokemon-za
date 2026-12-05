@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 787 photographs across 160 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 787 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 792 photographs across 161 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 792 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -2652,3 +2652,17 @@ Collectible find 160. From the east side of Wild Zone 20, look for the short woo
 | [Neighbourhood map](../../assets/atlas/collectibles/wild-zone-20-east-path-exp-candy-l/map-neighbourhood.jpg) | Inside the east side of Zone 20, east of the ruin. | `1000036656.jpg` |
 | [Close map](../../assets/atlas/collectibles/wild-zone-20-east-path-exp-candy-l/map-close.jpg) | The blue player arrow shows the pickup area, not a calibrated Atlas pin. | `1000036654.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-20-east-path-exp-candy-l/pickup-confirmation.jpg) | The in-game receipt confirms Exp. Candy L ×1. | `1000036657.jpg` |
+
+## Wild Zone 20: TM054 Draco Meteor behind the northwest shipping container
+
+Collectible find 161. Enter Wild Zone 20 from the north and head toward the large blue-gray shipping container on your right. Walk around to the tower-facing side and look for the gold beam on the pavement between the container and the low mossy stone edge. The final screenshot confirms Draco Meteor ×1. Do not confuse it with the Seed of Mastery by the stacked crates farther northwest.
+
+[Played TM054 route](https://gamerpillar.com/pokemon-legends-z-a-draco-meteor-tm-054-location/)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/wild-zone-20-northwest-container-draco-meteor/approach.jpg) | Gold beam on the paved side of a shipping container, next to the mossy stone edge. | `1000036658.jpg` |
+| [City map](../../assets/atlas/collectibles/wild-zone-20-northwest-container-draco-meteor/map-wide.jpg) | City map showing Wild Zone 20 at Centrico Plaza. | `1000036659.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/wild-zone-20-northwest-container-draco-meteor/map-neighbourhood.jpg) | Northwest of the tower marker, within Zone 20. | `1000036660.jpg` |
+| [Close map](../../assets/atlas/collectibles/wild-zone-20-northwest-container-draco-meteor/map-close.jpg) | The blue player arrow marks the pickup area, not a calibrated Atlas pin. | `1000036661.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-20-northwest-container-draco-meteor/pickup-confirmation.jpg) | The in-game receipt confirms Draco Meteor ×1. | `1000036662.jpg` |
