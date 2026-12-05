@@ -31,6 +31,24 @@ counts = manifest["counts"]
 assert f'>{counts["tm"]} TMs · {counts["item"]} items · {counts["screw"]} Screws · {counts["access"]} access survey<' in fieldbook
 assert f'Technical Machines (TMs) · {counts["tm"]}</h2>' in fieldbook
 registered_galleries = {entry["id"]: [photo["path"] for photo in entry["photos"]] for entry in manifest["entries"]}
+# The Zone 20 gallery uses smaller display copies; the original register stays intact.
+zone20_display = json.loads((ROOT / "zone-20-photo-display-register.json").read_text(encoding="utf-8"))
+assert [e["fieldFind"] for e in zone20_display["entries"]] == list(range(153, 162))
+assert zone20_display["sourcePR"] == 226 and zone20_display["originals"] == 45
+for entry in zone20_display["entries"]:
+    assert entry["id"] not in registered_galleries
+    assert len(entry["photos"]) == 3
+    registered_galleries[entry["id"]] = []
+    for photo in entry["photos"]:
+        path = photo["path"]
+        assert path.startswith("assets/atlas/collectibles/wild-zone-20-")
+        assert not ".." in Path(path).parts and path.endswith(".webp")
+        assert path not in asset_paths
+        assert sha256((DIST / path).read_bytes()).hexdigest() == photo["sha256"], path
+        assert len(photo["originalSha256"]) == 64 and photo["original"].endswith(".jpg")
+        registered_galleries[entry["id"]].append(path)
+        assert sum(p["path"] == path for e in zone20_display["entries"] for p in e["photos"]) == 1
+assert sum(len(e["photos"]) for e in zone20_display["entries"]) == zone20_display["displayCopies"] == 27
 rendered_galleries = dict((slug, findall(r'<img\b[^>]*\bsrc="([^"]+)"', card)) for slug, card in findall(r'<details class="field-find" id="([^"]+)"[^>]*>([\s\S]*?)</details>', fieldbook))
 assert registered_galleries == rendered_galleries
 assert fieldbook.count('class="field-trim"') == 4
