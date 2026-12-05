@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 76,
+    "item": 77,
     "screw": 31,
     "access": 1,
-    "collectibleFinds": 135,
-    "photos": 663
+    "collectibleFinds": 136,
+    "photos": 668
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -11175,17 +11175,112 @@
           "description": "In-game receipt confirms Hyper Potion ×1 by the courtyard planter."
         }
       ]
+    },
+    {
+      "id": "hotel-z-northwest-raised-flower-bed-ultra-ball",
+      "fieldFind": 136,
+      "category": "item",
+      "name": "Ultra Ball",
+      "title": "Northwest of Hotel Z: raised flower-bed Ultra Ball",
+      "location": "Inner courtyard of the triangular building block northwest of Hotel Z, near the Vert Sectors 5/9 boundary",
+      "level": "Raised corner flower bed below the roof, above the paved courtyard floor",
+      "notes": "In the same building block as the courtyard Hyper Potion (#135), look for the curved raised flower bed with blue flowers and a small tree in the corner. Drop from the roof straight into that bed, not onto the paving. If you are already down on the courtyard paving, use the accessible ladder to get back up and line up the drop. The ladder and drop route are contributor-reported; the photos show the beam in the flower bed and confirm Ultra Ball ×1.",
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 136,
+          "originalFilename": "1000036486.jpg",
+          "sha256": "5663454e97ee411fb3fbe6863534960b5fe4a73e695230fe74c8b5e11e7158d0",
+          "gitBlob": "98fdb075b740962a47ff95ba4de05f0b6da62f40",
+          "bytes": 684725,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-raised-flower-bed-ultra-ball/approach.jpg",
+          "role": "approach",
+          "label": "Raised corner flower bed",
+          "description": "Red beam in the curved raised bed above the courtyard paving."
+        },
+        {
+          "fieldFind": 136,
+          "originalFilename": "1000036487.jpg",
+          "sha256": "e5c3095cd2bc7304f0522a05c1f41532d7e3f9cf3777b4e36b01eab0bd8ea56c",
+          "gitBlob": "5a93a22d8fc6b217569d944c93565a057a360302",
+          "bytes": 494544,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-raised-flower-bed-ultra-ball/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "Shows the location in Lumiose relative to Hotel Z."
+        },
+        {
+          "fieldFind": 136,
+          "originalFilename": "1000036488.jpg",
+          "sha256": "a8427bebe8e072d3bb23926a9708afc8690835d596bf6f586c83b3f036da6813",
+          "gitBlob": "9bc4b41aef1a03e449974545ae19a2526d259884",
+          "bytes": 554035,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-raised-flower-bed-ultra-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Places the flower bed in the triangular block northwest of Hotel Z."
+        },
+        {
+          "fieldFind": 136,
+          "originalFilename": "1000036489.jpg",
+          "sha256": "b6fd3ffcd7f1cafb997e8811b16448072d7ffc5a1036b755d847f3684bcfaaf2",
+          "gitBlob": "15facffc4cf12ae52655b718fe6a0b778ae0e82c",
+          "bytes": 409275,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-raised-flower-bed-ultra-ball/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Shows the player marker inside the same block; not a calibrated pin."
+        },
+        {
+          "fieldFind": 136,
+          "originalFilename": "1000036490.jpg",
+          "sha256": "51415a2e5dfc99b22263c4b88bc02b3bf17f069a5b1512afa0afc2a80f1f1265",
+          "gitBlob": "ad2247a03ee1b9c291f1213a0ee5d8bc42be0f71",
+          "bytes": 696987,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/hotel-z-northwest-raised-flower-bed-ultra-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt confirms Ultra Ball ×1 while standing inside the flower bed."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      134,
-      135
+      136,
+      136
     ],
-    "photos": 10,
-    "verifiedOriginalGitBlobMatches": 10,
+    "photos": 5,
+    "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "fe04a6d387d6144adde51fc1432d4d83facb6aae"
+    "previousHead": "0cc7753ff8b540543cbd6caba00048148f1dcb00"
   }
 }

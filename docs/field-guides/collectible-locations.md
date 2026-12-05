@@ -2325,3 +2325,15 @@ Collectible find 135. Look down into the enclosed courtyard of the triangular bl
 | [Neighbourhood map](../../assets/atlas/collectibles/hotel-z-northwest-triangular-courtyard-hyper-potion/map-neighbourhood.jpg) | Places the pickup inside the triangular block northwest of Hotel Z. | `1000036483.jpg` |
 | [Close map](../../assets/atlas/collectibles/hotel-z-northwest-triangular-courtyard-hyper-potion/map-close.jpg) | Shows the player at the photographed building complex; not a calibrated pin. | `1000036484.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-triangular-courtyard-hyper-potion/pickup-confirmation.jpg) | In-game receipt confirms Hyper Potion ×1 by the courtyard planter. | `1000036485.jpg` |
+
+## Northwest of Hotel Z: raised flower-bed Ultra Ball
+
+Collectible find 136. In the same building block as the courtyard Hyper Potion (#135), look for the curved raised flower bed with blue flowers and a small tree in the corner. Drop from the roof straight into that bed, not onto the paving. If you are already down on the courtyard paving, use the accessible ladder to get back up and line up the drop. The ladder and drop route are contributor-reported; the photos show the beam in the flower bed and confirm Ultra Ball ×1.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Raised corner flower bed](../../assets/atlas/collectibles/hotel-z-northwest-raised-flower-bed-ultra-ball/approach.jpg) | Red beam in the curved raised bed above the courtyard paving. | `1000036486.jpg` |
+| [City map](../../assets/atlas/collectibles/hotel-z-northwest-raised-flower-bed-ultra-ball/map-wide.jpg) | Shows the location in Lumiose relative to Hotel Z. | `1000036487.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/hotel-z-northwest-raised-flower-bed-ultra-ball/map-neighbourhood.jpg) | Places the flower bed in the triangular block northwest of Hotel Z. | `1000036488.jpg` |
+| [Close map](../../assets/atlas/collectibles/hotel-z-northwest-raised-flower-bed-ultra-ball/map-close.jpg) | Shows the player marker inside the same block; not a calibrated pin. | `1000036489.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/hotel-z-northwest-raised-flower-bed-ultra-ball/pickup-confirmation.jpg) | In-game receipt confirms Ultra Ball ×1 while standing inside the flower bed. | `1000036490.jpg` |
