@@ -2470,3 +2470,17 @@ Collectible find 147. On the road between Wild Zone 17 and the Vert Sector 6 par
 | [Neighbourhood map](../../assets/atlas/collectibles/vert-6-northeast-wz17-retaining-wall-super-potion/map-neighbourhood.jpg) | Road north-northeast of Wild Zone 17, southwest of Restaurant Le Nah, on the South Boulevard side of Coulant Waterway. | `1000036547.jpg` |
 | [Close map](../../assets/atlas/collectibles/vert-6-northeast-wz17-retaining-wall-super-potion/map-close.jpg) | Shows the player position at the pickup area; not a calibrated pin. | `1000036548.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-6-northeast-wz17-retaining-wall-super-potion/pickup-confirmation.jpg) | In-game receipt confirms Super Potion ×1. | `1000036549.jpg` |
+
+## Vert Sector 7: Revive at the end of the blue-shutter alley
+
+Collectible find 148. On the block between Vert Street and Wild Zone 17, look for the narrow alley beside the blue-shuttered windows. Walk to the dead end and check the red beam by the green bins and black rubbish bags. The final photo confirms Revive ×1. The nearby dusk message is not a time requirement.
+
+[Played Vert Sector 7 survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-7.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Blue-shutter alley](../../assets/atlas/collectibles/vert-7-wild-zone-17-west-alley-revive/approach.jpg) | Red beam at the dead end beside bins and bags. | `1000036550.jpg` |
+| [City map](../../assets/atlas/collectibles/vert-7-wild-zone-17-west-alley-revive/map-wide.jpg) | Shows the pickup west of Wild Zone 17. | `1000036551.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/vert-7-wild-zone-17-west-alley-revive/map-neighbourhood.jpg) | Places the alley between Vert Street and Wild Zone 17. | `1000036552.jpg` |
+| [Close map](../../assets/atlas/collectibles/vert-7-wild-zone-17-west-alley-revive/map-close.jpg) | Shows the player position in the western building complex, not a calibrated pin. | `1000036553.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-7-wild-zone-17-west-alley-revive/pickup-confirmation.jpg) | In-game receipt confirms Revive ×1 at the alley dead end. | `1000036554.jpg` |

@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 88,
+    "item": 89,
     "screw": 31,
     "access": 1,
-    "collectibleFinds": 147,
-    "photos": 722
+    "collectibleFinds": 148,
+    "photos": 727
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -12305,17 +12305,118 @@
           "description": "In-game receipt confirms Super Potion ×1."
         }
       ]
+    },
+    {
+      "id": "vert-7-wild-zone-17-west-alley-revive",
+      "fieldFind": 148,
+      "category": "item",
+      "name": "Revive",
+      "title": "Vert Sector 7: Revive at the end of the blue-shutter alley",
+      "location": "Western building complex in Vert Sector 7, between Vert Street and Wild Zone 17",
+      "level": "Paved alley at ground level",
+      "notes": "On the block between Vert Street and Wild Zone 17, look for the narrow alley beside the blue-shuttered windows. Walk to the dead end and check the red beam by the green bins and black rubbish bags. The final photo confirms Revive ×1. The nearby dusk message is not a time requirement.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-7.html",
+          "note": "The played sector survey independently lists a Revive in the alley of the western building complex."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 148,
+          "originalFilename": "1000036550.jpg",
+          "sha256": "9881b3645166b6489bdb4dfcb2bf2dbede2d02e93b18974b21bc7634996f8e67",
+          "gitBlob": "3eb882104c209501c46d78e8a06982a2cca2be11",
+          "bytes": 547420,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-wild-zone-17-west-alley-revive/approach.jpg",
+          "role": "approach",
+          "label": "Blue-shutter alley",
+          "description": "Red beam at the dead end beside bins and bags."
+        },
+        {
+          "fieldFind": 148,
+          "originalFilename": "1000036551.jpg",
+          "sha256": "fd0143ab9a758840ee15754502f68bf0f757db4a7df5f60559d9681c1e1f2a19",
+          "gitBlob": "f8f65683ca7bfb315f6a6b810e3616613bfd68f2",
+          "bytes": 509948,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-wild-zone-17-west-alley-revive/map-wide.jpg",
+          "role": "map",
+          "label": "City map",
+          "description": "Shows the pickup west of Wild Zone 17."
+        },
+        {
+          "fieldFind": 148,
+          "originalFilename": "1000036552.jpg",
+          "sha256": "0bd075be5d72b4105836253fd2c1cd59a470b80ff11ce52fc3c250afa21f3f52",
+          "gitBlob": "9753f345f546e0449b3a1546a1377d069fe52760",
+          "bytes": 481733,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-wild-zone-17-west-alley-revive/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Neighbourhood map",
+          "description": "Places the alley between Vert Street and Wild Zone 17."
+        },
+        {
+          "fieldFind": 148,
+          "originalFilename": "1000036553.jpg",
+          "sha256": "8284cbbb7241bdf5fa6ab78260cd143d84c9db141402e17c2a8f7d6d45de4eea",
+          "gitBlob": "82e1a3fd1cde862e7bdb630ebf4ca5289d6aa674",
+          "bytes": 394537,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-wild-zone-17-west-alley-revive/map-close.jpg",
+          "role": "map",
+          "label": "Close map",
+          "description": "Shows the player position in the western building complex, not a calibrated pin."
+        },
+        {
+          "fieldFind": 148,
+          "originalFilename": "1000036554.jpg",
+          "sha256": "cd9f48ea315e98ff453244e9ee26746206cf556b377895e163b112a86fa5bc55",
+          "gitBlob": "73b32e652fe9904f5ac404438c8aedfe557a452f",
+          "bytes": 593245,
+          "dimensions": [
+            2048,
+            1153
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-7-wild-zone-17-west-alley-revive/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "In-game receipt confirms Revive ×1 at the alley dead end."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      146,
-      147
+      148,
+      148
     ],
-    "photos": 10,
-    "verifiedOriginalGitBlobMatches": 10,
+    "photos": 5,
+    "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "26b4b42d65e0a9862ef19bec684cc1c7e7fb1afd"
+    "previousHead": "f196be930c104bbb9fbc8be107ccda4a530cf79b"
   }
 }
