@@ -6,11 +6,11 @@
   "sourceImportRun": 46063820562,
   "counts": {
     "tm": 28,
-    "item": 64,
+    "item": 65,
     "screw": 30,
     "access": 1,
-    "collectibleFinds": 122,
-    "photos": 600
+    "collectibleFinds": 123,
+    "photos": 605
   },
   "policy": "Field find IDs are not checklist IDs. Map screenshots show player positions; do not infer calibrated coordinates, permanent pins or complete routes. Original player progress remains untouched.",
   "entries": [
@@ -9928,17 +9928,118 @@
           "label": "Shared paved terrace starting view (orientation only)"
         }
       ]
+    },
+    {
+      "id": "vert-9-courtyard-arch-hedge-great-ball",
+      "fieldFind": 123,
+      "category": "item",
+      "name": "Great Ball",
+      "title": "Great Ball — Vert Sector 9 courtyard arch-side hedge",
+      "location": "Northeast corner of the large Vert Sector 9 courtyard, beside the stone arch and clipped hedge",
+      "level": "Ground level",
+      "notes": "On the paved part of the large Vert Sector 9 courtyard, head to the northeast corner. Face the broad stone arch; the pickup is just to its right as seen from inside the court, tucked by the clipped hedge where the dark stone wall meets the pale building. The final image confirms Great Ball ×1 at ground level.",
+      "research": [
+        {
+          "url": "https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html",
+          "note": "The firsthand Vert Sector 9 survey lists the Great Ball in the northeast corner of the large courtyard."
+        }
+      ],
+      "evidenceStatus": "pickup_confirmed",
+      "atlasCoordinate": null,
+      "canonicalChecklistId": null,
+      "photos": [
+        {
+          "fieldFind": 123,
+          "originalFilename": "1000036423.jpg",
+          "sha256": "a54bc78d72769637a9f09b564c8e8c36cc50463de2c0c3543bfe711135308b28",
+          "gitBlob": "4ac815bbc09d84f4bc320da39dd5ee1ef5a04b08",
+          "bytes": 726776,
+          "dimensions": [
+            2048,
+            1096
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-arch-hedge-great-ball/approach-from-courtyard.jpg",
+          "role": "approach",
+          "label": "Approach from the courtyard",
+          "description": "Facing the stone arch from the paved court, the red beam stands at the hedge just to the right of the arch."
+        },
+        {
+          "fieldFind": 123,
+          "originalFilename": "1000036424.jpg",
+          "sha256": "9bdd5cced4c0bb70618a175ad75ae6931fbed4039e18d84f20e906f6ff3fb31d",
+          "gitBlob": "584f99d74c03f312b0d5af47ba6dd6fa7dddff42",
+          "bytes": 425215,
+          "dimensions": [
+            2048,
+            1090
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-arch-hedge-great-ball/map-wide.jpg",
+          "role": "map",
+          "label": "Map wide",
+          "description": "City map puts the player northeast of Aymlis Park in the Vert district."
+        },
+        {
+          "fieldFind": 123,
+          "originalFilename": "1000036425.jpg",
+          "sha256": "2725a0ed9bf8da23478a6c0ee09db5e76aacd5e067cba2ff669df240c4332e3e",
+          "gitBlob": "685d638728203674223a525a39de3c19f7970bbc",
+          "bytes": 486495,
+          "dimensions": [
+            2048,
+            1111
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-arch-hedge-great-ball/map-neighbourhood.jpg",
+          "role": "map",
+          "label": "Map neighbourhood",
+          "description": "Player marker lies northwest of Hotel Z and northeast of the Stone Emporium."
+        },
+        {
+          "fieldFind": 123,
+          "originalFilename": "1000036426.jpg",
+          "sha256": "add557aeefeb30299836ebddcf3abda6e7bf230fc1f319f9972d259a00c22c6d",
+          "gitBlob": "f0a5f62a18fe1bd29a08c67f9fb7d3c8f4255533",
+          "bytes": 346649,
+          "dimensions": [
+            2048,
+            1124
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-arch-hedge-great-ball/map-close.jpg",
+          "role": "map",
+          "label": "Map close",
+          "description": "Marker is near the northeastern corner of the large Vert Sector 9 courtyard."
+        },
+        {
+          "fieldFind": 123,
+          "originalFilename": "1000036427.jpg",
+          "sha256": "df5b5eccfb00645e9ea25bd34eee6775d0715b8a00384645cd5d24a4d29b7577",
+          "gitBlob": "4a14a929349608803b2eb13472ff832f72a764e1",
+          "bytes": 640470,
+          "dimensions": [
+            2048,
+            1099
+          ],
+          "format": "JPEG",
+          "path": "assets/atlas/collectibles/vert-9-courtyard-arch-hedge-great-ball/pickup-confirmation.jpg",
+          "role": "confirmation",
+          "label": "Pickup confirmation",
+          "description": "The game confirms Great Ball ×1 beside the hedge where the stone wall meets the pale façade."
+        }
+      ]
     }
   ],
   "latestBatch": {
     "sourcePR": 226,
     "finds": [
-      121,
-      122
+      123,
+      123
     ],
-    "photos": 9,
-    "verifiedOriginalGitBlobMatches": 9,
+    "photos": 5,
+    "verifiedOriginalGitBlobMatches": 5,
     "sourcePRRemainsOpen": true,
-    "previousHead": "dabb01a79718949c0fc0abb07758a2a49773e968"
+    "previousHead": "17125267e8cfef95234c634aaa273c8b66d67aa0"
   }
 }

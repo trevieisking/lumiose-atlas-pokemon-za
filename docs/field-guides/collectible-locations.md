@@ -2159,3 +2159,17 @@ Collectible find 122. Use the same paved terrace start as the Antidote. Facing t
 | [Map neighbourhood](../../assets/atlas/collectibles/vert-9-courtyard-cone-hedge-potion/map-neighbourhood.jpg) | The pickup is in the western courtyard east of the Stone Emporium. | `1000036420.jpg` |
 | [Map close](../../assets/atlas/collectibles/vert-9-courtyard-cone-hedge-potion/map-close.jpg) | Close view locates the player on the courtyard edge just beyond the paved area. | `1000036421.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/vert-9-courtyard-cone-hedge-potion/pickup-confirmation.jpg) | Potion ×1 appears beside the tall cone-shaped hedge and barred blue windows. | `1000036422.jpg` |
+
+## Great Ball — Vert Sector 9 courtyard arch-side hedge
+
+Collectible find 123. On the paved part of the large Vert Sector 9 courtyard, head to the northeast corner. Face the broad stone arch; the pickup is just to its right as seen from inside the court, tucked by the clipped hedge where the dark stone wall meets the pale building. The final image confirms Great Ball ×1 at ground level.
+
+[Vert Sector 9 firsthand field survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Approach from the courtyard](../../assets/atlas/collectibles/vert-9-courtyard-arch-hedge-great-ball/approach-from-courtyard.jpg) | Facing the stone arch from the paved court, the red beam stands at the hedge just to the right of the arch. | `1000036423.jpg` |
+| [Map wide](../../assets/atlas/collectibles/vert-9-courtyard-arch-hedge-great-ball/map-wide.jpg) | City map puts the player northeast of Aymlis Park in the Vert district. | `1000036424.jpg` |
+| [Map neighbourhood](../../assets/atlas/collectibles/vert-9-courtyard-arch-hedge-great-ball/map-neighbourhood.jpg) | Player marker lies northwest of Hotel Z and northeast of the Stone Emporium. | `1000036425.jpg` |
+| [Map close](../../assets/atlas/collectibles/vert-9-courtyard-arch-hedge-great-ball/map-close.jpg) | Marker is near the northeastern corner of the large Vert Sector 9 courtyard. | `1000036426.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-9-courtyard-arch-hedge-great-ball/pickup-confirmation.jpg) | The game confirms Great Ball ×1 beside the hedge where the stone wall meets the pale façade. | `1000036427.jpg` |
