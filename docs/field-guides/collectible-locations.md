@@ -2,7 +2,7 @@
 
 Field guide to item pickups and Colorful Screws photographed in Pokémon Legends: Z-A. Each find has its own entry with the in-game location, a landmark to look for, and the photographs used to identify it.
 
-**Photo archive:** 777 photographs across 158 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 777 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
+**Photo archive:** 787 photographs across 160 collectible finds and one infrastructure survey. The 172-photo import was verified by GitHub Actions run 46063820562 and committed as f28dbc8659031435f4968a3a36cfcbd7a15ee95b. The archive register records all 787 photo paths. The field-find numbering is independent of original checklist numbers. No exact Atlas placement is approved here.
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
@@ -2624,3 +2624,31 @@ Collectible find 158. On the northeast side of the ruined tower, cross the grass
 | [Neighbourhood map](../../assets/atlas/collectibles/wild-zone-20-prism-tower-northeast-rare-candy/map-neighbourhood.jpg) | Northeast of the tower marker in Centrico Plaza. | `1000036644.jpg` |
 | [Close map](../../assets/atlas/collectibles/wild-zone-20-prism-tower-northeast-rare-candy/map-close.jpg) | The blue player arrow shows the pickup area, not a calibrated Atlas pin. | `1000036645.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-20-prism-tower-northeast-rare-candy/pickup-confirmation.jpg) | The in-game receipt confirms Rare Candy ×1. | `1000036646.jpg` |
+
+## Wild Zone 20: Max Revive near the northeast bench
+
+Collectible find 159. Follow the northeast outer path, on the Jaune Street side of the tower. Look for the bench and nearby lampposts, then check the bush by the trimmed hedge just inside the boundary. The receipt confirms Max Revive ×1. This is farther out than the Rare Candy by the northeast tower base.
+
+[Zone 20 field survey](https://www.pokemon-france.com/en/guides/pokemon-legends-z-a/wild-zones/)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/wild-zone-20-northeast-bench-max-revive/approach.jpg) | Red pickup beam by a shrub near the tree and bench along the northeast path. | `1000036647.jpg` |
+| [City map](../../assets/atlas/collectibles/wild-zone-20-northeast-bench-max-revive/map-wide.jpg) | City map showing Wild Zone 20 at Centrico Plaza. | `1000036649.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/wild-zone-20-northeast-bench-max-revive/map-neighbourhood.jpg) | Northeast outer path, on the Jaune Street side. | `1000036650.jpg` |
+| [Close map](../../assets/atlas/collectibles/wild-zone-20-northeast-bench-max-revive/map-close.jpg) | The blue player arrow shows the pickup area, not a calibrated Atlas pin. | `1000036651.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-20-northeast-bench-max-revive/pickup-confirmation.jpg) | The in-game receipt confirms Max Revive ×1. | `1000036652.jpg` |
+
+## Wild Zone 20: Exp. Candy L in the east-side bushes
+
+Collectible find 160. From the east side of Wild Zone 20, look for the short wooden plank crossing over the rough stone path. Check the round shrub at the edge of the brick walkway, on the tower side of the crossing. The receipt confirms Exp. Candy L ×1.
+
+[Zone 20 field survey](https://www.pokemon-france.com/en/guides/pokemon-legends-z-a/wild-zones/)
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/wild-zone-20-east-path-exp-candy-l/approach.jpg) | Red pickup beam in a shrub beside the brick path and plank crossing. | `1000036653.jpg` |
+| [City map](../../assets/atlas/collectibles/wild-zone-20-east-path-exp-candy-l/map-wide.jpg) | City map showing Wild Zone 20 at Centrico Plaza. | `1000036655.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/wild-zone-20-east-path-exp-candy-l/map-neighbourhood.jpg) | Inside the east side of Zone 20, east of the ruin. | `1000036656.jpg` |
+| [Close map](../../assets/atlas/collectibles/wild-zone-20-east-path-exp-candy-l/map-close.jpg) | The blue player arrow shows the pickup area, not a calibrated Atlas pin. | `1000036654.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/wild-zone-20-east-path-exp-candy-l/pickup-confirmation.jpg) | The in-game receipt confirms Exp. Candy L ×1. | `1000036657.jpg` |
