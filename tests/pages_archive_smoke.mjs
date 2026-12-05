@@ -74,6 +74,35 @@ try {
     assert.match(await mission.innerText(), /Pichu/i);
     await mission.getByRole("button", {name:"Read Aloud",exact:true}).first().click();
     await page.waitForFunction(() => window.atlasSpoken.some(t => t.includes("Pichu")));
+    // Test the real pointer path; the route used to paint over these controls at desktop width.
+    for (const direct of [false, true]) {
+      await page.goto(v48 + (direct ? "index.html#sidequests:quest-33" : "index.html#home"));
+      const tracker = page.locator("#tracker-quest-33");
+      if (!direct) {
+        await page.locator('#sideNav a[data-view="sidequests"]').click();
+        await page.getByRole("searchbox", {name:"Search side missions"}).fill("Who Has the Bigger Magikarp");
+        await tracker.locator("summary").click();
+      }
+      const fieldNotes = tracker.locator("details.side-route");
+      const controls = fieldNotes.locator(":scope > div > [data-atlas-speech-controls]");
+      await controls.waitFor({state:"visible"});
+      assert.equal(await fieldNotes.locator(":scope > div").count(), 1);
+      const play = controls.getByRole("button", {name:"Read Aloud",exact:true});
+      // Bring the control clear of the fixed phone toolbar before testing the hit target.
+      await play.evaluate(node => node.scrollIntoView({block:"center", inline:"nearest", behavior:"instant"}));
+      const target = await play.evaluate(node => {
+        const b = node.getBoundingClientRect();
+        const hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+        return {ok:node.contains(hit), hit:hit?.className, top:b.top, bottom:b.bottom, screen:innerHeight};
+      });
+      assert.ok(target.ok, name + " tracker Read Aloud must receive pointer input: " + JSON.stringify(target));
+      const mark = tracker.getByRole("checkbox", {name:"Mark side mission 33 complete"});
+      const beforeMark = await mark.isChecked();
+      await play.click();
+      await page.waitForFunction(() => /go during the day/i.test(window.atlasSpoken.join(" ")) &&
+        /at night, alpha staryu/i.test(window.atlasSpoken.join(" ")));
+      assert.equal(await mark.isChecked(), beforeMark);
+    }
     await page.goto(v48 + "journey.html#mission-26");
     assert.match(await page.locator("#mission-26").innerText(), /Lebanne/);
     await page.goto(v48 + "index.html#pokedex");

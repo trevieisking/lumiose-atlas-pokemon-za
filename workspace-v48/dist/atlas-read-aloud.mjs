@@ -425,7 +425,10 @@ export function mountReadAloud(doc = document) {
     controls.set(scope, ui);
     const summary = scope.matches('details') ? scope.querySelector(':scope > summary') : null;
     const copy = scope.matches('.rank-stone, .reward-grid > article') ? scope.lastElementChild : null;
-    if (summary) summary.after(panel);
+    // Keep the tracker controls in its one positioned Field notes body.
+    const trackerBody = scope.matches('details.side-route') ? scope.querySelector(':scope > div') : null;
+    if (trackerBody) trackerBody.prepend(panel);
+    else if (summary) summary.after(panel);
     else if (copy?.tagName === 'DIV') copy.append(panel);
     // Keep an existing live region from announcing the new playback controls.
     else if (scope.hasAttribute('aria-live')) scope.after(panel);
