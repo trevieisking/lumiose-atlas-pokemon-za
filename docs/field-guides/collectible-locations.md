@@ -2446,3 +2446,27 @@ Collectible find 145. Continue along the station-side taxi frontage past the Pok
 | [Neighbourhood map](../../assets/atlas/collectibles/racine-station-front-taxi-lamppost-antidote/map-neighbourhood.jpg) | Places the Antidote farther along the station-side frontage, east-southeast of Racine Construction. | `1000036537.jpg` |
 | [Close map](../../assets/atlas/collectibles/racine-station-front-taxi-lamppost-antidote/map-close.jpg) | Shows the in-game player marker; not a calibrated pin. | `1000036538.jpg` |
 | [Pickup confirmation](../../assets/atlas/collectibles/racine-station-front-taxi-lamppost-antidote/pickup-confirmation.jpg) | In-game receipt confirms Antidote ×1. | `1000036539.jpg` |
+
+## Racine Construction: Paralyze Heal by the outer wall
+
+Collectible find 146. At Racine Construction, look beside the pale stone exterior just around the corner from the Colorful Screw trader. The red beam is on the pavement below an arched window between dark vertical drainpipes, not on the roof. The final photo confirms Paralyze Heal ×1. The trader is a landmark; no Screw trade is needed for this pickup. This is separate from the grass-strip Paralyze Heal in Vert Sector 6 (#96).
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/racine-construction-outer-wall-paralyze-heal/approach.jpg) | Red beam below the arched windows on the Racine Construction sidewalk. | `1000036540.jpg` |
+| [City map](../../assets/atlas/collectibles/racine-construction-outer-wall-paralyze-heal/map-wide.jpg) | Shows the pickup area relative to Wild Zone 17. | `1000036541.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/racine-construction-outer-wall-paralyze-heal/map-neighbourhood.jpg) | South Boulevard at the Racine Construction travel marker, east of Wild Zone 17. | `1000036542.jpg` |
+| [Close map](../../assets/atlas/collectibles/racine-construction-outer-wall-paralyze-heal/map-close.jpg) | Shows the player position at the pickup area; not a calibrated pin. | `1000036543.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/racine-construction-outer-wall-paralyze-heal/pickup-confirmation.jpg) | In-game receipt confirms Paralyze Heal ×1. | `1000036544.jpg` |
+
+## Vert Sector 6: Super Potion at the retaining-wall corner
+
+Collectible find 147. On the road between Wild Zone 17 and the Vert Sector 6 park area, follow the tall dark retaining wall beneath the pale building. Look at the foot of the wall where it meets the short stepped stone return. The final photo confirms Super Potion ×1 in that corner. Stay on the lower pavement; this is not a pickup on top of the wall or on the waterside staircase in Vert Sector 3.
+
+| Photo | Evidence | Original |
+|---|---|---|
+| [Pickup approach](../../assets/atlas/collectibles/vert-6-northeast-wz17-retaining-wall-super-potion/approach.jpg) | Red beam along the lower sidewalk at the foot of the tall retaining wall. | `1000036545.jpg` |
+| [City map](../../assets/atlas/collectibles/vert-6-northeast-wz17-retaining-wall-super-potion/map-wide.jpg) | Shows the pickup area relative to Wild Zone 17. | `1000036546.jpg` |
+| [Neighbourhood map](../../assets/atlas/collectibles/vert-6-northeast-wz17-retaining-wall-super-potion/map-neighbourhood.jpg) | Road north-northeast of Wild Zone 17, southwest of Restaurant Le Nah, on the South Boulevard side of Coulant Waterway. | `1000036547.jpg` |
+| [Close map](../../assets/atlas/collectibles/vert-6-northeast-wz17-retaining-wall-super-potion/map-close.jpg) | Shows the player position at the pickup area; not a calibrated pin. | `1000036548.jpg` |
+| [Pickup confirmation](../../assets/atlas/collectibles/vert-6-northeast-wz17-retaining-wall-super-potion/pickup-confirmation.jpg) | In-game receipt confirms Super Potion ×1. | `1000036549.jpg` |
