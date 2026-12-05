@@ -565,6 +565,10 @@ try {
       ["TM160", "items.html#tm-160", /Meganium/],
       ["Alpha Dratini", "alphas.html#alpha-dratini-rooftops", /Restaurant Le Nah/],
       ["Zygarde Gardevoir", "boss-guide.html#zygarde-fight", /Draining Kiss/],
+      ["Nihil Light", "boss-guide.html#nihil-light", /Core Enforcer/],
+      ["night light", "boss-guide.html#nihil-light", /Zygardite/],
+      ["how to beat Heatran", "legendaries.html#legend-heatran", /quadruple damage/],
+      ["Heatranite", "legendaries.html#legend-heatran", /receive Heatranite/],
       ["Great Ball Wild Zone 4", "items.html#zone-4", /behind a grave/],
     ]) {
       await findZygarde.getByRole("searchbox").fill(query);
@@ -583,6 +587,15 @@ try {
       await search.getByRole("searchbox").fill(query);
       return search;
     };
+    for (const [query, label, dest, heading] of [
+      ["night light", "Nihil Light: Mega Zygarde boss tip", "boss-guide.html#nihil-light", /Trev’s postgame tip/],
+      ["how to beat Heatran", "Rogue Mega Heatran boss fight", "legendaries.html#legend-heatran", /^Heatran$/],
+    ]) {
+      const search = await openAtlasSearch(query);
+      await search.getByRole("link",{name:label,exact:true}).click();
+      await page.waitForURL("**/"+dest);
+      await page.locator("#"+dest.split("#")[1]).getByRole("heading",{name:heading}).waitFor();
+    }
     await page.evaluate(() => localStorage.setItem("lumiose-atlas-screws","[4]"));
     const screwState = () => page.evaluate(() => localStorage.getItem("lumiose-atlas-screws"));
     for(const [n,checked] of [[4,true],[66,false]]){
