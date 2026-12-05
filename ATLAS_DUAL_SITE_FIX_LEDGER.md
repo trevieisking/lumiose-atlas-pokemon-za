@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 5 December — Mission-specific What’s next? links (v114)
+
+Up to three relevant shortcuts appear for the current mission in the walkthrough, journey, tracker and fieldbook. The release covers 42 Main, 203 Side/EX and 14 Hyperspace entries, with distinct branching logic for Hyperspace 12–14. Side Mission 112 opens the Berry Book with the three quantities filled in (₽3,600 from empty; ₽2,960 with eight Cheri). No progress writes, plot titles in next-mission links, or Read Aloud changes.
+
+[PR #311](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/311), exact head `785d3845ecebb04f66d54e755fad736db9e9bdb2`, passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47578186838/job/145856312467). [GitHub Pages deployment](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47578670810) passed after merge `aed8d05f0a800b2ea71b16d7d626b98575dd2555`. Original Site v114 is published at source `05ad9e803dec50fa91128837352fbc02127c27df`, deployment `appgdep_6b1494150dc8819196982a5d5684dc8b`; v113 is the rollback.
+
 ## 5 December — Berry Book and Shiny Odds calculators (v113)
 
 The Berry Book now prices regular market berries after subtracting bag stock and shows where to buy each one. Its Side Mission 112 preset costs ₽3,600 from empty or ₽2,960 with eight Cheri Berries. Hyper Berries are excluded and the existing lookup and doughnut planner are unchanged. The Shiny Odds calculator compares fresh independent spawn checks with and without the Shiny Charm; it excludes doughnut effects and does not promise a catch. Both sections use the existing Read Aloud. No saved progress fields were changed.

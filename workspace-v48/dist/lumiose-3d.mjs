@@ -97,8 +97,8 @@ function renderDetail(row){
    row.areaXY?'The map zooms to the Wild Zone, not to a guessed pickup pin. The photo shows the actual spot.':
    'The gallery shows the spot. No exact city-map coordinate has been verified.'));
  }
- let actions=el('p');if(row.href)actions.append(link(row.href,row.linkText||'Open the full Atlas reference'));
- if(row.xy||row.areaXY||row.landmark){if(actions.childNodes.length)actions.append(' · ');actions.append(link('#city-view','See the map focus'));}
+ let actions=el('div',null,'city-action-links');if(row.href)actions.append(link(row.href,row.linkText||'Open the full Atlas reference'));
+ if(row.xy||row.areaXY||row.landmark){actions.append(link('#city-view','See the map focus'));}
  if(actions.childNodes.length)nodes.push(actions);details.replaceChildren(...nodes);
 }
 function build(){
@@ -139,7 +139,7 @@ try{
  const zones=new Map(map.zones.map(z=>[z.number,z]));
  for(const item of pickups)records.push({id:item.id,kind:'pickups',name:item.name,xy:item.xy,scene:item.scene,area:item.floor,description:item.unlock,directions:item.directions,href:item.link,symbol:'●',badge:'Collectible #'+item.number});
  for(const [id,name,area,scene,zone,photo,description] of photoFinds)records.push({id,name,area,scene,description,kind:'pickups',
-  areaXY:zones.get(zone)?.xy,landmark:gazebos[id],photo:'assets/atlas/collectibles/'+id+'/'+photo,href:'collectible-fieldbook.html#'+id,linkText:'Open original pickup photographs'});
+  areaXY:zones.get(zone)?.xy,landmark:gazebos[id],photo:'assets/atlas/collectibles/'+id+'/'+photo,href:'collectible-fieldbook.html#'+id,linkText:'See pickup photos'});
  for(const z of map.zones)records.push({id:z.id,kind:'zone',name:z.name,area:z.district,xy:z.xy,href:z.link,badge:'Zone centre for orientation',symbol:String(z.number)});
  for(const a of map.holovators)records.push({id:a.id,kind:'lifts',name:a.name,area:a.area,xy:a.xy,description:a.directions,
   href:'atlas-explorer.html?place='+encodeURIComponent(a.id),badge:'Photographed approach area',symbol:'↑'});
@@ -174,7 +174,15 @@ try{
  by('city-coverage').textContent=pickups.length+' exact pickup pins · '+photoFinds.length+' photographed pickups in this preview. More appear only when their positions are verified.';
  build();
 }catch(e){status.textContent='Map references could not load. The existing interactive Atlas is still available.';}
-search.addEventListener('input',build);floorFilter.addEventListener('change',build);layer.addEventListener('change',()=>{selected=null;focusAnchor=null;selectedLandmark=null;details.replaceChildren(el('p','Choose a result to see the route, evidence and floor.'));build();});
+search.addEventListener('input',build);floorFilter.addEventListener('change',build);const modeButtons=[...document.querySelectorAll('[data-city-layer]')];
+for(const button of modeButtons)button.addEventListener('click',()=>{
+ if(layer.value===button.dataset.cityLayer)return;
+ layer.value=button.dataset.cityLayer;
+ for(const b of modeButtons)b.setAttribute('aria-pressed',String(b===button));
+ search.value='';selected=null;focusAnchor=null;selectedLandmark=null;
+ details.replaceChildren(el('p','Choose a result to see the route, evidence and floor.'));
+ build();
+});
 new ResizeObserver(()=>{size={width:view.clientWidth,height:view.clientHeight};if(focusAnchor)cam=centred(cam,focusAnchor);render();}).observe(view);
 document.querySelector('.bar').addEventListener('click',e=>{
  const button=e.target.closest('[data-action]');if(!button)return;
