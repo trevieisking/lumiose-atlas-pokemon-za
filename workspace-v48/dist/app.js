@@ -3,7 +3,7 @@ import {hyperspaceRoute, hyperspaceStatNote} from "./atlas-hyperspace-routes.mjs
 import {captureGuides} from './dex-capture-guides.mjs';
 import {readDexAddress,dexCardHref,updateDexAddress,resolveDexSource} from './dex-navigation.mjs';
 import {mainSewerDexMarkup} from './dex-sewer-routes.mjs';
-import {appendGuidePanel, appendMissionLinks, appendSideMissionLinks, zoneLinks} from './atlas-guide-links.mjs';
+import {appendGuidePanel, appendMissionLinks, appendSideMissionLinks, locationLinks, zoneLinks} from './atlas-guide-links.mjs';
 import {meowsticRooftop} from './atlas-field-notes.mjs';
 import {obedienceNote} from './atlas-story-obedience.mjs';
 import {wildZoneFieldbookMarkup,wildZone18DexMarkup,wildZone18UnlockMarkup} from './wild-zone-fieldbook.mjs';
@@ -191,6 +191,22 @@ function renderMissions(){
   for (const {id} of rows) {
     const card = $('#mission-'+id);
     appendMissionLinks(card.querySelector('.mission-body'), id, missionFocus[id], missionZones[id]);
+    const route = card.querySelector('.mission-guide-copy');
+    const refs = [];
+    if (id === 20) refs.push(
+      {href:'collectible-fieldbook.html#bleu-8-old-building-rare-candy',label:'View photos: Old Building Rare Candy'},
+      {href:'collectible-fieldbook.html#sewers-canal-access-taunt',label:'View photos: Taunt in Canal Access'}
+    );
+    for (const link of locationLinks(missionFocus[id])) {
+      refs.push({href:link.href,label:link.label.replace('Area reference · ','View on map: ')});
+    }
+    for (const zone of missionZones[id] || []) {
+      refs.push({href:'maps.html#zone-'+zone,label:'View on map: Wild Zone '+zone});
+    }
+    if (id === 37) refs.push({href:'maps.html',label:'View on map: Lumiose and Prism Tower'});
+    const panel = appendGuidePanel(route,'Map and pickup photos',refs,
+      id === 37 ? 'The city map is for orientation only. It does not show Tarragon’s temporary scaffold.' : '');
+    if (panel) route.querySelector('.kicker').after(panel);
   }
 }
 $('#missionSearch').addEventListener('input',renderMissions);
