@@ -1,5 +1,11 @@
 # Pokémon Atlas final completion plan
 
+## 5 December — Berry Book and Shiny Odds calculators (v113)
+
+The Berry Book now prices regular market berries after subtracting bag stock and shows where to buy each one. Its Side Mission 112 preset costs ₽3,600 from empty or ₽2,960 with eight Cheri Berries. Hyper Berries are excluded and the existing lookup and doughnut planner are unchanged. The Shiny Odds calculator compares fresh independent spawn checks with and without the Shiny Charm; it excludes doughnut effects and does not promise a catch. Both sections use the existing Read Aloud. No saved progress fields were changed.
+
+[PR #310](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/310) exact head `fd95e4dd0e8c1bb0b2f1f1e38ca322dda1585101` passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47576922312/job/145852255329). [GitHub Pages deployment](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47577323087) passed at `e8b3dad3c646e850ebc9a1908fa8249086774834`. Original Site v113 published from `2d4ef786ca784339dd17f8aeb4ff0c9b140f6253`, deployment `appgdep_6b1490ac2e9481919d246c13cbe9c800`; v112 is the rollback. [Calculation and QA notes](docs/qa/ATLAS_BERRY_AND_SHINY_CALCULATORS.md).
+
 ## 5 December — Wild Zone 20 photographed pickup sweep (v112)
 
 Nine fixed pickups now have approach, close-map and in-game receipt views. Full Restore is confirmed beside the southwest tree and boulder and appended as key `20-66`; the previous 66 keys remain unchanged. The 56 random drops are separate from fixed pickups and L’s Zygarde Cube gift. The ordinary Poké Ball keeps key `20-63` as an unverified record, is not required for the photo sweep, and has no pin. Trevor checked the east side without finding it. [The Japanese item guide](https://gamepedia.jp/pokemon-legends-z-a/items/2286) gives the approximate east-centre clue but no confirmed receipt; the screenshot with a gold beam by containers on GameWith is Draco Meteor, not that ball. [Japanese Full Restore field notes](https://gamepedia.jp/pokemon-legends-z-a/items/2305) and [the mapped tree-and-boulder location](https://www.gamerguides.com/pokemon-legends-z-a/database/items/medicines/full-restore) corroborate Trevor’s pickup. No need to re-sweep the existing save.
