@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 6 December — 3D pickup focus correction (v116)
+
+Switching from the rooftop Great Ball to the Old Building or Coulant Waterway Rare Candy now clears the gazebo and cancels its pending camera movement. The selected pickup still shows its own floor, directions and evidence. No pickup pins, photos, progress keys, Read Aloud or 2D map code changed. Photo intake PR #226 remains open.
+
+[PR #313](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/313) passed [phone and desktop browser QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47624804324/job/146003747354) at head `96644806021e74f7200b3ad91942e9798449221d`. The fix was verified by switching pickups on both live map editions after merge `5c82d9a90fa46f7013616687d71f8ada409870aa`. Original Site v116 source `4bdb41051f49df0c5bebd6f86f19c93c5f5a0b9d`, deployment `appgdep_6b1514ea9cf88191ab5968d1fe1b6af3`, rollback v115.
+
 ## 5 December — Cleaner guide controls and optional 3D map (v115)
 
 Busy mission reference cards have Maps and Photos tabs and larger action buttons. Short reference lists, captions, original destinations, Read Aloud and saved checkmarks are unchanged. The 2D map is still the default: the map explorer and maps directory offer the separate [3D map preview](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/lumiose-3d.html). It includes nine Pokémon Centers, 21 approximate photographed lift areas, all 48 labelled sector references, two registered orientation labels and six pickup cards. Great Ball focuses the schematic blue gazebo with a rooftop label and linked photos. No exact pickup pins were added. Native has three compressed gallery copies; originals and photo PR #226 stay untouched.
