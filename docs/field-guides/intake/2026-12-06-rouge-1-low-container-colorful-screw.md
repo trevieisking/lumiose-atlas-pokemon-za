@@ -15,3 +15,5 @@ Rouge Sector 1 inner courtyard, just south of Rouge Plaza and west of Rouge Stre
 [Played item table](https://raiderking.com/pokemon-legends-z-a-all-colorful-screws-locations/#colorful-screws-in-district-rouge): Describes a roll down to the lower courtyard container and a separate glide-only upper Screw.
 
 [Byte checksums and evidence register](./2026-12-06-rouge-1-low-container-colorful-screw.json).
+
+[See the separate upper Screw and Calcium follow-up](./2026-12-06-rouge-1-calcium-and-upper-colorful-screw.md).
