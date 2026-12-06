@@ -156,15 +156,23 @@ try {
     const donutBook = page.locator("#donutLab");
     await donutBook.getByRole("button",{name:"Special",exact:true}).click();
     assert.equal(await donutBook.locator(".donut-card:visible").count(),5);
-    for (const [id,berry,count] of [["omega","Hyper Payapa Berry",3],["alpha","Hyper Haban Berry",1],["delta","Hyper Colbur Berry",2]]) {
-      const variant = donutBook.locator('[data-alternate-order="'+id+'"]');
-      await variant.locator("summary").click();
-      await variant.getByRole("button",{name:"Try alternative in planner"}).click();
+    assert.equal(await donutBook.locator("[data-donut-variant]").count(),30);
+    for (const [id,choice,berry,count,slots] of [
+      ["omega",3,"Hyper Colbur Berry",1,7],
+      ["alpha",1,"Hyper Haban Berry",1,8],
+      ["delta",2,"Hyper Colbur Berry",1,8],
+    ]) {
+      const options = donutBook.locator('[data-alternate-order="'+id+'"]');
+      await options.getByText("Recipe options (6)",{exact:true}).click();
+      assert.equal(await options.locator("[data-donut-variant]:visible").count(),6);
+      const variant=options.locator('[data-donut-variant="'+id+'-'+choice+'"]');
+      await variant.getByRole("button",{name:/load into donut planner/}).click();
       const selected=await donutBook.locator("#donutSlots select").evaluateAll(rows=>rows.map(node=>node.value));
-      assert.equal(selected.filter(Boolean).length,8);
+      assert.equal(selected.filter(Boolean).length,slots);
       assert.equal(selected.filter(name=>name===berry).length,count);
-      assert.ok(await donutBook.locator("#donutResult").innerText().then(value=>value.includes("8 BERRIES")));
+      assert.ok((await donutBook.locator("#donutResult").innerText()).includes(slots+" BERRIES"));
       assert.ok(await variant.evaluate(node=>node.scrollWidth<=node.clientWidth+1));
+      await options.getByText("Recipe options (6)",{exact:true}).click();
     }
     await donutBook.getByRole("button",{name:"Clear recipe",exact:true}).click();
     assert.ok(await donutBook.locator("#donutResult .donut-blank").isVisible());

@@ -1,5 +1,5 @@
-# Berry Book: alternate special orders
+# Berry Book: 30 calculated special-order mixes
 
-Five existing cards retain their base examples and offer one alternate mix apiece. Verify against [published flavor minimums](https://bulbapedia.bulbagarden.net/wiki/Donut#Ordering) and [individual Hyper Berry values](https://www.serebii.net/legendsz-a/anshasdonuts.shtml). Each fills eight slots; not console-tested. The game’s preview and required story ingredient still apply.
+The five existing cards retain their original examples, with six selectable mixes per card matching the 30 recipe-card choices. The choices include seven-slot options and a one-Colbur Delta. Use the [published flavor minimums](https://bulbapedia.bulbagarden.net/wiki/Donut#Ordering) and [individual Hyper Berry values](https://www.serebii.net/legendsz-a/anshasdonuts.shtml). These are calculated, not console-tested, and do not replace Ansha's ingredient, progress, slot or preview checks.
 
-Regression: check all ten mixes across all five minimums, load Omega/Alpha/Delta alternatives on phone and desktop, clear them, and confirm guide progress is untouched. Delta uses two Colbur instead of five, not a claim to be optimal for every bag. No recipe substitutions at checkout or state written.
+Verify all 30 choices are distinct within their order, all five flavor targets pass, and loading the seven-slot Omega variant clears any unused slot. Verify Kyogre and one-Colbur Delta on phone and desktop, and confirm unchanged progress, classic presets, Berry Book shopping and Read Aloud engine.
