@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 6 December — Hyperspace Mission 12 survey checkpoint (v120)
+
+The walkthrough, Complete Journey, interactive guidance, Legendary routes and Search now agree: reach 70,000 Survey Points before the Nouveau Café and Hoennian Salt handoff, then catch Groudon and Kyogre before the separate 100,000-point Rayquaza objective. The archived root reconstruction was not changed. Recipes, videos, progress handling, Read Aloud, feedback and photo intake PR #226 are unchanged.
+
+[PR #319](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/319), exact head `69c87979c7b2c6c89077dee62ee6e2d6c7951ec2`, passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47663963141); merge `3c5f2cbcd5bd755e402e875be9041e785c7b8266`. Both deployed sites returned mission steps in order and passed six live-data search cases. Original Site v120 source `4f1c5ac7cf9ea122536399b9895f232cfbdcb8fa`, deployment `appgdep_6b157a87ca9c8191a0190677b61b7830`, rollback v119.
+
 ## 6 December — Search the new pickup photos (v119)
 
 Search Atlas and the A–Z index now link directly to all 21 new pickup entries from v118. Example queries: Bank of Kalos Antidote, Magenta Sector 2 upper scaffold Ultra Ball, and Rouge Sector 1 Screw photos. Exact numbered Screw queries still go to their existing checklist rows, and the older Magenta courtyard Screw keeps its own entry. The fieldbook introduction no longer uses a fixed photo count. No changes to photos, pins, progress or Read Aloud; photo intake PR #226 stays open.
