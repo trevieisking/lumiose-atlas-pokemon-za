@@ -1,3 +1,4 @@
+import {rewardCards} from './atlas-reward-cards.mjs';
 import {verifiedRoutes} from './dex-verified-routes.mjs';
 import {hyperspaceRoute, hyperspaceStatNote} from "./atlas-hyperspace-routes.mjs";
 import {captureGuides} from './dex-capture-guides.mjs';
@@ -262,7 +263,7 @@ function renderSideQuests(){
   makeTabs($('#sideTabs'),['All','Base game','Mega Dimension','EX'],state.sideFilter,v=>{state.sideFilter=v;renderSideQuests()});
   const q=$('#sideSearch').value.trim().toLowerCase();
   let rows=sideQuests.filter(s=>{let n=Number(s.number);let category=s.number.startsWith('EX')?'EX':n<=119?'Base game':'Mega Dimension';return (state.sideFilter==='All'||state.sideFilter===category)&&(!q||`${s.number} ${s.name}`.toLowerCase().includes(q))});
-  $('#sideList').innerHTML=rows.length?rows.map(s=>`<article id="tracker-quest-${escape(s.number)}" tabindex="-1" class="side-quest ${state.sideCompleted.has(s.number)?'done':''}"><input type="checkbox" data-side-check="${escape(s.number)}" aria-label="Mark side mission ${escape(s.number)} complete" ${state.sideCompleted.has(s.number)?'checked':''}><span class="side-quest-number">#${escape(s.number)}</span><strong>${escape(s.name)}</strong><details class="side-route"><summary>Field notes ↓</summary><div>${sideGuidance[s.number]}<a href="side-missions.html#quest-${escape(s.number)}">Read this quest on our guide ↗</a></div></details></article>`).join(''):'<div class="empty">No side missions match that search.</div>';
+  $('#sideList').innerHTML=rows.length?rows.map(s=>`<article id="tracker-quest-${escape(s.number)}" tabindex="-1" class="side-quest ${state.sideCompleted.has(s.number)?'done':''}"><input type="checkbox" data-side-check="${escape(s.number)}" aria-label="Mark side mission ${escape(s.number)} complete" ${state.sideCompleted.has(s.number)?'checked':''}><span class="side-quest-number">#${escape(s.number)}</span><strong>${escape(s.name)}</strong><details class="side-route"><summary>Field notes ↓</summary><div>${sideGuidance[s.number]}${rewardCards[s.number] || ''}<a href="side-missions.html#quest-${escape(s.number)}">Read this quest on our guide ↗</a></div></details></article>`).join(''):'<div class="empty">No side missions match that search.</div>';
   $('#sideList').querySelectorAll('[data-side-check]').forEach(box=>box.addEventListener('change',()=>{toggleProgress('sideCompleted',box.dataset.sideCheck,box.checked)}));
   for (const [index, quest] of rows.entries()) {
     const card = $('#sideList').children[index];
