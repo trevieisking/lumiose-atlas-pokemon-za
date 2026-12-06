@@ -280,3 +280,16 @@ for (const [,name] of unavailable.matchAll(/<span>([^<]+)<\/span>/g)) {
   assert.equal(hit?.href, 'alphas.html#limits', name);
   assert.match(hit.summary, /has no obtainable Alpha form/,name);
 }
+
+for (const query of [
+  'how to refresh Hyperspace distortions',
+  'bench reset portals',
+  'reroll Hyperspace Wild Zones',
+  'Arena boss not changing',
+  '5 star Wild and Battle portals',
+  '4 star Hyper Berry farming',
+]) {
+  const result = rank(rows, query)[0];
+  assert.equal(result?.href,'mega-dimension.html#survey-point-routes', query);
+  assert.match(result.summary,/pending Rogue Mega Arena keeps the same boss/, query);
+}
