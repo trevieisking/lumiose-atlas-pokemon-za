@@ -258,3 +258,25 @@ for(const q of ["TM52","TM052","TM 052","Earth Power photos","Wild Zone 15 Earth
   if(q.startsWith("TM")) assert.ok(hits.some(r=>r.href==='items.html#tm-052'),q);
 }
 console.log("Earth Power photo and rooftop lookups passed");
+
+for (const [query, href, answer] of [
+  ['Rogue Mega Arena', 'mega-dimension.html#survey-point-routes', /10,000/],
+  ['Hyperspace Rogue Mega Arena rewards', 'mega-dimension.html#survey-point-routes', /gold Bonus Ball/],
+  ['Arena Bonus Ball', 'mega-dimension.html#survey-point-routes', /before leaving/],
+  ['Survey Points', 'mega-dimension.html#survey-point-routes', /10,000/],
+  ['which Pokémon cannot be Alpha', 'alphas.html#limits', /no obtainable Alpha/],
+  ['unobtainable Alpha Pokémon', 'alphas.html#limits', /no obtainable Alpha/],
+  ['Alpha Gholdengo', 'alphas.html#dlc-roster', /Alpha Gimmighoul.*999/],
+  ['Heatran boss fight', 'legendaries.html#legend-heatran', /quadruple/],
+  ['Alpha Gyarados', 'index.html?dex=lumiose&pokemon=Gyarados#pokedex', /Wild Zone 11/],
+]) {
+  const hit = rank(rows, query)[0];
+  assert.equal(hit?.href, href, query);
+  assert.match(hit.summary, answer, query);
+}
+const unavailable = fs.readFileSync(root+'/alphas.html','utf8').match(/<div class="alpha-name-cloud alpha-unavailable">([^]*?)<\/div>/)[1];
+for (const [,name] of unavailable.matchAll(/<span>([^<]+)<\/span>/g)) {
+  const hit = rank(rows, 'Alpha '+name)[0];
+  assert.equal(hit?.href, 'alphas.html#limits', name);
+  assert.match(hit.summary, /has no obtainable Alpha form/,name);
+}

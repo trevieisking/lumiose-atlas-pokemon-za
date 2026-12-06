@@ -762,6 +762,9 @@ try {
       ["TM144", "items.html#tm-144", /Side Mission 124/],
       ["TM160", "items.html#tm-160", /Meganium/],
       ["Alpha Dratini", "alphas.html#alpha-dratini-rooftops", /Restaurant Le Nah/],
+      ["Alpha Darkrai", "alphas.html#limits", /no obtainable Alpha form/],
+      ["Alpha Gholdengo", "alphas.html#dlc-roster", /Alpha Gimmighoul.*999/],
+      ["Arena Bonus Ball", "mega-dimension.html#survey-point-routes", /gold Bonus Ball before leaving/],
       ["Zygarde Gardevoir", "boss-guide.html#zygarde-fight", /Draining Kiss/],
       ["Nihil Light", "boss-guide.html#nihil-light", /Core Enforcer/],
       ["night light", "boss-guide.html#nihil-light", /Zygardite/],
@@ -786,6 +789,8 @@ try {
       return search;
     };
     for (const [query, label, dest, heading] of [
+      ["Alpha Darkrai", "Darkrai", "alphas.html#limits", /Which Pokémon cannot be Alpha/],
+      ["Arena Bonus Ball", "Rogue Mega Arena rewards and Survey Points", "mega-dimension.html#survey-point-routes", /How to earn Hyperspace Survey Points/],
       ["night light", "Nihil Light: Mega Zygarde boss tip", "boss-guide.html#nihil-light", /Trev’s postgame tip/],
       ["how to beat Heatran", "Rogue Mega Heatran boss fight", "legendaries.html#legend-heatran", /^Heatran$/],
     ]) {
