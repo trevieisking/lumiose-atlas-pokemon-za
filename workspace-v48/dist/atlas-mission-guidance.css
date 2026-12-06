@@ -27,3 +27,14 @@
 .route-answer .mission-battle-plan {
   padding-inline: 0.75rem;
 }
+
+/* Read-aloud keeps the written reward, not this optional visual evidence. */
+details.atlas-reward-photo { margin: .65rem 0 .95rem; max-width: 100%; }
+.atlas-reward-photo > summary { box-sizing: border-box; display: inline-flex; align-items:center; gap:.45em; min-height:44px; list-style:none; cursor:pointer; border:1px solid currentColor; border-radius:.55rem; padding:.35rem .7rem; font:inherit; font-weight:700; }
+.atlas-reward-photo > summary::-webkit-details-marker { display:none; }
+.atlas-reward-photo > summary:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.atlas-reward-photo[open] > summary span { rotate:180deg; }
+.atlas-reward-photo figure { margin:.6rem 0 0; max-width:min(31rem,100%); }
+.atlas-reward-photo figcaption { display:grid; gap:.2rem; margin-bottom:.4rem; }
+.atlas-reward-photo figcaption span { font-size:.93em; }
+.atlas-reward-photo img { display:block; max-width:100%; width:auto; height:auto; border-radius:.45rem; }
