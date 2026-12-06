@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 6 December — Berry Book: 30 special donut mixes (v126)
+
+All five special orders now show six calculated recipe-card mixes, with berry slot count, each flavor total against its minimum, and a one-tap planner load. The original presets remain available. All 30 were checked against the published minimums and corrected cards, not console-tested; Ansha’s in-game preview is the final check. Phone and desktop QA covered the seven-slot Omega, Alpha, one-Colbur Delta, Clear, and saved progress. No media, maps, access or Read Aloud engine changes. Photo PR #226 remains open.
+
+[PR #324](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/324), exact head `b291665dfdd3c235150816be0bb42d12215a9876`, passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47703233278). Merge `65b7909bfb443801fa1b3b0f02cc2fef010eeba2` matches tree `7a0dd37164758e121ccf1e95a4a6e86864fbe541`; Pages deploy `47703877581`. Original Site v126 source `c7d89174d709695b33c0a2b56459eec8556574d3`, deployment `appgdep_6b15d3005d5881919aa55abdf94aa86b`; rollback v124, as standalone v125 was never published.
+
 ## 6 December — Hyperspace portal refresh and 4★ berries (v124)
 
 The Survey Points guide and Search distinguish ordinary bench refreshes from the persistent rainbow Arena boss and 5★ Special Scan portals. The 4★ gold Bonus Ball route links to the Berry Book and does not promise a particular berry or next Arena. Both live sites passed the lookup and guide checks. No saved progress, Read Aloud, recipe, media or map changes. Photo PR #226 remains open.
