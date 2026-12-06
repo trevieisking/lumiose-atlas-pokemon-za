@@ -68,6 +68,13 @@ try {
     await primal.locator('#kyogre-origin-pulse').waitFor({state:"visible"});
     assert.match(await primal.innerText(),/thin blue lines.*open lane.*more than once.*whole volley ends/is);
     assert.match(await primal.innerText(),/Revive.*Energy Ball.*same attempt/s);
+    await page.goto(v48 + "legendaries.html#legend-groudon", {waitUntil:"domcontentloaded"});
+    await page.locator("#legend-groudon").getByRole("link",{name:"How to dodge Primal Groudon’s lava"}).click();
+    await page.waitForURL("**/mega-dimension.html#groudon-shifting-lava");
+    const magma = page.locator('#hyper-13 .mission-battle-plan');
+    await magma.locator('#groudon-shifting-lava').waitFor({state:"visible"});
+    assert.match(await magma.innerText(),/recall your Pokémon.*patch that stays dark.*next dark patch.*last eruption/is);
+    assert.match(await magma.innerText(),/Solar Beam.*separate attack.*dodge the sweep/s);
     await page.goto(v48 + "side-missions.html#quest-112", {waitUntil:"domcontentloaded"});
     const nextBerry = page.locator("#quest-112 [data-atlas-mission-next]");
     await nextBerry.waitFor({state:"visible"});
