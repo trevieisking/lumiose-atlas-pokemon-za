@@ -78,6 +78,9 @@ function select(row,{mobileScroll=false}={}){
   const n={...cam,zoom:row.landmark?7:row.areaXY?3.05:row.kind==='zone'?2.65:4.5};
   focusAnchor={xy:row.xy||row.areaXY||row.landmark.xy,height:row.xy?sceneHeight[row.scene]||0:row.landmark?.roof||0};
   animate(centred(n,focusAnchor));
+ }else{
+  // Unpositioned pickups have directions, not a camera target. Clear the old model now.
+  stop();render();
  }
  for(const b of document.querySelectorAll('[data-city-id]'))b.setAttribute('aria-pressed',String(b.dataset.cityId===selected));
  if(mobileScroll&&matchMedia('(max-width:750px)').matches)by('selection-title').scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
