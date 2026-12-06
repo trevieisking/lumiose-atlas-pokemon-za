@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 6 December — Hyperspace portal refresh and 4★ berries (v124)
+
+The Survey Points guide and Search distinguish ordinary bench refreshes from the persistent rainbow Arena boss and 5★ Special Scan portals. The 4★ gold Bonus Ball route links to the Berry Book and does not promise a particular berry or next Arena. Both live sites passed the lookup and guide checks. No saved progress, Read Aloud, recipe, media or map changes. Photo PR #226 remains open.
+
+[PR #323](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/323), exact head `f8be16d057ae60bfe35d42e5649380e3e112e45d`, passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47701157789). Merge `45da7fe52572a9dfc72a4b2913382769e53f40cb` matches reviewed tree `982db998d384de160a3e97f1d3dcc79abd9ac8a3`. Pages build `47701654638`. Original Site v124 source `384ae9f9305f5a2aa4955c062dfc6a8aeab67339`, deployment `appgdep_6b15ce173b748191a326493b9aedde67`, rollback v123.
+
 ## 6 December — Arena rewards and Alpha availability (v123)
 
 Search now points Arena rewards and Survey Points questions to the gold Bonus Ball guidance. Specific unavailable Alpha queries point to the existing 25-species limits list; Gholdengo points to the Alpha Gimmighoul evolution route. Both live hosts passed the search regressions, including existing results. No player progress, media, map or Read Aloud engine changes. Photo PR #226 remains open.
