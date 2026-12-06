@@ -1,5 +1,15 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 6 December — Search the new pickup photos (v119)
+
+Search Atlas and the A–Z index now link directly to all 21 new pickup entries from v118. Example queries: Bank of Kalos Antidote, Magenta Sector 2 upper scaffold Ultra Ball, and Rouge Sector 1 Screw photos. Exact numbered Screw queries still go to their existing checklist rows, and the older Magenta courtyard Screw keeps its own entry. The fieldbook introduction no longer uses a fixed photo count. No changes to photos, pins, progress or Read Aloud; photo intake PR #226 stays open.
+
+[PR #318](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/318), exact head `f07b03efd7dc82b21f6307ec3b3f1c76077b39be`, passed [phone and desktop browser QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47657005648); merge `d3cab8823d2273a59e1043a78eb14af8f5fac171`. Verified the deployed ranker and A–Z lookup with both live datasets. Original Site v119 source `abdc774d0d61969615b716dd02687fe691806293`, deployment `appgdep_6b15693aa9cc81918cd867b0e432b697`, rollback v118.
+
+### Queued Darkrai battle tip — player footage verified
+
+In Trevor’s clear, Gardevoir used Moonblast and Dazzling Gleam. At 3:30–3:35 of the recording, Mega Darkrai charged before much of the floor turned red; head for an unlit gap before trying another attack. Gardevoir dropped from over 400 HP to 72 during that sequence. Pack Full Restores as a fallback. Trevor then caught Darkrai with an ordinary Poké Ball after the fight. Fold these observations into Hyperspace Mission 11 when testing the next boss-guide batch; the footage is evidence for this successful run, not a required team or a fixed safe location.
+
 ## 6 December — Magenta 2 and Rouge 1 pickup photos (v118)
 
 Added 21 illustrated pickups and five supplementary photos to the one existing Magenta courtyard Colorful Screw entry. Items and both sector maps link to the new galleries. [Open intake PR #226](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/226) retains all 110 untouched originals, exact head `f6b682b54ffa2b2883252229b9bc097eea7d2056`. No map pins, saved-progress keys or Read Aloud changes.
