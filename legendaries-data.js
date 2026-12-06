@@ -227,7 +227,7 @@ window.ATLAS_LEGENDARY_SOURCE = {
       "nationalNumber": 383,
       "image": "art/383.webp",
       "place": "Jaune Sector 11 → Desolate Land",
-      "description": "After Darkrai, reach the 70,000 Survey Point objective in Hyperspace Mission 12 and bring the Hoennian Salt from Nouveau Café to Ansha. Make the Omega Donut, enter the Jaune Sector 11 portal and beat Groudon and Primal Groudon.",
+      "description": "After Darkrai, research the ruby distortion, obtain Hoennian Salt, make the Omega Donut and enter the Jaune Sector 11 portal. Beat Groudon and Primal Groudon.",
       "tip": "Level 80 · Water attacks fail against Primal Groudon.",
       "originalPdfPage": 4,
       "steps": [
@@ -255,7 +255,7 @@ window.ATLAS_LEGENDARY_SOURCE = {
       "nationalNumber": 382,
       "image": "art/382.webp",
       "place": "Wild Zone 5 → Primordial Sea",
-      "description": "After Darkrai, reach the 70,000 Survey Point objective in Hyperspace Mission 12 and bring the Hoennian Salt from Nouveau Café to Ansha. Make the Alpha Donut, enter the portal in Wild Zone 5 and beat Kyogre and Primal Kyogre.",
+      "description": "After Darkrai, research the sapphire distortion, make the Alpha Donut and enter the portal in Wild Zone 5. Beat Kyogre and Primal Kyogre.",
       "tip": "Level 80 · Bring Electric or Grass coverage.",
       "originalPdfPage": 4,
       "steps": [
