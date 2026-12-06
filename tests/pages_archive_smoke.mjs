@@ -765,6 +765,7 @@ try {
       ["Alpha Darkrai", "alphas.html#limits", /no obtainable Alpha form/],
       ["Alpha Gholdengo", "alphas.html#dlc-roster", /Alpha Gimmighoul.*999/],
       ["Arena Bonus Ball", "mega-dimension.html#survey-point-routes", /gold Bonus Ball before leaving/],
+      ["Arena boss not changing", "mega-dimension.html#survey-point-routes", /keeps the same boss/],
       ["Zygarde Gardevoir", "boss-guide.html#zygarde-fight", /Draining Kiss/],
       ["Nihil Light", "boss-guide.html#nihil-light", /Core Enforcer/],
       ["night light", "boss-guide.html#nihil-light", /Zygardite/],
@@ -791,6 +792,7 @@ try {
     for (const [query, label, dest, heading] of [
       ["Alpha Darkrai", "Darkrai", "alphas.html#limits", /Which Pokémon cannot be Alpha/],
       ["Arena Bonus Ball", "Rogue Mega Arena rewards and Survey Points", "mega-dimension.html#survey-point-routes", /How to earn Hyperspace Survey Points/],
+      ["bench reset portals", "Refresh Hyperspace distortions", "mega-dimension.html#survey-point-routes", /How to earn Hyperspace Survey Points/],
       ["night light", "Nihil Light: Mega Zygarde boss tip", "boss-guide.html#nihil-light", /Trev’s postgame tip/],
       ["how to beat Heatran", "Rogue Mega Heatran boss fight", "legendaries.html#legend-heatran", /^Heatran$/],
     ]) {
@@ -799,6 +801,11 @@ try {
       await page.waitForURL("**/"+dest);
       await page.locator("#"+dest.split("#")[1]).getByRole("heading",{name:heading}).waitFor();
     }
+    const refreshPanel = page.locator("#survey-point-routes");
+    await page.goto(base+"workspace-v48/dist/mega-dimension.html#survey-point-routes");
+    assert.match(await refreshPanel.innerText(), /resting won’t change its boss.*only comes from a Special Scan/s);
+    assert.match(await refreshPanel.innerText(), /4★ Wild or Battle distortion.*Hyper Colbur or Hyper Chilan/s);
+    assert.equal(await refreshPanel.getByRole("link",{name:"Plan your donut in the Berry Book"}).getAttribute("href"),"index.html#berries");
     await page.evaluate(() => localStorage.setItem("lumiose-atlas-screws","[4]"));
     const screwState = () => page.evaluate(() => localStorage.getItem("lumiose-atlas-screws"));
     for(const [n,checked] of [[4,true],[66,false]]){
