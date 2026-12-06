@@ -51,8 +51,8 @@ export const hyperSteps={
     'In the forest distortion, find Darkrai. Fight its regular and Mega forms; Dark Void causes drowsiness and the Mega phase leaves only small safe gaps in the falling attack. Catch Darkrai after winning.'
   ],
   12:[
-    'After Darkrai, meet Corbeau and learn about the ruby and sapphire distortions. Get the Hoennian Salt and donut recipes, then complete Missions 13 and 14 to catch Groudon and Kyogre.',
-    'Return to Ansha’s Rayquaza lead. Earn 100,000 Survey Points, make the Delta Old-Fashioned with at least 120 Sweet, 40 Spicy, 340 Sour, 40 Bitter and 390 Fresh, and enter the portal above Hotel Z.',
+    'After catching Darkrai, speak to Corbeau at Rust Syndicate HQ. Reach 70,000 Survey Points on the new objective, then meet Corbeau at Nouveau Café near Centrico Plaza. Grisham gives you Hoennian Salt. Bring it to Ansha at Hotel Z to unlock the special orders for Groudon and Kyogre. Complete Missions 13 and 14 to catch both.',
+    'After both catches, return to Ansha at Hotel Z. Reach the separate 100,000 Survey Point objective for Rayquaza, make the Delta Old-Fashioned with at least 120 Sweet, 40 Spicy, 340 Sour, 40 Bitter and 390 Fresh, and enter the portal above Hotel Z.',
     'Rayquaza has regular and Mega phases. Dodge its Dragon Ascent and twister sequence; attacking the summoned twister can interrupt its dive. Catch Rayquaza after the Mega phase, then show it to Ansha at Hotel Z.'
   ],
   13:[
