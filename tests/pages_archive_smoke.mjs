@@ -1,5 +1,6 @@
 import './atlas_dex_search.mjs';
 import './atlas_calculators_unit.mjs';
+import './atlas_donut_variants.mjs';
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { spawn } from "node:child_process";
@@ -152,6 +153,22 @@ try {
     await basket.getByRole("button",{name:"Clear list"}).click();
     assert.equal(await basket.locator("[data-berry-total]").innerText(),"₽0");
     assert.ok(await page.locator("#donutLab").isVisible());
+    const donutBook = page.locator("#donutLab");
+    await donutBook.getByRole("button",{name:"Special",exact:true}).click();
+    assert.equal(await donutBook.locator(".donut-card:visible").count(),5);
+    for (const [id,berry,count] of [["omega","Hyper Payapa Berry",3],["alpha","Hyper Haban Berry",1],["delta","Hyper Colbur Berry",2]]) {
+      const variant = donutBook.locator('[data-alternate-order="'+id+'"]');
+      await variant.locator("summary").click();
+      await variant.getByRole("button",{name:"Try alternative in planner"}).click();
+      const selected=await donutBook.locator("#donutSlots select").evaluateAll(rows=>rows.map(node=>node.value));
+      assert.equal(selected.filter(Boolean).length,8);
+      assert.equal(selected.filter(name=>name===berry).length,count);
+      assert.ok(await donutBook.locator("#donutResult").innerText().then(value=>value.includes("8 BERRIES")));
+      assert.ok(await variant.evaluate(node=>node.scrollWidth<=node.clientWidth+1));
+    }
+    await donutBook.getByRole("button",{name:"Clear recipe",exact:true}).click();
+    assert.ok(await donutBook.locator("#donutResult .donut-blank").isVisible());
+
     await basket.getByRole("button",{name:"Read Aloud",exact:true}).click();
     await page.waitForFunction(()=>window.atlasSpoken.join(" ").includes("Choose up to three regular berries"));
     assert.ok(await basket.evaluate(node=>node.scrollWidth<=node.clientWidth+1));
