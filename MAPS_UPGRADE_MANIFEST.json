@@ -1,4 +1,30 @@
 {
+  "atlas_side_mission_reward_cards": {
+    "date": "2026-12-06",
+    "pr": 316,
+    "reviewedHead": "ea7879bcb2c5ff1c66e73a35c9c7d2260cd4ae01",
+    "browserQA": 47643194394,
+    "merge": "9eab397b58364f814ddeeedee2380a093afedd67",
+    "pagesStatus": "live_http_verified_119_cards",
+    "nativeVersion": 117,
+    "nativeSource": "be047e80f7fe775267bee1aef38af0904813a87d",
+    "nativeDeployment": "appgdep_6b1546ee701881918f398333bb38a811",
+    "rollbackVersion": 116,
+    "displayCards": 119,
+    "fullyLegibleCards": 114,
+    "partialCardNumbers": [
+      105,
+      106,
+      108,
+      109,
+      110
+    ],
+    "missingNumberedCards": [
+      32,
+      119
+    ],
+    "intakePrRemainsOpen": 226
+  },
   "atlas_3d_pickup_focus_fix": {"date":"2026-12-06","pr":313,"reviewedHead":"96644806021e74f7200b3ad91942e9798449221d","browserQA":47624804324,"browserQAJob":146003747354,"merge":"5c82d9a90fa46f7013616687d71f8ada409870aa","pagesStatus":"live_browser_verified","nativeVersion":116,"nativeSource":"4bdb41051f49df0c5bebd6f86f19c93c5f5a0b9d","nativeDeployment":"appgdep_6b1514ea9cf88191ab5968d1fe1b6af3","rollbackVersion":115,"coordinatesChanged":false,"progressChanged":false},
   "atlas_guide_polish_and_3d_map_release": {"date":"2026-12-05","pr":312,"reviewedHead":"e6b53783fd148ce54feb71bc142a10657a1834ae","browserQA":47579997407,"browserQAJob":145862042665,"merge":"a0a44813886bdb901c8ddafac001cb39eb937f50","pagesStatus":"live","pagesRun":47580624724,"nativeVersion":115,"nativeSource":"0e9762ac1a3bf1c421d7e9d85be779fcb0f16d09","nativeDeployment":"appgdep_6b149913edd88191a0f59260a58079b4","rollbackVersion":114,"exactPickupPins":0},
   "atlas_mission_next_suggestions": {"date":"2026-12-05","pr":311,"reviewedHead":"785d3845ecebb04f66d54e755fad736db9e9bdb2","browserQA":47578186838,"browserQAJob":145856312467,"merge":"aed8d05f0a800b2ea71b16d7d626b98575dd2555","pagesStatus":"live","pagesRun":47578670810,"nativeVersion":114,"nativeSource":"05ad9e803dec50fa91128837352fbc02127c27df","nativeDeployment":"appgdep_6b1494150dc8819196982a5d5684dc8b","rollbackVersion":113},
@@ -2216,7 +2242,7 @@
     "active_development_checkpoint": "docs/qa/AT348_DEVELOPMENT_CYCLE.md"
   },
   "id": "ATLAS-MAPS-2026-11-21-V1",
-  "revision": 233,
+  "revision": 234,
   "at_348_seven_tm_photo_obstacle_cues_2026_12_05": {
     "native_version": 102,
     "native_source": "2e0f6c0af2c8902ce6e7a0363ee069f497652e4c",

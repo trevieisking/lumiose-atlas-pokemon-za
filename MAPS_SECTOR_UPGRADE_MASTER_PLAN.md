@@ -1,5 +1,11 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 6 December — Side-mission reward cards (v117)
+
+119 cropped in-game reward cards are live: 117 of the 119 numbered base-game Side Missions, plus EX1 and EX2. Open **View reward card** from the written rewards or the tracker's Field notes. The five photos missing their quantity column are labelled partial; #32 and #119 have no photo. Originals, the open photo intake PR #226, saved-progress keys, and the Read Aloud engine were untouched. This release also clarifies seven existing reward lines and restores the Main Mission 10 Rank F link.
+
+[PR #316](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/316) incorporated #315. Exact head `ea7879bcb2c5ff1c66e73a35c9c7d2260cd4ae01` passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47643194394); merge `9eab397b58364f814ddeeedee2380a093afedd67`. Verified 119 live reward-card placements and the #79 WebP independently on [GitHub Pages](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/side-missions.html#quest-79) and the [original Site](https://lumiose-atlas-za-trev.chatterfriendsstreambandit.chatgpt.site/side-missions.html#quest-79). Original Site v117 source `be047e80f7fe775267bee1aef38af0904813a87d`, deployment `appgdep_6b1546ee701881918f398333bb38a811`, rollback v116.
+
 ## 6 December — 3D pickup focus correction (v116)
 
 Switching from the rooftop Great Ball to the Old Building or Coulant Waterway Rare Candy now clears the gazebo and cancels its pending camera movement. The selected pickup still shows its own floor, directions and evidence. No pickup pins, photos, progress keys, Read Aloud or 2D map code changed. Photo intake PR #226 remains open.
