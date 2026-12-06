@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 6 December — Rayquaza’s Hotel Z handoff (v122)
+
+After the separate 100,000-point objective in Hyperspace Mission 12, return to Hotel Z for Corbeau’s Arboliva Oil, then talk to Ansha to order the Delta Old-Fashioned. Verified on the mission card, Journey, interactive guidance and fallback, and Legendaries in both live editions. No progress, media, Read Aloud, or recipe changes. Photo PR #226 remains open.
+
+[PR #321](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/321), exact head `59ba51eb2d202651466c8b1f95151a171eae8682`, passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47675215858); merge `3dadf9d1802f3b741ec2a6c604c2232841032a75`. Original Site v122 source `b98a631cd764141cd3c7e2edb1716a60a79ce13e`, deployment `appgdep_6b15934b20b08191b640abc07f676929`, rollback v121.
+
 ## 6 December — Mega Darkrai survival tips (v121)
 
 Hyperspace Mission 11 now presents the red-floor warning, Trev’s Gardevoir example, the choice to clear a duplicate before its shockwave, and dark energy orbs that briefly pause Donut Energy. The Boss Guide links to the full plan. No video, progress, photo, recipe, or map changes. Photo PR #226 remains open.

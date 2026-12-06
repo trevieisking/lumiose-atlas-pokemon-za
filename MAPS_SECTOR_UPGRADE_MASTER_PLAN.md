@@ -3329,3 +3329,9 @@ See [Heatran route and boss strategy](docs/qa/AT350_HEATRAN_ROUTE_AND_BOSS_TIP.m
 [Evidence and QA](docs/qa/ATLAS_DARKRAI_SURVIVAL_TIPS.md). Keep the floor-warning example from Trev’s Gardevoir separate from the duplicate and timer-orb mechanics. The battle plans and Boss Guide should tell players when to dodge, when to clear a copy, and how to buy time without promising a refill. No video added.
 
 **Published and verified:** [PR #320](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/320) at `c3558b94d7876f21da5754980e3d49285224093a` passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47668942280). The existing Darkrai battle plan, Journey, interactive guide and Boss Guide now include the checked tips on both editions. Original Site v121, rollback v120. Conditional loss-and-retry guidance remains separate.
+
+## 6 December — Rayquaza’s Hotel Z handoff (v122)
+
+After the separate 100,000-point objective in Hyperspace Mission 12, return to Hotel Z for Corbeau’s Arboliva Oil, then talk to Ansha to order the Delta Old-Fashioned. Verified on the mission card, Journey, interactive guidance and fallback, and Legendaries in both live editions. No progress, media, Read Aloud, or recipe changes. Photo PR #226 remains open.
+
+[PR #321](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/321), exact head `59ba51eb2d202651466c8b1f95151a171eae8682`, passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47675215858); merge `3dadf9d1802f3b741ec2a6c604c2232841032a75`. Original Site v122 source `b98a631cd764141cd3c7e2edb1716a60a79ce13e`, deployment `appgdep_6b15934b20b08191b640abc07f676929`, rollback v121.
