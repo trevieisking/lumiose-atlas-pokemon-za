@@ -26,6 +26,8 @@ const presets=[
  {title:'4★ offensive sweep',goal:'Strong Spicy score for a four-star Trainer route or a difficult boss attempt.',ingredients:[['Hyper Coba Berry',7]]},
  {title:'4★ long catch sweep',goal:'Fresh-focus donut with more energy for catching and encounter attempts.',ingredients:[['Hyper Payapa Berry',7]]},
  {title:'4★ economical item sweep',goal:'Seven mid-tier Sour berries reach four stars without using Hyper Kasib.',ingredients:[['Hyper Shuca Berry',7]]},
+ {title:'4★ Sour with Courier berries',goal:'Use eight slots and save rarer berries for special orders. Wacan and Passho can drop from 3★ Battle Zone Couriers.',ingredients:[['Hyper Wacan Berry',5],['Hyper Passho Berry',3]]},
+ {title:'4★ Bitter with Courier berries',goal:'An eight-slot alternative if you have plenty of Hyper Passho. Check the rolled powers in Ansha’s preview.',ingredients:[['Hyper Passho Berry',8]]},
  {title:'5★ mixed Sour stockpile',goal:'A Kasib-and-Roseli mix with Sour leading. Try for Item Power: Berries or Big Haul.',ingredients:[['Hyper Kasib Berry',4],['Hyper Roseli Berry',4]]},
  {title:'5★ fewer Kasib berries',goal:'Stretch a small Kasib supply with Roseli while keeping Sour in the lead.',ingredients:[['Hyper Kasib Berry',2],['Hyper Roseli Berry',6]]},
  {title:'5★ long Sour survey',goal:'Sour leads for item or Mega powers, with more energy than the all-Kasib mix.',ingredients:[['Hyper Kasib Berry',4],['Hyper Babiri Berry',4]]},
@@ -102,7 +104,7 @@ function renderAlternative(p,db){
 const icon=name=>`items/${name.replace(/^Hyper /,'').toLowerCase().replace(/[^a-z0-9]/g,'')}.png`;
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const time=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-function result(list,db){let totals=[0,0,0,0,0],cal=0,level=0;for(const name of list){const b=db.find(x=>x.name===name);if(!b)continue;b.flavors.forEach((v,i)=>totals[i]+=v);cal+=b.calories;level+=b.level}const score=totals.reduce((a,b)=>a+b,0),stars=[...thresholds].reverse().findIndex(t=>score>=t);const n=5-stars,mult=1+n/10;return {totals,cal,level,score,stars:n,energy:Math.floor(cal*mult),boost:Math.floor(level*mult),dominant:names[totals.indexOf(Math.max(...totals))],list}}
+function result(list,db){let totals=[0,0,0,0,0],cal=0,level=0;for(const name of list){const b=db.find(x=>x.name===name);if(!b)continue;b.flavors.forEach((v,i)=>totals[i]+=v);cal+=b.calories;level+=b.level}const score=totals.reduce((a,b)=>a+b,0),stars=[...thresholds].reverse().findIndex(t=>score>=t);const n=5-stars,mult=10+n;return {totals,cal,level,score,stars:n,energy:Math.floor(cal*mult/10),boost:Math.floor(level*mult/10),dominant:names[totals.indexOf(Math.max(...totals))],list}}
 const breakdown=r=>`<div class="donut-numbers"><span><b>${starMarks[r.stars]}</b><small>${r.score} flavor points</small></span><span><b>${r.energy.toLocaleString()}</b><small>Donut Energy</small></span><span><b>+${r.boost}</b><small>approx. level boost</small></span></div><div class="flavor-bars">${r.totals.map((v,i)=>`<span title="${names[i]} ${v}"><b>${names[i]}</b><i style="width:${Math.min(100,v/8)}%"></i><em>${v}</em></span>`).join('')}</div>`;
 export async function initDonuts(){const host=document.querySelector('#donutLab');if(!host)return;let db;try{db=await fetch('donut-berries.json').then(r=>{if(!r.ok)throw Error();return r.json()})}catch{host.innerHTML='<p class="empty">The donut ingredient table could not load. Refresh to retry.</p>';return}
  const cards=presets.map((p,i)=>{const list=p.ingredients.flatMap(([name,count])=>Array(count).fill(name)),r=result(list,db),special=i>=presets.length-5;return `<article class="donut-card" data-recipe-stars="${r.stars}" data-recipe-special="${special}"><div class="donut-card-top"><span class="donut-art" aria-hidden="true">◉</span><div><span class="kicker">${starMarks[r.stars]} · ${r.dominant.toUpperCase()}</span><h4>${escape(p.title)}</h4></div></div><div class="donut-ingredients">${p.ingredients.map(([name,count])=>`<span><img src="${icon(name)}" alt="">${count} × ${escape(name)}</span>`).join('')}</div>${breakdown(r)}<div class="recipe-time"><b>~${time(r.energy/drains[Math.max(r.stars,1)-1])}</b><span>at ${r.stars || 1}★ drain · ${list.length} berry slots</span></div><p>${escape(p.goal)}</p><button type="button" data-load-recipe="${i}">Try in planner ↗</button>${renderAlternative(p,db)}</article>`}).join('');
@@ -116,4 +118,17 @@ export async function initDonuts(){const host=document.querySelector('#donutLab'
  }
  host.querySelectorAll('[data-load-alternate]').forEach(b=>b.addEventListener('click',()=>loadRecipe(recipeOptions.find(p=>p.id===b.dataset.loadAlternate))));
  update();
+ if(location.hash==='#berries'){
+  const requested=new URLSearchParams(location.search).get('donut');
+  const order=requested && host.querySelectorAll('[data-alternate-order]');
+  const target=order && Array.from(order).find(detail=>detail.dataset.alternateOrder===requested);
+  if(requested==='farming'){
+   host.querySelector('[data-recipe-filter="4★"]').click();
+   requestAnimationFrame(()=>host.querySelector('.recipe-toolbar').scrollIntoView({block:'start'}));
+  }else if(target){
+   host.querySelector('[data-recipe-filter="Special"]').click();
+   target.open=true;
+   requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  }
+ }
 }
