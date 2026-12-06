@@ -204,3 +204,11 @@
 }
 
 .screw-row:focus,.screw-row:focus-within{outline:3px solid var(--violet);outline-offset:2px}.screw-photo-guide-link{margin-top:0}
+
+/* Keep special-order choices inside their existing cards. */
+.donut-alternative { margin-top: .75rem; border-top: 1px solid currentColor; }
+.donut-alternative summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 700; padding: .35rem 0; }
+.donut-alternative button { min-height: 44px; }
+
+.donut-variant { border-top: 1px solid currentColor; padding: .65rem 0 .8rem; }
+.donut-variant h5 { margin: 0 0 .45rem; font-size: 1rem; }

@@ -1,5 +1,6 @@
 import './atlas_dex_search.mjs';
 import './atlas_calculators_unit.mjs';
+import './atlas_donut_variants.mjs';
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { spawn } from "node:child_process";
@@ -152,6 +153,30 @@ try {
     await basket.getByRole("button",{name:"Clear list"}).click();
     assert.equal(await basket.locator("[data-berry-total]").innerText(),"₽0");
     assert.ok(await page.locator("#donutLab").isVisible());
+    const donutBook = page.locator("#donutLab");
+    await donutBook.getByRole("button",{name:"Special",exact:true}).click();
+    assert.equal(await donutBook.locator(".donut-card:visible").count(),5);
+    assert.equal(await donutBook.locator("[data-donut-variant]").count(),30);
+    for (const [id,choice,berry,count,slots] of [
+      ["omega",3,"Hyper Colbur Berry",1,7],
+      ["alpha",1,"Hyper Haban Berry",1,8],
+      ["delta",2,"Hyper Colbur Berry",1,8],
+    ]) {
+      const options = donutBook.locator('[data-alternate-order="'+id+'"]');
+      await options.getByText("Recipe options (6)",{exact:true}).click();
+      assert.equal(await options.locator("[data-donut-variant]:visible").count(),6);
+      const variant=options.locator('[data-donut-variant="'+id+'-'+choice+'"]');
+      await variant.getByRole("button",{name:/load into donut planner/}).click();
+      const selected=await donutBook.locator("#donutSlots select").evaluateAll(rows=>rows.map(node=>node.value));
+      assert.equal(selected.filter(Boolean).length,slots);
+      assert.equal(selected.filter(name=>name===berry).length,count);
+      assert.ok((await donutBook.locator("#donutResult").innerText()).includes(slots+" BERRIES"));
+      assert.ok(await variant.evaluate(node=>node.scrollWidth<=node.clientWidth+1));
+      await options.getByText("Recipe options (6)",{exact:true}).click();
+    }
+    await donutBook.getByRole("button",{name:"Clear recipe",exact:true}).click();
+    assert.ok(await donutBook.locator("#donutResult .donut-blank").isVisible());
+
     await basket.getByRole("button",{name:"Read Aloud",exact:true}).click();
     await page.waitForFunction(()=>window.atlasSpoken.join(" ").includes("Choose up to three regular berries"));
     assert.ok(await basket.evaluate(node=>node.scrollWidth<=node.clientWidth+1));
