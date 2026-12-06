@@ -176,6 +176,28 @@ try {
     }
     await donutBook.getByRole("button",{name:"Clear recipe",exact:true}).click();
     assert.ok(await donutBook.locator("#donutResult .donut-blank").isVisible());
+    await page.goto(v48 + "mega-dimension.html#hyperspace-quick-start");
+    const goals = page.locator("#hyperspace-quick-start");
+    assert.equal(await goals.getByRole("link").count(),3);
+    await goals.getByRole("link",{name:"Compare 4★ farming mixes"}).click();
+    assert.match(await page.locator("#hyperspace-berry-farming").innerText(),/5 Hyper Wacan.*3 Hyper Passho/);
+    await page.getByRole("link",{name:"Open 4★ mixes in the Berry Book"}).click();
+    await page.waitForURL("**/index.html?donut=farming#berries");
+    const farmingBook = page.locator("#donutLab");
+    await farmingBook.locator('[data-recipe-filter="4★"][aria-pressed="true"]').waitFor();
+    for (const [flavor,energy] of [["Sour","1,960"],["Bitter","2,240"]]) {
+      const recipe=farmingBook.locator(".donut-card:visible").filter({hasText:flavor+" with Courier berries"});
+      assert.match(await recipe.innerText(),new RegExp(energy));
+    }
+    await page.goto(v48 + "mega-dimension.html#hyper-12");
+    await page.locator("#hyper-12").getByRole("link",{name:"See all 6 mixes"}).click();
+    await page.waitForURL("**/index.html?donut=delta#berries");
+    const delta = page.locator('#donutLab [data-alternate-order="delta"][open]');
+    await delta.waitFor();
+    assert.equal(await delta.locator("[data-donut-variant]:visible").count(),6);
+    assert.equal(await page.locator('#donutLab [data-alternate-order][open]').count(),1);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+
 
     await basket.getByRole("button",{name:"Read Aloud",exact:true}).click();
     await page.waitForFunction(()=>window.atlasSpoken.join(" ").includes("Choose up to three regular berries"));
