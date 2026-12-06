@@ -6,6 +6,8 @@ Field guide to item pickups and Colorful Screws photographed in Pokémon Legends
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
+**New intake, 6 December:** [Rouge Sector 1 blue window-ledge Rare Candy](intake/2026-12-06-rouge-1-blue-window-ledge-rare-candy.md). Originals archived; indexed fieldbook integration pending.
+
 **New intake, 6 December:** [Rouge Sector 1 scaffold Iron and plaza-roof Repeat Ball](intake/2026-12-06-rouge-1-scaffold-iron-and-plaza-repeat-ball.md). Originals archived; indexed fieldbook integration pending.
 
 **New intake, 6 December:** [Rouge Sector 1 Calcium and upper courtyard Screw](intake/2026-12-06-rouge-1-calcium-and-upper-colorful-screw.md). Originals archived; indexed fieldbook integration pending.
