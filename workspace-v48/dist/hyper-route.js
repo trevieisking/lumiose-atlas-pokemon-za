@@ -48,7 +48,7 @@ export const hyperSteps={
   11:[
     'After the forced Hyperspace incident, talk to Corbeau and Philippe. Earn 50,000 Survey Points so they can prepare the special donut recipe.',
     'Make the Bad Dreams Cruller with at least 310 Sweet, 100 Spicy, 310 Sour, 40 Bitter and 40 Fresh, then take it to Prism Tower.',
-    'In the forest distortion, find Darkrai. Fight its regular and Mega forms; Dark Void causes drowsiness and the Mega phase leaves only small safe gaps in the falling attack. Catch Darkrai after winning.'
+    'In the forest distortion, fight Darkrai in both forms. Dark Void causes drowsiness. In the Mega phase, move to clear ground when the floor turns red. Defeat one copy before its shockwave if there is time. Dark energy orbs briefly pause Donut Energy drain. Catch Darkrai after winning.'
   ],
   12:[
     'After catching Darkrai, speak to Corbeau at Rust Syndicate HQ. Reach 70,000 Survey Points on the new objective, then meet Corbeau at Nouveau Café near Centrico Plaza. Grisham gives you Hoennian Salt. Bring it to Ansha at Hotel Z to unlock the special orders for Groudon and Kyogre. Complete Missions 13 and 14 to catch both.',

@@ -3314,3 +3314,7 @@ See [Heatran route and boss strategy](docs/qa/AT350_HEATRAN_ROUTE_AND_BOSS_TIP.m
 [Evidence and QA](docs/qa/ATLAS_HYPERSPACE_12_SURVEY_GATE.md): correct the mission, Journey, interactive walkthrough, Legendary routes and Search together. The first objective is 70,000 Survey Points before Nouveau Café and Hoennian Salt. The 100,000-point Rayquaza objective comes after both catches. Keep the existing Survey Points guide and do not infer carryover.
 
 **Published and verified:** [PR #319](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/319) at `69c87979c7b2c6c89077dee62ee6e2d6c7951ec2` passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47663963141). The active GitHub Pages guide and original Atlas v120 both show the two objectives in order, and six searches return the corrected mission. Rollback for the original Site: v119. No recipe, video, map, photo or progress changes.
+
+### Hyperspace 11: practical Mega Darkrai survival tips
+
+[Evidence and QA](docs/qa/ATLAS_DARKRAI_SURVIVAL_TIPS.md). Keep the floor-warning example from Trev’s Gardevoir separate from the duplicate and timer-orb mechanics. The battle plans and Boss Guide should tell players when to dodge, when to clear a copy, and how to buy time without promising a refill. No video added.

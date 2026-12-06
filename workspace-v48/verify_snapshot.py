@@ -247,6 +247,17 @@ for f in ("walkthrough.html", "journey.html", "atlas-mission-guidance.js"):
     assert "Thunderbolt, Moonblast, Psychic and Shadow Ball" in boss_text, f
     assert "all hit pure Fairy Mega Floette for neutral damage" in boss_text, f
     assert "If a caught Gardevoir lacks Dazzling Gleam, you can use TM092." in boss_text, f
+# The Darkrai fight advice is visible and identical across the three walkthrough views.
+fight_tips = []
+for f in ("mega-dimension.html", "journey.html", "atlas-mission-guidance.js"):
+    source = (DIST / f).read_text(encoding="utf-8")
+    fight = source.split("Battle plan: rescue Darkrai</h4>", 1)[1].split("</div>", 1)[0]
+    fragment = fight.split("<p><strong>When the floor lights up red:</strong>", 1)[1].split("it does not refill the timer.</p>", 1)[0]
+    assert all(t in fragment for t in ("Moonblast and Dazzling Gleam", "defeat one copy to open a gap", "recall your Pokémon", "briefly pauses Donut Energy drain")), f
+    fight_tips.append(fragment)
+assert len(set(fight_tips)) == 1
+boss_guide = (DIST / "boss-guide.js").read_text(encoding="utf-8")
+assert 'href="mega-dimension.html#hyper-11">Darkrai walkthrough and battle plan' in boss_guide
 # Keep the pre- and post-catch survey objectives in order across all mission views.
 for f in ("mega-dimension.html", "journey.html", "atlas-mission-guidance.js", "hyper-route.js"):
     route = (DIST / f).read_text(encoding="utf-8").split("After catching Darkrai, speak to Corbeau at Rust Syndicate HQ.", 1)[1]
