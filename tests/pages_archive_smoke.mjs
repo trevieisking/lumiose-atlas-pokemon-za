@@ -903,6 +903,11 @@ try {
     assert.match(await darkrai.innerText(), /50,000 Survey Points.*Bad Dreams Cruller/s);
     await darkrai.getByRole("link",{name:/donut recipe and battle plan/}).click();
     await page.locator("#hyper-11").waitFor();
+    for (const route of ["mega-dimension.html", "journey.html"]) {
+      await page.goto(v48 + route + "#hyper-12");
+      assert.match(await page.locator("#hyper-12").innerText(),
+        /70,000 Survey Points.*100,000 Survey Point.*Return to Hotel Z.*Corbeau gives you Arboliva Oil.*Talk to Ansha.*Delta Old-Fashioned/s);
+    }
     await page.goto(v48+"items.html#tm-026");
     const energyBall = page.locator("#tm-026");
     assert.match(await energyBall.innerText(), /gold arrows.*Roto-Glide.*Wild Zone 12/s);

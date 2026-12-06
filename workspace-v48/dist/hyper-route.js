@@ -52,7 +52,7 @@ export const hyperSteps={
   ],
   12:[
     'After catching Darkrai, speak to Corbeau at Rust Syndicate HQ. Reach 70,000 Survey Points on the new objective, then meet Corbeau at Nouveau Café near Centrico Plaza. Grisham gives you Hoennian Salt. Bring it to Ansha at Hotel Z to unlock the special orders for Groudon and Kyogre. Complete Missions 13 and 14 to catch both.',
-    'After both catches, return to Ansha at Hotel Z. Reach the separate 100,000 Survey Point objective for Rayquaza, make the Delta Old-Fashioned with at least 120 Sweet, 40 Spicy, 340 Sour, 40 Bitter and 390 Fresh, and enter the portal above Hotel Z.',
+    'After both catches, return to Ansha at Hotel Z. Reach the separate 100,000 Survey Point objective for Rayquaza. Return to Hotel Z, where Corbeau gives you Arboliva Oil. Talk to Ansha to unlock and order the Delta Old-Fashioned. Use at least 120 Sweet, 40 Spicy, 340 Sour, 40 Bitter and 390 Fresh, then enter the portal above Hotel Z.',
     'Rayquaza has regular and Mega phases. Dodge its Dragon Ascent and twister sequence; attacking the summoned twister can interrupt its dive. Catch Rayquaza after the Mega phase, then show it to Ansha at Hotel Z.'
   ],
   13:[
