@@ -1,5 +1,11 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 6 December — Hyperspace shortcuts and donut choices (v127)
+
+The Hyperspace fieldbook now has three goal shortcuts (berry farming, Ansha's request and Special Scans), two extra ordinary 4★ farming presets, and links that open the relevant six-mix Berry Book list. Read Aloud and progress are unchanged. Rayquaza's targetable tornado is distinguished from the pulling twisters; no retry or refund claims were added. Photo intake PR #226 stays open.
+
+[PR #325](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/325) passed exact-head [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47707162116) at `3a0d138150fed27f87a075e54062da37990170aa`. Merge `f650aaae6b34aaa7778b450c9ee7c1b0c2b982f3` retained the three reviewed file blobs alongside an independent master-plan note; [Pages deployed](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47707925152). Original Site v127 source `398657b049cdc59127af99a8121c2418279c18de`, deployment `appgdep_6b15dc511eb481919a568a82d35bd427`, rollback v126. The updated guide links and planner scripts were checked on both public hosts.
+
 ## 6 December — Search the new pickup photos (v119)
 
 Search Atlas and the A–Z index now link directly to all 21 new pickup entries from v118. Example queries: Bank of Kalos Antidote, Magenta Sector 2 upper scaffold Ultra Ball, and Rouge Sector 1 Screw photos. Exact numbered Screw queries still go to their existing checklist rows, and the older Magenta courtyard Screw keeps its own entry. The fieldbook introduction no longer uses a fixed photo count. No changes to photos, pins, progress or Read Aloud; photo intake PR #226 stays open.
