@@ -22,12 +22,13 @@ canvas{display:block;width:100%;height:clamp(18rem,55vh,38rem);background:#172b4
 <button type="button" data-camera="tilt" aria-pressed="true">Tilt</button>
 </div>
 <canvas aria-label="Work-in-progress city geometry. Choose a landmark above or drag to rotate.">Your browser does not display the model. The landmark descriptions are still available below.</canvas>
-<p id="evidence" aria-live="polite">Registered base outline only. This is not a reconstruction of the tower above it.</p>
+<p id="evidence" aria-live="polite">Endgame map control only: the base outline does not establish the shape of the standing tower.</p>
 <p><a href="https://legends.pokemon.com/en-us/story-world/lumiose-city">Official Pokémon city overview</a></p>
 <script type="module">
-import {sites,project,projectedFaces} from './scene.mjs';
+import {sites,project,projectedFaces,rasterizeFaces} from './scene.mjs';
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),note=document.querySelector('#evidence');
 const map=new Image(); map.src='../../workspace-v48/dist/maps/lumiose-game-map.jpg';
+const overlay=document.createElement('canvas'),layer=overlay.getContext('2d');let image,depth;
 const camera={target:sites[0].target,zoom:sites[0].zoom,yaw:0,pitch:52};let drag=null;
 function draw(){
  if(!ctx)return;
@@ -40,10 +41,15 @@ function draw(){
  if(map.complete&&map.naturalWidth){
   ctx.save();ctx.transform(xx-ox,xy-oy,yx-ox,yy-oy,ox,oy);ctx.globalAlpha=.65;ctx.drawImage(map,0,0,1920,1920);ctx.restore();
  }
- for(const f of projectedFaces(camera,size)){
-  ctx.beginPath();f.points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
-  ctx.fillStyle=f.colour;ctx.fill();ctx.strokeStyle='#153049';ctx.lineWidth=1;ctx.stroke();
+ // Cap the software-buffer work and reuse its allocations across camera moves.
+ const scale=Math.min(1,1100/Math.max(width,height));
+ const rw=Math.max(1,Math.round(width*scale)),rh=Math.max(1,Math.round(height*scale));
+ if(!image||overlay.width!==rw||overlay.height!==rh){
+  overlay.width=rw;overlay.height=rh;
+  image=layer.createImageData(rw,rh);depth=new Float32Array(rw*rh);
  }
+ rasterizeFaces(projectedFaces(camera,{width:rw,height:rh}),rw,rh,depth,image.data);
+ layer.putImageData(image,0,0);ctx.drawImage(overlay,0,0,width,height);
 }
 map.addEventListener('load',draw);new ResizeObserver(draw).observe(canvas);
 for(const b of document.querySelectorAll('[data-site]'))b.addEventListener('click',()=>{
