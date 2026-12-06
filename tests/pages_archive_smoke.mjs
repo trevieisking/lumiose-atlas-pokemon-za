@@ -577,7 +577,23 @@ try {
     await page.goto(v48 + "sector-maps.html#magenta-2");
     await page.locator("#magenta-2").getByRole("link",{name:"See the courtyard scaffold photos"}).click();
     const courtyard = page.locator("#magenta-2-lysandre-cafe-courtyard-colorful-screw");
-    assert.equal(await courtyard.locator("img").count(),4);
+    assert.equal(await courtyard.count(),1);
+    assert.deepEqual(await courtyard.locator("img").evaluateAll(imgs => imgs.map(img => img.getAttribute("src").split("/").at(-1))),[
+      "approach.jpg","map-neighbourhood.jpg","map-close.jpg","pickup-confirmation.jpg",
+      "approach.webp","map-wide.webp","map-neighbourhood.webp","map-close.webp","pickup-confirmation.webp"
+    ]);
+    for (const [sector, pickup] of [["magenta-2","magenta-2-courtyard-upper-scaffold-ultra-ball"],["rouge-1","rouge-1-bank-of-kalos-steps-antidote"]]) {
+      await page.goto(v48 + "sector-maps.html#" + sector);
+      const section = sector + "-pickup-photos";
+      await page.locator("#" + sector + ' a[href="collectible-fieldbook.html#' + section + '"]').click();
+      await page.waitForURL("**/collectible-fieldbook.html#" + section);
+      const gallery = page.locator("#" + pickup);
+      await gallery.locator("summary").click();
+      assert.equal(await gallery.getAttribute("open"),"");
+      assert.equal(await gallery.locator("img").count(),5);
+      const img = gallery.locator('img[src$="/pickup-confirmation.webp"]');
+      assert.ok(await img.evaluate(async el => { await el.decode(); return el.naturalWidth > 0; }));
+    }
     assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-side-progress")),'["23","EX3"]');
     await page.goto(v48 + "items.html#zone-15");
     for (const q of ["Earth Power","TM052","TM 052"]) {

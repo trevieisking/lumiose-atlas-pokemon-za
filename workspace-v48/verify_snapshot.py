@@ -49,6 +49,35 @@ for entry in zone20_display["entries"]:
         registered_galleries[entry["id"]].append(path)
         assert sum(p["path"] == path for e in zone20_display["entries"] for p in e["photos"]) == 1
 assert sum(len(e["photos"]) for e in zone20_display["entries"]) == zone20_display["displayCopies"] == 27
+# December 6: 21 new finds, plus five additional views on existing find 66.
+dec6 = json.loads((ROOT / "dec6-collectible-photo-display-register.json").read_text(encoding="utf-8"))
+assert dec6["sourcePR"] == 226 and dec6["sourcePRRemainsOpen"]
+assert len(dec6["entries"]) == 22 and dec6["newGalleryFinds"] == 21
+assert dec6["displayCopies"] == dec6["originals"] == 110
+dec6_paths = set()
+for entry in dec6["entries"]:
+    id_ = entry["id"]
+    if entry.get("supplementsExisting"):
+        assert id_ == dec6["supplementalGallery"] == "magenta-2-lysandre-cafe-courtyard-colorful-screw"
+        assert id_ in registered_galleries
+    else:
+        assert id_ not in registered_galleries
+        registered_galleries[id_] = []
+    assert len(entry["photos"]) == 5
+    for photo in entry["photos"]:
+        path = photo["path"]
+        assert path.startswith("assets/atlas/collectibles/") and path.endswith(".webp")
+        assert ".." not in Path(path).parts and path not in asset_paths and path not in dec6_paths
+        assert sha256((DIST / path).read_bytes()).hexdigest() == photo["sha256"], path
+        assert len(photo["originalGitBlob"]) == 40 and len(photo["originalSha256"]) == 64
+        assert photo["original"].endswith(".jpg") and photo["originalFilename"].endswith(".jpg")
+        registered_galleries[id_].append(path)
+        dec6_paths.add(path)
+assert len(dec6_paths) == 110
+for sector in ("magenta-2", "rouge-1"):
+    assert f'id="{sector}-pickup-photos"' in fieldbook
+    for page in ("items.html", "sector-maps.html"):
+        assert f'collectible-fieldbook.html#{sector}-pickup-photos' in (DIST / page).read_text(encoding="utf-8")
 rendered_galleries = dict((slug, findall(r'<img\b[^>]*\bsrc="([^"]+)"', card)) for slug, card in findall(r'<details class="field-find" id="([^"]+)"[^>]*>([\s\S]*?)</details>', fieldbook))
 assert registered_galleries == rendered_galleries
 assert fieldbook.count('class="field-trim"') == 4
