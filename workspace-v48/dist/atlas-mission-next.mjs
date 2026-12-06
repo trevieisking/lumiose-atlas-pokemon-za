@@ -12,7 +12,7 @@ const bosses = {
   18:'banette',21:'mawile',22:'barbaracle',23:'ampharos',27:'froslass',28:'altaria',
   29:'venusaur',32:'dragonite',33:'tyranitar',34:'starmie'
 };
-const ranks = {4:'y',6:'x',7:'w',8:'v',14:'e',19:'d',24:'c',30:'b',35:'a'};
+const ranks = {4:'y',6:'x',7:'w',8:'v',10:'f',14:'e',19:'d',24:'c',30:'b',35:'a'};
 const storyHelp = {
   3:[link('maps.html#zone-1','Find the Wild Zone 1 entrances')],
   15:[link('atlas-explorer.html?place=hotel-z-ladder','See the Hotel Z ladder approach')],
