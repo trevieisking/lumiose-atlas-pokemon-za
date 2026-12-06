@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 6 December — Mega Darkrai survival tips (v121)
+
+Hyperspace Mission 11 now presents the red-floor warning, Trev’s Gardevoir example, the choice to clear a duplicate before its shockwave, and dark energy orbs that briefly pause Donut Energy. The Boss Guide links to the full plan. No video, progress, photo, recipe, or map changes. Photo PR #226 remains open.
+
+[PR #320](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/320), exact head `c3558b94d7876f21da5754980e3d49285224093a`, passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47668942280); merge `1e5ff0d94d2d16179b7b902ec50fd5976d82576b`. Verified the mission, Journey, interactive guidance, fallback and boss card source on both live sites. Original Site v121 source `38b537520e738286a4c4c8b1a4cf674d3c043857`, deployment `appgdep_6b15864488b8819185f14b08e77e5002`, rollback v120.
+
 ## 6 December — Hyperspace Mission 12 survey checkpoint (v120)
 
 The walkthrough, Complete Journey, interactive guidance, Legendary routes and Search now agree: reach 70,000 Survey Points before the Nouveau Café and Hoennian Salt handoff, then catch Groudon and Kyogre before the separate 100,000-point Rayquaza objective. The archived root reconstruction was not changed. Recipes, videos, progress handling, Read Aloud, feedback and photo intake PR #226 are unchanged.
