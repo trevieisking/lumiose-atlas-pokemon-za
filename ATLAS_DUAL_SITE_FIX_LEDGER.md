@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 6 December — Magenta 2 and Rouge 1 pickup photos (v118)
+
+Added 21 illustrated pickups and five supplementary photos to the one existing Magenta courtyard Colorful Screw entry. Items and both sector maps link to the new galleries. [Open intake PR #226](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/226) retains all 110 untouched originals, exact head `f6b682b54ffa2b2883252229b9bc097eea7d2056`. No map pins, saved-progress keys or Read Aloud changes.
+
+[PR #317](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/317) exact head `496dc35b2d37857b7f89dbd7a7882033a9ffd521` passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47652154997); merge `a7a0b02295ec9fd456b8cc4b3c75fa4d36ecad3a`. Both public editions served both gallery links, nine photos on the existing Screw entry and 119 Side Mission reward cards; the original Site served all 110 display copies byte-for-byte and GitHub Pages served matching sampled WebPs. Original Site v118 source `49a136041a0eec869f0ad76b5654c3eb918bbc18`, deployment `appgdep_6b155d1cef408191950bf0d92a93043d`, rollback v117.
+
 ## 6 December — Side-mission reward cards (v117)
 
 119 cropped in-game reward cards are live: 117 of the 119 numbered base-game Side Missions, plus EX1 and EX2. Open **View reward card** from the written rewards or the tracker's Field notes. The five photos missing their quantity column are labelled partial; #32 and #119 have no photo. Originals, the open photo intake PR #226, saved-progress keys, and the Read Aloud engine were untouched. This release also clarifies seven existing reward lines and restores the Main Mission 10 Rank F link.
