@@ -99,7 +99,7 @@ try {
     const model = page.locator("#city-models");
     await page.locator("#city-floor").selectOption("all");
     await cityRows.getByRole("button",{name:/Rare Candy.*Old Building/s}).click();
-    assert.match(await page.locator("#city-selection").innerText(),/Indoors?.*Old Building/is);
+    assert.match(await page.locator("#city-selection").innerText(),/Inside a building.*Old Building/s);
     assert.equal(await model.evaluate(el=>el.style.display),"none");
     // Switch again before the Great Ball animation can paint a frame.
     const cameraDuringSwitch = await page.evaluate(async () => {
