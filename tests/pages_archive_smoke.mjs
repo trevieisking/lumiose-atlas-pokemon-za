@@ -721,6 +721,17 @@ try {
       assert.ok(Math.abs(await page.evaluate(() => window.scrollY)-beforeSearch)<=1,"Search must not jump the page");
     }
     await page.getByRole("button",{name:"Search Atlas",exact:true}).click();
+    const pickupSearch=page.getByRole("dialog",{name:"Search Atlas",exact:true});
+    const pickupQuery=pickupSearch.getByRole("searchbox");
+    for (const [query, hrefs] of [
+      ["Bank of Kalos Antidote",["collectible-fieldbook.html#rouge-1-bank-of-kalos-steps-antidote"]],
+      ["Magenta Sector 2 upper scaffold Ultra Ball",["collectible-fieldbook.html#magenta-2-courtyard-upper-scaffold-ultra-ball"]],
+      ["Rouge Sector 1 Screw photos",["collectible-fieldbook.html#rouge-1-courtyard-low-tarp-crate-colorful-screw","collectible-fieldbook.html#rouge-1-courtyard-upper-sign-colorful-screw"]],
+      ["Colorful Screw 23",["index.html?screw=23#items"]],
+    ]){
+      await pickupQuery.fill(query);
+      for(const href of hrefs) await pickupSearch.locator('a[href$="'+href+'"]').waitFor({timeout:10000});
+    }
     const findZygarde=page.getByRole("dialog",{name:"Search Atlas",exact:true});
     await findZygarde.getByRole("searchbox").fill("Zygarde finale");
     await findZygarde.getByRole("link",{name:/Zygarde/}).first().waitFor();
@@ -1055,6 +1066,8 @@ try {
     await page.locator(".dex-card.open").getByText("Pikachu",{exact:true}).waitFor();
     await page.goto(v48+"guide-directory.html#guide-book-index");
     const bookQuery=book.getByRole("searchbox",{name:"Find an index entry"});
+    await bookQuery.fill("Bank of Kalos Antidote");
+    await book.locator('a[href="collectible-fieldbook.html#rouge-1-bank-of-kalos-steps-antidote"]').waitFor({timeout:10000});
     await bookQuery.fill("Colourful Screw 66");
     // A plain numbered label, without needing a # on the keyboard.
     const item=book.getByRole("link",{name:/Colorful Screw #66/});
