@@ -6,6 +6,8 @@ Field guide to item pickups and Colorful Screws photographed in Pokémon Legends
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
+**New intake, 6 December:** [Magenta Sector 2 Iron and Repeat Ball](intake/2026-12-06-magenta-2-iron-and-repeat-ball.md), ten original photos pending integration into the indexed fieldbook.
+
 ## Hyper Potion — Vert Sector 7 rooftop
 
 On the in-game map, find the building beside **Vert Street** marked by the player arrow and red circle in the [sector view](../../assets/atlas/collectibles/vert-7-hyper-potion-rooftop/map-sector.webp). It is on the same side of Vert Street as the small garden with the looping path. Use the [close-up](../../assets/atlas/collectibles/vert-7-hyper-potion-rooftop/map-close.webp) to match the exact building outline.
