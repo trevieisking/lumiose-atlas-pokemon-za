@@ -6,7 +6,7 @@ Field guide to item pickups and Colorful Screws photographed in Pokémon Legends
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
-**New intake, 6 December:** [Magenta Sector 2 Iron and Repeat Ball](intake/2026-12-06-magenta-2-iron-and-repeat-ball.md) and [Carbos and Hyper Potion](intake/2026-12-06-magenta-2-carbos-and-hyper-potion.md), twenty original photos pending integration into the indexed fieldbook.
+**New intake, 6 December:** [Magenta Sector 2 Iron and Repeat Ball](intake/2026-12-06-magenta-2-iron-and-repeat-ball.md) and [Carbos and Hyper Potion](intake/2026-12-06-magenta-2-carbos-and-hyper-potion.md), plus [courtyard scaffold Screw and Iron](intake/2026-12-06-magenta-2-scaffold-screw-and-iron.md), thirty original photos pending integration into the indexed fieldbook.
 
 ## Hyper Potion — Vert Sector 7 rooftop
 
