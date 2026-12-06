@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 6 December — Arena rewards and Alpha availability (v123)
+
+Search now points Arena rewards and Survey Points questions to the gold Bonus Ball guidance. Specific unavailable Alpha queries point to the existing 25-species limits list; Gholdengo points to the Alpha Gimmighoul evolution route. Both live hosts passed the search regressions, including existing results. No player progress, media, map or Read Aloud engine changes. Photo PR #226 remains open.
+
+[PR #322](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/322), exact head `a986e835ec90370729174b6dffc35ddbd0d9bd53`, passed [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47693183214). Merge `77dbec5b7833e28a4eda2e88c03443f2a7fc8c52` matches reviewed tree `bf353b202181204b6b856e7645ccaf98db8d2c8b`. Original Site v123 source `0b9513215f274901fece4a3cce7396075ac23004`, deployment `appgdep_6b15bc7d61e88191b17b843276fec1d7`, rollback v122.
+
 ## 6 December — Rayquaza’s Hotel Z handoff (v122)
 
 After the separate 100,000-point objective in Hyperspace Mission 12, return to Hotel Z for Corbeau’s Arboliva Oil, then talk to Ansha to order the Delta Old-Fashioned. Verified on the mission card, Journey, interactive guidance and fallback, and Legendaries in both live editions. No progress, media, Read Aloud, or recipe changes. Photo PR #226 remains open.
