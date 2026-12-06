@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Lumiose City model workbench</title>
+<style>
+:root{color-scheme:dark;font:1rem system-ui,sans-serif;background:#101f31;color:#eef6ff}
+body{max-width:66rem;margin:auto;padding:1rem}h1{margin:.35rem 0}.kicker{color:#98d9f5;text-transform:uppercase;letter-spacing:.15em}
+canvas{display:block;width:100%;height:clamp(18rem,55vh,38rem);background:#172b40;border-radius:.65rem;touch-action:none}
+.controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}button{color:inherit;background:#254661;padding:.6rem .85rem;border:1px solid #83bed9;border-radius:.45rem;min-height:44px;font:inherit}button:focus-visible{outline:3px solid #ffcf79}
+[aria-pressed=true]{background:#a3dffa;color:#112437}
+</style>
+<p class="kicker">Atlas research build · not a guide</p>
+<h1>Lumiose City model workbench</h1>
+<p>Two sample structures, not a complete city. Map footprints and illustrative heights are kept separate. No pickup markers are shown.</p>
+<div class="controls" role="group" aria-label="Modelled landmarks">
+<button type="button" data-site="prism-plaza" aria-pressed="true">Prism Tower plaza</button>
+<button type="button" data-site="vert-gazebo" aria-pressed="false">Vert Sector 6 gazebo</button>
+</div>
+<div class="controls" role="group" aria-label="Camera">
+<button type="button" data-camera="left" aria-label="Rotate left">↶ Rotate</button>
+<button type="button" data-camera="right" aria-label="Rotate right">Rotate ↷</button>
+<button type="button" data-camera="in">Zoom in</button><button type="button" data-camera="out">Zoom out</button>
+<button type="button" data-camera="tilt" aria-pressed="true">Tilt</button>
+</div>
+<canvas aria-label="Work-in-progress city geometry. Choose a landmark above or drag to rotate.">Your browser does not display the model. The landmark descriptions are still available below.</canvas>
+<p id="evidence" aria-live="polite">Endgame map control only: the base outline does not establish the shape of the standing tower.</p>
+<p><a href="https://legends.pokemon.com/en-us/story-world/lumiose-city">Official Pokémon city overview</a></p>
+<script type="module">
+import {sites,project,projectedFaces,rasterizeFaces} from './scene.mjs';
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),note=document.querySelector('#evidence');
+const map=new Image(); map.src='../../workspace-v48/dist/maps/lumiose-game-map.jpg';
+const overlay=document.createElement('canvas'),layer=overlay.getContext('2d');let image,depth;
+const camera={target:sites[0].target,zoom:sites[0].zoom,yaw:0,pitch:52};let drag=null;
+function draw(){
+ if(!ctx)return;
+ const {width,height}=canvas.getBoundingClientRect();if(width<1||height<1)return;
+ const size={width,height},dpi=Math.min(window.devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(width*dpi)||canvas.height!==Math.round(height*dpi)){canvas.width=Math.round(width*dpi);canvas.height=Math.round(height*dpi);}
+ const p=xyz=>project(xyz,camera,size);
+ ctx.setTransform(dpi,0,0,dpi,0,0);ctx.clearRect(0,0,width,height);
+ const [ox,oy]=p([0,0,0]),[xx,xy]=p([1,0,0]),[yx,yy]=p([0,1,0]);
+ if(map.complete&&map.naturalWidth){
+  ctx.save();ctx.transform(xx-ox,xy-oy,yx-ox,yy-oy,ox,oy);ctx.globalAlpha=.65;ctx.drawImage(map,0,0,1920,1920);ctx.restore();
+ }
+ // Cap the software-buffer work and reuse its allocations across camera moves.
+ const scale=Math.min(1,1100/Math.max(width,height));
+ const rw=Math.max(1,Math.round(width*scale)),rh=Math.max(1,Math.round(height*scale));
+ if(!image||overlay.width!==rw||overlay.height!==rh){
+  overlay.width=rw;overlay.height=rh;
+  image=layer.createImageData(rw,rh);depth=new Float32Array(rw*rh);
+ }
+ rasterizeFaces(projectedFaces(camera,{width:rw,height:rh}),rw,rh,depth,image.data);
+ layer.putImageData(image,0,0);ctx.drawImage(overlay,0,0,width,height);
+}
+map.addEventListener('load',draw);new ResizeObserver(draw).observe(canvas);
+for(const b of document.querySelectorAll('[data-site]'))b.addEventListener('click',()=>{
+ const s=sites.find(x=>x.id===b.dataset.site);camera.target=s.target;camera.zoom=s.zoom;note.textContent=s.note;
+ for(const other of document.querySelectorAll('[data-site]'))other.setAttribute('aria-pressed',String(other===b));draw();
+});
+for(const b of document.querySelectorAll('[data-camera]'))b.addEventListener('click',()=>{
+ switch(b.dataset.camera){
+  case 'left':camera.yaw-=30;break;case 'right':camera.yaw+=30;break;
+  case 'in':camera.zoom=Math.min(22,camera.zoom*1.3);break;case 'out':camera.zoom=Math.max(.9,camera.zoom/1.3);break;
+  case 'tilt':camera.pitch=camera.pitch?0:52;b.setAttribute('aria-pressed',String(Boolean(camera.pitch)));break;
+ }draw();
+});
+canvas.addEventListener('pointerdown',e=>{if(drag)return;drag={id:e.pointerId,x:e.clientX};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;camera.yaw+=(e.clientX-drag.x)*.65;drag.x=e.clientX;draw();});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(drag?.id===e.pointerId)drag=null;});
+draw();
+</script>
+</html>
