@@ -95,6 +95,27 @@ try {
     assert.equal(await page.locator("#city-models .gazebo-roof-0").count(),4);
     assert.equal(await page.locator('#city-pins [data-kind="pickups"]').count(),0);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    const cityRows = page.locator("#city-list");
+    const model = page.locator("#city-models");
+    await page.locator("#city-floor").selectOption("all");
+    await cityRows.getByRole("button",{name:/Rare Candy.*Old Building/s}).click();
+    assert.match(await page.locator("#city-selection").innerText(),/Indoors?.*Old Building/is);
+    assert.equal(await model.evaluate(el=>el.style.display),"none");
+    // Switch again before the Great Ball animation can paint a frame.
+    const cameraDuringSwitch = await page.evaluate(async () => {
+      const button = id => document.querySelector('#city-list button[data-city-id="'+id+'"]');
+      const surface = document.querySelector("#city-surface");
+      const before = surface.style.transform;
+      button("vert-6-southwest-gazebo-roof-great-ball").click();
+      button("vert-7-rare-candy-waterway").click();
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      return {before,after:surface.style.transform};
+    });
+    assert.equal(cameraDuringSwitch.after,cameraDuringSwitch.before);
+    assert.match(await page.locator("#city-selection").innerText(),/Coulant Waterway/);
+    assert.equal(await model.evaluate(el=>el.style.display),"none");
+    await cityRows.getByRole("button",{name:/Great Ball/}).click();
+    await model.waitFor({state:"visible"});
     await page.getByRole("link",{name:"See pickup photos"}).click();
     await page.waitForURL("**/collectible-fieldbook.html#vert-6-southwest-gazebo-roof-great-ball");
     await page.locator("#vert-6-southwest-gazebo-roof-great-ball").waitFor({state:"visible"});
