@@ -6,6 +6,8 @@ Field guide to item pickups and Colorful Screws photographed in Pokémon Legends
 
 [Open the organised photograph fieldbook](../../collectible-fieldbook.html).
 
+**New intake, 6 December:** [Rouge Sector 1 Awakening and Super Potion](intake/2026-12-06-rouge-1-awakening-and-super-potion.md). Originals archived; indexed fieldbook integration pending.
+
 **New intake, 6 December:** [Rouge Sector 1 battle-court Timer Ball and Poké Ball](intake/2026-12-06-rouge-1-court-timer-and-poke-balls.md). Originals archived; indexed fieldbook integration pending.
 
 **New intake, 6 December:** [Magenta Sector 2 Iron and Repeat Ball](intake/2026-12-06-magenta-2-iron-and-repeat-ball.md) and [Carbos and Hyper Potion](intake/2026-12-06-magenta-2-carbos-and-hyper-potion.md), plus [courtyard scaffold Screw and Iron](intake/2026-12-06-magenta-2-scaffold-screw-and-iron.md), and [courtyard Great Ball and Ultra Ball](intake/2026-12-06-magenta-2-courtyard-great-and-ultra-balls.md). Forty original photos pending integration into the indexed fieldbook.
