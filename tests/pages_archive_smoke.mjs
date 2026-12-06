@@ -61,6 +61,13 @@ try {
     await page.locator("#hyper-12 [data-atlas-mission-next]").waitFor({state:"visible"});
     assert.equal(await page.locator('[data-atlas-mission-next="hyperspace"]').count(),14);
     for(const id of [13,14]) assert.equal(await page.locator('#hyper-12 [data-atlas-mission-next] a[href="mega-dimension.html#hyper-'+id+'"]').count(),1);
+    await page.goto(v48 + "legendaries.html#legend-kyogre", {waitUntil:"domcontentloaded"});
+    await page.locator("#legend-kyogre").getByRole("link",{name:"How to dodge Primal Kyogre’s beams"}).click();
+    await page.waitForURL("**/mega-dimension.html#kyogre-origin-pulse");
+    const primal = page.locator('#hyper-14 .mission-battle-plan');
+    await primal.locator('#kyogre-origin-pulse').waitFor({state:"visible"});
+    assert.match(await primal.innerText(),/thin blue lines.*open lane.*more than once.*whole volley ends/is);
+    assert.match(await primal.innerText(),/Revive.*Energy Ball.*same attempt/s);
     await page.goto(v48 + "side-missions.html#quest-112", {waitUntil:"domcontentloaded"});
     const nextBerry = page.locator("#quest-112 [data-atlas-mission-next]");
     await nextBerry.waitFor({state:"visible"});
