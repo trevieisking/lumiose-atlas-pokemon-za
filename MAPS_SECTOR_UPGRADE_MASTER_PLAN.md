@@ -1,5 +1,11 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 6 December — Primal Groudon’s moving safe patch (v129)
+
+Hyperspace Mission 13 now identifies the glowing cracks before the lava eruptions, explains how to follow the moving dark patch until the last burst, and distinguishes the tracking Solar Beam. Trevor’s Full Restore recovery is included as a played example. The existing Legendary entry links to the tip. No video, photos, maps, saved progress or Read Aloud engine changes; photo intake PR #226 stays open.
+
+[PR #327](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/327) passed exact-head [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47716198285) at `3f8233fbb08ac2318bf8a06eedd402c6d30c3480`. Merge `c5d3f9c76b21eefe778018be6898d6708b65f117` exactly matches the reviewed tree; [Pages deployed](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47717081039). Original Site v129 source `ee7580d32f39b93674605db7c7913bcda2a38ad3`, deployment `appgdep_6b15f1390cac81918878bcfb7501322e`, rollback v128. Checked the mission anchor and Legendary pointer on both public hosts.
+
 ## 6 December — Primal Kyogre’s Origin Pulse cue (v128)
 
 Hyperspace Mission 14 now explains how to spot the thin blue lines, move into a gap before the rotating beams fire, and keep moving through the repeated sweeps. The new tip includes a short recovery option and Trevor’s Victreebel example, with a direct pointer from the existing Legendary entry. No footage, recipe, map, saved-progress or Read Aloud engine changes; photo intake PR #226 remains open.
