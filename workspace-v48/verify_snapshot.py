@@ -54,6 +54,14 @@ dec6 = json.loads((ROOT / "dec6-collectible-photo-display-register.json").read_t
 assert dec6["sourcePR"] == 226 and dec6["sourcePRRemainsOpen"]
 assert len(dec6["entries"]) == 22 and dec6["newGalleryFinds"] == 21
 assert dec6["displayCopies"] == dec6["originals"] == 110
+search_entries = json.loads((DIST / "atlas-search-index.json").read_text(encoding="utf-8"))["entries"]
+for registered in dec6["entries"]:
+    slug = registered["id"]
+    href = "collectible-fieldbook.html#" + slug
+    hits = [row for row in search_entries if row["href"] == href or row["id"] == "photo-" + slug]
+    assert len(hits) == 1 and hits[0]["id"] == "photo-" + slug and hits[0]["href"] == href, slug
+    if slug.startswith("rouge-1-") and slug.endswith("-colorful-screw"):
+        assert hits[0]["screwPhotoSector"] == "rouge 1"
 dec6_paths = set()
 for entry in dec6["entries"]:
     id_ = entry["id"]
