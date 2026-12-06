@@ -265,6 +265,10 @@ def build(dist):
     for child,parent in hyper_parent_ids.items():
         hyper_forward[str(parent)].append(hyper_names[child]+': '+portal_evolutions[child]['note'])
 
+    # Use the public Fieldbook as the single list of unavailable Alphas.
+    limits = re.search(r'<section[^>]+id="limits".*?<div class="alpha-name-cloud alpha-unavailable">(.*?)</div>', read('alphas.html'), re.S)
+    unavailable_alphas = set(re.findall(r'<span>([^<]+)</span>', limits.group(1)))
+    assert unavailable_alphas, 'Alpha limits section must contain the unavailable species'
     fixed_alphas = defaultdict(list)
     for zone in load('alpha-guide-data.json')['zones']:
         for name, level, *condition in zone['entries']:
@@ -384,6 +388,10 @@ def build(dist):
                      'form':portal_stat_forms.get(str(p['national'])) if key=='hyperspace' else None,
                      'forms':search_forms(str(p['national']),name) if key=='hyperspace' else None,
                      'alpha':shorter(alpha_answer,310), 'sewer':underground, 'national':p['national'], 'number':n, 'region':key}
+            if name in unavailable_alphas:
+                facts.update(alpha=f'{name} has no obtainable Alpha form in Legends: Z-A or Mega Dimension.', alphaHref='alphas.html#limits')
+            elif name == 'Gholdengo':
+                facts.update(alpha='Evolve an Alpha Gimmighoul using 999 Gimmighoul Coins. It stays Alpha after evolving.', alphaHref='alphas.html#dlc-roster')
             if key == 'lumiose' and no == '48':
                 facts['directAlphaMission'] = next(p for p in exact if p.startswith('One-time direct catch:'))
             if key == 'lumiose' and no in reviewed_base_evolution:
@@ -479,6 +487,8 @@ def build(dist):
         ('side-tracker','Side missions and saved progress','Find or track 200 numbered requests and three EX missions.','index.html#sidequests','side quests optional checklist'),
         ('pokedex','Lumiose & Hyperspace Pokédex','Search regional Pokédex entries, stats, and capture directions.','index.html#pokedex','base game DLC all Pokémon'),
         ('alpha','Alpha Fieldbook','Find Alpha encounters by city area, fixed spawn and mission.','alphas.html','alpha pokemon red eyes alpha levels'),
+        ('alpha-limits','Which Pokémon cannot be Alpha?','See the Alpha Fieldbook’s list of species with no obtainable Alpha form in Z-A or Mega Dimension.','alphas.html#limits','unobtainable Alpha Pokémon','unavailable Alphas','Alpha locked Pokémon','which Pokémon cannot be Alpha'),
+        ('arena-rewards','Rogue Mega Arena rewards and Survey Points','Win a Lv. 200 city Arena rematch for 10,000 Survey Points. Break the gold Bonus Ball before leaving. This is not the Quasartico simulator.','mega-dimension.html#survey-point-routes','Hyperspace Rogue Mega Arena rewards','Arena Bonus Ball','Survey Points','gold Bonus Ball'),
         ('alpha-dratini','Alpha Dratini rooftops','In Vert Sector 6, climb the ladder on the building beside Restaurant Le Nah and cross the roof gap. Alpha Dratini is Lv. 38–39 and is not guaranteed.','alphas.html#alpha-dratini-rooftops','Alpha Dratini, Restaurant Le Nah, Vert Sector 6, Café Kizuna, Jaune Sector 5, chance encounter'),
         ('legends','Legendary and mythical collection','Follow the story, gifts and DLC routes for legendary and mythical Pokémon.','legendaries.html','Xerneas Yveltal Zygarde Mewtwo Diancie'),
         ('shiny','Shiny hunting','Build a shiny-hunting route and see documented preparation.','shiny-hunting.html','shiny charm hunt'),

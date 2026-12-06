@@ -151,6 +151,9 @@ function dexAnswer(rows, query) {
     const line=(f.conditions||[]).flatMap(v=>v.split(/(?<!\bLv)(?<=[.!?])\s+/)).find(v=>target.test(v));
     answer=[f.route,line&&!f.route?.includes(line)?line:'',
       !line?(weather?'No specific weather condition is indexed here.':'No specific time-of-day condition is indexed here.'):''].filter(Boolean).join(' ');
+  }else if(facet==='alpha' && f.alphaHref){
+    const href = row.href.startsWith('http') ? safeLink(f.alphaHref) : f.alphaHref;
+    if(href)return [{...row,href,summary:f.alpha}];
   }else if(facet==='evolution')answer=f.evolution||'No evolution method surfaced for this entry. The full Pokédex card lists the routes Atlas has recorded.';
   else if(facet==='alpha')answer=f.alpha||'No separate Alpha answer is indexed for this entry. Open the Pokédex or Alpha Fieldbook for the routes Atlas has recorded.';
   else answer=(/\bsewers?\b/.test(query)&&f.sewer)||f.route||'Open the Pokédex card for the catch and acquisition details Atlas has recorded.';
