@@ -247,6 +247,16 @@ for f in ("walkthrough.html", "journey.html", "atlas-mission-guidance.js"):
     assert "Thunderbolt, Moonblast, Psychic and Shadow Ball" in boss_text, f
     assert "all hit pure Fairy Mega Floette for neutral damage" in boss_text, f
     assert "If a caught Gardevoir lacks Dazzling Gleam, you can use TM092." in boss_text, f
+# Keep the pre- and post-catch survey objectives in order across all mission views.
+for f in ("mega-dimension.html", "journey.html", "atlas-mission-guidance.js", "hyper-route.js"):
+    route = (DIST / f).read_text(encoding="utf-8").split("After catching Darkrai, speak to Corbeau at Rust Syndicate HQ.", 1)[1]
+    clues = ["70,000 Survey Points", "Nouveau Café", "Hoennian Salt", "Complete Missions 13 and 14", "After both catches", "100,000 Survey Point objective for Rayquaza"]
+    slots = [route.index(clue) for clue in clues]
+    assert slots == sorted(slots) and slots[-1] < 650, f
+index_items = json.loads((DIST / "atlas-search-index.json").read_text(encoding="utf-8"))["entries"]
+greatest_gift = next(e for e in index_items if e["id"] == "hyper-12")
+assert greatest_gift["href"] == "mega-dimension.html#hyper-12"
+assert greatest_gift["summary"].index("70,000") < greatest_gift["summary"].index("Nouveau Café") < greatest_gift["summary"].index("100,000")
 feedback = (DIST / "site-feedback.js").read_text(encoding="utf-8")
 assert "feedback-owner.html" in feedback and "lumiose-atlas-feedback-github" in feedback
 assert feedback.count("fetch(") == 1 and "report.addEventListener('submit'" in feedback

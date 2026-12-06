@@ -3308,3 +3308,7 @@ The open [photo intake PR #226](https://github.com/trevieisking/lumiose-atlas-po
 ### Heatran story route and player-tested boss tip
 
 See [Heatran route and boss strategy](docs/qa/AT350_HEATRAN_ROUTE_AND_BOSS_TIP.md). Exact levels and Wild Zone 9 story approach sourced independently; Trevor supplied the optional Mega Zygarde setup and dodging advice. Deploy only after the usual checks; no new video, permanent pin or progress-storage changes.
+
+### Hyperspace 12: the post-Darkrai survey checkpoint
+
+[Evidence and QA](docs/qa/ATLAS_HYPERSPACE_12_SURVEY_GATE.md): correct the mission, Journey, interactive walkthrough, Legendary routes and Search together. The first objective is 70,000 Survey Points before Nouveau Café and Hoennian Salt. The 100,000-point Rayquaza objective comes after both catches. Keep the existing Survey Points guide and do not infer carryover.
