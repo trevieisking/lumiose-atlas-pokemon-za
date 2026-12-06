@@ -26,8 +26,8 @@ Magenta Sector 2 on the scaffold west of the eastern building complex, near Lysa
 
 [Source cross-check](https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/stat-boosters.html): The location list distinguishes scaffold Iron from roof Iron in the same sector.
 
-## The pickup above the Screw is still a lead
+## The pickup above the Screw was confirmed
 
-The red pickup remains visible above the Screw after the Screw was collected. An independent table lists an Ultra Ball on the scaffolding west of the eastern building complex, accessed from the roof with Roto-Glide. This is a plausible match and suggested approach, not a verified identity or exact descent. [Item-location table](https://altissimo1.github.io/Supplementary-Series/Legends/Legends-Z-A/poke-balls.html).
+This was uncollected in the original Screw photos. The [follow-up set](./2026-12-06-magenta-2-courtyard-great-and-ultra-balls.md) matches the upper deck and shows Ultra Ball ×1 on pickup. The earlier photograph is still included above for context.
 
 [Byte checksums and evidence register](./2026-12-06-magenta-2-scaffold-screw-and-iron.json).
