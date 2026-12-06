@@ -289,6 +289,24 @@ Keep the existing guide directory as the public book-style A–Z index. It reads
 - **Acceptance:** The Mission 35 battle tip and route no longer put Aegislash first. A reader opening the mission on a phone can follow A → B → C → Aegislash → Elevator Key → B3F without leaving the page. Check that the same sequence appears in the interactive walkthrough and that optional B2F and existing battle advice stay separate.
 
 
+### Vert Sector 9: group six courtyard pickups using existing photos
+
+**Verified 2026-12-06 12:00 UTC · main `5f373241910459a95ffb8872bc80dbaa7e02b27f` · compared the sector card, fieldbook and [Trevor’s intake register](https://github.com/trevieisking/lumiose-atlas-pokemon-za/blob/7f3097d5e552674bf83ed3a5d6be5e621e9cdfb9/docs/field-guides/collectible-photo-register.json) (PR #226).** The [Vert Sector 9 card](workspace-v48/dist/sector-maps.html#vert-9) has a sector overview but no dedicated photo route for this courtyard west of Hotel Z. The six intake IDs below have **27 originals and six pickup confirmations**; none has a matching anchor in the published fieldbook. This does not mean their checklist rows are missing.
+
+| Where to look | Photo find and existing intake ID |
+| --- | --- |
+| On the west terrace, face the pale building with blue windows. The left-hand pickup is by the lamppost and benches. | Antidote #121 · `vert-9-courtyard-lamppost-bench-antidote` |
+| From that same spot, look right beside the cone-shaped hedge. | Potion #122 · `vert-9-courtyard-cone-hedge-potion` |
+| From the round fountain, check the shrubs under the blue windows by the dark stone corner. | Luxury Ball #119 · `vert-9-courtyard-blue-window-luxury-ball` |
+| A little farther north, look at the low stone flowerbed edging beside the blue blooms. | Burn Heal #120 · `vert-9-courtyard-stone-edging-burn-heal` |
+| Inside the northeast corner, face the broad arch and check the clipped hedge on its right. | Great Ball #123 · `vert-9-courtyard-arch-hedge-great-ball` |
+| On the east path towards Hotel Z, look beside the black lamppost and dark stone wall. | Pearl #117 · `vert-9-courtyard-east-exit-pearl` |
+
+The [independent played survey](https://altissimo1.github.io/Supplementary-Series/Legends/Lumiose-Locations/vert-sector-9.html) confirms all six items and their subareas. The proposed grouping is by photographed landmarks, not a console-tested connecting walk. #118 is the separate Potion in a planter between benches north of the Wild Zone 1 court; the trash-can Potion is separate again. The ground-level Luxury Ball and Pearl are not the nearby rooftop Luxury Ball or sidewalk Poké Ball.
+
+**Acceptance:** From the Vert Sector 9 card on both editions, a phone reader can open one courtyard route with the six labelled finds and the right existing photos beside each cue. Match any existing checklist row before linking; retain its stable ID and progress. Use the archived originals, no reshoot, no new exact pins, and no duplicate Potion.
+
+
 ### Alpha Fieldbook Pokémon links leave the Atlas
 
 **Verified 2026-12-01 12:44 UTC · revision `7587414619f1cc754cfb2774138b2ae2ec8ca72e` · source-level reproduction.** In [Alpha Fieldbook](workspace-v48/dist/alphas.html#fixed), 190 static species links (180 distinct targets) have `/?pokemon=…#pokedex` URLs. Pidgey under Zone 1 and Aerodactyl under Restored fossil Alphas reproduce it. With no base override, the leading slash resolves at the GitHub account root; Pidgey goes to `https://trevieisking.github.io/?pokemon=Pidgey#pokedex` rather than this Atlas edition. Use the existing [relative Pokédex URL helper](workspace-v48/dist/dex-navigation.mjs), e.g. `index.html?dex=lumiose&pokemon=Pidgey#pokedex`, and retain the appropriate regional Dex for Hyperspace species. **Acceptance:** Click Pidgey, Aerodactyl, Farfetch’d and one Hyperspace-only species in a fresh GitHub Pages tab. Each should remain under `/lumiose-atlas-pokemon-za/workspace-v48/dist/` and open the correct species and region. Check that the page no longer contains root-relative species links. No encounter or collection data change.
