@@ -1,5 +1,11 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 6 December — Primal Kyogre’s Origin Pulse cue (v128)
+
+Hyperspace Mission 14 now explains how to spot the thin blue lines, move into a gap before the rotating beams fire, and keep moving through the repeated sweeps. The new tip includes a short recovery option and Trevor’s Victreebel example, with a direct pointer from the existing Legendary entry. No footage, recipe, map, saved-progress or Read Aloud engine changes; photo intake PR #226 remains open.
+
+[PR #326](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/326) passed exact-head [phone and desktop QA](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47711391811) at `78d25afaee6fa36c3561f4eb05a6efc187409a20`. Merge `b76ae2199954fb57d3e748d7e724a90249c5f703` retained all three reviewed files; [Pages deployed](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/47712202480). Original Site v128 source `c639994f395a3b9732c1c96b3d6ead68b7b444f4`, deployment `appgdep_6b15e5ffcd288191bfac42c34d800dc3`, rollback v127. Checked the mission anchor and Legendary pointer on both public hosts.
+
 ## 6 December — Hyperspace shortcuts and donut choices (v127)
 
 The Hyperspace fieldbook now has three goal shortcuts (berry farming, Ansha's request and Special Scans), two extra ordinary 4★ farming presets, and links that open the relevant six-mix Berry Book list. Read Aloud and progress are unchanged. Rayquaza's targetable tornado is distinguished from the pulling twisters; no retry or refund claims were added. Photo intake PR #226 stays open.
