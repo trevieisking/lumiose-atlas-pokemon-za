@@ -412,6 +412,16 @@ The [independent played survey](https://altissimo1.github.io/Supplementary-Serie
 **Acceptance:** Both example searches land on the Berry Book recipe, and “Try in planner” fills the eight correct slots and returns the totals above. Keep the existing general Berry Book and Rogue Mega Arena results working. Calculated and independently source-checked; not baked on a console as part of this review.
 
 
+
+### Side Mission 196: drop into Slurpuff’s courtyard to find Hoopa
+
+**Checked 7 December 2026, 08:00 UTC · main `8f87ba5e676a3dda8818217e340fa8a497769929` · Mega Dimension.** [Side Mission 196](workspace-v48/dist/side-missions.html#quest-196), [Hoopa’s route](workspace-v48/dist/legendaries.html#legend-hoopa) and the [Journey post-Rayquaza requests at Hyperspace Mission 14](workspace-v48/dist/journey.html#hyper-14) all say to take the lift to the roofs, then jump to the fight. They omit where to come back down.
+
+**Suggested wording:** “In Bleu Sector 8, take the South Boulevard Holovator and follow the roofs north. Drop into the small grassy courtyard with Slurpuff. Look for the glowing portal on the wall.” Keep the existing 5★ doughnut requirement. The Wild Zone 10 scaffolding is an alternative approach, not a different portal; the exact drop-off point and any Glide requirement were not confirmed.
+
+**Evidence and acceptance:** [Nintendo Life’s played route](https://www.nintendolife.com/guides/pokemon-legends-z-a-how-to-get-hoopa-in-mega-dimension-dlc) describes both approaches, the courtyard and wall portal. [Gamepedia’s illustrated Japanese Side Mission 196 guide](https://gamepedia.jp/pokemon-legends-z-a/quests/26037) independently shows the climbing structure south of Wild Zone 10 and the route across the rooftops. All three Atlas route versions should put the descent and Slurpuff cue before “Defeat Lv. 200 Hoopa Unbound.” Leave the map, rewards, photos, portal requirements and Kyogre section unchanged. Source-checked; no new pin, photo or console replay requested.
+
+
 ### Alpha Fieldbook Pokémon links leave the Atlas
 
 **Verified 2026-12-01 12:44 UTC · revision `7587414619f1cc754cfb2774138b2ae2ec8ca72e` · source-level reproduction.** In [Alpha Fieldbook](workspace-v48/dist/alphas.html#fixed), 190 static species links (180 distinct targets) have `/?pokemon=…#pokedex` URLs. Pidgey under Zone 1 and Aerodactyl under Restored fossil Alphas reproduce it. With no base override, the leading slash resolves at the GitHub account root; Pidgey goes to `https://trevieisking.github.io/?pokemon=Pidgey#pokedex` rather than this Atlas edition. Use the existing [relative Pokédex URL helper](workspace-v48/dist/dex-navigation.mjs), e.g. `index.html?dex=lumiose&pokemon=Pidgey#pokedex`, and retain the appropriate regional Dex for Hyperspace species. **Acceptance:** Click Pidgey, Aerodactyl, Farfetch’d and one Hyperspace-only species in a fresh GitHub Pages tab. Each should remain under `/lumiose-atlas-pokemon-za/workspace-v48/dist/` and open the correct species and region. Check that the page no longer contains root-relative species links. No encounter or collection data change.
