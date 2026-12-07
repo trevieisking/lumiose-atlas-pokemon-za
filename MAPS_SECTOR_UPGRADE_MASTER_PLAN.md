@@ -402,6 +402,16 @@ The [independent played survey](https://altissimo1.github.io/Supplementary-Serie
 **Acceptance:** On both public Atlas editions, open the two footer references and verify they land on the DLC acquisition list and the specific TM098 route, respectively. The English guide and its pickup photos should stay usable without leaving the Atlas. No change to pickup instructions, photos, pins or checklist state as part of this link-only fix.
 
 
+
+### Give Poké Ball doughnuts a Berry Book recipe and search result
+
+**Checked 7 December 2026, 06:00 UTC · main `aa27e05c9bf864d87fc6aa02dbb542ce71fa088a` · Mega Dimension.** The [Berry Book](workspace-v48/dist/index.html#berries) offers Sour presets for berries and general loot, but [its recipe list](workspace-v48/dist/donuts.js) does not have a worked Item Power: Poké Balls preset. Replaying the checked-in Search gives zero hits for `Item Power: Poké Balls` and `Poké Ball doughnut`; `Hyperspace donut recipes` opens the correct Book.
+
+**Suggested preset:** 4 Hyper Roseli + 3 Hyper Kasib + 1 Hyper Shuca (eight slots). The [Atlas calculation](workspace-v48/dist/donuts.js) with [current berry data](workspace-v48/dist/donut-berries.json) returns 5★, 1,060 flavour points (680 Sour), 3,600 Donut Energy and about +112 levels. That is about 6:00 at ordinary 5★ drain; the portal preview governs. [Gamepedia’s Japanese in-game test](https://gamepedia.jp/pokemon-legends-z-a/archives/25719) reports this exact mix rolled どうぐパワー：ボール Lv.3 (Item Power: Poké Balls Lv.3). [Serebii’s English power and ingredient catalogue](https://www.serebii.net/legendsz-a/anshasdonuts.shtml) provides the English naming and berry data. Label this as a possible roll, not a promise of the power, its level or a particular ball. This is a doughnut for floating-ball loot, not the Collector’s direct battle prize.
+
+**Acceptance:** Both example searches land on the Berry Book recipe, and “Try in planner” fills the eight correct slots and returns the totals above. Keep the existing general Berry Book and Rogue Mega Arena results working. Calculated and independently source-checked; not baked on a console as part of this review.
+
+
 ### Alpha Fieldbook Pokémon links leave the Atlas
 
 **Verified 2026-12-01 12:44 UTC · revision `7587414619f1cc754cfb2774138b2ae2ec8ca72e` · source-level reproduction.** In [Alpha Fieldbook](workspace-v48/dist/alphas.html#fixed), 190 static species links (180 distinct targets) have `/?pokemon=…#pokedex` URLs. Pidgey under Zone 1 and Aerodactyl under Restored fossil Alphas reproduce it. With no base override, the leading slash resolves at the GitHub account root; Pidgey goes to `https://trevieisking.github.io/?pokemon=Pidgey#pokedex` rather than this Atlas edition. Use the existing [relative Pokédex URL helper](workspace-v48/dist/dex-navigation.mjs), e.g. `index.html?dex=lumiose&pokemon=Pidgey#pokedex`, and retain the appropriate regional Dex for Hyperspace species. **Acceptance:** Click Pidgey, Aerodactyl, Farfetch’d and one Hyperspace-only species in a fresh GitHub Pages tab. Each should remain under `/lumiose-atlas-pokemon-za/workspace-v48/dist/` and open the correct species and region. Check that the page no longer contains root-relative species links. No encounter or collection data change.
