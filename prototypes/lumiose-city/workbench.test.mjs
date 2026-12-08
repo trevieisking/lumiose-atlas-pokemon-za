@@ -15,11 +15,11 @@ class Element{
 function harness(width,height,href){
  const landmarkButtons=scene.sites.map(({id})=>new Element({site:id}));
  const cameraButtons=['left','right','in','out','tilt','reset'].map(camera=>new Element({camera}));
- const note=new Element();
+ const note=new Element(),blockEvidence=new Element();
  const canvas=new Element();
  canvas.getBoundingClientRect=()=>({width,height});canvas.setPointerCapture=()=>{};
- let draws=0,groundDraws=0,paint;
- const ctx={setTransform(){},clearRect(){},save(){},transform(){},restore(){},drawImage(source){if(source instanceof Img)groundDraws++;else draws++;}};
+ let draws=0,groundDraws=0,paint,labels=[];
+ const ctx={setTransform(){},clearRect(){labels=[];},beginPath(){},moveTo(){},lineTo(){},stroke(){},fillRect(){},fillText(s){labels.push(s);},measureText(s){return {width:s.length*7};},save(){},transform(){},restore(){},drawImage(source){if(source instanceof Img)groundDraws++;else draws++;}};
  canvas.getContext=()=>ctx;
  const overlay={getContext:()=>({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),putImageData(image){paint=image.data.slice();}})};
  const window=new Element();window.devicePixelRatio=2;
@@ -28,13 +28,14 @@ function harness(width,height,href){
  const document={querySelector(selector){
   if(selector==='canvas')return canvas;
   if(selector==='#evidence')return note;
+  if(selector==='#block-evidence')return blockEvidence;
   if(selector==='[data-camera="tilt"]')return cameraButtons[4];
   throw new Error(selector);
  },querySelectorAll(selector){switch(selector){case '[data-site]':return landmarkButtons;case '[data-camera]':return cameraButtons;default:throw new Error(selector);}},createElement(){return overlay;}};
  class Img extends Element{complete=true;naturalWidth=1920;}
  class ResizeObserver{constructor(cb){this.cb=cb;}observe(){this.cb();}}
  vm.runInNewContext(source,{...scene,window,document,location,history,URL,Image:Img,ResizeObserver,Float32Array});
- return {canvas,note,location,camera:(id)=>cameraButtons.find(b=>b.dataset.camera===id),
+ return {canvas,note,blockEvidence,labels:()=>labels,location,camera:(id)=>cameraButtons.find(b=>b.dataset.camera===id),
   landmark:(id)=>landmarkButtons.find(b=>b.dataset.site===id),pixel:()=>paint,
   count:()=>draws,ground:()=>groundDraws,pop(step){location.href=urls[cursor+=step];window.fire('popstate');}};
 }
@@ -50,6 +51,7 @@ for(const [w,h] of [[393,440],[1056,515]]){
  assert.equal(t.canvas.dataset.landmark,gazebo);
  assert.equal(t.landmark(gazebo).attributes.get('aria-pressed'),'true');
  assert.match(t.note.textContent,/octagonal footprint/);
+ assert.equal(t.blockEvidence.hidden,true);
  const standard=t.pixel();
  assert.ok(colourCount(standard,54,149,211)>0);
  t.camera('tilt').fire('click');
@@ -74,6 +76,20 @@ for(const [w,h] of [[393,440],[1056,515]]){
  assert.ok(colourCount(t.pixel(),143,182,198)>0);
  t.pop(-1);assert.equal(t.canvas.dataset.landmark,gazebo);assert.deepEqual(t.pixel(),standard);
  t.pop(1);assert.equal(t.canvas.dataset.landmark,plaza);
+ t.landmark('centrico-east-block').fire('click');
+ assert.equal(t.canvas.dataset.landmark,'centrico-east-block');
+ assert.equal(t.blockEvidence.hidden,false);
+ assert.match(t.note.textContent,/schematic/);
+ assert.ok(t.labels().includes('Jaune Street'));
+ assert.ok(t.labels().includes('Saison Canal'));
+ assert.ok(colourCount(t.pixel(),230,164,124)>0);
+ assert.equal(colourCount(t.pixel(),54,149,211),0);
+ for(let i=0;i<12;i++)t.camera('out').fire('click');
+ assert.equal(t.labels().length,0);
+ t.landmark(gazebo).fire('click');
+ assert.equal(t.blockEvidence.hidden,true);
+ assert.equal(t.labels().length,0);
+ assert.deepEqual(t.pixel(),standard);
  assert.ok(t.count()>20);
 }
 assert.equal(harness(393,440,base+'?site=unknown').canvas.dataset.landmark,plaza);

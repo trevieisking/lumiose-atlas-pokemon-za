@@ -1,4 +1,5 @@
 // All coordinates use the 1920×1920 Atlas map. Elevations are illustrative only.
+const edgeBlock=(footprint,height,wall,roof)=>({footprint,height,wall,roof});
 const ring=(cx,cy,r)=>Array.from({length:8},(_,i)=>{
  const a=(22.5+i*45)*Math.PI/180;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r];
 });
@@ -9,6 +10,22 @@ export const sites=[
  {id:'vert-gazebo',title:'Vert Sector 6 gazebo',target:[1555,1346],zoom:10,
   note:'The octagonal footprint matches the map. The roof is modelled from the photo shape; its height is illustrative.',
   meshes:[{footprint:ring(1555,1346,11),height:14,peak:27,wall:'#86a5ad',roof:'#3695d3'}]},
+ {id:'centrico-east-block',title:'Centrico east block',target:[1194,943],zoom:7.4,
+  note:'Endgame orientation model. The Jaune Sector 2 roof outlines and courtyard come from map screenshots; roof heights, colours and walls are schematic. No doors, courtyard access, or routes are shown.',
+  // Boundaries digitised on the native map and matched to the owner close-up. These
+  // are roof-outline sections, not a claim about property divisions or entrances.
+  meshes:[
+   edgeBlock([[1155,918],[1184,907],[1189,920],[1177,959],[1159,954]],22,'#765c59','#e6a47c'),
+   edgeBlock([[1184,900],[1212,890],[1219,911],[1189,921]],26,'#785b53','#e7bd8e'),
+   edgeBlock([[1211,885],[1229,878],[1244,921],[1227,934],[1218,910]],28,'#7d6255','#edba87'),
+   edgeBlock([[1227,934],[1244,921],[1257,927],[1239,981],[1215,975]],28,'#7d6255','#edba87'),
+   edgeBlock([[1182,944],[1219,956],[1215,970],[1178,958]],17,'#866251','#f0ce9a'),
+  ],
+  references:[
+   {label:'Jaune Street',line:[[1117,896],[1182,873],[1262,845]],anchor:[1170,865],colour:'#f4dcae'},
+   {label:'Saison-Canalside',line:[[1139,969],[1186,984],[1263,1009]],anchor:[1205,995],colour:'#f4dcae'},
+   {label:'Saison Canal',line:[[1137,1007],[1184,1022],[1256,1046]],anchor:[1189,1040],colour:'#79d6ed'},
+  ]},
 ];
 export function meshFaces({footprint,height,peak,wall,roof}){
  const low=footprint.map(([x,y])=>[x,y,0]);

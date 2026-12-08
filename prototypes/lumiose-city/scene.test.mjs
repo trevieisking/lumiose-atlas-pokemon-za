@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {sites,faces,siteFor,cameraFor,siteFaces,project,projectedFaces,meshFaces,rasterizeFaces} from './scene.mjs';
-assert.equal(sites.length,2);
-assert.equal(faces.length,21);
+assert.equal(sites.length,3);
+assert.equal(faces.length,49);
 for (const size of [{width:393,height:440},{width:1056,height:515}]){
  const target=sites[1].target,c={target,zoom:10,yaw:0,pitch:52};
  const ground=[...target,0],roof=[...target,27];
@@ -15,7 +15,7 @@ for (const size of [{width:393,height:440},{width:1056,height:515}]){
   assert.ok(shown.some(f=>f.kind==='roof'));
  }
 }
-console.log('Two independent meshes, elevation, back-face filtering, depth and camera rotation passed.');
+console.log('Separate scene geometry, elevation, back-face filtering, depth and camera rotation passed.');
 
 // At (980,997), B is nearer even though A has the higher mean face depth.
 // Deliberately test both draw orders, plus a transparent pixel outside the roofs.
@@ -50,3 +50,25 @@ assert.equal(siteFaces(gazebo).length,16);
 assert.equal(projectedFaces(overview,small,siteFaces(plaza)).some(f=>f.colour==='#3695d3'),false);
 assert.equal(projectedFaces(overview,small,siteFaces(gazebo)).some(f=>f.colour==='#8fb6c6'),false);
 console.log('Landmark isolation, safe deep-link fallback and fresh camera defaults passed.');
+
+const block=siteFor('centrico-east-block');
+assert.equal(block.meshes.length,5);
+assert.equal(block.references.length,3);
+assert.ok(block.references.every(r=>!('route' in r)&&r.line.length>=2));
+const isConvex=a=>a.every(([x,y],i)=>{
+ const [x2,y2]=a[(i+1)%a.length], [x3,y3]=a[(i+2)%a.length];
+ return (x2-x)*(y3-y2)-(y2-y)*(x3-x2)>=-1e-9;
+});
+assert.ok(block.meshes.every(m=>isConvex(m.footprint)));
+const inPoly=([x,y],poly)=>poly.reduce((inside,[a,b],i)=>{
+ const [c,d]=poly[(i+1)%poly.length];
+ return ((b>y)!==(d>y))&&(x<(c-a)*(y-b)/(d-b)+a)?!inside:inside;
+},false);
+assert.equal(block.meshes.some(m=>inPoly([1207,935],m.footprint)),false,'mapped courtyard stays open');
+for(const yaw of [0,30,90,180,270]){
+ const result=projectedFaces({...cameraFor(block),yaw},{width:378,height:380},siteFaces(block));
+ assert.equal(result.filter(f=>f.kind==='roof').length,5);
+ assert.ok(result.some(f=>f.kind==='wall'));
+ assert.ok(result.every(f=>!['#3695d3','#8fb6c6'].includes(f.colour)));
+}
+console.log('Centrico: five isolated roof sections, open central map courtyard and three non-routing references passed.');
