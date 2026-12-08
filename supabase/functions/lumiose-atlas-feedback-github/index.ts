@@ -1,8 +1,10 @@
 // GitHub Pages-only feedback relay.
-// It uses the EXISTING Pokémon Atlas feedback service as the sole writer.
+// Reports and explicit likes use their existing, separate Atlas writers.
 // No service-role key, RLS change, admin route, or original Site source is needed.
 const ALLOWED_ORIGIN = "https://trevieisking.github.io";
 const UPSTREAM = "https://xzxqfrvqdgkzwujbkdbk.supabase.co/functions/v1/lumiose-atlas-feedback";
+const SIGNAL = "https://xzxqfrvqdgkzwujbkdbk.supabase.co/functions/v1/lumiose-atlas-signal";
+const LIKE_PAGE_ROOT = "/lumiose-atlas-pokemon-za/workspace-v48/dist/";
 const categories = new Set(["stuck", "missing", "incorrect", "other"]);
 const pagePattern = /^\/(?:[a-z0-9-]+(?:\.html)?(?:\/[a-z0-9-]+(?:\.html)?)*)?(?:#[a-z0-9-]+)?$/i;
 
@@ -40,6 +42,24 @@ Deno.serve(async function atlasGithubFeedback(req) {
     let payload;
     try { payload = JSON.parse(raw); }
     catch { return jsonResponse({error: "Invalid feedback data"}, 400, true); }
+    if (payload?.kind === "like") {
+      if (typeof payload.page !== "string" || payload.page.length > 160 ||
+          !pagePattern.test(payload.page) || !payload.page.startsWith(LIKE_PAGE_ROOT) ||
+          Object.keys(payload).some(key => key !== "kind" && key !== "page")) {
+        return jsonResponse({error: "Invalid like."}, 400, true);
+      }
+      // A fixed, site-wide anonymous like; never proxy arbitrary events,
+      // identifiers, or country data through this public route.
+      const result = await fetch(SIGNAL, {
+        method: "POST",
+        headers: {"content-type": "application/json"},
+        body: JSON.stringify({kind:"event", page:"/", action:"click", target:"atlas-guide-like"}),
+        signal: AbortSignal.timeout(8000),
+      });
+      const receipt = result.status === 201 ? await result.json() : null;
+      return receipt?.saved === true ? jsonResponse({saved:true}, 201, true)
+        : jsonResponse({error:"Like could not be saved. Please try again."}, 502, true);
+    }
     if (!payload || typeof payload !== "object" || payload.kind !== "report" ||
         typeof payload.page !== "string" || payload.page.length > 160 ||
         !pagePattern.test(payload.page) || !payload.page.startsWith("/lumiose-atlas-pokemon-za/") ||

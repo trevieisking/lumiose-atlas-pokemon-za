@@ -1,4 +1,4 @@
-/* Workspace-style toolbar on the GitHub edition. Only explicit reports are sent. */
+/* GitHub edition toolbar. Only explicit likes and reports are sent. */
 (() => {
   const pages = new URL('https://trevieisking.github.io/lumiose-atlas-pokemon-za/');
   const endpoint = 'https://xzxqfrvqdgkzwujbkdbk.supabase.co/functions/v1/lumiose-atlas-feedback-github';
@@ -48,6 +48,18 @@
   const detailsField = report.elements.namedItem('details');
   const send = report.querySelector('[type=submit]');
   const stars = panel.querySelector('.atlas-stars');
+  import('./atlas-guide-like.mjs').then(({installGuideLike}) => {
+    installGuideLike(tools, review, async () => {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {'content-type': 'application/json'},
+        body: JSON.stringify({kind:'like', page:feedbackPage()})
+      });
+      if (response.status !== 201) throw new Error('Like could not be saved');
+      return response.json();
+    });
+  }).catch(() => {});
+
   let rating = 0;
   let busy = false;
   let photoModule;
