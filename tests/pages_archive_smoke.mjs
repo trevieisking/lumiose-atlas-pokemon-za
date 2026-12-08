@@ -602,7 +602,7 @@ try {
       assert.equal(await card.getByRole("link",{name:new RegExp(name + " in the Item Atlas")}).getAttribute("href"),"items.html#" + tm);
     }
     await page.goto(v48 + "sector-maps.html");
-    await page.getByRole("link",{name:"Find a street",exact:true}).click();
+    await page.locator('a.cta[href="#find-a-street"]').and(page.getByRole("link",{name:"Find a street",exact:true})).click();
     assert.equal(new URL(page.url()).hash,"#find-a-street");
     const streetIndex = page.locator("#find-a-street");
     assert.equal(await streetIndex.locator("details").count(),12);
