@@ -1,0 +1,14 @@
+/* Exactly one current section; don't conflate focus and current location. */
+.sidebar #sideNav a[aria-current],
+.guide-site-menu nav a[aria-current] {
+  background: #e2ddf7;
+  color: #3c297e;
+  box-shadow: inset 3px 0 #7459ae;
+}
+.sidebar #sideNav a[aria-current] span,
+.guide-site-menu nav a[aria-current] span { color: #5a409e; }
+.atlas-map-mini-menu { display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; }
+.atlas-map-mini-menu [aria-current] {
+  display:inline-flex; align-items:center; min-height:2.75rem; padding:.35rem .65rem;
+  border-radius:.55rem; background:#e2ddf7; color:#3c297e; font-size:.875rem; font-weight:750;
+}
