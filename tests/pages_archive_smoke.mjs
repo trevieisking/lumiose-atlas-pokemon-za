@@ -170,15 +170,16 @@ try {
     const donutBook = page.locator("#donutLab");
     await donutBook.getByRole("button",{name:"Special",exact:true}).click();
     assert.equal(await donutBook.locator(".donut-card:visible").count(),5);
-    assert.equal(await donutBook.locator("[data-donut-variant]").count(),30);
+    assert.equal(await donutBook.locator("[data-donut-variant]").count(),32);
     for (const [id,choice,berry,count,slots] of [
       ["omega",3,"Hyper Colbur Berry",1,7],
       ["alpha",1,"Hyper Haban Berry",1,8],
       ["delta",2,"Hyper Colbur Berry",1,8],
     ]) {
       const options = donutBook.locator('[data-alternate-order="'+id+'"]');
-      await options.getByText("Recipe options (6)",{exact:true}).click();
-      assert.equal(await options.locator("[data-donut-variant]:visible").count(),6);
+      const optionCount=id==="delta"?7:6;
+      await options.locator("summary").click();
+      assert.equal(await options.locator("[data-donut-variant]:visible").count(),optionCount);
       const variant=options.locator('[data-donut-variant="'+id+'-'+choice+'"]');
       await variant.getByRole("button",{name:/load into donut planner/}).click();
       const selected=await donutBook.locator("#donutSlots select").evaluateAll(rows=>rows.map(node=>node.value));
@@ -186,7 +187,7 @@ try {
       assert.equal(selected.filter(name=>name===berry).length,count);
       assert.ok((await donutBook.locator("#donutResult").innerText()).includes(slots+" BERRIES"));
       assert.ok(await variant.evaluate(node=>node.scrollWidth<=node.clientWidth+1));
-      await options.getByText("Recipe options (6)",{exact:true}).click();
+      await options.locator("summary").click();
     }
     await donutBook.getByRole("button",{name:"Clear recipe",exact:true}).click();
     assert.ok(await donutBook.locator("#donutResult .donut-blank").isVisible());
@@ -204,15 +205,34 @@ try {
       assert.match(await recipe.innerText(),new RegExp(energy));
     }
     await page.goto(v48 + "mega-dimension.html#hyper-12");
-    await page.locator("#hyper-12").getByRole("link",{name:"See all 6 mixes"}).click();
+    await page.locator("#hyper-12").getByRole("link",{name:"Compare recipe mixes"}).click();
     await page.waitForURL("**/index.html?donut=delta#berries");
     const delta = page.locator('#donutLab [data-alternate-order="delta"][open]');
     await delta.waitFor();
-    assert.equal(await delta.locator("[data-donut-variant]:visible").count(),6);
+    assert.equal(await delta.locator("[data-donut-variant]:visible").count(),7);
     assert.equal(await page.locator('#donutLab [data-alternate-order][open]').count(),1);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 
 
+    for (const [order,energy,minutes,berries] of [
+      ["delta","4,380","7:18",["Hyper Babiri Berry","Hyper Babiri Berry","Hyper Haban Berry","Hyper Haban Berry","Hyper Colbur Berry","Hyper Colbur Berry","Hyper Roseli Berry","Hyper Payapa Berry"]],
+      ["plasma","4,530","7:33",["Hyper Haban Berry","Hyper Babiri Berry","Hyper Babiri Berry","Hyper Babiri Berry","Hyper Babiri Berry","Hyper Chilan Berry","Hyper Roseli Berry","Hyper Roseli Berry"]],
+    ]) {
+      await page.goto(v48 + "index.html?donut="+order+"#berries");
+      const group = page.locator('#donutLab [data-alternate-order="'+order+'"][open]');
+      const variant = group.locator('[data-donut-variant="'+order+'-7"]');
+      await variant.waitFor();
+      const comparison = await variant.innerText();
+      assert.ok(comparison.includes(energy+" Donut Energy") && comparison.includes(minutes+" at ordinary 5★ drain"),order);
+      await variant.getByRole("button",{name:/load into donut planner/}).click();
+      assert.deepEqual(await donutBook.locator("#donutSlots select").evaluateAll(rows=>rows.map(node=>node.value)),berries);
+      assert.match(await donutBook.locator("#donutResult").innerText(),/cannot roll Catching Power/);
+      assert.ok(await variant.evaluate(node=>node.scrollWidth<=node.clientWidth+1));
+    }
+    await donutBook.getByRole("button",{name:"5★",exact:true}).click();
+    await donutBook.locator(".donut-card:visible").filter({hasText:"5★ catching and encounters"}).getByRole("button",{name:"Try in planner"}).click();
+    assert.match(await donutBook.locator("#donutResult").innerText(),/Possible focus: Encounter frequency and catching/);
+    await donutBook.getByRole("button",{name:"Clear recipe",exact:true}).click();
     await basket.getByRole("button",{name:"Read Aloud",exact:true}).click();
     await page.waitForFunction(()=>window.atlasSpoken.join(" ").includes("Choose up to three regular berries"));
     assert.ok(await basket.evaluate(node=>node.scrollWidth<=node.clientWidth+1));
