@@ -1,5 +1,11 @@
 # Lumiose Atlas — two-site fix and parity ledger
 
+## 8 December — Distinguishable section colours on both sites (v143)
+
+The A–Z index's twelve main shortcuts now use visibly distinct destination colours. Maps and Sewers are distinct even when opened through the same map page. Pokédex is copper; Berry Book retains its existing green. Active menu entries keep the page colour, and the Maps and Photos tabs have separate accents with their text labels and selection states intact. Layout, search results, photo viewer, Read Aloud and saved progress were not changed.
+
+[PR #346](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/346), tested head `e664eaec588c551e5535dcb3ff853efb3a5f5116` and [exact CI](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/48177421406), checked 45 route accents for contrast and 12 featured swatches for separation. Chrome checked the screenshot's 12 shortcut labels and tap targets at phone width, linked sewer theme, tab switching and Read Aloud control availability. Merge `149e3d0017e12764d1b8e47ca67b7e05f4c27108` has the reviewed tree. [GitHub Pages deploy](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/48179467592) and original Site v143, source `6b578b0688a48308c141a4a48575dc9c988a7dd7`, deployment `appgdep_6b18882cdd108191a072e074fba7f000`, succeeded. Both public A–Z pages load the same exact reviewed colour assets. Rollback v142. Photo PR #226 remains open.
+
 ## 8 December — Jacinthe's tournament and DLC prerequisite (v142)
 
 Side Mission 119 now names 20 Quasartico Reward Match wins, explains that Jacinthe uses the same six Pokémon and the player's team heals between rounds, and links the optional TM058 Iron Head route. Side Mission 187 links back to #119. Both cards list Steel among Mega Clefable's weaknesses. The existing ₽300,000 and 30 Luxury Balls remain unchanged. The fieldbook, Complete Journey, interactive tracker, and archived GitHub cards agree. No maps, photos, story flags, saved-progress code or Read Aloud engine changed. [Research and QA](docs/qa/ATLAS_JACINTHE_MISSION_CARDS.md).
