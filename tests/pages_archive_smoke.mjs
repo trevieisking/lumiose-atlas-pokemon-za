@@ -607,7 +607,7 @@ try {
     const streetIndex = page.locator("#find-a-street");
     assert.equal(await streetIndex.locator("details").count(),12);
     assert.equal(await page.locator("article.extra-sector").count(),48);
-    for(const [road,sector] of [["hibernal-avenue","rouge-8"],["north-boulevard","jaune-11"],["saison-canal","vert-1"]]) {
+    for(const [road,sector] of [["hibernal-avenue","rouge-8"],["north-boulevard","jaune-11"],["saison-canal","vert-1"],["saison-canalside","jaune-2"]]) {
       await streetIndex.locator("#street-"+road+" summary").click();
       const link = streetIndex.locator("#street-"+road+' a[href="#'+sector+'"]');
       assert.ok(await link.isVisible());
