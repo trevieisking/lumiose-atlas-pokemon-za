@@ -2,6 +2,7 @@
 (() => {
   const pages = new URL('https://trevieisking.github.io/lumiose-atlas-pokemon-za/');
   const endpoint = 'https://xzxqfrvqdgkzwujbkdbk.supabase.co/functions/v1/lumiose-atlas-feedback-github';
+  const post = (url, data) => fetch(url, {method: 'POST', ...data});
   const pagePattern = /^\/(?:[a-z0-9-]+(?:\.html)?\/)*[a-z0-9-]+\.html(?:#[a-z0-9-]+)?$/i;
   const feedbackPage = () => {
     const root = pages.pathname + 'workspace-v48/dist/';
@@ -50,8 +51,7 @@
   const stars = panel.querySelector('.atlas-stars');
   import('./atlas-guide-like.mjs').then(({installGuideLike}) => {
     installGuideLike(tools, review, async () => {
-      const response = await fetch(endpoint, {
-        method: 'POST',
+      const response = await post(endpoint, {
         headers: {'content-type': 'application/json'},
         body: JSON.stringify({kind:'like', page:feedbackPage()})
       });
@@ -132,8 +132,7 @@
     try {
       const payload = {kind: 'report', page: feedbackPage(), category: message ? form.get('category') : 'other', details, honey: String(form.get('honey') || '')};
       const body = photo ? await photo.controls.request(payload) : null;
-      const response = await fetch(body ? photo.endpoint : endpoint, {
-        method: 'POST',
+      const response = await post(body ? photo.endpoint : endpoint, {
         ...(body ? {body} : {headers: {'content-type': 'application/json'}, body: JSON.stringify(payload)})
       });
       const saved = await response.json();
