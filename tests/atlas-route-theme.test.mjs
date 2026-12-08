@@ -45,3 +45,32 @@ test('hash shortcuts, direct pages and unthemed admin are resolved correctly',()
   assert.equal(atlasThemeKey('/feedback-admin.html'),null);
   assert.equal(atlasThemeKey(slug('index.html'),'#unexpected'),'home');
 });
+
+function okLab([h,s,l]){
+  s/=100; l/=100;
+  const a=s*Math.min(l,1-l);
+  const f=n=>{const k=(n+h/30)%12; const v=l-a*Math.max(-1,Math.min(k-3,9-k,1)); return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;};
+  const r=f(0),g=f(8),b=f(4);
+  const x=Math.cbrt(.41222147*r+.53633254*g+.05144599*b);
+  const y=Math.cbrt(.21190350*r+.68069955*g+.10739696*b);
+  const z=Math.cbrt(.08830246*r+.28171884*g+.62997870*b);
+  return [.21045426*x+.79361779*y-.00407205*z,1.97799850*x-2.42859221*y+.45059371*z,.02590404*x+.78277177*y-.80867577*z];
+}
+test('the twelve A–Z shortcuts use clearly separated destination swatches',()=>{
+  const keys=[
+    ['lumiose-3d.html',''],['sector-maps.html','#find-a-street'],['collectible-fieldbook.html',''],
+    ['walkthrough.html',''],['side-missions.html',''],['index.html','#pokedex'],
+    ['maps.html',''],['maps.html','#sewer-maps'],['boss-guide.html',''],['items.html',''],
+    ['shiny-hunting.html','#shiny-odds-calculator'],['index.html','#berries']
+  ].map(([file,hash])=>atlasThemeKey(slug(file),hash));
+  assert.equal(new Set(keys).size,12);
+  assert.equal(atlasThemeKey(slug('maps.html'),'#sewer-maps'),atlasThemeKey(slug('sewers.html')));
+  assert.deepEqual(atlasPalette['section:berries'],[131,39,27]);
+  const css=readFileSync(new URL('atlas-menu-current.css',dist),'utf8');
+  assert.match(css,/Popular guide sections[\s\S]*?background: var\(--atlas-link-ink\)/);
+  assert.match(css,/-maps-tab[\s\S]*?--atlas-map-tab-ink[\s\S]*?-photos-tab[\s\S]*?--atlas-photo-tab-ink/);
+  for(let i=0;i<keys.length;i++) for(let j=0;j<i;j++){
+    const a=okLab(atlasPalette[keys[i]]),b=okLab(atlasPalette[keys[j]]);
+    assert.ok(Math.hypot(...a.map((c,k)=>c-b[k]))>=.06,keys[i]+' and '+keys[j]+' look too similar');
+  }
+});

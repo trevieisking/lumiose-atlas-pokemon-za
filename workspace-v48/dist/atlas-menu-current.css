@@ -90,3 +90,47 @@ html[data-atlas-theme] .feature-card[data-atlas-destination] {
 html[data-atlas-theme] .feature-card[data-atlas-destination] :is(.feature-num,.feature-arrow) {
   color: var(--atlas-link-ink);
 }
+
+
+/* Let players see the destination colour, not just a nearly-white tint.
+   Keep the same ink as the destination page and the text labels as a second cue. */
+html[data-atlas-theme] .atlas-directory :is(.atlas-page-paths,nav[aria-label="Popular guide sections"])
+  a[data-atlas-destination] {
+  background: var(--atlas-link-ink);
+  border: 1px solid var(--atlas-link-ink);
+  color: #fff;
+}
+html[data-atlas-theme] .atlas-directory :is(.atlas-page-paths,nav[aria-label="Popular guide sections"])
+  a[data-atlas-destination="section:berries"] {
+  background: var(--atlas-link-wash);
+  color: var(--atlas-link-ink);
+  box-shadow: inset 4px 0 var(--atlas-link-ink);
+}
+html[data-atlas-theme] :is(#sideNav,.guide-site-menu nav) a[data-atlas-destination] {
+  text-decoration-color: var(--atlas-link-ink);
+}
+html[data-atlas-theme] :is(#sideNav,.guide-site-menu nav)
+  a[data-atlas-destination]:not([aria-current]) > span {
+  color: var(--atlas-link-ink);
+}
+html[data-atlas-theme] .atlas-route-tabs {
+  background: var(--atlas-route-wash);
+  border-color: var(--atlas-route-ink);
+}
+html[data-atlas-theme] .atlas-route-tabs > button[id$="-maps-tab"] {
+  --atlas-tab-ink: var(--atlas-map-tab-ink);
+  --atlas-tab-wash: var(--atlas-map-tab-wash);
+}
+html[data-atlas-theme] .atlas-route-tabs > button[id$="-photos-tab"] {
+  --atlas-tab-ink: var(--atlas-photo-tab-ink);
+  --atlas-tab-wash: var(--atlas-photo-tab-wash);
+}
+html[data-atlas-theme] .atlas-route-tabs > button {
+  background: var(--atlas-tab-wash,var(--atlas-route-wash));
+  color: var(--atlas-tab-ink,var(--atlas-route-ink));
+  border-color: var(--atlas-tab-ink,var(--atlas-route-ink));
+}
+html[data-atlas-theme] .atlas-route-tabs > button[aria-selected="true"] {
+  background: var(--atlas-tab-ink,var(--atlas-route-ink));
+  color: #fff;
+}
