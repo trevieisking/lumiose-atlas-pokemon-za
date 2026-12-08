@@ -1,5 +1,11 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 8 December — Berry Book energy comparisons (v130)
+
+Two new optional eight-berry recipes: Delta Old-Fashioned (4,380 Donut Energy, approximately +105 levels) and Plasma-Glazed (4,530 energy, approximately +109 levels). All 30 previous mixes remain. Every special card shows energy, level boost and an ordinary 5★ drain estimate before loading; this is not the boss timer. The planner distinguishes special orders from ordinary Catching and Encounter Power. Ansha's in-game preview remains the final check.
+
+PR #328 passed exact-head phone and desktop browser QA (run 47955991280). The squash merge `3aa4edfb4c27dcc033c3c2a4c58e3efe0400d8ef` matches the reviewed tree verbatim; GitHub Pages deployment 47956909251 succeeded and both changed runtime assets match the reviewed blobs. Original Site v130 is live at the same public URL, source `92281a2b1196499ada4c1eb2e1b16aa36a365857`, deployment `appgdep_6b175412b6dc81918565738d8f73651e`, rollback v129. The native calculator matches the reviewed byte hash, its three new route links were verified, and all 32 alternate recipes plus five prior presets pass the same flavor calculations. No changes to Read Aloud, saved progress, items, media, permissions or the regular map. Photo PR #226 remains open. Real-geometry PR #314 is a separate draft, not part of v130.
+
 ## 6 December — Primal Groudon’s moving safe patch (v129)
 
 Hyperspace Mission 13 now identifies the glowing cracks before the lava eruptions, explains how to follow the moving dark patch until the last burst, and distinguishes the tracking Solar Beam. Trevor’s Full Restore recovery is included as a played example. The existing Legendary entry links to the tip. No video, photos, maps, saved progress or Read Aloud engine changes; photo intake PR #226 stays open.
