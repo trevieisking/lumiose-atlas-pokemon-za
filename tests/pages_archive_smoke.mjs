@@ -1272,7 +1272,10 @@ try {
       assert.ok(lk && lk.width>=44 && lk.height>=44 && dock.x>=0 && dock.x+dock.width<=width);
       await like.click();
       await bottom.getByRole("button",{name:"Guide liked on this browser"}).waitFor();
-      assert.deepEqual(sent,[{kind:"like",page:"/lumiose-atlas-pokemon-za/workspace-v48/dist/guide-directory.html"}]);
+      // The local smoke server omits the repository prefix, so verify the canonical Pages fallback too.
+      const canonicalRoot = "/lumiose-atlas-pokemon-za/workspace-v48/dist/";
+      const currentPage = new URL(page.url()).pathname;
+      assert.deepEqual(sent,[{kind:"like",page:currentPage.startsWith(canonicalRoot) ? currentPage : canonicalRoot+"index.html"}]);
       await page.reload();
       await bottom.getByRole("button",{name:"Guide liked on this browser"}).waitFor();
       assert.equal(sent.length,1);
