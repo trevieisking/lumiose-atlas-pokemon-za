@@ -1,5 +1,11 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 8 December — Find a street on the regular Atlas maps (v131)
+
+The 48-sector Atlas has a Find a street shortcut with 12 road and waterway names and 19 links to the existing labelled in-game map cards. The photos, map pins and all 48 sector cards are unchanged. Each photo shows part of the named road, not a complete route. No third-party map assets or new coordinates were added. The real-geometry prototype is separate: draft #314 uses existing photos for Jaune Sector 2's courtyard block near Centrico with schematic heights, but is not published or a verified walking route.
+
+PR #329 passed exact-head phone and desktop browser QA (run 47961606144); checked street links, 48 sector cards, saved progress and no horizontal overflow. Merge `be5f08a20ed5c7faa6ad23849a668cfe1e299c5e` matches the reviewed tree exactly. GitHub Pages deployment 47962383611 succeeded and both runtime files match. Original Site v131 source `9b4dcd4b3d281d47cf69017ccc8b13ee3761121f`, deployment `appgdep_6b175cd8e1f88191844f77dad8cff4a2`, rollback v130. The original live page confirms the 12 names, 19 links, 48 cards and exact stylesheet. No Read Aloud engine or progress changes. Photo intake PR #226 remains open.
+
 ## 8 December — Berry Book energy comparisons (v130)
 
 Two new optional eight-berry recipes: Delta Old-Fashioned (4,380 Donut Energy, approximately +105 levels) and Plasma-Glazed (4,530 energy, approximately +109 levels). All 30 previous mixes remain. Every special card shows energy, level boost and an ordinary 5★ drain estimate before loading; this is not the boss timer. The planner distinguishes special orders from ordinary Catching and Encounter Power. Ansha's in-game preview remains the final check.
