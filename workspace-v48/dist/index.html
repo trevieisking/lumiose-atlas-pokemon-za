@@ -16,7 +16,31 @@
   <script type="module" src="atlas-read-aloud.mjs"></script>
 <link rel="stylesheet" href="dex-field-view.css"><script defer src="dex-type-rules.js"></script><script defer src="dex-matchups.js"></script><link rel="stylesheet" href="atlas-sewer-map-entry.css">
 <style>.hero-copy #homeTitle>span,.hero-copy #homeTitle>em{display:block}.hero-copy #homeTitle>em{font-size:.55em;line-height:1.1;margin-top:.18em;letter-spacing:-.04em}.hero-copy #homeTitle{margin-bottom:.38em}</style><link rel="stylesheet" href="atlas-calculators.css"><script type="module" src="atlas-calculators.mjs"></script>
-<link rel="stylesheet" href="atlas-page-paths.css"><script type="module" src="atlas-menu-current.mjs"></script><link rel="stylesheet" href="atlas-menu-current.css"></head>
+<link rel="stylesheet" href="atlas-page-paths.css"><script type="module" src="atlas-menu-current.mjs"></script><link rel="stylesheet" href="atlas-menu-current.css"><style id="atlas-overview-card-style">
+    #home .hero { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
+    #home .hero-copy { min-width: 0; padding: clamp(24px, 4vw, 54px); }
+    #home .hero-copy > p { margin: 0 0 .75rem; color: #44394f; }
+    #home .hero-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .5rem; margin: 1rem 0; max-width: 32rem; }
+    #home .hero-actions .button { min-height: 44px; font-size: .875rem; gap: .5rem; text-align: center; }
+    #home .hero-actions .hero-berry-button { color: #214b2b; background: #e3f0dc; border: 1px solid #75a16e; }
+    #home .hero-actions .hero-berry-button:hover { background: #d4e7cb; }
+    #home .hero-foot { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; max-width: none; padding: 0; list-style: none; color: #49385f; font-size: .8rem; line-height: 1.35; }
+    #home .hero-foot li { padding: .35rem .55rem; background: #f6f1ff; border-radius: .4rem; }
+    #home .hero-meta-links { display: flex; flex-wrap: wrap; column-gap: 1rem; margin-top: .65rem; }
+    #home .hero-meta-links a { display: inline-flex; align-items: center; min-height: 44px; color: #45306a; font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+    #home .hero-art { overflow: hidden; min-width: 0; }
+    #home .hero-index { z-index: 3; bottom: .65rem; right: .65rem; border-radius: .4rem; padding: .35rem .5rem; color: #fff; background: #262035; }
+    @media (max-width: 1000px) {
+      #home .hero { display: block; min-height: 0; }
+      #home .hero-copy { max-width: none; padding: clamp(18px, 5vw, 32px); }
+      #home .hero-art { position: relative; height: clamp(190px, 65vw, 320px); width: 100%; opacity: 1; }
+      #home .hero-art img.hero-partner { width: 28%; height: 50%; }
+      #home .hero-art img.hero-partner.chikorita { left: 12%; bottom: 11%; }
+      #home .hero-art img.hero-partner.tepig { left: 39%; bottom: 14%; }
+      #home .hero-art img.hero-partner.totodile { right: 8%; bottom: 11%; }
+    }
+  </style>
+</head>
 <body>
   <a class="skip" href="#main">Skip to guide</a>
   <header class="topbar">
@@ -71,13 +95,25 @@
           <div class="hero-copy">
             <div class="eyebrow"><span class="eyebrow-line"></span> FREE ONLINE PLAYER’S GUIDE</div>
             <h1 id="homeTitle"><span>Atlas</span><em>The Interactive Pokémon Legends: Z-A Online Walkthrough Guide</em></h1>
-            <p>Follow the story, side missions and Mega Dimension step by step. Explore Lumiose and the sewers, find Pokémon and items with maps and photos, and get tips for boss fights and city activities. Search from any guide page, listen with Read Aloud and keep your progress on this device.</p><!-- atlas-page-paths:start --><nav class="atlas-page-paths" aria-label="Start exploring" data-read-aloud-skip><span aria-hidden="true">Start exploring</span><div><a href="side-missions.html">Side missions</a><a href="index.html#pokedex">Pokédex</a><a href="maps.html">Wild Zone maps</a><a href="guide-directory.html#browse-by-topic">Browse the guide</a></div></nav><!-- atlas-page-paths:end -->
-            <div class="hero-actions"><button class="button primary" data-go="walkthrough">Start the walkthrough <span>↗</span></button><button class="button ghost" data-go="berries">Open berry book <span>→</span></button></div>
-            <div class="hero-foot"><span>42 story &amp; postgame missions</span><span>20 Wild Zones</span><span>16 Rogue Mega fights</span></div>
+            <p>Follow the main story, side missions and Mega Dimension. Use maps and photos to find Pokémon and pickups, and get help with boss fights.</p>
+            <p>Search the guide, listen with Read Aloud and save your progress on this device.</p>
+            <div class="hero-actions">
+              <button class="button primary" data-go="walkthrough">Start the walkthrough <span aria-hidden="true">↗</span></button>
+              <button class="button hero-berry-button" data-go="berries">Open Berry Book <span aria-hidden="true">→</span></button>
+            </div>
+            <!-- atlas-page-paths:start --><nav class="atlas-page-paths" aria-label="Start exploring" data-read-aloud-skip><span aria-hidden="true">Start exploring</span><div><a href="side-missions.html">Side missions</a><a href="index.html#pokedex">Pokédex</a><a href="maps.html">Wild Zone maps</a><a href="guide-directory.html#browse-by-topic">Browse the guide</a></div></nav><!-- atlas-page-paths:end -->
+            <ul class="hero-foot" aria-label="Guide coverage">
+              <li>42 main and postgame missions</li>
+              <li>20 Wild Zones</li>
+              <li>Boss battle strategies</li>
+            </ul>
+            <div class="hero-meta-links">
+              <a href="game-content.html">City life and activities</a>
+              <a href="coverage.html">What the guide covers</a>
+            </div>
           </div>
-          <div class="hero-art" role="img" aria-label="Illustration of Lumiose rooftops around Prism Tower at dusk"><img src="city.svg" alt=""><img class="hero-partner chikorita" src="art/152.png" alt="" aria-hidden="true"><img class="hero-partner tepig" src="art/498.png" alt="" aria-hidden="true"><img class="hero-partner totodile" src="art/158.png" alt="" aria-hidden="true"></div>
-          <div class="hero-index">001—042 / LUMIOSE CITY</div>
-        <p><a class="small-cta" href="game-content.html">City Life &amp; Complete Game Guide</a></p><p><a class="small-cta" href="coverage.html">Guide coverage and research gaps</a></p></div>
+          <div class="hero-art" role="img" aria-label="Illustration of Lumiose rooftops around Prism Tower at dusk"><img src="city.svg" alt=""><img class="hero-partner chikorita" src="art/152.png" alt="" aria-hidden="true"><img class="hero-partner tepig" src="art/498.png" alt="" aria-hidden="true"><img class="hero-partner totodile" src="art/158.png" alt="" aria-hidden="true"><span class="hero-index" aria-hidden="true">LUMIOSE CITY</span></div>
+        </div>
         <div class="section-heading"><div><span class="kicker">YOUR FIELD DESK</span><h2>Pick up where you left off.</h2></div><p>Everything in one place, built for quick checks while you play.</p></div>
         <div class="feature-grid">
           <button class="feature-card feature-purple" data-go="walkthrough"><span class="feature-num">01 / STORY</span><strong>Walkthrough</strong><p>All 42 main and postgame missions in order, with a checkable route and next-step advice.</p><span class="feature-arrow">↗</span></button>
