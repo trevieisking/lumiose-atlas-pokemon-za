@@ -1016,7 +1016,10 @@ try {
       await page.goto(v48 + route + "#hyper-12");
       assert.match(await page.locator("#hyper-12").innerText(),
         /70,000 Survey Points.*100,000 Survey Point.*Return to Hotel Z.*Corbeau gives you Arboliva Oil.*Talk to Ansha.*Delta Old-Fashioned/s);
+  assert.match(await page.locator("#hyper-12").innerText(), /story catch is guaranteed with any ball in your bag.*Lv\. 85 Rayquaza already knows Dragon Ascent.*no Mega Stone is needed/s);
     }
+    await page.goto(v48 + "legendaries.html#legend-rayquaza");
+    assert.match(await page.locator("#legend-rayquaza").innerText(), /story catch is guaranteed with any ball in your bag.*Lv\. 85 Rayquaza already knows Dragon Ascent.*no Mega Stone is needed/s);
     await page.goto(v48+"items.html#tm-026");
     const energyBall = page.locator("#tm-026");
     assert.match(await energyBall.innerText(), /gold arrows.*Roto-Glide.*Wild Zone 12/s);
