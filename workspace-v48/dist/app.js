@@ -168,7 +168,12 @@ function setView(name,options={}){
   }
   if(name!=='pokedex'&&(readDexAddress(location.search).name||readDexAddress(location.search).source))setDexAddress('','');
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('active',el.id===name));
-  document.querySelectorAll('#sideNav a').forEach(el=>el.classList.toggle('active',el.dataset.view===name));
+  document.querySelectorAll('#sideNav a').forEach(el=>{
+    const current=el.dataset.view===name;
+    el.classList.toggle('active',current);
+    if(current)el.setAttribute('aria-current','page');
+    else el.removeAttribute('aria-current');
+  });
   const itemZone=name==='items'&&options.itemZone;
   const pickupReturn=name==='walkthrough'&&options.pickupReturn;
   const hash=name==='sidequests'&&options.sideQuest?'#sidequests:quest-'+options.sideQuest
