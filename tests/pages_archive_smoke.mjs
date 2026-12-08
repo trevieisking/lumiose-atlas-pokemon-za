@@ -612,7 +612,7 @@ try {
     assert.match(await medichamSteps.textContent(), /Wild Zone 6.*level 37.*Wild Zone 16.*clear daylight.*₽50,000.*Mega Evolve/s);
     assert.equal(await medichamSteps.locator('a[href="maps.html#zone-16"]').count(), 1);
     await page.goto(v48 + "journey.html#mission-14", {waitUntil:"domcontentloaded"});
-    const medichamJourney = page.locator("li").filter({has:page.locator(':scope > a[href="side-missions.html#quest-32"]')}).locator(".answer-steps");
+    const medichamJourney = page.locator('a[href="side-missions.html#quest-32"]').locator("..").locator(".answer-steps");
     assert.match(await medichamJourney.textContent(), /Wild Zone 6.*level 37.*Wild Zone 16.*clear daylight.*₽50,000.*Mega Evolve/s);
     await page.goto(v48 + "sector-maps.html");
     await page.getByRole("link",{name:"Find a street",exact:true}).click();
