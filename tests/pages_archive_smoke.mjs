@@ -601,6 +601,19 @@ try {
       await page.locator("dialog[open]").getByRole("button",{name:"Close",exact:true}).click();
       assert.equal(await card.getByRole("link",{name:new RegExp(name + " in the Item Atlas")}).getAttribute("href"),"items.html#" + tm);
     }
+    await page.goto(v48 + "shops.html#shop-stones", {waitUntil:"domcontentloaded"});
+    const stoneShop = page.locator("#shop-stones");
+    assert.match(await stoneShop.locator("[data-shop-item]").filter({hasText:"Medichamite"}).innerText(), /₽50,000/);
+    const quickStonePrice = page.locator("b").filter({hasText:/^Medichamite ₽50,000$/});
+    assert.equal(await quickStonePrice.count(), 1);
+    assert.match(await stoneShop.locator("[data-shop-item]").filter({hasText:"Old Amber"}).textContent(), /₽30,000/);
+    await page.goto(v48 + "side-missions.html#quest-32", {waitUntil:"domcontentloaded"});
+    const medichamSteps = page.locator("#quest-32 .answer-steps");
+    assert.match(await medichamSteps.textContent(), /Wild Zone 6.*level 37.*Wild Zone 16.*clear daylight.*₽50,000.*Mega Evolve/s);
+    assert.equal(await medichamSteps.locator('a[href="maps.html#zone-16"]').count(), 1);
+    await page.goto(v48 + "journey.html#mission-14", {waitUntil:"domcontentloaded"});
+    const medichamJourney = page.locator('a[href="side-missions.html#quest-32"]').locator("..").locator(".answer-steps");
+    assert.match(await medichamJourney.textContent(), /Wild Zone 6.*level 37.*Wild Zone 16.*clear daylight.*₽50,000.*Mega Evolve/s);
     await page.goto(v48 + "sector-maps.html");
     await page.getByRole("link",{name:"Find a street",exact:true}).click();
     assert.equal(new URL(page.url()).hash,"#find-a-street");
