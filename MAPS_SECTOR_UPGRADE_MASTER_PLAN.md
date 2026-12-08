@@ -1,5 +1,11 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 8 December — Find all 14 indexed streets and waterways (v141)
+
+Added Autumnal Avenue → Magenta Sector 2 (original `20261126_151459.jpg`) and Rouge Street → Rouge Sector 1 (original `20261126_143129.jpg`) to Find a street or canal. Search Atlas and A–Z now open the existing sector photo card for each of the 14 names. Saison Canal and Saison-Canalside remain separate entries. These are labelled photo references, not full routes or verified pickup coordinates. All 48 sector cards, photos, map pins, saved progress, and Read Aloud code are unchanged. Photo intake PR #226 and the separate 3D workbench were not changed.
+
+[PR #343](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/343), exact reviewed head `5a90b0f61a0067b638a03b04790c6db0eea0a5d8`, passed [phone and desktop checks](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/48148511235). Merge `e17e2c23d164b7e952f46ff8e90338d298e4a785` passed [Pages deployment](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/48150097474). Original v141 source `313a6de84b2ed63f8067234da734813775524732`, deployment `appgdep_6b1863c96e248191b78d3ee0fc3132aa`; rollback v140. Public readback on both hosts found 48 cards and all 14 exact links and search records.
+
 ## 8 December — Photo intake catch-up on both live Atlases (v132)
 
 Compared the open intake PR #226 at `f6b682b54ffa2b2883252229b9bc097eea7d2056` with the two actual fieldbooks. All 930 archived image paths are present in intake: 792 registered find and access views, 110 December 6 views and 28 sewer views. GitHub Pages gained 42 missing pickup cards and 18 Wild Zone 20 map views (222 exact archived blobs). The original Atlas gained 52 pickup cards and 20 missing map views (274 placements), preserving the existing blue-gazebo card. Both public fieldbooks now have 183 cards including supplementary galleries, with no missing registered views or duplicate IDs. The unchanged 28 sewer images were checked separately. The original site’s new photo links use the existing Atlas Pages assets so the native package stays within its size limit. No changed originals, new map pins or changed checkmark/Read Aloud code. Prism Tower Poké Ball remains disputed and Pearl String remains contributor-identified.
