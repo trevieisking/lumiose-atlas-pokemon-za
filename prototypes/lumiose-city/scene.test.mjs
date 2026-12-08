@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {sites,faces,siteFor,cameraFor,siteFaces,project,projectedFaces,meshFaces,rasterizeFaces} from './scene.mjs';
-assert.equal(sites.length,3);
+assert.equal(sites.length,4);
 assert.equal(faces.length,49);
 for (const size of [{width:393,height:440},{width:1056,height:515}]){
  const target=sites[1].target,c={target,zoom:10,yaw:0,pitch:52};
@@ -72,3 +72,11 @@ for(const yaw of [0,30,90,180,270]){
  assert.ok(result.every(f=>!['#3695d3','#8fb6c6'].includes(f.colour)));
 }
 console.log('Centrico: five isolated roof sections, open central map courtyard and three non-routing references passed.');
+
+const rouge=siteFor('rouge-street-north');
+assert.deepEqual(rouge.meshes,[], 'street-only reference does not infer building or roof geometry');
+assert.deepEqual(rouge.references.map(r=>r.label),['Rouge Street']);
+assert.deepEqual(rouge.references[0].line,[[954,107],[955,453]]);
+assert.equal(siteFaces(rouge).length,0);
+assert.ok(rouge.references.every(r=>!('route' in r)));
+console.log('Rouge Street is an isolated ground reference, without roofs, pins or routes.');

@@ -15,7 +15,7 @@ class Element{
 function harness(width,height,href){
  const landmarkButtons=scene.sites.map(({id})=>new Element({site:id}));
  const cameraButtons=['left','right','in','out','tilt','reset'].map(camera=>new Element({camera}));
- const note=new Element(),blockEvidence=new Element();
+ const note=new Element(),blockEvidence=new Element(),rougeEvidence=new Element();
  const canvas=new Element();
  canvas.getBoundingClientRect=()=>({width,height});canvas.setPointerCapture=()=>{};
  let draws=0,groundDraws=0,paint,labels=[];
@@ -29,13 +29,14 @@ function harness(width,height,href){
   if(selector==='canvas')return canvas;
   if(selector==='#evidence')return note;
   if(selector==='#block-evidence')return blockEvidence;
+  if(selector==='#rouge-evidence')return rougeEvidence;
   if(selector==='[data-camera="tilt"]')return cameraButtons[4];
   throw new Error(selector);
  },querySelectorAll(selector){switch(selector){case '[data-site]':return landmarkButtons;case '[data-camera]':return cameraButtons;default:throw new Error(selector);}},createElement(){return overlay;}};
  class Img extends Element{complete=true;naturalWidth=1920;}
  class ResizeObserver{constructor(cb){this.cb=cb;}observe(){this.cb();}}
  vm.runInNewContext(source,{...scene,window,document,location,history,URL,Image:Img,ResizeObserver,Float32Array});
- return {canvas,note,blockEvidence,labels:()=>labels,location,camera:(id)=>cameraButtons.find(b=>b.dataset.camera===id),
+ return {canvas,note,blockEvidence,rougeEvidence,labels:()=>labels,location,camera:(id)=>cameraButtons.find(b=>b.dataset.camera===id),
   landmark:(id)=>landmarkButtons.find(b=>b.dataset.site===id),pixel:()=>paint,
   count:()=>draws,ground:()=>groundDraws,pop(step){location.href=urls[cursor+=step];window.fire('popstate');}};
 }
@@ -86,8 +87,19 @@ for(const [w,h] of [[393,440],[1056,515]]){
  assert.equal(colourCount(t.pixel(),54,149,211),0);
  for(let i=0;i<12;i++)t.camera('out').fire('click');
  assert.equal(t.labels().length,0);
+ t.landmark('rouge-street-north').fire('click');
+ assert.equal(t.canvas.dataset.landmark,'rouge-street-north');
+ assert.equal(t.location.href,base+'?site=rouge-street-north&review=1#view');
+ assert.equal(t.rougeEvidence.hidden,false);
+ assert.equal(t.blockEvidence.hidden,true);
+ assert.match(t.note.textContent,/not a verified walking route/);
+ assert.deepEqual(t.labels(),['Rouge Street']);
+ assert.equal(t.pixel().some(Boolean),false);
+ t.pop(-1);assert.equal(t.canvas.dataset.landmark,'centrico-east-block');assert.equal(t.rougeEvidence.hidden,true);
+ t.pop(1);assert.equal(t.canvas.dataset.landmark,'rouge-street-north');assert.equal(t.rougeEvidence.hidden,false);
  t.landmark(gazebo).fire('click');
  assert.equal(t.blockEvidence.hidden,true);
+ assert.equal(t.rougeEvidence.hidden,true);
  assert.equal(t.labels().length,0);
  assert.deepEqual(t.pixel(),standard);
  assert.ok(t.count()>20);

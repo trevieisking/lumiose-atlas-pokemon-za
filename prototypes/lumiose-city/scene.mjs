@@ -26,6 +26,12 @@ export const sites=[
    {label:'Saison-Canalside',line:[[1139,969],[1186,984],[1263,1009]],anchor:[1205,995],colour:'#f4dcae'},
    {label:'Saison Canal',line:[[1137,1007],[1184,1022],[1256,1046]],anchor:[1189,1040],colour:'#79d6ed'},
   ]},
+ {id:'rouge-street-north',title:'Rouge Street north',target:[978,280],zoom:4.7,
+  note:'Rouge Street runs from North Boulevard to the north edge of Rouge Plaza, west of Dormez Bien Cemetery. This is a map reference, not a verified walking route.',
+  meshes:[],
+  references:[
+   {label:'Rouge Street',line:[[954,107],[955,453]],anchor:[952,246],colour:'#f4dcae'},
+  ]},
 ];
 export function meshFaces({footprint,height,peak,wall,roof}){
  const low=footprint.map(([x,y])=>[x,y,0]);

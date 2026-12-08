@@ -12,9 +12,10 @@ canvas{display:block;width:100%;height:clamp(18rem,55vh,38rem);background:#172b4
 </style>
 <p class="kicker">Atlas research build · not a guide</p>
 <h1>Lumiose City model workbench</h1>
-<p>Explore a small city block and two reference landmarks. The map is the ground reference; model heights are illustrative. Nothing here replaces the guide map.</p>
+<p>Explore a small city block, a labelled street section and two reference landmarks. The map is the ground reference; model heights are illustrative. Nothing here replaces the guide map.</p>
 <div class="controls" role="group" aria-label="Modelled areas and landmarks">
 <button type="button" data-site="centrico-east-block" aria-pressed="false">Centrico east block</button>
+<button type="button" data-site="rouge-street-north" aria-pressed="false">Rouge Street north</button>
 <button type="button" data-site="prism-plaza" aria-pressed="true">Prism Tower plaza</button>
 <button type="button" data-site="vert-gazebo" aria-pressed="false">Vert Sector 6 gazebo</button>
 </div>
@@ -36,11 +37,15 @@ canvas{display:block;width:100%;height:clamp(18rem,55vh,38rem);background:#172b4
 <p><a href="../../workspace-v48/dist/assets/atlas/collectibles/jaune-canalside-future-sight-npc/map-neighbourhood.webp">View area photo</a> · <a href="../../workspace-v48/dist/assets/atlas/collectibles/jaune-canalside-future-sight-npc/npc-reward.webp">View reward photo</a> · <a href="../../workspace-v48/dist/collectible-fieldbook.html#jaune-canalside-future-sight-npc">Open full pickup guide</a>.</p>
 </details>
 </aside>
+<aside id="rouge-evidence" class="evidence-links" hidden aria-label="Rouge Street north evidence">
+<p><strong>Read the ground:</strong> The highlighted map segment runs from North Boulevard to the north edge of Rouge Plaza, west of Dormez Bien Cemetery. It shows street orientation, not an entrance or a route verified in the game. The red cursor is part of the original screenshot, not a new map pin.</p>
+<p>In-game map references: <a href="https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/assets/atlas/sector-context/20261126_142840.jpg">Northern street and cemetery</a> · <a href="https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/assets/atlas/sector-context/20261126_143129.jpg">Street name south of Rouge Plaza</a> · <a href="https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/sector-maps.html#rouge-1">Open the regular Rouge sector maps</a>.</p>
+</aside>
 <p><a href="https://legends.pokemon.com/en-us/story-world/lumiose-city">Official Pokémon city overview</a></p>
 <script type="module">
 import {siteFor,cameraFor,siteFaces,project,projectedFaces,rasterizeFaces} from './scene.mjs';
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),note=document.querySelector('#evidence');
-const blockEvidence=document.querySelector('#block-evidence');
+const blockEvidence=document.querySelector('#block-evidence'),rougeEvidence=document.querySelector('#rouge-evidence');
 const map=new Image(); map.src='../../workspace-v48/dist/maps/lumiose-game-map.jpg';
 const overlay=document.createElement('canvas'),layer=overlay.getContext('2d');let image,depth;
 const siteButtons=[...document.querySelectorAll('[data-site]')];
@@ -50,6 +55,7 @@ let active=siteFromUrl(),camera=cameraFor(active),geometry=siteFaces(active),dra
 function syncControls(){
  canvas.dataset.landmark=active.id;
  blockEvidence.hidden=active.id!=='centrico-east-block';
+ rougeEvidence.hidden=active.id!=='rouge-street-north';
  if(note.textContent!==active.note)note.textContent=active.note;
  tiltButton.setAttribute('aria-pressed',String(Boolean(camera.pitch)));
  for(const button of siteButtons)button.setAttribute('aria-pressed',String(button.dataset.site===active.id));
