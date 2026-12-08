@@ -39,7 +39,13 @@ body:has(>.atlas-tools){padding-bottom:var(--atlas-dock-clearance)}
 /* Meet the bottom of the phone browser viewport; keep controls above its safe area. */
 @media(max-width:600px){
   :root{--atlas-dock-inset:env(safe-area-inset-bottom,0px)}
-  .atlas-tools{bottom:0;padding-bottom:calc(4px + var(--atlas-dock-inset));border-radius:12px 12px 0 0}
+  .atlas-tools{
+    inset-inline:0;bottom:0;transform:none;width:auto;max-width:none;
+    padding-inline:max(4px,env(safe-area-inset-left,0px)) max(4px,env(safe-area-inset-right,0px));
+    padding-bottom:calc(4px + var(--atlas-dock-inset));
+    border-inline:0;border-bottom:0;border-radius:0;
+  }
+  .atlas-tools>button{flex:1 1 auto;justify-content:center;text-align:center}
 }
 @media(max-width:300px){.atlas-tools .atlas-score-mobile:not(:empty){display:none}.atlas-tools button{padding-inline:6px}}
 
