@@ -15,3 +15,13 @@
 .sector-context-detail>summary{display:list-item;box-sizing:border-box;padding:10px 12px;background:#f4effb;border:1px solid #d9cdea;border-radius:8px;font-size:.875rem}
 .sector-context-detail>summary:focus-visible{outline:3px solid #75549c;outline-offset:2px}
 .sector-context-detail>.extra-map{margin-top:10px}
+
+/* Main map street index, grounded in the existing labelled sector photographs. */
+.sector-road-guide{scroll-margin-top:6rem}
+.sector-road-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem;align-items:start}
+.sector-road-grid details{min-width:0;background:#f8f3fc;border:1px solid #d9cdea;border-radius:.6rem;color:#482e60}
+.sector-road-grid summary{box-sizing:border-box;min-height:44px;padding:.72rem .8rem;cursor:pointer;font-weight:700;overflow-wrap:anywhere}
+.sector-road-grid details[open] summary{border-bottom:1px solid #d9cdea}
+.sector-road-grid ul{margin:0;padding:.25rem .5rem .4rem;list-style:none}
+.sector-road-grid a{display:flex;align-items:center;min-height:44px;padding:0 .4rem;font-size:.9375rem;color:#502c73;text-decoration:underline;overflow-wrap:anywhere}
+.sector-road-grid summary:focus-visible,.sector-road-grid a:focus-visible{outline:3px solid #75549c;outline-offset:-3px;border-radius:.35rem}

@@ -601,6 +601,22 @@ try {
       await page.locator("dialog[open]").getByRole("button",{name:"Close",exact:true}).click();
       assert.equal(await card.getByRole("link",{name:new RegExp(name + " in the Item Atlas")}).getAttribute("href"),"items.html#" + tm);
     }
+    await page.goto(v48 + "sector-maps.html");
+    await page.getByRole("link",{name:"Find a street",exact:true}).click();
+    assert.equal(new URL(page.url()).hash,"#find-a-street");
+    const streetIndex = page.locator("#find-a-street");
+    assert.equal(await streetIndex.locator("details").count(),12);
+    assert.equal(await page.locator("article.extra-sector").count(),48);
+    for(const [road,sector] of [["hibernal-avenue","rouge-8"],["north-boulevard","jaune-11"],["saison-canal","vert-1"]]) {
+      await streetIndex.locator("#street-"+road+" summary").click();
+      const link = streetIndex.locator("#street-"+road+' a[href="#'+sector+'"]');
+      assert.ok(await link.isVisible());
+      await link.click();
+      assert.equal(new URL(page.url()).hash,"#"+sector);
+      assert.equal(await page.locator("#"+sector+" figure.atlas-source-map img").count(),1);
+      assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-side-progress")),'["23","EX3"]');
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth<=innerWidth+2),"street index page must not overflow horizontally");
     await page.goto(v48 + "sector-maps.html#vert-8");
     assert.equal(await page.locator("#vert-8").getByRole("link",{name:"TM008 Thunder Wave courtyard photos"}).getAttribute("href"),"collectible-fieldbook.html#vert-8-hotel-z-courtyard-thunder-wave");
     await page.goto(v48 + "maps.html#zone-15");
