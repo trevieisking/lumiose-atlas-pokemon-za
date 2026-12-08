@@ -601,6 +601,17 @@ try {
       await page.locator("dialog[open]").getByRole("button",{name:"Close",exact:true}).click();
       assert.equal(await card.getByRole("link",{name:new RegExp(name + " in the Item Atlas")}).getAttribute("href"),"items.html#" + tm);
     }
+    await page.goto(v48 + "shops.html#shop-stones", {waitUntil:"domcontentloaded"});
+    const stoneShop = page.locator("#shop-stones");
+    assert.match(await stoneShop.locator("[data-shop-item]").filter({hasText:"Medichamite"}).innerText(), /₽50,000/);
+    assert.match(await stoneShop.textContent(), /Medichamite ₽50,000/);
+    assert.match(await stoneShop.textContent(), /Old Amber ₽30,000/);
+    await page.goto(v48 + "side-missions.html#quest-32", {waitUntil:"domcontentloaded"});
+    for (const target of ["#quest-32"]) {
+      const steps = page.locator(target + " .answer-steps");
+      assert.match(await steps.textContent(), /Wild Zone 6.*level 37.*Wild Zone 16.*clear daylight.*₽50,000.*Mega Evolve/s);
+      assert.equal(await steps.locator('a[href="maps.html#zone-16"]').count(), 1);
+    }
     await page.goto(v48 + "sector-maps.html");
     await page.getByRole("link",{name:"Find a street",exact:true}).click();
     assert.equal(new URL(page.url()).hash,"#find-a-street");
