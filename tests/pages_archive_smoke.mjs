@@ -754,7 +754,7 @@ try {
     await finalZone.locator(".item-list > li").filter({hasText:"Full Restore"}).getByRole("link",{name:"Photo directions"}).click();
     const fullRestoreGallery = page.locator("#wild-zone-20-prism-tower-southwest-full-restore");
     await fullRestoreGallery.locator("figure").first().waitFor();
-    assert.equal(await fullRestoreGallery.locator("figure img").count(),3);
+    assert.equal(await fullRestoreGallery.locator("figure img").count(),5);
     const loadedPhoto = fullRestoreGallery.locator("figure img").first();
     await loadedPhoto.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector("#wild-zone-20-prism-tower-southwest-full-restore figure img").naturalWidth > 0);
