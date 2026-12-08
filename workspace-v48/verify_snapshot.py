@@ -86,6 +86,27 @@ for sector in ("magenta-2", "rouge-1"):
     assert f'id="{sector}-pickup-photos"' in fieldbook
     for page in ("items.html", "sector-maps.html"):
         assert f'collectible-fieldbook.html#{sector}-pickup-photos' in (DIST / page).read_text(encoding="utf-8")
+catchup = json.loads((DIST / "collectible-intake-catchup.json").read_text(encoding="utf-8"))
+assert catchup["sourcePR"] == 226
+assert [entry["fieldFind"] for entry in catchup["entries"]] == list(range(111, 162))
+catchup_paths = set()
+for entry in catchup["entries"]:
+    slug = entry["id"]
+    if entry["fieldFind"] <= 152:
+        assert slug not in registered_galleries
+        registered_galleries[slug] = []
+    else:
+        assert slug in registered_galleries and len(entry["photos"]) == 2
+    for photo in entry["photos"]:
+        path = photo["path"]
+        assert path.startswith(f"assets/atlas/collectibles/{slug}/")
+        assert ".." not in Path(path).parts and path not in catchup_paths
+        assert path not in registered_galleries[slug]
+        bb = (DIST / path).read_bytes()
+        assert len(bb) == photo["bytes"] and sha256(bb).hexdigest() == photo["sha256"], path
+        registered_galleries[slug].append(path)
+        catchup_paths.add(path)
+assert len(catchup_paths) == 222
 rendered_galleries = dict((slug, findall(r'<img\b[^>]*\bsrc="([^"]+)"', card)) for slug, card in findall(r'<details class="field-find" id="([^"]+)"[^>]*>([\s\S]*?)</details>', fieldbook))
 assert registered_galleries == rendered_galleries
 assert fieldbook.count('class="field-trim"') == 4

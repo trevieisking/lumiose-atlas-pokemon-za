@@ -634,6 +634,20 @@ try {
       await marker.locator("img").last().evaluate(async img=>{await img.decode();});
       assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-side-progress")),'["23","EX3"]');
     }
+    const photoCatchup = await (await fetch(v48 + "collectible-intake-catchup.json")).json();
+    assert.equal(photoCatchup.entries.length,51);
+    assert.equal(photoCatchup.entries.flatMap(entry=>entry.photos).length,222);
+    await page.goto(v48+"collectible-fieldbook.html#hotel-z-northwest-scaffold-hidden-nest-ball");
+    for(const entry of photoCatchup.entries) {
+      const card=page.locator("#"+entry.id);
+      assert.equal(await card.count(),1);
+      const srcs=await card.locator("img").evaluateAll(imgs=>imgs.map(img=>img.getAttribute("src")));
+      for(const photo of entry.photos) assert.ok(srcs.includes(photo.path), entry.id+" missing "+photo.path);
+    }
+    const hiddenNest=page.locator("#hotel-z-northwest-scaffold-hidden-nest-ball");
+    assert.equal(await hiddenNest.evaluate(el=>el.open),true);
+    await hiddenNest.locator("img").last().evaluate(async img=>{await img.decode();});
+    assert.equal(await page.evaluate(()=>localStorage.getItem("lumiose-atlas-side-progress")),'["23","EX3"]');
     await page.goto(v48 + "sector-maps.html#jaune-4");
     const jaune = page.locator("#jaune-4");
     await jaune.getByRole("link",{name:"Open the Jaune pickup routes"}).click();
@@ -740,7 +754,7 @@ try {
     await finalZone.locator(".item-list > li").filter({hasText:"Full Restore"}).getByRole("link",{name:"Photo directions"}).click();
     const fullRestoreGallery = page.locator("#wild-zone-20-prism-tower-southwest-full-restore");
     await fullRestoreGallery.locator("figure").first().waitFor();
-    assert.equal(await fullRestoreGallery.locator("figure img").count(),3);
+    assert.equal(await fullRestoreGallery.locator("figure img").count(),5);
     const loadedPhoto = fullRestoreGallery.locator("figure img").first();
     await loadedPhoto.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector("#wild-zone-20-prism-tower-southwest-full-restore figure img").naturalWidth > 0);
