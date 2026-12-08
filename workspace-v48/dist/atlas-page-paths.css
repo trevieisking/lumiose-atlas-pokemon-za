@@ -1,0 +1,63 @@
+/* Small in-content paths. The menu, search, checklists and speech controls stay separate. */
+.atlas-page-paths {
+  display: grid;
+  gap: .55rem;
+  margin: .9rem 0 1.05rem;
+  color: #30264a;
+  text-align: start;
+}
+.atlas-page-paths > span {
+  color: inherit;
+  font-size: .875rem;
+  font-weight: 750;
+  letter-spacing: .015em;
+}
+.atlas-page-paths > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+.atlas-page-paths > div > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  padding: .45rem .78rem;
+  border: 1px solid #cabce7;
+  border-radius: .7rem;
+  background: #f6f0ff;
+  color: #36245c;
+  font: 700 .9rem/1.25 'DM Sans', system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.atlas-page-paths > div > a:first-child {
+  background: #53348b;
+  border-color: #53348b;
+  color: #fff;
+}
+.atlas-page-paths > div > a:hover {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.atlas-page-paths > div > a:focus-visible {
+  outline: 3px solid #8a55d5;
+  outline-offset: 2px;
+}
+.page-intro .atlas-page-paths, .boss-mast .atlas-page-paths {
+  color: inherit;
+}
+@media (max-width: 28rem) {
+  .atlas-page-paths > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 18rem) {
+  .atlas-page-paths > div { grid-template-columns: 1fr; }
+}
+.atlas-boss-feature { display: flex; align-items: center; gap: .75rem; }
+.atlas-boss-feature img { inline-size: clamp(3.5rem, 18vw, 5.75rem); block-size: auto; object-fit: contain; }
+.atlas-recruit-art { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .3rem 0; }
+.atlas-recruit-art > img { inline-size: 3.75rem; block-size: 3.75rem; object-fit: contain; }
