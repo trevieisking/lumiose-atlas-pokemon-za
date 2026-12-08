@@ -20,16 +20,30 @@ canvas{display:block;width:100%;height:clamp(18rem,55vh,38rem);background:#172b4
 <button type="button" data-camera="right" aria-label="Rotate right">Rotate ↷</button>
 <button type="button" data-camera="in">Zoom in</button><button type="button" data-camera="out">Zoom out</button>
 <button type="button" data-camera="tilt" aria-pressed="true">Tilt</button>
+<button type="button" data-camera="reset">Reset view</button>
 </div>
 <canvas aria-label="Work-in-progress city geometry. Choose a landmark above or drag to rotate.">Your browser does not display the model. The landmark descriptions are still available below.</canvas>
 <p id="evidence" aria-live="polite">Endgame map control only: the base outline does not establish the shape of the standing tower.</p>
 <p><a href="https://legends.pokemon.com/en-us/story-world/lumiose-city">Official Pokémon city overview</a></p>
 <script type="module">
-import {sites,project,projectedFaces,rasterizeFaces} from './scene.mjs';
+import {siteFor,cameraFor,siteFaces,project,projectedFaces,rasterizeFaces} from './scene.mjs';
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),note=document.querySelector('#evidence');
 const map=new Image(); map.src='../../workspace-v48/dist/maps/lumiose-game-map.jpg';
 const overlay=document.createElement('canvas'),layer=overlay.getContext('2d');let image,depth;
-const camera={target:sites[0].target,zoom:sites[0].zoom,yaw:0,pitch:52};let drag=null;
+const siteButtons=[...document.querySelectorAll('[data-site]')];
+const tiltButton=document.querySelector('[data-camera="tilt"]');
+const siteFromUrl=()=>siteFor(new URL(location.href).searchParams.get('site'));
+let active=siteFromUrl(),camera=cameraFor(active),geometry=siteFaces(active),drag=null;
+function syncControls(){
+ canvas.dataset.landmark=active.id;
+ if(note.textContent!==active.note)note.textContent=active.note;
+ tiltButton.setAttribute('aria-pressed',String(Boolean(camera.pitch)));
+ for(const button of siteButtons)button.setAttribute('aria-pressed',String(button.dataset.site===active.id));
+}
+function selectSite(site){
+ active=site; camera=cameraFor(site); geometry=siteFaces(site); drag=null;
+ syncControls();draw();
+}
 function draw(){
  if(!ctx)return;
  const {width,height}=canvas.getBoundingClientRect();if(width<1||height<1)return;
@@ -48,24 +62,29 @@ function draw(){
   overlay.width=rw;overlay.height=rh;
   image=layer.createImageData(rw,rh);depth=new Float32Array(rw*rh);
  }
- rasterizeFaces(projectedFaces(camera,{width:rw,height:rh}),rw,rh,depth,image.data);
+ rasterizeFaces(projectedFaces(camera,{width:rw,height:rh},geometry),rw,rh,depth,image.data);
  layer.putImageData(image,0,0);ctx.drawImage(overlay,0,0,width,height);
 }
 map.addEventListener('load',draw);new ResizeObserver(draw).observe(canvas);
-for(const b of document.querySelectorAll('[data-site]'))b.addEventListener('click',()=>{
- const s=sites.find(x=>x.id===b.dataset.site);camera.target=s.target;camera.zoom=s.zoom;note.textContent=s.note;
- for(const other of document.querySelectorAll('[data-site]'))other.setAttribute('aria-pressed',String(other===b));draw();
+for(const button of siteButtons)button.addEventListener('click',()=>{
+ const site=siteFor(button.dataset.site);
+ if(site!==active){
+  const url=new URL(location.href);url.searchParams.set('site',site.id);history.pushState(null,'',url);
+ }
+ selectSite(site);
 });
+window.addEventListener('popstate',()=>selectSite(siteFromUrl()));
 for(const b of document.querySelectorAll('[data-camera]'))b.addEventListener('click',()=>{
  switch(b.dataset.camera){
   case 'left':camera.yaw-=30;break;case 'right':camera.yaw+=30;break;
   case 'in':camera.zoom=Math.min(22,camera.zoom*1.3);break;case 'out':camera.zoom=Math.max(.9,camera.zoom/1.3);break;
-  case 'tilt':camera.pitch=camera.pitch?0:52;b.setAttribute('aria-pressed',String(Boolean(camera.pitch)));break;
- }draw();
+  case 'tilt':camera.pitch=camera.pitch?0:52;break;
+  case 'reset':selectSite(active);return;
+ }syncControls();draw();
 });
 canvas.addEventListener('pointerdown',e=>{if(drag)return;drag={id:e.pointerId,x:e.clientX};canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;camera.yaw+=(e.clientX-drag.x)*.65;drag.x=e.clientX;draw();});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(drag?.id===e.pointerId)drag=null;});
-draw();
+syncControls();draw();
 </script>
 </html>

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {sites,faces,project,projectedFaces,meshFaces,rasterizeFaces} from './scene.mjs';
+import {sites,faces,siteFor,cameraFor,siteFaces,project,projectedFaces,meshFaces,rasterizeFaces} from './scene.mjs';
 assert.equal(sites.length,2);
 assert.equal(faces.length,21);
 for (const size of [{width:393,height:440},{width:1056,height:515}]){
@@ -35,3 +35,18 @@ for(const order of [roofs,[...roofs].reverse()]){
  assert.equal(pixels[3],0);
 }
 console.log('The nearer overlapping roof wins per pixel in either draw order.');
+
+const [plaza,gazebo]=sites;
+assert.equal(siteFor(null),plaza);
+assert.equal(siteFor('unknown'),plaza);
+assert.equal(siteFor('vert-gazebo'),gazebo);
+assert.notEqual(cameraFor(gazebo).target,gazebo.target);
+assert.deepEqual(cameraFor(gazebo),{target:[1555,1346],zoom:10,yaw:0,pitch:52});
+// Scope the geometry, not merely the focus. At minimum zoom both sites would be visible otherwise.
+const overview={...cameraFor(plaza),zoom:.9}, small={width:393,height:380};
+assert.ok(projectedFaces(overview,small).some(f=>f.colour==='#3695d3'));
+assert.equal(siteFaces(plaza).length,5);
+assert.equal(siteFaces(gazebo).length,16);
+assert.equal(projectedFaces(overview,small,siteFaces(plaza)).some(f=>f.colour==='#3695d3'),false);
+assert.equal(projectedFaces(overview,small,siteFaces(gazebo)).some(f=>f.colour==='#8fb6c6'),false);
+console.log('Landmark isolation, safe deep-link fallback and fresh camera defaults passed.');

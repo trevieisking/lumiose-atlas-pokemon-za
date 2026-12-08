@@ -28,7 +28,10 @@ export function project([x,y,z],{target:[cx,cy],zoom,yaw,pitch},{width,height}){
  const dx=x-cx,dy=y-cy,across=dx*Math.cos(a)-dy*Math.sin(a), along=dx*Math.sin(a)+dy*Math.cos(a);
  return [width/2+across*s,height/2+(along*Math.cos(b)-z*Math.sin(b))*s,along*Math.sin(b)+z*Math.cos(b)];
 }
-export const faces=sites.flatMap(s=>s.meshes.flatMap(meshFaces));
+export const siteFor=id=>sites.find(site=>site.id===id)??sites[0];
+export const cameraFor=site=>({target:[...site.target],zoom:site.zoom,yaw:0,pitch:52});
+export const siteFaces=site=>site.meshes.flatMap(meshFaces);
+export const faces=sites.flatMap(siteFaces);
 export function projectedFaces(camera,size,sourceFaces=faces){
  return sourceFaces.flatMap(f=>{
   const points=f.vertices.map(v=>project(v,camera,size));

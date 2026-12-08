@@ -8,7 +8,7 @@ The map stays as a ground reference. Walls and roof faces are instead built from
 
 See [registered control points and gazebo images](../../docs/qa/ATLAS_LUMIOSE_3D_PREVIEW.md) and the [official city overview](https://legends.pokemon.com/en-us/story-world/lumiose-city). The overview does not verify pickup positions or building heights.
 
-Run `node prototypes/lumiose-city/scene.test.mjs` from the repository root. Serve the repo root in development and open `/prototypes/lumiose-city/`; the renderer uses the existing map asset and requires no new services. Browser preview checked the two landmark controls, zoom, rotation and top-down tilt; 393 and 1056 pixel render maths tested separately, not on physical phones.
+Run `node prototypes/lumiose-city/scene.test.mjs` and `node prototypes/lumiose-city/workbench.test.mjs` from the repository root. The latter executes the HTML entry script with simulated browser controls and checks rendered geometry at mobile and desktop sizes; it does not replace a real-device review. Serve the repo root in development and open `/prototypes/lumiose-city/`; the renderer uses the existing map asset and requires no new services. `?site=vert-gazebo` opens the gazebo directly; `?site=prism-plaza` opens the endgame plaza reference. Landmark changes reset the camera and render only that landmark’s mesh, even when zoomed out. Reset view restores the current landmark’s default camera. Browser Back and Forward restore the landmark selection. Browser preview checked the two landmark controls, zoom, rotation and top-down tilt; 393 and 1056 pixel render maths tested separately, not on physical phones.
 
 ## Work in progress
 
