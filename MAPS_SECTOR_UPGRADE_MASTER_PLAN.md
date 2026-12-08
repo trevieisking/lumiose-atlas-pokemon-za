@@ -1,5 +1,10 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 8 December — Shiny answers in Search Atlas (v144)
+
+[PR #347](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/347), exact reviewed head `5b49bc8f5a3808547102f3aea7e173d0c7d694ea`, [validation #48178611508](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/48178611508), merged `aed95b63fa02475613cc635fcf464b2ec85e0f33` (tree `8603f61238043b11a41053473a8215d5a57dd621`). [Pages deployment #48184670423](https://github.com/trevieisking/lumiose-atlas-pokemon-za/actions/runs/48184670423) succeeded; all three public GitHub assets match the reviewed bytes. Original Atlas v144 source `35b1992dcca7b418cba7062b5af20269241c7d98`, deployment `appgdep_6b188f7f49448191928158cbc4b2bea7`; rollback v143. All three public anchor bodies and both search assets match the staged native update; 1,482 existing native search entries were retained, with three appended. Desktop and phone-width Search Atlas verified city/Hyperspace persistence, the Wild Zone 1 Mareep lock, Side Mission 17 and the exact Hotel Z hidden Nest Ball result. Destination and Read Aloud controls checked. No styling, progress-storage or speech-engine changes. Text-only release; photo intake #226 stays open.
+
+
 ## 8 December — Distinguishable section colours on both sites (v143)
 
 The A–Z index's twelve main shortcuts now use visibly distinct destination colours. Maps and Sewers are distinct even when opened through the same map page. Pokédex is copper; Berry Book retains its existing green. Active menu entries keep the page colour, and the Maps and Photos tabs have separate accents with their text labels and selection states intact. Layout, search results, photo viewer, Read Aloud and saved progress were not changed.
