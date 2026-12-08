@@ -216,6 +216,20 @@ function rank(rows, raw){
     const hit=rows.find(row=>row.id==='topic-'+stone+'ite');
     if(hit)return [hit];
   }
+  // Keep generic shiny-hunt and guaranteed Side Mission 17 results intact.
+  const shinyPersistence = /\b(?:shiny|shinies)\b/.test(query) &&
+    /\b(?:despawn\w*|disappear\w*|persistence|persist\w*)\b/.test(query);
+  const exactMareepQuest = /^(?:a )?shiny mareep$/.test(query);
+  const mareepHunt = /\bmareep\b/.test(query) && /\bshiny\b/.test(query) &&
+    /\b(?:wild zone 1|lock\w*|unlock\w*)\b/.test(query);
+  const preferredShiny = exactMareepQuest ? ['side-17'] : mareepHunt ?
+    ['topic-mareep-shiny-lock'] : shinyPersistence ?
+    (/\b(?:hyperspace|portal|distortion|dlc)\b/.test(query) ? ['topic-shiny-hyperspace-persistence'] :
+      ['topic-shiny-city-persistence','topic-shiny-hyperspace-persistence']) : [];
+  if(preferredShiny.length){
+    const matched=preferredShiny.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
+    if(matched.length)return matched;
+  }
   const detail = dexAnswer(rows, query);
   if(detail) return detail;
   const tmTerm = /^tm(\d{1,3})$/;
