@@ -54,6 +54,7 @@ html[data-atlas-theme] :is(.button,.cta,.small-cta,.guide-back,.atlas-page-paths
 }
 html[data-atlas-theme] :is(.button.primary,.cta,.atlas-page-paths a:first-child,
   .atlas-calc-actions button,.tabs button.active,.tabs button[aria-selected="true"],.city-layer-buttons button[aria-pressed="true"],
+  .ae-style-switch button[aria-pressed="true"],.ae-filters button[aria-pressed="true"],
   .atlas-feedback-panel .atlas-submit):not([disabled]) {
   background: var(--atlas-link-ink,var(--atlas-route-ink));
   color: #fff;
