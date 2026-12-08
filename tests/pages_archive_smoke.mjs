@@ -605,15 +605,20 @@ try {
     await page.locator('a.cta[href="#find-a-street"]').and(page.getByRole("link",{name:"Find a street",exact:true})).click();
     assert.equal(new URL(page.url()).hash,"#find-a-street");
     const streetIndex = page.locator("#find-a-street");
-    assert.equal(await streetIndex.locator("details").count(),12);
+    assert.equal(await streetIndex.locator("details").count(),14);
     assert.equal(await page.locator("article.extra-sector").count(),48);
-    for(const [road,sector] of [["hibernal-avenue","rouge-8"],["north-boulevard","jaune-11"],["saison-canal","vert-1"]]) {
+    for(const [road,sector,originalMap] of [["hibernal-avenue","rouge-8"],["north-boulevard","jaune-11"],["saison-canal","vert-1"],["autumnal-avenue","magenta-2","20261126_151459.jpg"],["rouge-street","rouge-1","20261126_143129.jpg"]]) {
       await streetIndex.locator("#street-"+road+" summary").click();
       const link = streetIndex.locator("#street-"+road+' a[href="#'+sector+'"]');
       assert.ok(await link.isVisible());
       await link.click();
       assert.equal(new URL(page.url()).hash,"#"+sector);
       assert.equal(await page.locator("#"+sector+" figure.atlas-source-map img").count(),1);
+      if(originalMap) {
+        const photo=page.locator("#"+sector+" .sector-context-photo a");
+        assert.equal(await photo.getAttribute("href"),"assets/atlas/sector-context/"+originalMap);
+        await photo.locator("img").evaluate(async img=>{await img.decode();});
+      }
       assert.equal(await page.evaluate(() => localStorage.getItem("lumiose-atlas-side-progress")),'["23","EX3"]');
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth<=innerWidth+2),"street index page must not overflow horizontally");
@@ -835,6 +840,8 @@ try {
     const pickupSearch=page.getByRole("dialog",{name:"Search Atlas",exact:true});
     const pickupQuery=pickupSearch.getByRole("searchbox");
     for (const [query, hrefs] of [
+      ["Autumnal Avenue",["sector-maps.html#magenta-2"]],
+      ["Rouge Street",["sector-maps.html#rouge-1"]],
       ["Bank of Kalos Antidote",["collectible-fieldbook.html#rouge-1-bank-of-kalos-steps-antidote"]],
       ["Magenta Sector 2 upper scaffold Ultra Ball",["collectible-fieldbook.html#magenta-2-courtyard-upper-scaffold-ultra-ball"]],
       ["Rouge Sector 1 Screw photos",["collectible-fieldbook.html#rouge-1-courtyard-low-tarp-crate-colorful-screw","collectible-fieldbook.html#rouge-1-courtyard-upper-sign-colorful-screw"]],
@@ -1194,6 +1201,8 @@ try {
     await page.locator(".dex-card.open").getByText("Pikachu",{exact:true}).waitFor();
     await page.goto(v48+"guide-directory.html#guide-book-index");
     const bookQuery=book.getByRole("searchbox",{name:"Find an index entry"});
+    await bookQuery.fill("Rouge Street");
+    await book.getByRole("link",{name:/^Rouge Street\s*Place or topic$/}).waitFor({timeout:10000});
     await bookQuery.fill("Bank of Kalos Antidote");
     await book.locator('a[href="collectible-fieldbook.html#rouge-1-bank-of-kalos-steps-antidote"]').waitFor({timeout:10000});
     await bookQuery.fill("Colourful Screw 66");
