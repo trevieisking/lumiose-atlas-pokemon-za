@@ -28,6 +28,11 @@
 | [Find 128](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/collectible-fieldbook.html#hotel-z-northwest-scaffold-fire-stone) | A separate raised deck facing the pale façade. The photo does not measure the gap or prove the easiest traversal. |
 | [Find 129](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/collectible-fieldbook.html#hotel-z-northwest-scaffold-hidden-nest-ball) | A lower square deck, with the connecting beam and neighbouring deck clearly above the player. |
 
+Two nearby examples should **not** be combined into one route:
+
+- [Find 41: Colorful Screw](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/collectible-fieldbook.html#hotel-z-colorful-screw-scaffold) shows the taller cyan-edged scaffold stack from the ground, behind the three-lantern streetlamp, and the street and grass below from the raised pickup. Use the lamp and curb as shared orientation controls. It does not show a continuous ascent.
+- [TM019 Power Gem](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/collectible-fieldbook.html#vert-9-hotel-z-rooftop-power-gem) shows a **white web between contrasting roof surfaces** and the later pickup, a different vertical feature from the scaffold span. The existing walkthrough describes a courtyard ladder, then a glide, then the web. The two photographs do not themselves prove the ladder's base and landing, the whole route, or that the web is always ready to use. Capture the roof pair as a distinct connection candidate, not as a measured bridge or part of the scaffold model.
+
 Start with a short verified approach around the tree-side stairs, pick two landmarks common to multiple views, and draw the deck relation before adding any doors, rails, roof heights or pickup pin. Use the rest of the existing gallery first; request only the exact next missing angle if the current archive cannot prove it.
 
 ## Citywide source queue
