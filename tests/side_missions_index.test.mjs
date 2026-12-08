@@ -475,7 +475,13 @@ assert.match(forQuest(114),/level 67 Skarmory.*can’t be caught/);
 assert.match(forQuest(116),/only Aurorus.*₽3,600.*Ice Beam.*Dodge Earthquake/s);
 assert.match(forQuest(117),/Seed of Mastery ×10.*two level 65 Alpha Pangoro.*Dazzling Gleam/s);
 assert.match(forQuest(118),/Side Mission 117.*₽4,480.*Galerie de la Lune/s);
-assert.match(forQuest(119),/Luxury Ball ×30.*20 Infinite Z-A Royale Reward Matches.*four rounds.*Thunderbolt/s);
+for(const s of [forQuest(119),read("workspace-v48/dist/side-missions.html").match(/<article id="quest-119">[\s\S]*?<\/article>/)?.[0]||""]){
+ assert.match(s,/Win 20 Reward Matches in the Infinite Z-A Royale at Quasartico/);
+ assert.match(s,/Luxury Ball ×30.*not 20 ordinary night battles or online ranks.*four rounds.*same six Pokémon.*fully healed between rounds.*Thunderbolt/s);
+ assert.match(s,/After Mega Evolution, use Steel, Electric, Ice, Poison, or Rock/);
+}
+assert.match(forQuest(187),/href="side-missions\.html#quest-119"/);
+assert.match(forQuest(187),/After Mega Evolution, use Steel, Electric, Ice, Poison, or Rock/);
 for(const n of [201,202]) assert.match(forQuest(n),/Complete the main story.*Get via Internet/s);
 
 assert.match(forQuest(120),/Lumiosian Butter.*Saison Canal.*defeat the wild Primeape/s);
