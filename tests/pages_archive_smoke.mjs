@@ -1254,31 +1254,29 @@ try {
       await report.getByRole("button",{name:"Close feedback"}).click();
       assert.ok(await bottom.getByRole("button",{name:"Rate / report"}).evaluate(el=>document.activeElement===el));
       await page.goto(v48+"guide-directory.html");
-      // The native-only event route is mocked here; don't send a real like from QA.
-      const installLike = () => page.evaluate(async () => {
-        const {installGuideLike} = await import(new URL("atlas-guide-like.mjs", location.href));
-        const root = document.querySelector(".atlas-tools");
-        window.atlasLikeTestSends = [];
-        installGuideLike(root, root.querySelector("[data-atlas-review]"), async payload => {
-          window.atlasLikeTestSends.push(payload);
-          return {saved:true};
-        });
-      });
-      await bottom.getByRole("button",{name:"Rate / report"}).waitFor();
-      await installLike();
+      // Exercise the real Pages toolbar; intercept the write before clicking.
+      const relay = "**/functions/v1/lumiose-atlas-feedback-github";
+      const sent = [];
+      const mockLike = async route => {
+        const request = route.request();
+        if (request.method() === "OPTIONS") return route.fulfill({status:204,headers:{"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"content-type"}});
+        if (request.method() !== "POST") return route.fallback();
+        sent.push(request.postDataJSON());
+        await route.fulfill({status:201,json:{saved:true},headers:{"Access-Control-Allow-Origin":"*"}});
+      };
+      await page.route(relay,mockLike);
       const like = bottom.getByRole("button",{name:"Like this guide",exact:true});
+      await like.waitFor();
       const lk = await like.boundingBox();
       const dock = await bottom.boundingBox();
       assert.ok(lk && lk.width>=44 && lk.height>=44 && dock.x>=0 && dock.x+dock.width<=width);
       await like.click();
       await bottom.getByRole("button",{name:"Guide liked on this browser"}).waitFor();
-      assert.deepEqual(await page.evaluate(() => window.atlasLikeTestSends),
-        [{kind:"event",page:"/",action:"click",target:"atlas-guide-like"}]);
+      assert.deepEqual(sent,[{kind:"like",page:"/lumiose-atlas-pokemon-za/workspace-v48/dist/guide-directory.html"}]);
       await page.reload();
-      await bottom.getByRole("button",{name:"Rate / report"}).waitFor();
-      await installLike();
       await bottom.getByRole("button",{name:"Guide liked on this browser"}).waitFor();
-      assert.deepEqual(await page.evaluate(() => window.atlasLikeTestSends),[]);
+      assert.equal(sent.length,1);
+      await page.unroute(relay,mockLike);
       await back.click();
       await page.waitForURL("**/index.html#walkthrough");
       await page.goto(v48+"sewers.html");
