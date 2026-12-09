@@ -89,6 +89,73 @@
     "wild_zones": "Visual traces on owner capture cross-checked against original photos; not survey geometry.",
     "building": "Visible Prism Tower map footprint only; no rooftop paths inferred.",
     "holovator": "Owner photographed standing location cross-checked against north end of Rouge Plaza, cemetery and east shop block. Transferred from approximate existing Atlas search area; coarse box, not exact device or destination.",
-    "next": "Only add another sticker when the same landmark can be identified on the clear base and at least one corresponding close-up. Roof connections require traversal evidence."
-  }
+    "next": "Only add another sticker when the same landmark can be identified on the clear base and at least one corresponding close-up. Roof connections require traversal evidence.",
+    "roof_routes": "Cards distinguish permanent bridges from deployable web crossings and multilevel scaffolds. Badge areas from owner neighbourhood landmarks; no routes drawn until both ends, levels and direction are checked."
+  },
+  "roofRoutes": [
+    {
+      "key": "r1",
+      "label": "R1",
+      "name": "Flip Turn rooftop garden · Estival Avenue",
+      "xy": [
+        372,
+        1101
+      ],
+      "kind": "fixed bridge",
+      "witness": "Player-described route with matching owner photos",
+      "steps": [
+        "Take the Holovator to the raised level.",
+        "Climb the ladder.",
+        "Cross the bridge to the planted rooftop."
+      ],
+      "anchor": "Triangular block immediately west of Magenta Sector 3, east of Wild Zone 9; sticker is a neighbourhood reference.",
+      "id": "magenta-3-flip-turn-rooftop",
+      "photo": "assets/atlas/collectibles/magenta-3-flip-turn-rooftop/map-neighbourhood.webp",
+      "hold": "Do not connect the nearby blue roof or its separate pickup. Bridge endpoints and reverse route are not yet aligned.",
+      "geometry": "area badge only",
+      "traversalLine": null,
+      "reverseTraversal": null
+    },
+    {
+      "key": "r2",
+      "label": "R2",
+      "name": "Café Ultimo · Wild Zone 15",
+      "xy": [
+        1426,
+        434
+      ],
+      "kind": "deployable web crossing",
+      "witness": "Owner rooftop and in-game map photos plus documented route",
+      "steps": [
+        "Use the Hibernal Avenue lift unlocked by Side Mission 80.",
+        "If the roof web is bunched up, hit its centre with a damaging ranged move.",
+        "Cross the web to the upper Wild Zone 15 gate and Café Ultimo roof."
+      ],
+      "anchor": "Northeast edge, along Hibernal Avenue near Café Ultimo; sticker is a neighbourhood reference.",
+      "id": "wz15-cafe-ultimo-rooftop-earth-power",
+      "photo": "assets/atlas/collectibles/wz15-cafe-ultimo-rooftop-earth-power/approach.jpg",
+      "hold": "Do not draw this as a permanent bridge. Exact web endpoints and reverse route not yet aligned.",
+      "geometry": "area badge only",
+      "traversalLine": null,
+      "reverseTraversal": null
+    },
+    {
+      "key": "hotel",
+      "label": "Research",
+      "name": "Northwest of Hotel Z",
+      "xy": null,
+      "kind": "scaffold span and lower deck",
+      "witness": "Owner photos show the span above the lower platform",
+      "steps": [
+        "Keep the connecting span and lower Nest Ball platform on different levels."
+      ],
+      "anchor": "Grassy pocket northwest of Hotel Z, Vert Sectors 8–9.",
+      "id": "hotel-z-northwest-scaffold-hidden-nest-ball",
+      "photo": "assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/lower-platform-pickup-beam.jpg",
+      "hold": "Through-route between the far rooftops and both bridge endpoints unverified; no map badge or line.",
+      "geometry": "no map placement",
+      "traversalLine": null,
+      "reverseTraversal": null
+    }
+  ]
 }
