@@ -1,5 +1,30 @@
 # Lumiose Atlas — Sector & Wild Zone Mapping Upgrade Master Plan
 
+## 9 December 2026 — Owner-made maps and photo credit
+
+This records the owner decisions and current evidence. It is not a release approval.
+
+### Maps: use our own captures and keep the current map
+
+- Keep the existing 2D map, links, saved checkmarks, Read Aloud, and guide layout intact. The owner-photo map is a separate draft, and the 3D city remains a separate workbench. Do not substitute the tilted map for a navigable 3D model or present schematic heights as surveyed geometry.
+- The clear full-city Pokédex map `1000037543.jpg` was confirmed by Trevor as an in-game capture. Keep that original and the sector/Wild Zone close-ups unchanged. Build reversible display layers using matching landmarks. Hide red cursor rings only where another owner capture supplies the underlying pixels; do not invent streets, buildings, or map details.
+- Three online images are research references only. They are absent from the current photo intake head and were not promoted to main or either live guide. Do not republish their artwork, reuse their coordinate layers, or relabel them as Atlas captures. Keep [photo intake PR #226](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/226) open. The duplicate clear-map upload matched the existing file; do not re-upload it.
+- In the [owner map draft #351](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/351) (`d0c7429b16218266b9252305669ffa7f912e24d7`), keep the smaller H Holovator badge. Use distinct layers for roofs, fixed bridges, deployable crossings, scaffolds and ladder approaches. Estival's Flip Turn is a fixed bridge route; Wild Zone 15's web crossing is deployable, not permanent. Hotel Z's elevated span and lower Nest Ball platform are separate levels; no through-route was verified.
+- Third-party ladder lists are leads, not a citywide total or proof of exact device locations. A private comparison contains 146 distinct leads; do not publish those points. Before pinning a ladder, verify the base, landing, and story phase. Use teal **L** for ordinary city ladders and dashed purple **M37** for finale-only climbs, in the legend and route cards. Keep the temporary Main Mission 37 climbs separate from normal Centrico/Wild Zone 20 access. Unchecked finale ladder positions stay off the map.
+- Racine: the verified South Boulevard frontage is an optional dashed approach area, not an exact pin. Trevor's photo shows street to upper scaffold, not directly to the roof. The draft includes a town-map close-up and a directions card. Wild Zone 17: link the Pyroar-yard ladder directions and Trevor's Flamethrower destination photo; keep the ladder unpinned and separate from the Shadow Ball roof until both ends are verified.
+- Continue in bounded passes: pick an area, read the original captures, match landmarks and story phase, stage only the evidence-backed change, and verify map layers and phone/desktop navigation before promotion. Share a zoomable picture or an approved interactive preview for visual review; a PR link alone is not a visual preview. [3D workbench #314](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/314) stays draft and separate.
+
+### Photo intake, credit and rights
+
+- From new batches, confirmed Trevor captures get a `BuddyVidz` filename in intake and a **BuddyVidz** register tag. Record the original filename, source credit and what the frame proves; match duplicates before uploading. Use the real capture time when known, otherwise label the intake date, not a fabricated capture time. One “my captures” confirmation per batch is sufficient. Gallery tags and names may not survive chat; don't use device metadata as the attribution test.
+- The approved small lower-right **Atlas / Buddy Vidz** credit goes on display or sharing copies of verified existing and future captures, not on original files or unverified, third-party or official assets. Keep existing site paths and public links. Start in batches and make sure markers, labels, captions, and zoom controls remain clear. Two photos are marked in draft; this is not a sitewide rollout.
+- Keep the existing independent fan-guide disclaimer. Attribute Trevor's own captures to Buddy Vidz and limit any copyright notice to original Atlas contributions such as its own text, code and map annotations. Do not claim the underlying Pokémon game art/map or suggest that a mark prevents copying. UK copyright protection for qualifying work is automatic; no licence, repository visibility or registration change is implied.
+
+### Other checks from this pass
+
+- [Draft #352](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/352) gives both Promenade du Vent shopping cards a direct Vernal Avenue map link without adding a shop-door pin. Reports conflict on the first salon hairstyle unlock; do not change that timing without a clean in-game check. No release or replay request.
+- Other projects keep their own plans and gates: [Stream Bandit and linked project plans](https://github.com/trevieisking/stream-bandit/pull/595) and the [Our World Phase A checkpoint](https://github.com/trevieisking/our-world-book/blob/main/CURRENT_TARGET.md). Atlas work does not alter their release decisions.
+
 ## 8 December — Meltan mission and Shiny HOME gift on both sites (v145)
 
 Side Mission 193 now distinguishes the caught Lv. 70 Meltan from the separate Lv. 80 Melmetal gift. Neither mission encounter can be shiny. The Shiny Hunting and Pokémon HOME sections link to the separate Let’s Go Kanto game Pokédex reward and the GO-only evolution option. Rewards and progress storage are unchanged; optional photos did not block release. No CSS, speech-engine or search-index changes.
