@@ -95,3 +95,12 @@
  .guide-with-menu>.guide-subpage-header .brand span{display:block;font-size:clamp(8px,2.15vw,10px);margin:4px 0 0;white-space:normal}
  .guide-with-menu>.guide-subpage-header .guide-back{font-size:clamp(11px,3vw,14px);padding:6px 9px;line-height:1.25}
 }
+
+/* Reserve the shared article shell rows when the full desktop layout is present.
+   Other body children must not implicitly take the masthead's row.
+   The mobile layout uses normal document flow. */
+@media(min-width:761px){
+  .guide-with-menu:has(> .guide-subpage-header):has(> .guide-site-menu):has(> main) > .guide-subpage-header{grid-row:1;align-self:start}
+  .guide-with-menu:has(> .guide-subpage-header):has(> .guide-site-menu):has(> main) > main{grid-row:2}
+  .guide-with-menu:has(> .guide-subpage-header):has(> .guide-site-menu):has(> main) > footer{grid-row:3}
+}
