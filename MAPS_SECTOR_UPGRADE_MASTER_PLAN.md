@@ -650,6 +650,8 @@ The [independent played survey](https://altissimo1.github.io/Supplementary-Serie
 
 ### Make the Pokémon Bank to HOME cutoff findable
 
+**9 December implementation:** Added a Read Aloud-compatible deadline card on the HOME page and one search entry. The general HOME guide and first-transfer reward remain unchanged. Release is pending validation; no progress keys, photo intake, or maps changed.
+
 **Checked 9 December 2026, 08:00 UK scan · main `79036c1374885f30936687047f36e365bbaa26e7` · checked-in HOME page and search replay, not a console or hosted-browser test.** [Pokémon HOME connection](workspace-v48/dist/home-connection.html) covers Z-A's first deposit and completion gifts but has no notice for players with older Pokémon stored in the 3DS-era Bank. In the matching `atlas-search-overlay.mjs` and `atlas-search-index.json`, `Pokémon Bank` opens Furfrou first; `Bank to HOME` and `No Nintendo 3DS` return nothing. `Pokémon HOME` correctly opens the HOME guide.
 
 - **Suggested separate HOME card:** “Move any Pokémon you want to keep out of Pokémon Bank and into Pokémon HOME **before Friday 26 February 2027, 03:00 UK time (GMT/UTC)**. Bank-to-HOME stops when Bank closes. This does not end ordinary Z-A-to-HOME transfers. Bank-to-HOME requires Pokémon HOME Premium and is one-way.”
