@@ -1,0 +1,6 @@
+# Clear Lumiose sector preview
+
+- Preserves the existing city map and red-ring screenshot. This optional view uses the unchanged owner JPEG `1000037543.jpg` from draft #350; shares its Git blob rather than re-uploading it. Green patches and game symbols are part of that screenshot, not newly mapped features.
+- All 48 existing sector photos and cards are selected from the current Atlas photo catalogue. Shared wide photos remain shared. The focus is optional and off until a sector is selected; it is not proof of boundaries, pickups, ladders or exact position.
+- Reproject each saved sector card's approximate crop centre onto the new 1778×2048 photograph. Estimated affine fit from five visually matched fixed landmarks in the old 1920×1920 map and new screenshot. Check points at the southwest round plaza, southeast lake plaza and inner north gate gave about 25, 10 and 5 pixels of residual. Not a calibrated survey: errors elsewhere are unknown and sector centres were already approximate. No new pins and no geometry asserted.
+- QA before release: phone/desktop, keyboard sector choice, all 48 card anchors and image availability, toggle, full city reset, original map and progress unaffected. Source-level test checked unique options, source photo presence in matching card, and focus coordinates within the image.
