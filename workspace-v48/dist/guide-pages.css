@@ -100,7 +100,7 @@
    Other body children must not implicitly take the masthead's row.
    The mobile layout uses normal document flow. */
 @media(min-width:761px){
-  .guide-with-menu:has(> .guide-subpage-header):has(> .guide-site-menu):has(> main) > .guide-subpage-header{grid-row:1;align-self:start}
+  .guide-with-menu:has(> .guide-subpage-header):has(> .guide-site-menu):has(> main) > .guide-subpage-header{grid-row:1;align-self:start;position:relative;top:auto}
   .guide-with-menu:has(> .guide-subpage-header):has(> .guide-site-menu):has(> main) > main{grid-row:2}
   .guide-with-menu:has(> .guide-subpage-header):has(> .guide-site-menu):has(> main) > footer{grid-row:3}
 }
