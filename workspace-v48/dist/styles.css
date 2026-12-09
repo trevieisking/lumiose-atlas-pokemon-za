@@ -212,3 +212,9 @@
 
 .donut-variant { border-top: 1px solid currentColor; padding: .65rem 0 .8rem; }
 .donut-variant h5 { margin: 0 0 .45rem; font-size: 1rem; }
+
+/* Match the desktop article header: the top bar scrolls with the page.
+   The phone header and menu keep their existing sticky layout. */
+@media(min-width:761px){
+  body > .topbar:has(+ .shell){position:relative;top:auto}
+}
