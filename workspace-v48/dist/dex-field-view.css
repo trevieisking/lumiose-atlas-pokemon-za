@@ -93,32 +93,3 @@
 #dexGrid .dex-matchups a { display: inline-block; padding: .4em 0; }
 
 #dexGrid .dex-matchups p strong { display: inline; white-space: normal; }
-
-/* The optional habitat example sits above the regional switch, not in the results. */
-#pokedex .dex-habitat-example {
-  margin-block: 1rem;
-  border: 1px solid var(--line, #dedee7);
-  border-radius: 12px;
-  background: #fff;
-}
-#pokedex .dex-habitat-example > summary {
-  padding: .75rem 1rem;
-  min-height: 44px;
-  cursor: pointer;
-  font-weight: 700;
-}
-#pokedex .dex-habitat-example figure {
-  margin: 0 auto;
-  width: min(calc(100% - 2rem), 34rem);
-  padding-bottom: 1rem;
-}
-#pokedex .dex-habitat-example img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-}
-#pokedex .dex-habitat-example figcaption {
-  margin-top: .65rem;
-  line-height: 1.5;
-}
