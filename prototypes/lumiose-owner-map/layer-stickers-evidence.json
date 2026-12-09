@@ -1,0 +1,87 @@
+{
+  "status": "private-quality draft only; no production pins",
+  "basemap": {
+    "path": "owner-full-city-day-1000037543.jpg",
+    "width": 1778,
+    "height": 2048,
+    "owner_confirmed": true
+  },
+  "layers": [
+    {
+      "id": "wz3",
+      "type": "zone",
+      "name": "Wild Zone 3 · Rouge Plaza",
+      "shape": "<ellipse cx=\"868\" cy=\"601\" rx=\"80\" ry=\"79\"/>",
+      "label": [
+        868,
+        605,
+        "3"
+      ],
+      "href": "../../workspace-v48/dist/maps.html#zone-3",
+      "proof": "../../workspace-v48/dist/assets/atlas/wild-zones/wild-zone-03-closeup.png",
+      "note": "Circular plaza outline checked against the labelled in-game close-up."
+    },
+    {
+      "id": "wz4",
+      "type": "zone",
+      "name": "Wild Zone 4 · Dormez Bien Cemetery",
+      "shape": "<path d=\"M892 305L1098 301L1100 424L891 427Z\"/>",
+      "label": [
+        996,
+        374,
+        "4"
+      ],
+      "href": "../../workspace-v48/dist/maps.html#zone-4",
+      "proof": "../../workspace-v48/dist/assets/atlas/wild-zones/wild-zone-04-overview.png",
+      "note": "The four edges of the walled cemetery match the labelled Wild Zone photo."
+    },
+    {
+      "id": "wz20",
+      "type": "zone",
+      "name": "Wild Zone 20 · Centrico Plaza",
+      "shape": "<ellipse cx=\"870\" cy=\"996\" rx=\"118\" ry=\"118\"/>",
+      "label": [
+        870,
+        1004,
+        "20"
+      ],
+      "href": "../../workspace-v48/dist/maps.html#zone-20",
+      "proof": "../../workspace-v48/dist/assets/atlas/wild-zones/wild-zone-20-closeup.png",
+      "note": "The round plaza and the distinct square building outline are visible in both photos."
+    },
+    {
+      "id": "tower",
+      "type": "building",
+      "name": "Prism Tower · building footprint",
+      "shape": "<path d=\"M816 928H924L939 943V964L928 974V1026L939 1038V1054L926 1067H816L803 1054V1038L814 1026V977L803 965V945Z\"/>",
+      "label": [
+        870,
+        1050,
+        "Tower"
+      ],
+      "href": "../../workspace-v48/dist/maps.html#zone-20",
+      "proof": "../../workspace-v48/dist/assets/atlas/wild-zones/wild-zone-20-closeup.png",
+      "note": "An approximate outline of the visible building shape. Not a roof edge survey, access point, bridge or walkable connection."
+    },
+    {
+      "id": "looker",
+      "type": "lift",
+      "name": "Holovator near Looker Bureau and Sushi High Roller",
+      "shape": "<rect x=\"801\" y=\"452\" width=\"67\" height=\"61\" rx=\"12\"/>",
+      "label": [
+        827,
+        480,
+        "H"
+      ],
+      "href": "../../workspace-v48/dist/sector-maps.html#rouge-5",
+      "proof": "../../workspace-v48/dist/assets/atlas/holovators/rouge5-looker-sushi-high-roller/holovator-rouge5-looker-sushi-high-roller-close-up-map.jpg",
+      "note": "Owner photo shows the player standing across the narrow street from Sushi High Roller, just south of the cemetery. Box marks that photographed approach area, not the exact device or rooftop exit."
+    }
+  ],
+  "methods": {
+    "wild_zones": "Visual traces on owner capture cross-checked against original photos; not survey geometry.",
+    "building": "Visible Prism Tower map footprint only; no rooftop paths inferred.",
+    "holovator": "Owner photographed standing location cross-checked against north end of Rouge Plaza, cemetery and east shop block. Transferred from approximate existing Atlas search area; coarse box, not exact device or destination.",
+    "next": "Only add another sticker when the same landmark can be identified on the clear base and at least one corresponding close-up. Roof connections require traversal evidence."
+  }
+}
