@@ -12,3 +12,7 @@ The source reference found online was withdrawn. This pilot is built exclusively
 ## Remaining acceptance
 
 Manually check paired road and canal edges along horizontal seams, inspect the upper rim strip, compare critical landmark approaches with the labelled owner close-ups, and verify desktop and phone viewing, keyboard navigation, links, plus preservation of the current map and progress. Keep WZ and sector originals unchanged.
+
+## Direct comparison available
+
+On 9 December the owner explicitly confirmed that the first attachment, `1000037543.jpg`, was captured in their own game. It is byte-identical to the previously held copy, so the existing Git blob is reused with its original bytes (SHA-256 `59fd7f1cc03498f72f1cda0a40e7274205fa1d46d56062956aa43eefb9c80701`). Show it as a separate reference, never blend it into the nine-photo draft or infer encounter locations from this screenshot. No release or progress change.
