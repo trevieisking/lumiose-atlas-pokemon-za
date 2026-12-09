@@ -3716,4 +3716,4 @@ All five special orders now show six calculated recipe-card mixes, with berry sl
 
 - Keep the current Atlas address. This recovery note does not authorise moving, republishing, or resetting the site.
 - Keep a GitHub fallback as one offline archive; it is not a byte-for-byte backup of the original hosted build. The exact build has a separate saved Site archive. Neither source archive includes player browser progress, private feedback, or account secrets.
-- Keep the owner’s file location and any encryption password private. Before discarding any original download, verify that the encrypted copy opens with the owner’s password. Keep that password separately in an owner-controlled password manager or other secure offline record. Never store the password or private backup in the public repository.
+- Keep the location of the owner’s existing local ZIP in the private recovery record, not in this public plan. Do not move or encrypt the owner’s local copy. This ZIP is a source checkpoint only: if player progress needs recovering, validate the active tracker’s restore method separately and never reset or overwrite existing checkmarks.
