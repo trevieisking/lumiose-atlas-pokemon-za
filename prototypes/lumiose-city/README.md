@@ -1,0 +1,40 @@
+# Lumiose City 3D workbench
+
+**Draft only.** The current Atlas maps remain usable and unchanged. Do not merge this branch into a production deployment just to share the preview. This prototype is not yet a navigable city or a source of pickup directions.
+
+## What runs
+
+The map stays as a ground reference. Walls and roof faces are instead built from vertices with independent heights on the shared 1920×1920 map grid. The Endgame Prism Tower base outline (not the standing tower), the photographed Vert Sector 6 gazebo, and the small east Centrico block can be inspected from different angles or top-down. All heights are illustrative. The full city, door positions, interior routes and collectible markers are not implemented in this workbench.
+
+See [registered control points and gazebo images](../../docs/qa/ATLAS_LUMIOSE_3D_PREVIEW.md) and the [official city overview](https://legends.pokemon.com/en-us/story-world/lumiose-city). The overview does not verify pickup positions or building heights.
+
+Run `node prototypes/lumiose-city/scene.test.mjs` and `node prototypes/lumiose-city/workbench.test.mjs` from the repository root. The latter executes the HTML entry script with simulated browser controls and checks rendered geometry at mobile and desktop sizes; it does not replace a real-device review. Serve the repo root in development and open `/prototypes/lumiose-city/`; the renderer uses the existing map asset and requires no new services. `?site=vert-gazebo` opens the gazebo directly; `?site=prism-plaza` opens the endgame plaza reference; `?site=centrico-east-block` opens the Jaune Sector 2 courtyard block. Landmark changes reset the camera and render only that landmark’s mesh, even when zoomed out. Reset view restores the current landmark’s default camera. Browser Back and Forward restore the landmark selection. Browser preview checked the two landmark controls, zoom, rotation and top-down tilt; 393 and 1056 pixel render maths tested separately, not on physical phones.
+
+## Work in progress
+
+1. Compare the first registered block against photographed street-level views. The current east Centrico model establishes orientation, not entrances or a street-level route. Add a short route only when primary evidence shows the complete approach and the applicable game state.
+2. Expand by sectors. Keep a coverage list for the 48 sector references, named streets, nine Pokémon Centers, and Holovators, distinguishing map icons, entrance approaches and unverified service positions. Show roads as routes only when the map evidence supports their alignment. Use sector loading and consider a GPU depth buffer if the capped software depth pass cannot handle larger areas on phones.
+3. Add floors as separate surfaces when evidence supports them: street, rooftop, indoor, sewer, bridge or scaffold. Do not infer which building or floor a pickup uses from screen position. Verified pins get small filterable Poké Ball markers, correct floor and automatic focus; uncertain pickups can link to the reference without a pin. Reuse image PR #226 and don't ask for a duplicate photo set.
+4. Before public integration: compare the first district against the source views from more than one bearing; test tap, drag, zoom and rotate on phone and desktop; check that old targets clear, and preserve the existing 2D map, Read Aloud, URL and saved progress. No paid map service and no invented positions.
+
+## Centrico release gate
+
+- Keep main-story Centrico Plaza and endgame Wild Zone 20 as explicitly different map references. The four registered base corners came from endgame photos; they are not evidence for the intact tower. Do not auto-select a story phase from saved checkmarks.
+- Keep Saison Canal below the plaza and separate from the street and the canalside path. The reference confirms layering, not public access under the plaza. Do not show a crossing there without route evidence.
+- Start alignment with the north Centrico Center symbol (not its door), the east Jaune Street label and west Saison Canal label. They are control/label anchors, not a connected path. The first route passes only after one photographed street approach and the gap between real neighbouring buildings can be followed when zoomed in on a phone. Then add verified lifts and scaffolds before pickups.
+- The renderer now resolves overlapping faces with interpolated depth per pixel instead of ordering whole faces by their average. The synthetic overlap regression checks the nearer roof at pixel (980,997) in either draw order. The isolated production map is unchanged. The draft still needs a phone frame-rate check before expanding the scene.
+
+## Centrico east block: what the model does and does not assert
+
+This small model is the courtyard-edged footprint immediately east of endgame Centrico, on the Jaune Sector 2 side. Five convex roof-outline sections preserve the central green shape. Their colours and heights distinguish surfaces in the model, not real roof materials, property boundaries, floor counts or measured elevations. The narrow bands name **Jaune Street** north of the block, **Saison-Canalside** south of it, and **Saison Canal** farther south on the actual blue water. They depict local orientation only, not measured road centre lines, traversal, or a crossing. Map labels stay upright, decline to overlap, and disappear when zoomed out. The original ground and 2D maps are untouched.
+
+Primary references at the draft's pinned map revision: [labelled Jaune Street](../../workspace-v48/dist/assets/atlas/sector-streets/jaune/jaune-sector-1-jaune-street.png), [labelled Jaune Sector 2 and Saison-Canalside](../../workspace-v48/dist/assets/atlas/sector-streets/jaune/jaune-sector-2.png), [Trevor's endgame close map](../../workspace-v48/dist/assets/atlas/collectibles/wild-zone-20-east-path-exp-candy-l/map-close.webp), and [native city plane](../../workspace-v48/dist/maps/lumiose-game-map.jpg). Footprints are digitised on the native plane. The 850px-wide copy of the endgame close map was checked against the same plane with an affine fit from three visually identifiable exterior corners: (656,173) → (1155,918), (667,240) → (1159,954), (811,291) → (1239,982). Three independent courtyard corners and two canal corners were all within about six native pixels of the corresponding plane readings. This manual match supports relative alignment only; it does not establish exact ground coordinates or access.
+
+Before adding route or entrance geometry, match a street-level sequence from Jaune Street and Saison-Canalside to the corners in this block. We still need overlapping photos that clearly show the courtyard's approach/closure, the actual façade/roof divisions, and which paths are traversable in the relevant story phase. Do not infer these from a coloured map footprint. No new photo was added or moved here.
+
+
+## Rouge Street north: flat evidence sample
+
+Open `?site=rouge-street-north` to see the median corridor immediately west of Dormez Bien Cemetery, between North Boulevard and Rouge Plaza. This is ground orientation, not a traced walking route or precise street width. The park is unextruded and this sample adds no roof, door, lift, icon, pin or traversal claim. Keep using the [regular Rouge sector map](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/sector-maps.html#rouge-1) for the public guide.
+
+Fit the 3642×1988 northern in-game photo `20261126_142840.jpg` to the unchanged 1920×1920 city plane using three visually picked cemetery corners: (1865,699) → (978,224), (2660,699) → (1198,224), (1864,1157) → (978,352). Independent checks were the far cemetery corner, the plaza gate, the upper-right crossbar corner and the boulevard junction. The max residual across those map readings was about 2.2 pixels; the picks are approximate and this is not real-world or in-game navigation precision. A second owner photo, `20261126_143129.jpg`, shows the street label south of the plaza. Both images are already hosted; no originals were added or edited.
