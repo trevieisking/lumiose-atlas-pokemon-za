@@ -328,6 +328,16 @@ Keep the existing guide directory as the public book-style A–Z index. It reads
 **Earlier handoffs:** [Wild Zone pin links](#research-review--wild-zone-map-links-should-open-the-selected-zone) · [Search, Online Rewards and Floette links](#research-review--player-search-online-rewards-and-floette-links).
 
 
+### Shiny Yveltal: add the verified Mystery Gift to Online rewards
+
+**Checked 2026-12-10 15:59 UTC · main `74831016943d9fd17f10dbaf2c8dca459c5ea608` · base game Mystery Gift.** In [Online rewards](workspace-v48/dist/index.html#rewards), the checked main source shows Shiny Xerneas but has no Shiny Yveltal card. This follows up the [pre-launch note](#research-note--upcoming-shiny-yveltal-mystery-gift). The deployed page was not independently verified in this pass.
+
+**Player steps:** In Pokémon Legends: Z-A press X → Link Play → Mystery Gift → Get with Code/Password. Enter **`ENJ0YH0L1DAYS`** (two zeroes and a digit one), then select the gift. Internet and a linked Nintendo Account are required; paid Nintendo Switch Online is not. Once per save. Keep it separate from the regular Yveltal encounter and the different reward granted by the same code in Pokémon Pokopia.
+
+**Evidence and region limits:** [Pokémon’s Taiwan/Hong Kong notice (Traditional Chinese)](https://www.pokemon.co.jp/ex/legends_z-a/tc/news/261112_01/) publishes the password and lists 10 December 2026 through 4 February 2027 in Taiwan/Hong Kong time. [Pokémon UK’s campaign announcement](https://www.pokemon.com/uk/news/get-shiny-xerneas-in-pokemon-legends-z-a-via-mystery-gift) announced the 10 December start; the guide team confirmed successful UK redemption on two saves on 10 December. [Nintendo UK’s Mystery Gift instructions](https://www.nintendo.com/en-gb/Support/Purchases-Subscriptions/Games/How-to-Receive-a-Mystery-Gift-Pokemon-Legends-Z-A--2941771.html) confirm the menu path. Do not assume a UK cutoff date or hour from the regional notice.
+
+**Acceptance:** Online rewards shows a separate Shiny Yveltal card with the exact password and Code/Password route, and clearly labels any sourced regional end date. A search for “Shiny Yveltal” or “Yveltal Mystery Gift” finds the gift distinct from the normal encounter.
+
 ### TM034 Night Slash: start at the southeast ladder
 
 **Checked 5 December 2026, 18:00 UTC · main `f11fa3f5a429f78f2b75b85c7ee14bfdb56b8920` · base game.** [Item Atlas TM034](workspace-v48/dist/items.html#tm-034) and the [photo card for find 022](workspace-v48/dist/collectible-fieldbook.html#bleu-10-night-slash-rooftop-terrace) already tell players to clear purple sludge with a move such as Confusion. Neither gives the approach from the street. Keep the existing five photos and add the ladder before the obstacle instructions.
