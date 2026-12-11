@@ -328,6 +328,12 @@ Keep the existing guide directory as the public book-style A–Z index. It reads
 **Earlier handoffs:** [Wild Zone pin links](#research-review--wild-zone-map-links-should-open-the-selected-zone) · [Search, Online Rewards and Floette links](#research-review--player-search-online-rewards-and-floette-links).
 
 
+### Finish Main Mission 39 inside Quasartico before looking for Hoopa
+
+**Checked 11 December 2026, 12:00 UK · main `51fe40b72cc07a173361f8c49efdf910d3875ee2` · shipped source, no console test.** [Journey Mission 39](workspace-v48/dist/journey.html#mission-39) says the 15th Reward Match leads to receiving Floette, but does not direct the player back inside Quasartico. [Side Mission 196](workspace-v48/dist/side-missions.html#quest-196) and the [Hoopa card](workspace-v48/dist/legendaries.html#legend-hoopa) list Main Mission 39 as required and end the exact prerequisite directions at defeating Taunie/Urbain. A player can win the match but still have the follow-up waiting before their return to Hotel Z.
+
+**Evidence and acceptance:** The [firsthand Reward Matches playthrough](https://www.youtube.com/watch?v=Vax1elcbzIY) goes to Quasartico after the battle; the [Japanese route](https://pente.koro-pokemon.com/legendsz-a/scenario-chart-39.shtml) and [English objective list](https://trainerlab.top/lza/guides/missions/main-039/) identify receiving Eternal Flower Floette and Floettite after the follow-up there. After the 15th match, direct players **back inside Quasartico Inc. to finish the scene and receive Floette and Floettite**. Put that cue in Mission 39 and next to the Hoopa prerequisite before sending players to Hotel Z; preserve the independent Hyperspace Mission 12 requirement and the already logged courtyard directions. Verify both a save at the post-match checkpoint and one with Main Mission 39 marked complete; no story spoilers, map pins or progress changes needed.
+
 ### Shiny Yveltal: add the verified Mystery Gift to Online rewards
 
 **Checked 2026-12-10 15:59 UTC · main `74831016943d9fd17f10dbaf2c8dca459c5ea608` · base game Mystery Gift.** In [Online rewards](workspace-v48/dist/index.html#rewards), the checked main source shows Shiny Xerneas but has no Shiny Yveltal card. This follows up the [pre-launch note](#research-note--upcoming-shiny-yveltal-mystery-gift). The deployed page was not independently verified in this pass.
