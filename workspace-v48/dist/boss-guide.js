@@ -1,7 +1,7 @@
 import {bosses} from './data.js';
 // Counter, move, arena tell, and safe response in the same order as the story boss index.
 const STORY=[
- ['AZ’s Lucario','Aura Sphere + Rock Smash','A broad Dark Pulse blooms around Absol.','Use the Lucario lent to you for this fight. Attack to release Mega Power, collect the orbs and Mega Evolve Lucario. Leave the large Dark Pulse circle before it hits, then use Fighting moves during Absol’s recovery.'],
+ ['AZ’s Lucario','Aura Sphere + Rock Smash','A broad Dark Pulse blooms around Absol.','Use the Lucario lent to you for this fight. Attack with Lucario to release Mega Power orbs, run over them with your Trainer, then Mega Evolve Lucario when the gauge is full. Leave the large Dark Pulse circle before it hits, then use Fighting moves during Absol’s recovery.'],
  ['Pikachu','Thunder Shock → Thunderbolt','Slowbro hops between positions and casts whirlpools.','Circle the edge of the island, dodge the splash, and fire Electric moves while Slowbro settles. Grass also hits its Water side.'],
  ['Gyarados','Waterfall','Camerupt scatters volcanic rocks before a chained detonation.','Reach the rooftop first. Move to clear floor as the rocks land, then exploit its 4× Water weakness after the blast. Croconaw’s Aqua Jet works if you chose Totodile.'],
  ['Fletchinder','Flame Wheel','Poison pools linger where Victreebel’s Sludge Bomb lands.','Avoid the pools and the close Power Whip. Attack from a clean side of the arena; Psychic coverage works too.'],
