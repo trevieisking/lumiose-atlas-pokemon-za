@@ -19,3 +19,11 @@ Apply to existing route wording, not an extra duplicate step. Check the canonica
 1. Finish the open footage ranges and log the actual evidence separately from uncertain observations.
 2. For the video links, check each exact public clip signed out, match to the mission and keep written directions independently usable. Do not carry across private links, private timestamps, embeds or credentials.
 3. Review the exact GitHub candidate and verify both guide views, desktop and phone display, Read Aloud, and retained progress. Verify the current original Site source and rollback. Publish only a verified slice; otherwise leave it in draft and state what remains open. Do not alter the live URL.
+
+## Evening evidence update
+
+- **Mission 07:** The promotion footage shows Xavi sending Roselia out before the later Kadabra and Furfrou appearances. Kadabra visibly uses Shadow Ball. This supports Roselia before Kadabra **in this run** and the existing move warning; the whole send-out sequence was not visually captured in this pass. Keep the existing prep for either opponent and do not treat those sampled frames as proof of a universally fixed order.
+- **Mission 08:** The game shows Rintaro’s Simisear at **Lv. 24** and the victory award at **+₽1,440**, followed by Rank V. Keep the existing payout. This verifies Simisear’s level, not levels for unobserved roster members. The two sector waypoints still need direct map/scene comparison before editing; no new pin.
+- **Mission 09:** The fight shows **Rogue Mega Absol Lv. 25** and Mega Lucario with Aura Sphere, Rock Smash, Bullet Punch and Protect available. These corroborate Atlas’s current boss plan. The route cues and explicit story transition remain the candidate change.
+
+No uninterrupted full viewing, signed-out playback of the public editions, validated build, promotion or live site change is claimed.
