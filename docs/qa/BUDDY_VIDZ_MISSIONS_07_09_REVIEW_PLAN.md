@@ -27,3 +27,9 @@ Apply to existing route wording, not an extra duplicate step. Check the canonica
 - **Mission 09:** The fight shows **Rogue Mega Absol Lv. 25** and Mega Lucario with Aura Sphere, Rock Smash, Bullet Punch and Protect available. These corroborate Atlas’s current boss plan. The route cues and explicit story transition remain the candidate change.
 
 No uninterrupted full viewing, signed-out playback of the public editions, validated build, promotion or live site change is claimed.
+
+## Mission 09 text-only candidate staged
+
+[Draft PR #365](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/365), exact head `a9d27f09e1a10004d259d9524058cff1029b52e2`, keeps this correction separate from the video links and the unfinished footage review. The longer route now calls out the market steps beneath the green-lit bridge in Vert Sector 6 and the story's automatic roof transfer. Short mission/search copy agrees, and boss checks tell the Trainer to run over the Mega Power orbs that Lucario drops. Root Journey retains `#journey-mission-9`; Pages retains `#mission-9`. The Pages rendered Absol card's data was also corrected.
+
+Validated: exact readback of all 12 changed files, only Mission 09 changed in the search JSON, known deep-link counts and external URLs stayed identical, and the generated root homepage contains the exact edited section. First exact-head CI check: three runs in progress. Desktop/phone, Read Aloud, progress and verified rollback remain open. No merges, hosted edits or publication; video review remains separate.
