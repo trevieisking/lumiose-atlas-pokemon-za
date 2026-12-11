@@ -700,7 +700,7 @@ try {
       window.atlasDeviceCalls = 0;
       if (interrupted) {
         window.SpeechSynthesisUtterance = class {};
-        const voice = { lang: 'en-GB', localService: true };
+        const voice = { lang: 'en-GB', localService: true, name: 'Interrupted device voice', voiceURI: 'fixture:interrupted-voice' };
         Object.defineProperty(window, 'speechSynthesis', { value: {
           getVoices: () => [voice],
           speak(utterance) {
