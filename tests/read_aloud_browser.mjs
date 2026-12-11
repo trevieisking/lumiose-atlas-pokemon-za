@@ -29,7 +29,8 @@ try {
       // The headless CI browser has no installed device voice. Capture the actual
       // utterances and exercise the platform's asynchronous events deterministically.
       const device = { lang: 'en-GB', localService: true, name: 'Local English' };
-      const remote = { lang: 'en', localService: false, default: true };
+      const alternate = { lang: 'en-US', localService: true, name: 'Alternate English voice with a very long device name' };
+      const remote = { lang: 'en', localService: false, default: true, name: 'Remote voice' };
       const speech = window.speechTest = { voices: [], voiceReads: 0, calls: [], utterance: null };
       const events = new EventTarget();
       window.SpeechSynthesisUtterance = class {
@@ -38,7 +39,7 @@ try {
       Object.defineProperty(window, 'speechSynthesis', { value: {
         getVoices: () => { speech.voiceReads++; return speech.voices; },
         addEventListener: events.addEventListener.bind(events),
-        loadVoices() { speech.voices = [remote, device]; events.dispatchEvent(new Event('voiceschanged')); },
+        loadVoices() { speech.voices = [remote, device, alternate]; events.dispatchEvent(new Event('voiceschanged')); },
         speak(utterance) {
           if (speech.utterance) throw new Error('Overlapping utterances');
           speech.utterance = utterance;
@@ -136,6 +137,24 @@ try {
     assert.equal(await complete(), 'New route. Head north.');
     await newEntry.getByRole('button', { name: 'Test Voice', exact: true }).click();
     assert.match(await complete(), /This is Lumiose Atlas/);
+    const voicePicker = newEntry.getByRole('combobox', { name: 'Voice' });
+    const alternateLabel = 'Alternate English voice with a very long device name (en-US)';
+    assert.deepEqual(await voicePicker.locator('option').allTextContents(), ['Automatic', 'Local English (en-GB)', alternateLabel]);
+    await voicePicker.selectOption({ label: alternateLabel });
+    const selectedVoice = await voicePicker.inputValue();
+    assert.equal(await player.getByRole('combobox', { name: 'Voice' }).inputValue(), selectedVoice);
+    await newEntry.getByRole('combobox', { name: 'Speed' }).selectOption('1.25');
+    assert.equal(await voicePicker.inputValue(), selectedVoice);
+    await newEntry.getByRole('button', { name: 'Test Voice', exact: true }).click();
+    assert.equal((await spoken()).at(-1)[2], 'Alternate English voice with a very long device name');
+    await complete();
+    await page.reload();
+    await page.evaluate(() => speechSynthesis.loadVoices());
+    const reloaded = page.locator('.dex-card').filter({ has: page.getByRole('button', { name: /^Weedle, show/ }) });
+    await reloaded.getByRole('button', { name: /^Weedle, show/ }).click();
+    const reloadedPicker = reloaded.locator(controls).first().getByRole('combobox', { name: 'Voice' });
+    assert.equal(await reloadedPicker.inputValue(), selectedVoice);
+    await reloadedPicker.selectOption('');
 
     for (const view of ['rewards', 'battles']) {
       await page.goto(address + '/index.html#' + view);
