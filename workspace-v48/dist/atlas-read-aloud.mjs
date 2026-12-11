@@ -111,6 +111,7 @@ export function mountReadAloud(doc = document) {
   const selector = legacyArticles.has(page) ? guideSections + ', main:not(.atlas-article-main) article' : guideSections;
   const controls = new WeakMap();
   let active = null;
+  let onReadingFinished = () => {};
   function readSetting(key) {
     try { return win.localStorage.getItem('atlas-reading-' + key + '-v1'); } catch { return null; }
   }
@@ -236,6 +237,7 @@ export function mountReadAloud(doc = document) {
     active = null;
     cancel(session);
     session.ui.update('idle', message);
+    onReadingFinished(session);
   }
 
   function isCurrent(session, part) {
@@ -422,6 +424,10 @@ export function mountReadAloud(doc = document) {
     const spacing = panel.querySelector('[data-spacing]');
     const sound = panel.querySelector('[data-test]');
     const status = panel.querySelector('[data-status]');
+    onReadingFinished = session => {
+      sound.disabled = false;
+      if (!session.sample) status.textContent = '';
+    };
     const setReading = () => {
       size.value = readingText;
       spacing.value = readingSpacing;
@@ -475,7 +481,8 @@ export function mountReadAloud(doc = document) {
       speed.value = String(rate);
       syncVoicePicker(voicePicker);
       setInfo();
-      status.textContent = '';
+      sound.disabled = Boolean(active);
+      status.textContent = active ? 'Stop Read Aloud to test a different voice.' : '';
       panel.showModal();
       button.setAttribute('aria-expanded', 'true');
       close.focus();
@@ -494,12 +501,12 @@ export function mountReadAloud(doc = document) {
     voicePicker.addEventListener('change', () => {
       chooseVoice(voicePicker.value);
       syncVoicePicker(voicePicker);
-      status.textContent = 'Voice saved. Use Test Voice to hear it.';
+      status.textContent = active && !active.sample ? 'Voice saved for the next reading.' : 'Voice saved. Use Test Voice to hear it.';
     });
     speed.addEventListener('change', () => changeSpeed(speed.value));
     size.addEventListener('change', () => { readingText = size.value; saveSetting('text', readingText); setReading(); });
     spacing.addEventListener('change', () => { readingSpacing = spacing.value; saveSetting('spacing', readingSpacing); setReading(); });
-    sound.addEventListener('click', () => start(root, ui, true));
+    sound.addEventListener('click', () => { if (!active) start(root, ui, true); });
     panel.querySelector('[data-reset]').addEventListener('click', () => {
       if (active?.ui === ui) stop();
       readingText = readingSpacing = 'default';
@@ -532,33 +539,6 @@ export function mountReadAloud(doc = document) {
     const status = doc.createElement('span');
     status.className = 'atlas-speech-status';
     status.setAttribute('role', 'status');
-    const speedLabel = doc.createElement('label');
-    speedLabel.textContent = 'Speed';
-    const speed = doc.createElement('select');
-    for (const [value, label] of rates) {
-      const option = doc.createElement('option');
-      option.value = value;
-      option.textContent = label;
-      speed.append(option);
-    }
-    speedLabel.append(speed);
-    speed.dataset.atlasSpeechSpeed = '';
-
-    const voiceLabel = doc.createElement('label');
-    voiceLabel.textContent = 'Voice';
-    voiceLabel.className = 'atlas-speech-voice-label';
-    const voicePicker = doc.createElement('select');
-    voicePicker.dataset.atlasSpeechVoice = '';
-    syncVoicePicker(voicePicker);
-    voicePicker.addEventListener('focus', updateVoice);
-    voicePicker.addEventListener('change', () => {
-      chooseVoice(voicePicker.value);
-      if (!active || active.scope !== scope) status.textContent = 'Voice set. Try Test Voice.';
-      else status.textContent = 'Voice set for the next reading. Use Test Voice to hear it now.';
-    });
-    voiceLabel.append(voicePicker);
-
-
     function button(label, action, icon) {
       const node = doc.createElement('button');
       node.type = 'button';
@@ -591,35 +571,27 @@ export function mountReadAloud(doc = document) {
       speak(active);
     }, '▶️');
     const stopButton = button('Stop', () => { if (active?.scope === scope) stop(); }, '⏹️');
-    const restart = button('Restart', () => start(scope, ui, active?.scope === scope && active.sample), '🔄');
-    button('Test Voice', () => start(scope, ui, true));
-    actions.append(voiceLabel, speedLabel);
+    const restart = button('Restart', () => start(scope, ui), '🔄');
     panel.append(actions, status);
 
     const ui = {
       panel,
-      show() {
-        restart.hidden = false;
-      },
+      show() {},
       update(state, message) {
         const previousFocus = doc.activeElement;
         pause.hidden = state !== 'playing';
         resume.hidden = state !== 'paused';
         stopButton.hidden = state === 'idle';
-        play.disabled = state !== 'idle';
+        restart.hidden = state === 'idle';
+        play.hidden = state !== 'idle';
         status.textContent = message;
         if (previousFocus === pause && !resume.hidden) resume.focus();
         else if (previousFocus === resume && !pause.hidden) pause.focus();
-        else if (state === 'idle' && [pause, resume, stopButton].includes(previousFocus)) play.focus();
+        else if (state === 'idle' && [pause, resume, stopButton, restart].includes(previousFocus)) play.focus();
         else if (previousFocus === play && state === 'playing') pause.focus();
       },
     };
 
-    speed.value = String(rate);
-    speed.addEventListener('focus', () => { speed.value = String(rate); });
-    speed.addEventListener('change', () => changeSpeed(speed.value));
-
-    restart.hidden = true;
     ui.update('idle', '');
     controls.set(scope, ui);
     const summary = scope.matches('details') ? scope.querySelector(':scope > summary') : null;

@@ -14,6 +14,17 @@ const address = suppliedURL || 'http://127.0.0.1:' + (await once(server.stdout, 
 server?.stdout.resume();
 let browser;
 const controls = '[data-atlas-speech-controls]';
+const accessDialog = page => page.getByRole('dialog', { name: 'Accessibility' });
+const openAccess = async page => {
+  await page.getByRole('button', { name: 'Accessibility settings' }).click();
+  return accessDialog(page);
+};
+const closeAccess = page => accessDialog(page).getByRole('button', {name: 'Close accessibility settings'}).click();
+async function setReaderSpeed(page, value) {
+  const settings = await openAccess(page);
+  await settings.getByRole('combobox', {name: 'Speed'}).selectOption(value);
+  await closeAccess(page);
+}
 const browserBinary = process.env.ATLAS_CHROMIUM || execFileSync('which', ['google-chrome'], { encoding: 'utf8' }).trim();
 
 try {
@@ -75,26 +86,42 @@ try {
     await page.evaluate(() => speechSynthesis.loadVoices());
     assert.deepEqual(await spoken(), []);
     assert.ok((await play.boundingBox()).height >= 44);
-    const speed = player.getByRole('combobox', { name: 'Speed' });
+    assert.deepEqual(await player.getByRole('button').allTextContents().then(list => list.map(text => text.trim())), ['🔊 Read Aloud']);
+    assert.equal(await player.getByRole('combobox').count(), 0);
+    const settings = await openAccess(page);
+    const speed = settings.getByRole('combobox', { name: 'Speed' });
     assert.deepEqual(await speed.locator('option').allTextContents(), ['0.75×', '1×', '1.25×', '1.5×']);
     assert.equal(await speed.inputValue(), '1');
+    await closeAccess(page);
     if (width === 390) await play.tap();
     else await play.press('Enter');
     assert.deepEqual((await spoken())[0], ['Where to get Weedle', 1, 'Local English']);
     await page.evaluate(() => speechTest.utterance.onboundary({ name: 'word', charIndex: 6 }));
     await player.getByRole('button', { name: 'Pause', exact: true }).click();
     assert.equal(await page.evaluate(() => speechTest.utterance), null);
-    await speed.selectOption('0.75');
+    const pausedSettings = await openAccess(page);
+    assert.equal(await pausedSettings.getByRole('button', {name: 'Test Voice'}).isDisabled(), true);
+    await pausedSettings.getByRole('combobox', {name: 'Line spacing'}).selectOption('roomy');
+    await pausedSettings.getByRole('combobox', {name: 'Line spacing'}).selectOption('default');
+    await pausedSettings.getByRole('combobox', {name: 'Speed'}).selectOption('0.75');
+    await closeAccess(page);
     await player.getByRole('button', { name: 'Resume', exact: true }).click();
     assert.deepEqual((await spoken()).at(-1), ['to get Weedle', 0.75, 'Local English']);
-    await speed.selectOption('1.25');
+    const playingSettings = await openAccess(page);
+    assert.equal(await playingSettings.getByRole('button', {name: 'Test Voice'}).isDisabled(), true);
+    const beforeTextPreference = (await spoken()).length;
+    await playingSettings.getByRole('combobox', {name: 'Text size'}).selectOption('large');
+    await playingSettings.getByRole('combobox', {name: 'Text size'}).selectOption('default');
+    assert.equal((await spoken()).length, beforeTextPreference);
+    await playingSettings.getByRole('combobox', {name: 'Speed'}).selectOption('1.25');
+    await closeAccess(page);
     assert.deepEqual((await spoken()).at(-1), ['to get Weedle', 1.25, 'Local English']);
     await player.getByRole('button', { name: 'Restart', exact: true }).click();
     assert.deepEqual((await spoken()).at(-1), ['Where to get Weedle', 1.25, 'Local English']);
     await player.getByRole('button', { name: 'Stop', exact: true }).click();
     assert.equal(await page.evaluate(() => speechTest.utterance), null);
     assert.equal(await player.getByRole('status').textContent(), 'Playback stopped.');
-    await speed.selectOption('1.5');
+    await setReaderSpeed(page, '1.5');
     await play.click();
     const second = page.locator('.dex-card').filter({ has: page.getByRole('button', { name: /^Kakuna, show/ }) });
     await second.getByRole('button', { name: /^Kakuna, show/ }).click();
@@ -135,32 +162,38 @@ try {
     const newEntry = page.locator('#new-guide-entry');
     await newEntry.getByRole('button', { name: 'Read Aloud', exact: true }).click();
     assert.equal(await complete(), 'New route. Head north.');
-    await newEntry.getByRole('button', { name: 'Test Voice', exact: true }).click();
+    const voiceSettings = await openAccess(page);
+    const sample = voiceSettings.getByRole('button', {name: 'Test Voice'});
+    await sample.click();
     assert.match(await complete(), /This is Lumiose Atlas/);
-    const voicePicker = newEntry.getByRole('combobox', { name: 'Voice' });
+    const voicePicker = voiceSettings.getByRole('combobox', {name: 'Voice'});
     const alternateLabel = 'Alternate English voice with a very long device name (en-US)';
     assert.deepEqual(await voicePicker.locator('option').allTextContents(), ['Automatic', 'Local English (en-GB)', alternateLabel]);
-    await voicePicker.selectOption({ label: alternateLabel });
+    await voicePicker.selectOption({label: alternateLabel});
     const selectedVoice = await voicePicker.inputValue();
-    assert.equal(await player.getByRole('combobox', { name: 'Voice' }).inputValue(), selectedVoice);
-    await newEntry.getByRole('combobox', { name: 'Speed' }).selectOption('1.25');
-    assert.equal(await voicePicker.inputValue(), selectedVoice);
-    await newEntry.getByRole('button', { name: 'Test Voice', exact: true }).click();
+    await voiceSettings.getByRole('combobox', {name: 'Speed'}).selectOption('1.25');
+    await sample.click();
     assert.equal((await spoken()).at(-1)[2], 'Alternate English voice with a very long device name');
     await complete();
+    await closeAccess(page);
     await page.reload();
     await page.evaluate(() => speechSynthesis.loadVoices());
-    const reloaded = page.locator('.dex-card').filter({ has: page.getByRole('button', { name: /^Weedle, show/ }) });
-    await reloaded.getByRole('button', { name: /^Weedle, show/ }).click();
-    const reloadedPicker = reloaded.locator(controls).first().getByRole('combobox', { name: 'Voice' });
+    const reloadSettings = await openAccess(page);
+    const reloadedPicker = reloadSettings.getByRole('combobox', {name: 'Voice'});
     assert.equal(await reloadedPicker.inputValue(), selectedVoice);
     await reloadedPicker.selectOption('');
+    await closeAccess(page);
     await page.goto(address + '/walkthrough.html#mission-6');
     const accessButton = page.getByRole('button', { name: 'Accessibility settings' });
     const box = page.getByRole('dialog', { name: 'Accessibility' });
-    const beforeSize = await page.locator('#mission-6 li').first().evaluate(el => getComputedStyle(el).fontSize);
-    assert.ok(await page.locator('.atlas-tools [data-atlas-share]').isVisible());
+    // The root and Workspace editions mount different action surfaces.
+    assert.ok(await accessButton.isVisible());
+    await page.goto(address + (suppliedURL ? '' : '/workspace-v48/dist') + '/walkthrough.html#mission-6');
     const dock = page.locator('.atlas-tools');
+    const beforeSize = await page.locator('#mission-6 li').first().evaluate(el => getComputedStyle(el).fontSize);
+    await dock.locator('[data-atlas-share]').waitFor({state: 'visible'});
+    await dock.getByRole('button', {name: 'Search Atlas'}).waitFor({state: 'visible'});
+    assert.ok(await dock.getByRole('button', {name: 'Accessibility settings'}).isVisible());
     assert.ok(await dock.evaluate(el => el.scrollWidth <= el.clientWidth + 2));
     await accessButton.click();
     await box.getByRole('combobox', { name: 'Text size' }).selectOption('larger');
@@ -766,7 +799,8 @@ try {
     };
     const first = await openCard('Weedle');
     assert.equal(await page.evaluate(() => atlasSound.length), 0);
-    await first.getByRole('button', { name: 'Test Voice', exact: true }).click();
+    const audioSettings = await openAccess(page);
+    await audioSettings.getByRole('button', {name: 'Test Voice'}).click();
     await page.waitForFunction(() => atlasSound[0]?.peak > 0.008);
     assert.equal(await page.evaluate(() => atlasDeviceCalls), profile.isMobile ? 1 : 0);
 
@@ -788,10 +822,15 @@ try {
       writeFileSync(process.env.ATLAS_VOICE_PROOF, Buffer.from(sample));
     }
 
+    await closeAccess(page);
+    await page.waitForFunction(() => atlasSound.every(part => part.ended));
+    const playbackCount = await page.evaluate(() => atlasSound.length);
+    await first.getByRole('button', { name: 'Read Aloud', exact: true }).click();
+    await page.waitForFunction(count => atlasSound.slice(count).some(part => part.peak > 0.008), playbackCount);
     await first.getByRole('button', { name: 'Pause', exact: true }).click();
     await page.waitForFunction(() => atlasSound.every(part => part.ended));
     const pausedCount = await page.evaluate(() => atlasSound.length);
-    await first.getByRole('combobox', { name: 'Speed' }).selectOption('1.25');
+    await setReaderSpeed(page, '1.25');
     assert.equal(await page.evaluate(() => atlasSound.length), pausedCount);
     await first.getByRole('button', { name: 'Resume', exact: true }).click();
     await page.waitForFunction(() => atlasSound.at(-1)?.rate === 1.25 && atlasSound.at(-1)?.peak > 0.008);

@@ -124,7 +124,7 @@ assert speech.endswith(search_bootstrap)
 tracker_placement = "    // Keep the tracker controls in its one positioned Field notes body.\n    const trackerBody = scope.matches('details.side-route') ? scope.querySelector(':scope > div') : null;\n    if (trackerBody) trackerBody.prepend(panel);\n    else if (summary) summary.after(panel);".encode("utf-8")
 assert speech.count(tracker_placement) == 1
 baseline_speech = speech[:-len(search_bootstrap)].replace(tracker_placement, "    if (summary) summary.after(panel);".encode("utf-8"), 1)
-assert sha256(baseline_speech).hexdigest() == "a6ec1f9a22fd2175429dfa7c2933231c7bae588d2ea66993c235c69f46033d9e"
+assert sha256(baseline_speech).hexdigest() == "0c87b91ba5562c4c973d9dcc2610e4349b0b4fd22fca684375c1fb1a7e7690f9"
 for file in ("index.html", "walkthrough.html", "journey.html", "side-missions.html",
              "atlas-explorer.html", "sector-maps.html", "collectible-fieldbook.html", "atlas-read-aloud.mjs"):
     assert (DIST / file).is_file(), file
