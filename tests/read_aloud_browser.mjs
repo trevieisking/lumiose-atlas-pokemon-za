@@ -155,6 +155,29 @@ try {
     const reloadedPicker = reloaded.locator(controls).first().getByRole('combobox', { name: 'Voice' });
     assert.equal(await reloadedPicker.inputValue(), selectedVoice);
     await reloadedPicker.selectOption('');
+    await page.goto(address + '/walkthrough.html#mission-6');
+    const accessButton = page.getByRole('button', { name: 'Accessibility settings' });
+    const box = page.getByRole('dialog', { name: 'Accessibility' });
+    const beforeSize = await page.locator('#mission-6 li').first().evaluate(el => getComputedStyle(el).fontSize);
+    assert.ok(await page.locator('.atlas-tools [data-atlas-share]').isVisible());
+    const dock = page.locator('.atlas-tools');
+    assert.ok(await dock.evaluate(el => el.scrollWidth <= el.clientWidth + 2));
+    await accessButton.click();
+    await box.getByRole('combobox', { name: 'Text size' }).selectOption('larger');
+    await box.getByRole('combobox', { name: 'Line spacing' }).selectOption('roomy');
+    await box.getByRole('combobox', { name: 'Speed' }).selectOption('1.25');
+    assert.ok(parseFloat(await page.locator('#mission-6 li').first().evaluate(el => getComputedStyle(el).fontSize)) > parseFloat(beforeSize));
+    assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth + 1));
+    await page.keyboard.press('Escape');
+    assert.ok(await accessButton.evaluate(el => el === document.activeElement));
+    assert.ok((await page.url()).endsWith('#mission-6'));
+    await page.reload();
+    await accessButton.click();
+    assert.equal(await box.getByRole('combobox', { name: 'Text size' }).inputValue(), 'larger');
+    assert.equal(await box.getByRole('combobox', { name: 'Speed' }).inputValue(), '1.25');
+    await box.getByRole('button', { name: 'Reset settings' }).click();
+    assert.equal(await box.getByRole('combobox', { name: 'Text size' }).inputValue(), 'default');
+    await box.getByRole('button', { name: 'Close accessibility settings' }).click();
 
     for (const view of ['rewards', 'battles']) {
       await page.goto(address + '/index.html#' + view);

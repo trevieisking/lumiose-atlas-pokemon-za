@@ -111,7 +111,17 @@ export function mountReadAloud(doc = document) {
   const selector = legacyArticles.has(page) ? guideSections + ', main:not(.atlas-article-main) article' : guideSections;
   const controls = new WeakMap();
   let active = null;
-  let rate = 1;
+  function readSetting(key) {
+    try { return win.localStorage.getItem('atlas-reading-' + key + '-v1'); } catch { return null; }
+  }
+  function saveSetting(key, value) {
+    try { win.localStorage.setItem('atlas-reading-' + key + '-v1', String(value)); } catch { /* session only */ }
+  }
+  const savedRate = Number(readSetting('speed'));
+  let rate = rates.some(([value]) => value === savedRate) ? savedRate : 1;
+  const savedText = readSetting('text');
+  let readingText = ['large', 'larger'].includes(savedText) ? savedText : 'default';
+  let readingSpacing = readSetting('spacing') === 'roomy' ? 'roomy' : 'default';
   let voice;
   let voiceChoices = new Map();
   let preferredVoice = '';
@@ -188,7 +198,7 @@ export function mountReadAloud(doc = document) {
     voiceChoices = Utterance ? getLocalVoiceChoices(synth) : new Map();
     const locale = (doc.documentElement.lang || win.navigator.language || 'en').toLowerCase();
     voice = selectDeviceVoice(voiceChoices, preferredVoice, locale);
-    for (const picker of root.querySelectorAll('[data-atlas-speech-voice]')) syncVoicePicker(picker);
+    for (const picker of doc.querySelectorAll('[data-atlas-speech-voice]')) syncVoicePicker(picker);
   }
 
   synth?.addEventListener?.('voiceschanged', updateVoice);
@@ -361,6 +371,148 @@ export function mountReadAloud(doc = document) {
     speak(active);
   }
 
+  function chooseVoice(requested) {
+    if (requested && !voiceChoices.has(requested)) return;
+    preferredVoice = requested;
+    try { win.localStorage.setItem(voicePreferenceKey, preferredVoice); } catch { /* session only */ }
+    updateVoice();
+  }
+
+  function changeSpeed(requested) {
+    const next = Number(requested);
+    if (!rates.some(([value]) => value === next)) return;
+    const changed = rate !== next;
+    rate = next;
+    saveSetting('speed', rate);
+    for (const select of doc.querySelectorAll('[data-atlas-speech-speed]')) select.value = String(rate);
+    if (changed && active && !active.paused) { cancel(active); speak(active); }
+  }
+
+  function setupAccessibility() {
+    const panel = doc.createElement('dialog');
+    panel.id = 'atlas-accessibility';
+    panel.setAttribute('aria-labelledby', 'atlas-accessibility-title');
+    panel.setAttribute('data-read-aloud-skip', '');
+    panel.innerHTML = `<div class="atlas-accessibility-body">
+      <header><h2 id="atlas-accessibility-title">Accessibility</h2><button type="button" data-close aria-label="Close accessibility settings">Close</button></header>
+      <p>Make Atlas easier to read and listen to. Settings stay in this browser.</p>
+      <div class="atlas-accessibility-settings">
+        <label>Text size<select data-text><option value="default">Default</option><option value="large">Large</option><option value="larger">Extra large</option></select></label>
+        <label>Line spacing<select data-spacing><option value="default">Default</option><option value="roomy">More space</option></select></label>
+        <label>Voice<select data-atlas-speech-voice></select></label>
+        <label>Speed<select data-atlas-speech-speed></select></label>
+      </div>
+      <p data-voice-help></p>
+      <div class="atlas-accessibility-actions"><button type="button" data-test>Test Voice</button><button type="button" data-reset>Reset settings</button></div>
+      <p role="status" data-status></p>
+    </div>`;
+    if (typeof panel.showModal !== 'function') return;
+    const button = doc.createElement('button');
+    button.type = 'button';
+    button.className = 'atlas-accessibility-launcher';
+    button.setAttribute('aria-label', 'Accessibility settings');
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', panel.id);
+    button.setAttribute('aria-expanded', 'false');
+    button.innerHTML = '<span aria-hidden="true" class="atlas-accessibility-short">Aa</span><span aria-hidden="true" class="atlas-accessibility-long">Accessibility</span>';
+    const close = panel.querySelector('[data-close]');
+    const voicePicker = panel.querySelector('[data-atlas-speech-voice]');
+    const speed = panel.querySelector('[data-atlas-speech-speed]');
+    const size = panel.querySelector('[data-text]');
+    const spacing = panel.querySelector('[data-spacing]');
+    const sound = panel.querySelector('[data-test]');
+    const status = panel.querySelector('[data-status]');
+    const setReading = () => {
+      size.value = readingText;
+      spacing.value = readingSpacing;
+      doc.documentElement.dataset.atlasReadingText = readingText;
+      doc.documentElement.dataset.atlasReadingSpacing = readingSpacing;
+    };
+    const setInfo = () => {
+      panel.querySelector('[data-voice-help]').textContent = voiceChoices.size
+        ? 'Choose from the on-device English voices your browser offers.'
+        : 'No on-device English voices were found. The built-in offline voice still works.';
+    };
+    const ui = { panel, show() {}, update(state, message) {
+      sound.disabled = state === 'playing';
+      status.textContent = message;
+    } };
+    for (const [value, label] of rates) {
+      const option = doc.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      speed.append(option);
+    }
+    setReading();
+    doc.body.append(panel);
+    const getDock = () => doc.querySelector('.atlas-tools');
+    const mountButton = () => {
+      const dock = getDock();
+      if (dock) {
+        const share = dock.querySelector('[data-atlas-share]');
+        if (button.parentElement !== dock) {
+          if (share) share.after(button);
+          else dock.append(button);
+        }
+      } else if (!button.isConnected) {
+        (doc.querySelector('.guide-subpage-actions') || doc.querySelector('header')).append(button);
+      }
+    };
+    mountButton();
+    if (!getDock()) {
+      const observer = new win.MutationObserver(() => {
+        if (getDock()) { mountButton(); observer.disconnect(); }
+      });
+      observer.observe(doc.body, { childList: true });
+    }
+    let opener;
+    button.addEventListener('click', () => {
+      if (panel.open) return;
+      const feedback = getDock()?.querySelector('[data-atlas-review][aria-expanded="true"]');
+      if (feedback) feedback.click();
+      opener = button;
+      updateVoice();
+      speed.value = String(rate);
+      syncVoicePicker(voicePicker);
+      setInfo();
+      status.textContent = '';
+      panel.showModal();
+      button.setAttribute('aria-expanded', 'true');
+      close.focus();
+    });
+    close.addEventListener('click', () => panel.close());
+    panel.addEventListener('click', event => { if (event.target === panel) panel.close(); });
+    panel.addEventListener('close', () => {
+      if (active?.ui === ui) stop();
+      button.setAttribute('aria-expanded', 'false');
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    });
+    synth?.addEventListener?.('voiceschanged', () => {
+      syncVoicePicker(voicePicker);
+      setInfo();
+    });
+    voicePicker.addEventListener('change', () => {
+      chooseVoice(voicePicker.value);
+      syncVoicePicker(voicePicker);
+      status.textContent = 'Voice saved. Use Test Voice to hear it.';
+    });
+    speed.addEventListener('change', () => changeSpeed(speed.value));
+    size.addEventListener('change', () => { readingText = size.value; saveSetting('text', readingText); setReading(); });
+    spacing.addEventListener('change', () => { readingSpacing = spacing.value; saveSetting('spacing', readingSpacing); setReading(); });
+    sound.addEventListener('click', () => start(root, ui, true));
+    panel.querySelector('[data-reset]').addEventListener('click', () => {
+      if (active?.ui === ui) stop();
+      readingText = readingSpacing = 'default';
+      saveSetting('text', readingText);
+      saveSetting('spacing', readingSpacing);
+      setReading();
+      chooseVoice('');
+      syncVoicePicker(voicePicker);
+      changeSpeed('1');
+      status.textContent = 'Accessibility settings reset.';
+    });
+  }
+
   function install(scope) {
     const requiredContent = scope.hasAttribute('data-area-detail')
       ? '.aa-encounter-list, [data-area-focus]' : selectedGuideContent.get(scope.id);
@@ -400,11 +552,7 @@ export function mountReadAloud(doc = document) {
     syncVoicePicker(voicePicker);
     voicePicker.addEventListener('focus', updateVoice);
     voicePicker.addEventListener('change', () => {
-      const requested = voicePicker.value;
-      if (requested && !voiceChoices.has(requested)) return;
-      preferredVoice = requested;
-      try { win.localStorage.setItem(voicePreferenceKey, preferredVoice); } catch { /* session only */ }
-      updateVoice();
+      chooseVoice(voicePicker.value);
       if (!active || active.scope !== scope) status.textContent = 'Voice set. Try Test Voice.';
       else status.textContent = 'Voice set for the next reading. Use Test Voice to hear it now.';
     });
@@ -469,14 +617,7 @@ export function mountReadAloud(doc = document) {
 
     speed.value = String(rate);
     speed.addEventListener('focus', () => { speed.value = String(rate); });
-    speed.addEventListener('change', () => {
-      rate = Number(speed.value);
-      for (const select of root.querySelectorAll('[data-atlas-speech-speed]')) select.value = String(rate);
-      if (active && !active.paused) {
-        cancel(active);
-        speak(active);
-      }
-    });
+    speed.addEventListener('change', () => changeSpeed(speed.value));
 
     restart.hidden = true;
     ui.update('idle', '');
@@ -500,6 +641,7 @@ export function mountReadAloud(doc = document) {
   }
 
   scan(root);
+  if (doc.querySelector('header')) setupAccessibility();
   // Inserting controls changes the height of long guide indexes. Resolve
   // their inbound fragment again after the playback stylesheet is ready.
   const fragment = win.location.hash;

@@ -116,7 +116,7 @@ if baseline_assets.is_dir():
     assert len(new_asset_paths) == 220
     for path in asset_paths - new_asset_paths:
         assert (ROOT.parent / path).is_file() and (DIST / path).read_bytes() == (ROOT.parent / path).read_bytes(), path
-# Pin the tested accessibility engine with on-device voice choice; content edits do not change it.
+# Pin the tested accessibility engine with the accessibility panel; content edits do not change it.
 speech = (DIST / "atlas-read-aloud.mjs").read_bytes()
 search_bootstrap = b"\n// Load the optional player search independently so a failed index or search\n// request cannot disable Read Aloud on any existing guide page.\nif (typeof document !== 'undefined') {\n  import('./atlas-search-overlay.mjs').catch(() => {});\n}\n"
 assert speech.endswith(search_bootstrap)
@@ -124,7 +124,7 @@ assert speech.endswith(search_bootstrap)
 tracker_placement = "    // Keep the tracker controls in its one positioned Field notes body.\n    const trackerBody = scope.matches('details.side-route') ? scope.querySelector(':scope > div') : null;\n    if (trackerBody) trackerBody.prepend(panel);\n    else if (summary) summary.after(panel);".encode("utf-8")
 assert speech.count(tracker_placement) == 1
 baseline_speech = speech[:-len(search_bootstrap)].replace(tracker_placement, "    if (summary) summary.after(panel);".encode("utf-8"), 1)
-assert sha256(baseline_speech).hexdigest() == "52605df038c90e33f03c1b05b2c8e8cbf867037b381bc2792eb59c55c8820f9e"
+assert sha256(baseline_speech).hexdigest() == "a6ec1f9a22fd2175429dfa7c2933231c7bae588d2ea66993c235c69f46033d9e"
 for file in ("index.html", "walkthrough.html", "journey.html", "side-missions.html",
              "atlas-explorer.html", "sector-maps.html", "collectible-fieldbook.html", "atlas-read-aloud.mjs"):
     assert (DIST / file).is_file(), file
