@@ -32,17 +32,18 @@
  const gap=document.getElementById("shardGap");
  const explanation=document.getElementById("shardExplanation");
  const fmt=n=>Number(n).toLocaleString("en-GB");
- function validInteger(input,max=999999){
+ const MAX_MEGA_SHARDS=9999;
+ function validInteger(input,max){
    const n=Number(input.value);
    return input.value.trim()!==""&&Number.isSafeInteger(n)&&n>=0&&n<=max?n:null;
  }
  function updateShards(){
    if(!goal||!held||!gap||!explanation)return;
-   const count=validInteger(held);
+   const count=validInteger(held,MAX_MEGA_SHARDS);
    const cost=Number(goal.value);
    if(count===null||![180,240,360,2160,999,3159].includes(cost)){
      gap.textContent="Enter a valid amount";
-     explanation.textContent="Use a whole number of Mega Shards, 0–999,999.";
+     explanation.textContent="Use a whole number of Mega Shards, from 0 to "+fmt(MAX_MEGA_SHARDS)+".";
      return;
    }
    const missing=Math.max(0,cost-count);
