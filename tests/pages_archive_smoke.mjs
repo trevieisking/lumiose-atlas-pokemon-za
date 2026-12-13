@@ -38,6 +38,39 @@ try {
     await page.locator("#aeViewport").screenshot({path:"test-artifacts/pages-archive/" + name + "-map.png"});
     // Exercise the published v48 copy from the same folder prefix as Pages.
     const v48 = base + "workspace-v48/dist/";
+    // Cobalion: no provider request before deliberate play; preserve the exact return route.
+    {
+      const embedURL = "https://www.youtube-nocookie.com/embed/RABhGwofsvg";
+      let embedLoads = 0;
+      const stubEmbed = async route => {
+        embedLoads++;
+        await route.fulfill({contentType:"text/html",body:"<!doctype html><title>Test player</title><body>Deterministic Atlas player test</body>"});
+      };
+      await page.route(embedURL, stubEmbed);
+      await page.goto(v48 + "legendaries.html#legend-cobalion", {waitUntil:"domcontentloaded"});
+      await page.locator("#legend-cobalion").getByRole("link",{name:"Cobalion: video and picture guide · Buddy Vidz"}).click();
+      await page.waitForURL("**/cobalion-video-guide.html");
+      await page.getByRole("heading",{name:"How to catch Cobalion in Hyperspace",exact:true}).waitFor();
+      assert.equal(await page.locator("#video-player iframe").count(),0);
+      assert.equal(embedLoads,0);
+      const pictures = page.locator(".guide-frames img");
+      assert.equal(await pictures.count(),3);
+      for (const picture of await pictures.all()) {
+        await picture.scrollIntoViewIfNeeded();
+        const decoded = await picture.evaluate(async img => { await img.decode(); return img.naturalWidth > 0 && Boolean(img.alt); });
+        assert.ok(decoded);
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      assert.equal(await page.getByRole("link",{name:/Open on YouTube if the player/}).getAttribute("href"),"https://www.youtube.com/watch?v=RABhGwofsvg");
+      await page.getByRole("button",{name:"Load the Cobalion video"}).click();
+      await page.frameLocator("#video-player iframe").getByText("Deterministic Atlas player test").waitFor();
+      assert.equal(embedLoads,1);
+      assert.equal(await page.locator("#video-player iframe").getAttribute("src"),embedURL);
+      await page.getByRole("link",{name:"Return to Cobalion’s Legendary Fieldbook card"}).click();
+      await page.waitForURL("**/legendaries.html#legend-cobalion");
+      await page.unroute(embedURL, stubEmbed);
+      console.log("Cobalion guide and simulated click-to-load passed on " + name);
+    }
     for (const route of ["battles.html", "index.html#battles"]) {
       await page.goto(v48 + route, {waitUntil:"domcontentloaded"});
       const panel = page.locator("#battles");
