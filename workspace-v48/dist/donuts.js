@@ -13,6 +13,7 @@ const presets=[
  {title:'5★ Mega conservation',goal:'Sour flavor can roll Mega Power Conservation or Charging.',ingredients:[['Hyper Kasib Berry',8]]},
  {title:'5★ catching and encounters',goal:'Fresh flavor can roll Catching or Encounter Power.',ingredients:[['Hyper Payapa Berry',8]]},
  {title:'5★ combat boost',goal:'Spicy flavor can roll offensive powers; large temporary level boost.',ingredients:[['Hyper Coba Berry',8]]},
+ {title:'5★ Hoopa · six-minute mix',goal:'Calculated for Side Mission 196. Matches the recorded donut’s time and level boost, not its confirmed ingredients or rolled powers. Check Ansha’s preview before baking.',ingredients:[['Hyper Shuca Berry',4],['Hyper Roseli Berry',2],['Hyper Babiri Berry',1],['Hyper Chilan Berry',1]]},
  {title:'5★ longest timer',goal:'High calorie total for longer 5★ survey time; power mix varies.',ingredients:[['Hyper Babiri Berry',8]]},
  {title:'1★ spicy practice',goal:'A short offensive-power practice donut while learning the early survey loop.',ingredients:[['Hyper Cheri Berry',4]]},
  {title:'1★ shop-berry sweet',goal:'A four-slot option made from regular shop berries. Sweet can roll Alpha or size powers.',ingredients:[['Roseli Berry',4]]},
