@@ -39,11 +39,11 @@
       </nav></aside>
 <main class="video-guide">
 <div class="mast"><p class="eyebrow">MEGA DIMENSION · SIDE MISSION 196 · BUDDY VIDZ</p><h1>How to beat Hoopa Unbound</h1><p>Open the five-star story rift in Bleu Sector 8, win the battle, then check on Hoopa after the Prison Bottle calms it.</p></div>
-<section aria-labelledby="watch-title" data-read-aloud-skip><h2 id="watch-title">Watch the full fight</h2>
+<section aria-labelledby="watch-title" data-read-aloud-skip data-atlas-video-id="HWJm3PRWBzw" data-atlas-video-title="Buddy Vidz: Hoopa Unbound boss fight"><h2 id="watch-title">Watch the full fight</h2>
 <p>Gameplay by <strong>Buddy Vidz</strong>. The player loads YouTube only after you choose to load it.</p>
 <button type="button" class="cta video-launch" id="load-video" hidden>Load the Hoopa video</button>
 <div class="video-player" id="video-player"></div>
-<p><a href="https://www.youtube.com/watch?v=HWJm3PRWBzw">Open Hoopa on YouTube if the player doesn’t load ↗</a></p></section>
+<noscript><p>The video needs JavaScript. The written steps and pictures are below.</p></noscript></section>
 <section aria-labelledby="route-title"><h2 id="route-title">What to do</h2>
 <ol><li>Finish the Rayquaza route and complete <a href="walkthrough.html#mission-39">Main Mission 39</a>. Find Taunie or Urbain by Ansha at Hotel Z to start <a href="side-missions.html#quest-196">Side Mission 196: The Djinn Unbound</a> and get the Prison Bottle.</li>
 <li>Head to <a href="sector-maps.html#bleu-8">the Bleu Sector 8 rooftops</a> via the Holovator on the sector’s south side. The scripted rift is southwest of Wild Zone 16. Bring a <strong>5-star donut</strong>. The video’s donut menu shows a five-star Unknown rift marked <strong>Side mission detected!</strong></li>
@@ -55,21 +55,4 @@
 <figure><img src="buddy-vidz/hoopa-battle.webp" width="580" height="326" loading="lazy" alt="Gardevoir uses Moonblast while Hoopa Unbound uses Hyperspace Fury."><figcaption>Gardevoir uses Moonblast as Hoopa uses Hyperspace Fury.</figcaption></figure>
 <figure><img src="buddy-vidz/hoopa-after-fight.webp" width="580" height="326" loading="lazy" alt="The objective says the Prison Bottle calmed Hoopa, who is waiting across the plaza."><figcaption>After the fight, cross the plaza to check on the now-calm Hoopa.</figcaption></figure>
 </div></section></main><footer>Independent fan guide. Pokémon and Pokémon Legends: Z-A belong to Nintendo, Creatures, Game Freak and The Pokémon Company. <a href="index.html#sources">Sources and credits</a> · <a href="index.html">Interactive guide</a></footer>
-<script>
-(() => {
-  const button = document.getElementById('load-video');
-  const player = document.getElementById('video-player');
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    const frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/HWJm3PRWBzw';
-    frame.title = 'Buddy Vidz: Hoopa Unbound boss fight';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
-    frame.allowFullscreen = true;
-    player.replaceChildren(frame);
-    button.hidden = true;
-    frame.focus();
-  }, {once:true});
-})();
-</script></body></html>
+<script src="atlas-guide-player.js" defer></script></body></html>

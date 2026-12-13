@@ -40,7 +40,7 @@ try {
     const v48 = base + "workspace-v48/dist/";
     // Cobalion: no provider request before deliberate play; preserve the exact return route.
     {
-      const embedURL = "https://www.youtube-nocookie.com/embed/RABhGwofsvg";
+      const embedURL = "https://www.youtube-nocookie.com/embed/RABhGwofsvg?playsinline=1";
       let embedLoads = 0;
       const stubEmbed = async route => {
         embedLoads++;
@@ -61,7 +61,8 @@ try {
         assert.ok(decoded);
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-      assert.equal(await page.getByRole("link",{name:/Open on YouTube if the player/}).getAttribute("href"),"https://www.youtube.com/watch?v=RABhGwofsvg");
+      assert.equal(await page.locator('a[href*="youtube.com"], a[href*="youtu.be"]').count(),0);
+      assert.equal(await page.locator('script[src="atlas-guide-player.js"]').count(),1);
       await page.getByRole("button",{name:"Load the Cobalion video"}).click();
       await page.frameLocator("#video-player iframe").getByText("Deterministic Atlas player test").waitFor();
       assert.equal(embedLoads,1);
@@ -73,7 +74,7 @@ try {
     }
     // Hoopa: no provider request before deliberate play; preserve the exact return route.
     {
-      const embedURL = "https://www.youtube-nocookie.com/embed/HWJm3PRWBzw";
+      const embedURL = "https://www.youtube-nocookie.com/embed/HWJm3PRWBzw?playsinline=1";
       let embedLoads = 0;
       const stubEmbed = async route => {
         embedLoads++;
@@ -94,7 +95,8 @@ try {
         assert.ok(decoded);
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-      assert.equal(await page.getByRole("link",{name:/Open Hoopa on YouTube if the player/}).getAttribute("href"),"https://www.youtube.com/watch?v=HWJm3PRWBzw");
+      assert.equal(await page.locator('a[href*="youtube.com"], a[href*="youtu.be"]').count(),0);
+      assert.equal(await page.locator('script[src="atlas-guide-player.js"]').count(),1);
       await page.getByRole("button",{name:"Load the Hoopa video"}).click();
       await page.frameLocator("#video-player iframe").getByText("Deterministic Atlas player test").waitFor();
       assert.equal(embedLoads,1);

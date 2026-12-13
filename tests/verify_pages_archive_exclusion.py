@@ -107,10 +107,15 @@ outbound = (
 )
 approved_guides = {
     "workspace-v48/dist/cobalion-video-guide.html": (
-        "How to catch Cobalion in Hyperspace", "RABhGwofsvg", "Open on YouTube if the player doesn’t load ↗"),
+        "How to catch Cobalion in Hyperspace", "RABhGwofsvg"),
     "workspace-v48/dist/hoopa-video-guide.html": (
-        "How to beat Hoopa Unbound", "HWJm3PRWBzw", "Open Hoopa on YouTube if the player doesn’t load ↗"),
+        "How to beat Hoopa Unbound", "HWJm3PRWBzw"),
 }
+player_script = '<script src="atlas-guide-player.js" defer></script>'
+player_source = (dist / "workspace-v48/dist/atlas-guide-player.js").read_text(encoding="utf-8")
+assert provider.findall(player_source) == ["youtube-nocookie.com"], "Unexpected player provider"
+assert "'https://www.youtube-nocookie.com/embed/' + id + '?playsinline=1'" in player_source
+assert "frame.allowFullscreen = true;" in player_source
 guide_seen = set()
 seen = set()
 bad = []
@@ -124,21 +129,19 @@ for file in dist.rglob("*.html"):
         content = content.replace(outbound, "", 1)
         seen.add(rel)
     if rel in approved_guides:
-        heading, video_id, fallback_label = approved_guides[rel]
-        embed = f"frame.src = 'https://www.youtube-nocookie.com/embed/{video_id}';"
-        fallback = f'<a href="https://www.youtube.com/watch?v={video_id}">{fallback_label}</a>'
-        assert content.count(embed) == 1 and content.count(fallback) == 1, rel
+        heading, video_id = approved_guides[rel]
+        assert re.findall(r'data-atlas-video-id="([^"]+)"', content) == [video_id], rel
+        assert content.count(player_script) == 1 and '<iframe' not in content.lower(), rel
         assert f"<h1>{heading}</h1>" in content, rel
-        assert "document.createElement('iframe')" in content and '<iframe' not in content.lower(), rel
-        assert "{once:true}" in content and "frame.allowFullscreen = true;" in content, rel
-        content = content.replace(embed, "", 1).replace(fallback, "", 1)
         guide_seen.add(rel)
+    else:
+        assert "atlas-guide-player.js" not in content and "data-atlas-video-id" not in content, rel
     if provider.search(content):
         bad.append(rel)
 assert seen == allowed, seen
 assert guide_seen == set(approved_guides), guide_seen
 assert not bad, "Archived or unapproved media references still served: " + ", ".join(bad)
-print("PASS: seven archive pages unhosted, one approved Zygarde link per permitted guide surface, the approved Cobalion and Hoopa embeds and fallbacks, no other public HTML media references, canonical assets unchanged.")
+print("PASS: seven archive pages unhosted, one approved Zygarde link per permitted guide surface, the two approved guides and shared player, no other public HTML media references, canonical assets unchanged.")
 
 # Main Access: all original JPEGs remain at the documented paths and hashes.
 import json
