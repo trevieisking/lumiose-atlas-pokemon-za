@@ -98,13 +98,17 @@ for rel in excluded:
     assert not (dist / Path(rel).with_suffix(".html")).exists(), rel
 
 provider = re.compile(r"youtube(?:-nocookie)?\.com|youtu\.be|buddyvidz|maestro\.tv|mux\.com|<\s*video\b", re.I)
-# Trevor explicitly approved this one outbound link for Mission 42. Keep the
-# existing ban on archived media, all other provider references, and embeds.
+# Trevor explicitly approved the Mission 42 outbound link and this single
+# Cobalion embed. Keep the guard for all other references, including private Mux.
 allowed = {"workspace-v48/dist/walkthrough.html", "workspace-v48/dist/journey.html", "workspace-v48/dist/boss-guide.html"}
 outbound = (
     '<a href="https://www.youtube.com/watch?v=fuNasrR4ZkQ" target="_blank" rel="noopener noreferrer">'
     'Watch Trev’s Zygarde fight on Buddy Vidz (optional YouTube video)</a>'
 )
+cobalion_page = "workspace-v48/dist/cobalion-video-guide.html"
+cobalion_embed = "frame.src = 'https://www.youtube-nocookie.com/embed/RABhGwofsvg';"
+cobalion_fallback = '<a href="https://www.youtube.com/watch?v=RABhGwofsvg">Open on YouTube if the player doesn’t load ↗</a>'
+cobalion_seen = False
 seen = set()
 bad = []
 for file in dist.rglob("*.html"):
@@ -116,11 +120,19 @@ for file in dist.rglob("*.html"):
         assert anchor in content and content.index(anchor) < content.index(outbound), rel
         content = content.replace(outbound, "", 1)
         seen.add(rel)
+    if rel == cobalion_page:
+        assert content.count(cobalion_embed) == 1 and content.count(cobalion_fallback) == 1, rel
+        assert '<h1>How to catch Cobalion in Hyperspace</h1>' in content, rel
+        assert "document.createElement('iframe')" in content and '<iframe' not in content.lower(), rel
+        assert "{once:true}" in content and "frame.allowFullscreen = true;" in content, rel
+        content = content.replace(cobalion_embed, "", 1).replace(cobalion_fallback, "", 1)
+        cobalion_seen = True
     if provider.search(content):
         bad.append(rel)
 assert seen == allowed, seen
+assert cobalion_seen, cobalion_page
 assert not bad, "Archived or unapproved media references still served: " + ", ".join(bad)
-print("PASS: seven archive pages unhosted, one approved Zygarde link per permitted guide surface, no other public HTML media references, canonical assets unchanged.")
+print("PASS: seven archive pages unhosted, one approved Zygarde link per permitted guide surface, the one approved Cobalion embed and fallback, no other public HTML media references, canonical assets unchanged.")
 
 # Main Access: all original JPEGs remain at the documented paths and hashes.
 import json
