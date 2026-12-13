@@ -328,6 +328,15 @@ Keep the existing guide directory as the public book-style A–Z index. It reads
 **Earlier handoffs:** [Wild Zone pin links](#research-review--wild-zone-map-links-should-open-the-selected-zone) · [Search, Online Rewards and Floette links](#research-review--player-search-online-rewards-and-floette-links).
 
 
+### Check for Zygarde before hunting the two central Zone 20 Alphas
+
+**Checked 13 December 2026, 05:55 UTC · main `5959364bea0ab2bd721a569a62612a5b271732ed` · shipped source and independently reported gameplay; not replayed on our console.**
+
+- **Observed:** [Alpha Fieldbook → Wild Zone 20](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/alphas.html#zone-20) says two random Alphas spawn in the centre on each entry, with no exception. A player who has reached Zygarde’s encounter in Main Mission 42 may find neither roll and keep re-entering for no result.
+- **Expected:** Put this directly above the 67-species list: **If Zygarde is waiting at Prism Tower in Main Mission 42, the two central Alpha slots don’t spawn. Finish the Zygarde encounter before returning to hunt those slots.** This is about the central pair only; it does not change the separate chance Alpha route for Charmander and other ordinary outer spawns. Do not claim the entire mission suppresses the slots from its first objective.
+- **Evidence:** [GameWith’s Japanese Zone 20 field guide](https://gamewith.jp/pokemon-za/524977) and [PokéBros’ Japanese postgame field guide](https://www.pokebros.net/za-end-game-content/) both specify the interval while Zygarde is present; [an independent player report](https://www.reddit.com/r/PokemonLegendsZA/comments/1ovzxdk/ahhhhhhhhhh/) describes encountering the missing rolls with the final fight pending. The Atlas’s own [Zone 19–20 research](docs/qa/AT348_A2_13_ZONES_19_20_CAPTURE_RESEARCH.md) already separates scripted Zygarde from the rotating pool but does not document this temporary interruption.
+- **Acceptance:** On the Fieldbook, a reader sees the exception without opening the roster. If the team can replay eligible saves, compare the central area while Zygarde is waiting and after resolving the encounter and re-entering; leave the existing species pool, outer survey conditions, pins and checklist untouched.
+
 ### Add Season Y’s Rank Y rare balls and Rank S Blazikenite
 
 **Checked 12 December 2026, 22:05 UTC · main `d49a1a63316036ef0e61be4af172e4655d2ebcb9` · checked-in page source and official announcements; no console claim or live browser-navigation test.**
