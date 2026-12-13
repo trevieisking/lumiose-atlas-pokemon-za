@@ -321,6 +321,13 @@ Keep the existing guide directory as the public book-style A–Z index. It reads
 
 ## Sativa scan handoff
 
+### Start Raging Lightning at Hotel Z, not Vert Sector 3
+
+**Checked 14 December 2026, 00:00 UK · main `b90fcdb1c7c9a2b121fcabfdf4507c6051b059db` · checked-in source and recorded gameplay, not a console test.** [Side Mission EX3: Raging Lightning](workspace-v48/dist/side-missions.html#quest-EX3) labels Vert Sector 3 as “Start” and lists giving Ansha the Popping Candy as the final unlock step. Vert Sector 3 is the rooftop trade, not where EX3 starts. [Recorded gameplay at 4:42–7:27](https://www.youtube.com/watch?v=nj2h35xVNHA&t=282s) shows the Hotel Z handoff, the Plasma-Glazed Donut being made, then Emma’s call and EX3 appearing. [Japanese route](https://gamewith.jp/pokemon-za/534515) and [French mission table](https://www.pokebip.com/page/jeux-video/legendes-pokemon-z-a/contenu-additionnel/missions-secondaires) both place the start at Hotel Z.
+
+**Suggested correction and acceptance:** Set “Start: Hotel Z (Ansha)”. End the unlock line with “Give Ansha the Popping Candy and make the Plasma-Glazed Donut.” Keep Vert Sector 3 labelled as the rooftop trade and Gare de Lumiose as the fight entrance after Emma calls. Check that the side-mission card and search result keep these three locations distinct. Leave the existing candy trade, recipes, battle/catch levels, rewards and pins unchanged.
+
+
 **Standing review, started 1 December 2026.** Sativa checks the current Atlas roughly every two hours, rotating through search and links, maps and pickups, missions, Pokémon and Alpha/DLC coverage, and official rewards. New entries go here only when a player-facing gap is verified and still open in the checked revision. No entry means no new actionable finding from that pass.
 
 **For Buddy’s review:** Each entry should give the checked revision and UTC timestamp, the page or data path and exact anchor or query, what happens now, what should happen, source evidence, and a concrete check for the proposed fix. Recheck against current main before acting. Skip duplicates and fixes that have already landed. Keep map coordinates, photo evidence, and saved progress IDs unchanged unless separately verified and authorised. Sativa records findings in this master plan only; Trevor and Buddy decide what goes into the guide.
