@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Lumiose City model workbench</title>
+<style>
+:root{color-scheme:dark;font:1rem system-ui,sans-serif;background:#101f31;color:#eef6ff}
+body{max-width:66rem;margin:auto;padding:1rem}h1{margin:.35rem 0}.kicker{color:#98d9f5;text-transform:uppercase;letter-spacing:.15em}
+canvas{display:block;width:100%;height:clamp(18rem,55vh,38rem);background:#172b40;border-radius:.65rem;touch-action:none}
+.controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}button{color:inherit;background:#254661;padding:.6rem .85rem;border:1px solid #83bed9;border-radius:.45rem;min-height:44px;font:inherit}button:focus-visible{outline:3px solid #ffcf79}
+.evidence-links{background:#172b40;border-left:3px solid #73bbd6;border-radius:.4rem;padding:.65rem .9rem}
+.evidence-links p{margin:.35rem 0}a{color:#a9dff8}
+[aria-pressed=true]{background:#a3dffa;color:#112437}
+</style>
+<p class="kicker">Atlas research build · not a guide</p>
+<h1>Lumiose City model workbench</h1>
+<p>Explore a small city block, a labelled street section and two reference landmarks. The map is the ground reference; model heights are illustrative. Nothing here replaces the guide map.</p>
+<div class="controls" role="group" aria-label="Modelled areas and landmarks">
+<button type="button" data-site="centrico-east-block" aria-pressed="false">Centrico east block</button>
+<button type="button" data-site="rouge-street-north" aria-pressed="false">Rouge Street north</button>
+<button type="button" data-site="prism-plaza" aria-pressed="true">Prism Tower plaza</button>
+<button type="button" data-site="vert-gazebo" aria-pressed="false">Vert Sector 6 gazebo</button>
+</div>
+<div class="controls" role="group" aria-label="Camera">
+<button type="button" data-camera="left" aria-label="Rotate left">↶ Rotate</button>
+<button type="button" data-camera="right" aria-label="Rotate right">Rotate ↷</button>
+<button type="button" data-camera="in">Zoom in</button><button type="button" data-camera="out">Zoom out</button>
+<button type="button" data-camera="tilt" aria-pressed="true">Tilt</button>
+<button type="button" data-camera="reset">Reset view</button>
+</div>
+<canvas aria-label="Work-in-progress city geometry. Choose a landmark above or drag to rotate.">Map and model view. The selected area's written evidence is below.</canvas>
+<p id="evidence" aria-live="polite">Endgame map control only: the base outline does not establish the shape of the standing tower.</p>
+<aside id="block-evidence" class="evidence-links" hidden aria-label="Centrico east block evidence">
+<p><strong>Read the ground:</strong> Jaune Street runs north of the block. Saison-Canalside is the road to the south; the blue water beyond it is Saison Canal. These are orientation labels, not walking directions.</p>
+<p>In-game sources: <a href="../../workspace-v48/dist/assets/atlas/sector-streets/jaune/jaune-sector-1-jaune-street.png">Jaune Street</a> · <a href="../../workspace-v48/dist/assets/atlas/sector-streets/jaune/jaune-sector-2.png">Jaune Sector 2</a> · <a href="../../workspace-v48/dist/assets/atlas/collectibles/wild-zone-20-east-path-exp-candy-l/map-close.webp">Endgame close map</a>.</p>
+<details id="future-sight-evidence"><summary><strong>TM060 Future Sight: upper canalside overlook</strong></summary>
+<p>Further east, beyond the modelled block: from Justice Dojo, follow Saison-Canalside toward Wild Zone 11. Look for the woman standing by the railing and benches on the upper overlook, not the seated man.</p>
+<p><strong>What the photos confirm:</strong> the overlook and gift dialogue. This is a photo-backed destination, not a map pin or a traced 3D route. The exact position and unlock conditions are not confirmed.</p>
+<p><a href="../../workspace-v48/dist/assets/atlas/collectibles/jaune-canalside-future-sight-npc/map-neighbourhood.webp">View area photo</a> · <a href="../../workspace-v48/dist/assets/atlas/collectibles/jaune-canalside-future-sight-npc/npc-reward.webp">View reward photo</a> · <a href="../../workspace-v48/dist/collectible-fieldbook.html#jaune-canalside-future-sight-npc">Open full pickup guide</a>.</p>
+</details>
+</aside>
+<aside id="rouge-evidence" class="evidence-links" hidden aria-label="Rouge Street north evidence">
+<p><strong>Read the ground:</strong> The highlighted map segment runs from North Boulevard to the north edge of Rouge Plaza, west of Dormez Bien Cemetery. It shows street orientation, not an entrance or a route verified in the game. The red cursor is part of the original screenshot, not a new map pin.</p>
+<p>In-game map references: <a href="https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/assets/atlas/sector-context/20261126_142840.jpg">Northern street and cemetery</a> · <a href="https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/assets/atlas/sector-context/20261126_143129.jpg">Street name south of Rouge Plaza</a> · <a href="https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/sector-maps.html#rouge-1">Open the regular Rouge sector maps</a>.</p>
+</aside>
+<p><a href="https://legends.pokemon.com/en-us/story-world/lumiose-city">Official Pokémon city overview</a></p>
+<script type="module">
+import {siteFor,cameraFor,siteFaces,project,projectedFaces,rasterizeFaces} from './scene.mjs';
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),note=document.querySelector('#evidence');
+const blockEvidence=document.querySelector('#block-evidence'),rougeEvidence=document.querySelector('#rouge-evidence');
+const map=new Image(); map.src='../../workspace-v48/dist/maps/lumiose-game-map.jpg';
+const overlay=document.createElement('canvas'),layer=overlay.getContext('2d');let image,depth;
+const siteButtons=[...document.querySelectorAll('[data-site]')];
+const tiltButton=document.querySelector('[data-camera="tilt"]');
+const siteFromUrl=()=>siteFor(new URL(location.href).searchParams.get('site'));
+let active=siteFromUrl(),camera=cameraFor(active),geometry=siteFaces(active),drag=null;
+function syncControls(){
+ canvas.dataset.landmark=active.id;
+ blockEvidence.hidden=active.id!=='centrico-east-block';
+ rougeEvidence.hidden=active.id!=='rouge-street-north';
+ if(note.textContent!==active.note)note.textContent=active.note;
+ tiltButton.setAttribute('aria-pressed',String(Boolean(camera.pitch)));
+ for(const button of siteButtons)button.setAttribute('aria-pressed',String(button.dataset.site===active.id));
+}
+function selectSite(site){
+ active=site; camera=cameraFor(site); geometry=siteFaces(site); drag=null;
+ syncControls();draw();
+}
+function drawReferenceLines(refs,p){
+ if(!refs.length)return;
+ ctx.save();ctx.lineWidth=3;ctx.globalAlpha=.72;ctx.lineJoin='round';ctx.lineCap='round';
+ for(const ref of refs){
+  ctx.strokeStyle=ref.colour;ctx.beginPath();
+  ref.line.forEach(([x,y],i)=>{const [sx,sy]=p([x,y,0]);if(i===0)ctx.moveTo(sx,sy);else ctx.lineTo(sx,sy);});
+  ctx.stroke();
+ }
+ ctx.restore();
+}
+function drawReferenceLabels(refs,p,{width,height}){
+ if(!refs.length||camera.zoom<3)return;
+ ctx.save();ctx.font='600 14px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ const occupied=[];
+ for(const ref of refs){
+  const [x,y]=p([...ref.anchor,0]),w=ctx.measureText(ref.label).width+14;
+  const bounds={left:x-w/2,right:x+w/2,top:y-12,bottom:y+12};
+  if(bounds.left<4||bounds.right>width-4||bounds.top<4||bounds.bottom>height-4||
+   occupied.some(b=>bounds.left<b.right+4&&bounds.right>b.left-4&&bounds.top<b.bottom+4&&bounds.bottom>b.top-4))continue;
+  occupied.push(bounds);
+  ctx.fillStyle='#112b3e';ctx.fillRect(bounds.left,bounds.top,w,24);
+  ctx.fillStyle=ref.colour;ctx.fillText(ref.label,x,y);
+ }
+ ctx.restore();
+}
+function draw(){
+ if(!ctx)return;
+ const {width,height}=canvas.getBoundingClientRect();if(width<1||height<1)return;
+ const size={width,height},dpi=Math.min(window.devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(width*dpi)||canvas.height!==Math.round(height*dpi)){canvas.width=Math.round(width*dpi);canvas.height=Math.round(height*dpi);}
+ const p=xyz=>project(xyz,camera,size);
+ ctx.setTransform(dpi,0,0,dpi,0,0);ctx.clearRect(0,0,width,height);
+ const [ox,oy]=p([0,0,0]),[xx,xy]=p([1,0,0]),[yx,yy]=p([0,1,0]);
+ if(map.complete&&map.naturalWidth){
+  ctx.save();ctx.transform(xx-ox,xy-oy,yx-ox,yy-oy,ox,oy);ctx.globalAlpha=.65;ctx.drawImage(map,0,0,1920,1920);ctx.restore();
+ }
+ const refs=active.references??[];
+ drawReferenceLines(refs,p);
+ // Cap the software-buffer work and reuse its allocations across camera moves.
+ const scale=Math.min(1,1100/Math.max(width,height));
+ const rw=Math.max(1,Math.round(width*scale)),rh=Math.max(1,Math.round(height*scale));
+ if(!image||overlay.width!==rw||overlay.height!==rh){
+  overlay.width=rw;overlay.height=rh;
+  image=layer.createImageData(rw,rh);depth=new Float32Array(rw*rh);
+ }
+ rasterizeFaces(projectedFaces(camera,{width:rw,height:rh},geometry),rw,rh,depth,image.data);
+ layer.putImageData(image,0,0);ctx.drawImage(overlay,0,0,width,height);
+ drawReferenceLabels(refs,p,size);
+}
+map.addEventListener('load',draw);new ResizeObserver(draw).observe(canvas);
+for(const button of siteButtons)button.addEventListener('click',()=>{
+ const site=siteFor(button.dataset.site);
+ if(site!==active){
+  const url=new URL(location.href);url.searchParams.set('site',site.id);history.pushState(null,'',url);
+ }
+ selectSite(site);
+});
+window.addEventListener('popstate',()=>selectSite(siteFromUrl()));
+for(const b of document.querySelectorAll('[data-camera]'))b.addEventListener('click',()=>{
+ switch(b.dataset.camera){
+  case 'left':camera.yaw-=30;break;case 'right':camera.yaw+=30;break;
+  case 'in':camera.zoom=Math.min(22,camera.zoom*1.3);break;case 'out':camera.zoom=Math.max(.9,camera.zoom/1.3);break;
+  case 'tilt':camera.pitch=camera.pitch?0:52;break;
+  case 'reset':selectSite(active);return;
+ }syncControls();draw();
+});
+canvas.addEventListener('pointerdown',e=>{if(drag)return;drag={id:e.pointerId,x:e.clientX};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;camera.yaw+=(e.clientX-drag.x)*.65;drag.x=e.clientX;draw();});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(drag?.id===e.pointerId)drag=null;});
+syncControls();draw();
+</script>
+</html>
