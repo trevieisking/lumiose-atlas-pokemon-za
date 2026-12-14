@@ -1,6 +1,16 @@
 # Pokémon Atlas final completion plan
 
+## Buddy Vidz on-page video guides
+
+**13 December owner direction; recorded 14 December · Buddy · draft only.** Use one reusable on-page player, with a dedicated written route and gameplay pictures where already approved for each verified Buddy Vidz video. Start with Cobalion and Hoopa Unbound in [draft #368](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/368) at `62e6dbd74e5527d31f0606853fdf78676eb56d5e`; later candidates are Zeraora, Rayquaza, Groudon, Kyogre, Darkrai, Heatran and Zygarde after titles/routes are matched. Credit Buddy Vidz. Stream Bandit’s single-video player informed the reusable approach, not a change to Stream Bandit or its group player.
+
+For this trial use the public YouTube embeds only, on Atlas itself. No redirect and no private Mux URLs in the plan or public guide. A loaded player in Buddy’s browser is not evidence of playback past 0:00. Before reusing the template, verify small-phone player dimensions and no horizontal overflow at 320/360 px. Give the owner both guide links only once an approved private HTTPS preview is genuinely available; have him try playback past 0:00 in his Chrome without leaving Atlas. Keep the existing live URL, Read Aloud, saved progress and previous release untouched until acceptance. Track the owner’s OpenAI playback report separately; do not claim a response or block the private Chrome test on it.
+
+**Separate deferred reviews (19:30–19:34 UK):** [Video one](https://youtu.be/eLnn8nAqI6U) and [video two](https://youtu.be/NkfdHhkjAzU) are held until after Chatternet launches and the owner supplies any needed Mux links. Do not conflate those reviews with the two-page playback trial. No additional images saved in this plan reconciliation.
+
 ## Buddy and Sativa coordinated checks
+
+**Current cadence (13 December, 18:28 UK):** every 10 minutes for the existing shared rotation; this supersedes the original 20-minute instruction below. Check the [shared handoff](https://github.com/trevieisking/stream-bandit/blob/docs/stream-bandit-creator-sites-roadmap/docs/CHATTERFRIENDS-AUDIT-ROTATION-AND-LANDING.md#buddy-and-sativa-coordinated-checks) for current priorities, avoid duplicate work, and keep one editor and one independent reviewer on a pinned change. No deadline to ship. For routine work, send a direct click-test link only once a verified change is online (13 December, 23:39 UK); log other outcomes quietly. This note does not change anyone’s schedule or release gates.
 
 13 December 2026, 13:42 UK (UTC), owner decision; Buddy initial handoff. Every 20 minutes Buddy checks Chatternet, Stream Bandit / Web Builder, Lumiose Atlas and Code Labs. The previous 30-minute cadence is superseded for these lanes. Use the [shared work and review index](https://github.com/trevieisking/stream-bandit/blob/docs/stream-bandit-creator-sites-roadmap/docs/CHATTERFRIENDS-AUDIT-ROTATION-AND-LANDING.md#buddy-and-sativa-coordinated-checks) before picking work. This is a note for Sativa in the plans, not a change to Sativa's own schedule.
 
