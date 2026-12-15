@@ -344,6 +344,15 @@ Keep the existing guide directory as the public book-style A–Z index. It reads
 - **Evidence:** [GameWith’s Japanese Zone 20 field guide](https://gamewith.jp/pokemon-za/524977) and [PokéBros’ Japanese postgame field guide](https://www.pokebros.net/za-end-game-content/) both specify the interval while Zygarde is present; [an independent player report](https://www.reddit.com/r/PokemonLegendsZA/comments/1ovzxdk/ahhhhhhhhhh/) describes encountering the missing rolls with the final fight pending. The Atlas’s own [Zone 19–20 research](docs/qa/AT348_A2_13_ZONES_19_20_CAPTURE_RESEARCH.md) already separates scripted Zygarde from the rotating pool but does not document this temporary interruption.
 - **Acceptance:** On the Fieldbook, a reader sees the exception without opening the roster. If the team can replay eligible saves, compare the central area while Zygarde is waiting and after resolving the encounter and re-entering; leave the existing species pool, outer survey conditions, pins and checklist untouched.
 
+### Allow for the central Alpha respawn in Wild Zone 20
+
+**Checked 15 December 2026, 20:00 UK · checked-in main Fieldbook blob `f50557d4fcfe09f8cba80b8e9448b99d394fe89a` · source comparison, not a new console or live-site test.**
+
+- **Observed:** [Alpha Fieldbook → Wild Zone 20](https://trevieisking.github.io/lumiose-atlas-pokemon-za/workspace-v48/dist/alphas.html#zone-20) says the two central Alphas spawn each time you enter. It does not distinguish rerolling untouched Pokémon from returning to a slot just cleared by catching or knocking out an Alpha.
+- **Expected:** Beside the existing Zygarde note, say a cleared central slot can take about five minutes to come back rather than immediately resetting on re-entry. This is an estimate for ordinary play, not a guarantee or a rule for outer spawns, Charmander or scripted encounters. [GameWith’s Japanese guide](https://gamewith.jp/pokemon-za/524977) also reports that the map and menu pause the timer; that detail is single-source and should be confirmed before presenting it as settled.
+- **Evidence:** GameWith distinguishes catching or knocking out a central Alpha from re-entry. [Recorded English gameplay at 23:12](https://www.youtube.com/watch?v=CmIJWVwCFVw&t=1392s) documents a roughly five-minute knockout cycle; its other setup is reported separately.
+- **Acceptance:** A player can see the cooldown without expanding the roster. If testing on an eligible save, time an ordinary catch or knockout separately from untouched re-entry; test the map pause separately before adding it. Leave the 67-species roster and outer routes unchanged.
+
 ### Show which Pokémon and Mega Stones are legal in Season Y
 
 **13 December 2026, 16:00 UTC · main `da17a39f9294c3603da9589c6490c3c4035167d1` · checked-in page and official notices; no in-game team entry or live browser test.**
