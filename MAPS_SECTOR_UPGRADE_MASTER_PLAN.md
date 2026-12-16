@@ -321,6 +321,14 @@ Keep the existing guide directory as the public book-style A–Z index. It reads
 
 ## Sativa scan handoff
 
+### If Steadfast as Steel is missing, speak to Mable first
+
+**Checked 16 December 2026, 18:00 UK · main `c6ff5b8316d740faf2254c647b584cb68faed5ec` · source and published guides, not a fresh-save test.** [Side Mission 101](workspace-v48/dist/side-missions.html#quest-101) currently says “Begin Main Mission 35” and gives Bleu Street, which is the correct mission and street but leaves no fallback if the marker has not appeared yet.
+
+Add a fallback without changing the rewards or map pin: **If the marker is missing, speak to Mable about Grisham at the Pokémon Research Lab during Main Mission 35, then check Bleu Street southwest of Wild Zone 16 for the Rust Syndicate grunt.** Japanese [GameWith’s #101 guide](https://gamewith.jp/pokemon-za/525590) (硬派を貫くはがねタイプ) explicitly names the Mable conversation and the southwest landmark; the French [Pokébip mission list](https://www.pokebip.com/page/jeux-video/legendes-pokemon-z-a/missions-secondaires) (#101, Les Pokémon Acier, c’est des durs) independently names Myosotis (Mable) and Avenue Cyan (Bleu Street). English [recorded playthrough](https://www.youtube.com/watch?v=Iq6i6ZfT5uM) confirms the mission number and grunt encounter during Main Mission 35; it is not a before/after proof of the unlock. Some English and Japanese listings summarise the unlock as simply starting Main Mission 35.
+
+**Acceptance:** On a save just starting Main Mission 35, check the #101 marker before and after the conversation; if it appears earlier, retain the conversation as a troubleshooting fallback, not a hard gate. Check that the #101 guide still points to the existing Bleu Street encounter and keeps `₽3,000, Metal Coat ×1, Exp. Candy M ×2` as mission rewards. No new map pin or published guide edit.
+
 ### Start Raging Lightning at Hotel Z, not Vert Sector 3
 
 **Checked 14 December 2026, 00:00 UK · main `b90fcdb1c7c9a2b121fcabfdf4507c6051b059db` · checked-in source and recorded gameplay, not a console test.** [Side Mission EX3: Raging Lightning](workspace-v48/dist/side-missions.html#quest-EX3) labels Vert Sector 3 as “Start” and lists giving Ansha the Popping Candy as the final unlock step. Vert Sector 3 is the rooftop trade, not where EX3 starts. [Recorded gameplay at 4:42–7:27](https://www.youtube.com/watch?v=nj2h35xVNHA&t=282s) shows the Hotel Z handoff, the Plasma-Glazed Donut being made, then Emma’s call and EX3 appearing. [Japanese route](https://gamewith.jp/pokemon-za/534515) and [French mission table](https://www.pokebip.com/page/jeux-video/legendes-pokemon-z-a/contenu-additionnel/missions-secondaires) both place the start at Hotel Z.
