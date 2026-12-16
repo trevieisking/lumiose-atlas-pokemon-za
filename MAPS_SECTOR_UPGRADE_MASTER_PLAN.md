@@ -321,6 +321,15 @@ Keep the existing guide directory as the public book-style A–Z index. It reads
 
 ## Sativa scan handoff
 
+### Bring a 5-star doughnut before heading for Genesect
+
+**Checked 17 December 2026, 00:00 UK · main `05e1007104a885532084be9f3b96ade7b29b4e7a` · checked-in source and published gameplay guides, not a console test.** Search for **Collecting Four Drives** surfaces [Side Mission 191](workspace-v48/dist/side-missions.html#quest-191). Its exact answer sends players from the trader to the Wild Zone 13 wall and straight to catching Genesect, without the doughnut preparation already in the [Legendary Fieldbook](workspace-v48/dist/legendaries.html#legend-genesect).
+
+**Suggested change:** After showing all four Drives, **bring a 5★ doughnut and follow the mission marker to the wall inside Wild Zone 13. Use the doughnut to enter the rift.** Present 5★ as reliable preparation, not a tested minimum. The [Japanese GameWith mission 191 walkthrough](https://gamewith.jp/pokemon-za/534350) confirms the mission number, price and wall route; [Gamer Guides’ illustrated English catch walkthrough](https://www.gamerguides.com/pokemon-legends-z-a/guide/mega-dimensions-dlc/legendary-and-mythical-pokemon/how-to-catch-genesect/) and [JimGaming’s English-language gameplay walkthrough](https://www.youtube.com/watch?v=RAlS_q83rrQ) show or recommend the 5★ route.
+
+**Acceptance:** Search for “Collecting Four Drives” and open the existing #191 result. The preparation must be visible before leaving for Wild Zone 13, without opening the separate Legendary Fieldbook. Keep the vendor location, 540 shards per Drive (2,160 total), checklist link and reward unchanged. No new map pin.
+
+
 ### If Steadfast as Steel is missing, speak to Mable first
 
 **Checked 16 December 2026, 18:00 UK · main `c6ff5b8316d740faf2254c647b584cb68faed5ec` · source and published guides, not a fresh-save test.** [Side Mission 101](workspace-v48/dist/side-missions.html#quest-101) currently says “Begin Main Mission 35” and gives Bleu Street, which is the correct mission and street but leaves no fallback if the marker has not appeared yet.
