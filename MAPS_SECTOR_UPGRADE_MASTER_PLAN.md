@@ -321,6 +321,15 @@ Keep the existing guide directory as the public book-style A–Z index. It reads
 
 ## Sativa scan handoff
 
+### Time the Marshadow encounter with the sunset prompt
+
+**Checked 17 December 2026, 04:00 UK · main `9078bc046e9ee21c405b0f3d3d343af8b2797dba` · source, screenshots and recorded gameplay, not a console test.** [Side Mission 192](workspace-v48/dist/side-missions.html#quest-192) and its [Journey answer](workspace-v48/dist/journey.html#hyper-14) say to go in the evening, but don’t tell players that the window opens near the start of sunset, before full night. The [Marshadow card](workspace-v48/dist/legendaries.html#legend-marshadow) already names the Investigate action and Centrico Pokémon Center.
+
+**Suggested addition:** Get to the Rouge Sector 1 court near Centrico Pokémon Center before sunset. As the sun starts going down, watch the centre of the Poké Ball marking and choose **Investigate** when the tip of Prism Tower’s shadow reaches it. If it’s already fully dark and nothing happens, return during daylight and wait for the next sunset. [Japanese Mission 192 screenshots](https://gamewith.jp/pokemon-za/534592) show the sunset notice and the shadow at the centre; [English gameplay at 1:35:20](https://www.youtube.com/watch?v=MXu_SnEJGhQ&t=5720s) shows the fight starting at sunset. Treat the shadow and prompt as the checks rather than promising a fixed real-time wait.
+
+**Acceptance:** With #192 active, confirm a player arriving before sunset can identify the exact centre and start the Lv. 80 encounter without waiting until full night. Keep the quest start, rewards and checklist link unchanged. No new map marker or doughnut requirement.
+
+
 ### Bring a 5-star doughnut before heading for Genesect
 
 **Checked 17 December 2026, 00:00 UK · main `05e1007104a885532084be9f3b96ade7b29b4e7a` · checked-in source and published gameplay guides, not a console test.** Search for **Collecting Four Drives** surfaces [Side Mission 191](workspace-v48/dist/side-missions.html#quest-191). Its exact answer sends players from the trader to the Wild Zone 13 wall and straight to catching Genesect, without the doughnut preparation already in the [Legendary Fieldbook](workspace-v48/dist/legendaries.html#legend-genesect).
