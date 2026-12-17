@@ -321,6 +321,15 @@ Keep the existing guide directory as the public book-style A–Z index. It reads
 
 ## Sativa scan handoff
 
+### Catch the other two Kanto starters after Mable’s choice
+
+**Checked 17 December 2026, 14:00 UK · main `5d96f0cf31a52f37e1e665a6bf0a165d9ff7ddd8` · checked-in guide text, the existing Atlas encounter roster, and published gameplay references; not a fresh console test.** [Side Mission 22: A Call from Mable](workspace-v48/dist/side-missions.html#quest-22), its [Journey checkpoint](workspace-v48/dist/journey.html#mission-8) and the [detailed Mission 8 card](workspace-v48/dist/walkthrough.html#mission-8) describe the one-starter choice but don’t tell players what happens to the other two. The [Wild Zone 20 map](workspace-v48/dist/maps.html#zone-20) already lists Bulbasaur, Charmander and Squirtle.
+
+**Suggested addition:** “Mable gives you one starter now. You can catch the other two in [Wild Zone 20](maps.html#zone-20) after finishing the main story. You don’t need to restart or trade.” Keep the same line beside the choice in the mission and both Mission 8 references. No change to the unlock, rewards, checklist, encounter pins or current map roster.
+
+**Evidence and acceptance:** [GAME Watch’s Japanese mission guide](https://game.watch.impress.co.jp/docs/news/2056441.html) explicitly separates the one-time lab choice from the later Wild Zone 20 catches; [English Wild Zone 20 gameplay guide, chapter at 00:40](https://www.youtube.com/watch?v=CmIJWVwCFVw&t=40s), and [French Poképédia’s base-game roster](https://www.pokepedia.fr/Zone_sauvage_n%C2%B0_20) corroborate the three species. From Side Mission 22 and the two Mission 8 references, a player should be able to see that the choice does not lock the others out and follow the link to the existing Zone 20 section. Verify the wording on phone and desktop; no new map pin needed.
+
+
 ### Time the Marshadow encounter with the sunset prompt
 
 **Checked 17 December 2026, 04:00 UK · main `9078bc046e9ee21c405b0f3d3d343af8b2797dba` · source, screenshots and recorded gameplay, not a console test.** [Side Mission 192](workspace-v48/dist/side-missions.html#quest-192) and its [Journey answer](workspace-v48/dist/journey.html#hyper-14) say to go in the evening, but don’t tell players that the window opens near the start of sunset, before full night. The [Marshadow card](workspace-v48/dist/legendaries.html#legend-marshadow) already names the Investigate action and Centrico Pokémon Center.
