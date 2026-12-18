@@ -321,6 +321,14 @@ Keep the existing guide directory as the public book-style A–Z index. It reads
 
 ## Sativa scan handoff
 
+### Finish Dreams of Meltan after receiving Melmetal
+
+**Checked 18 December 2026, 20:00 UK · main `3ba6e6cb3a8380c6f711a4c6688600175a51b438` · Mega Dimension DLC · source and independent walkthrough comparison, not a fresh console test.** The [Side Mission 193 exact solution](workspace-v48/dist/side-missions.html#quest-193) and its [Journey answer](workspace-v48/dist/journey.html#hyper-14) stop at the separate Lv. 80 Melmetal gift. That explains how to get both Pokémon, but omits the return to the requester that closes the mission and pays the listed reward.
+
+**Suggested addition:** “Once you’ve received Melmetal, leave Hyperspace and return to the requester outside the Bank of Kalos in Rouge Sector 1 to finish the mission and get ₽5,000 and 5 Exp. Candy XL.” Keep the separate Lv. 70 Meltan catch and Lv. 80 Melmetal gift as written. Don’t imply the gift itself completes the quest or specify whether the return conversation starts automatically without checking on console.
+
+**Evidence and acceptance:** [Japanese Pokémon Kingdom walkthrough](https://pente.koro-pokemon.com/legendsz-a-dlc/side-mission-193.shtml) explicitly says to return to Lumiose and report to the requester; [Spanish Pokéxperto mission walkthrough](https://www.pokexperto.net/index2.php?mision=193&seccion=switch/leyendas_za/mision_secundaria) records the requester’s thanks and rewards after returning. [English Serebii encounter walkthrough](https://www.serebii.net/legendsz-a/sidemissions/dreamsofmeltan.shtml) independently identifies leaving the distortion after the gift. On an unfinished Mission 193, follow the guide through the return and confirm the mission-complete notice and both rewards; mirror the final instruction in the two Atlas surfaces. No map pin or encounter changes.
+
 ### Catch the other two Kanto starters after Mable’s choice
 
 **Checked 17 December 2026, 14:00 UK · main `5d96f0cf31a52f37e1e665a6bf0a165d9ff7ddd8` · checked-in guide text, the existing Atlas encounter roster, and published gameplay references; not a fresh console test.** [Side Mission 22: A Call from Mable](workspace-v48/dist/side-missions.html#quest-22), its [Journey checkpoint](workspace-v48/dist/journey.html#mission-8) and the [detailed Mission 8 card](workspace-v48/dist/walkthrough.html#mission-8) describe the one-starter choice but don’t tell players what happens to the other two. The [Wild Zone 20 map](workspace-v48/dist/maps.html#zone-20) already lists Bulbasaur, Charmander and Squirtle.
