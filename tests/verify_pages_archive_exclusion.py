@@ -98,13 +98,25 @@ for rel in excluded:
     assert not (dist / Path(rel).with_suffix(".html")).exists(), rel
 
 provider = re.compile(r"youtube(?:-nocookie)?\.com|youtu\.be|buddyvidz|maestro\.tv|mux\.com|<\s*video\b", re.I)
-# Trevor explicitly approved this one outbound link for Mission 42. Keep the
-# existing ban on archived media, all other provider references, and embeds.
+# Trevor explicitly approved the Mission 42 outbound link and these two
+# named in-page guides. Keep the guard for all other references, including private Mux.
 allowed = {"workspace-v48/dist/walkthrough.html", "workspace-v48/dist/journey.html", "workspace-v48/dist/boss-guide.html"}
 outbound = (
     '<a href="https://www.youtube.com/watch?v=fuNasrR4ZkQ" target="_blank" rel="noopener noreferrer">'
     'Watch Trev’s Zygarde fight on Buddy Vidz (optional YouTube video)</a>'
 )
+approved_guides = {
+    "workspace-v48/dist/cobalion-video-guide.html": (
+        "How to catch Cobalion in Hyperspace", "RABhGwofsvg"),
+    "workspace-v48/dist/hoopa-video-guide.html": (
+        "How to beat Hoopa Unbound", "HWJm3PRWBzw"),
+}
+player_script = '<script src="atlas-guide-player.js" defer></script>'
+player_source = (dist / "workspace-v48/dist/atlas-guide-player.js").read_text(encoding="utf-8")
+assert provider.findall(player_source) == ["youtube-nocookie.com"], "Unexpected player provider"
+assert "'https://www.youtube-nocookie.com/embed/' + id + '?playsinline=1'" in player_source
+assert "frame.allowFullscreen = true;" in player_source
+guide_seen = set()
 seen = set()
 bad = []
 for file in dist.rglob("*.html"):
@@ -116,11 +128,20 @@ for file in dist.rglob("*.html"):
         assert anchor in content and content.index(anchor) < content.index(outbound), rel
         content = content.replace(outbound, "", 1)
         seen.add(rel)
+    if rel in approved_guides:
+        heading, video_id = approved_guides[rel]
+        assert re.findall(r'data-atlas-video-id="([^"]+)"', content) == [video_id], rel
+        assert content.count(player_script) == 1 and '<iframe' not in content.lower(), rel
+        assert f"<h1>{heading}</h1>" in content, rel
+        guide_seen.add(rel)
+    else:
+        assert "atlas-guide-player.js" not in content and "data-atlas-video-id" not in content, rel
     if provider.search(content):
         bad.append(rel)
 assert seen == allowed, seen
+assert guide_seen == set(approved_guides), guide_seen
 assert not bad, "Archived or unapproved media references still served: " + ", ".join(bad)
-print("PASS: seven archive pages unhosted, one approved Zygarde link per permitted guide surface, no other public HTML media references, canonical assets unchanged.")
+print("PASS: seven archive pages unhosted, one approved Zygarde link per permitted guide surface, the two approved guides and shared player, no other public HTML media references, canonical assets unchanged.")
 
 # Main Access: all original JPEGs remain at the documented paths and hashes.
 import json
