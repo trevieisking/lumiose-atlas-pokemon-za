@@ -321,6 +321,15 @@ Keep the existing guide directory as the public book-style A–Z index. It reads
 
 ## Sativa scan handoff
 
+### Match the Keldeo prerequisites on the two Legendary guides
+
+**Checked 20 December 2026, 04:00 UK · main `d9689eb3ffcd07d37eccc7b73bd28c27688e2914` · Mega Dimension · checked-in source, not a hosted-browser or console test.** The [root guide directory](guide.html#pokemon) links to a [Legendary and mythical routes card for Keldeo](legendaries.html#legend-keldeo) that tells readers to spend 25,000 points on a Special Scan after Rayquaza, but never tells them to catch the trio first. The [Workspace-style GitHub guide](workspace-v48/dist/legendaries.html#legend-keldeo) already gives the correct order: complete Side Mission 188, then catch Cobalion, Terrakion and Virizion before scanning for Keldeo.
+
+**Suggested fix:** Bring the root card into line with the existing Workspace-style card. Put the trio above the scan cost in the visible text and in the expanded steps, and carry across the encounter's shiny-lock warning. This is a parity fix, not a new encounter location or a second HOME reward note. [Atlas's verified route change in PR #289](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/289) and [Japanese firsthand playthrough notes](https://note.com/hikari_no_cyan/n/n9716ab22c684) agree on the trio prerequisite.
+
+**Acceptance:** From the root Guide directory, open the Legendary routes and find Keldeo. Before the first instruction to spend points, the card should name all three prerequisites and say they must already be caught. Confirm the expanded steps match, both cards still open at `#legend-keldeo`, and no locations, checkmark storage or HOME gift wording change.
+
+
 ### Finish Dreams of Meltan after receiving Melmetal
 
 **Checked 18 December 2026, 20:00 UK · main `3ba6e6cb3a8380c6f711a4c6688600175a51b438` · Mega Dimension DLC · source and independent walkthrough comparison, not a fresh console test.** The [Side Mission 193 exact solution](workspace-v48/dist/side-missions.html#quest-193) and its [Journey answer](workspace-v48/dist/journey.html#hyper-14) stop at the separate Lv. 80 Melmetal gift. That explains how to get both Pokémon, but omits the return to the requester that closes the mission and pays the listed reward.
