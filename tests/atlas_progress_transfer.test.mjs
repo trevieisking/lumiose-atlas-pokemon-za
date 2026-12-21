@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import ids from '../atlas-progress-ids.mjs';
-import {makeBackup,mergeBackup,readBackup,MAX_BACKUP_BYTES} from '../atlas-progress-transfer.mjs';
+import {makeBackup,mergeBackup,readBackup,MAX_BACKUP_BYTES,transferPageEdition} from '../atlas-progress-transfer.mjs';
 const PROGRESS = 'lumiose-atlas-reconstruction-v1';
 const HOME = 'lumiose-atlas-gh-pages-home-register-v1';
 const MABLE = 'lumiose-atlas-gh-pages-mable-claims-v1';
@@ -70,4 +70,24 @@ test('preserves corrupt existing storage and rolls back a simulated second write
   s.setItem=(key,value)=>{if(key===HOME)throw new Error('blocked');original(key,value);};
   assert.throws(()=>mergeBackup(s,source),/prior progress was not changed/);
   assert.deepEqual(get(s,PROGRESS),{check:{'8':true}});
+});
+
+test('same-origin copies keep different missions and pickups; HOME alone does not prove the destination',()=>{
+  const s=store({[W[0]]:[42],[W[3]]:['1-0'],[PROGRESS]:{check:{'1':true},pickup:{'1-1':true}},[HOME]:{'1':true}});
+  const work=makeBackup(s,'workspace').progress, root=makeBackup(s,'github').progress;
+  assert.deepEqual([work.check,work.pickup,work.home],[['42'],['1-0'],['1']]);
+  assert.deepEqual([root.check,root.pickup,root.home],[['1'],['1-1'],['1']]);
+  const file=serialized(s,'workspace');
+  assert.equal(mergeBackup(s,file),2);
+  assert.deepEqual(makeBackup(s,'workspace').progress,work);
+  assert.deepEqual(makeBackup(s,'github').progress.check,['1','42']);
+  assert.deepEqual(new Set(makeBackup(s,'github').progress.pickup),new Set(['1-0','1-1']));
+  assert.equal(mergeBackup(s,file),0);
+});
+
+test('root import is blocked if the root tool is copied to the Workspace-style route',()=>{
+  assert.equal(transferPageEdition('github','/lumiose-atlas-pokemon-za/progress-transfer.html'),'github');
+  assert.equal(transferPageEdition('github','/lumiose-atlas-pokemon-za/workspace-v48/dist/progress-transfer.html'),null);
+  assert.equal(transferPageEdition('workspace','/lumiose-atlas-pokemon-za/workspace-v48/dist/progress-transfer.html'),'workspace');
+  assert.equal(transferPageEdition('unrecognised','/progress-transfer.html'),null);
 });

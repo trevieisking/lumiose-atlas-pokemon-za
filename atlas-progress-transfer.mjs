@@ -95,13 +95,24 @@ export function mergeBackup(storage, text) {
   return additions;
 }
 
+// The two GitHub Pages paths share storage but not all progress keys.
+export function transferPageEdition(declared, pathname) {
+  const isWorkspaceCopy = /(?:^|\/)workspace-v48\/dist(?:\/|$)/i.test(pathname);
+  if (isWorkspaceCopy && declared !== 'workspace') return null;
+  return ['github', 'workspace'].includes(declared) ? declared : null;
+}
+
 if (typeof document !== 'undefined') {
-  const edition = document.body.dataset.edition;
+  const edition = transferPageEdition(document.body.dataset.edition, location.pathname);
   const output = document.querySelector('#progress-status');
   const file = document.querySelector('#progress-file');
   const apply = document.querySelector('#progress-apply');
   let pending = null, request = 0;
-  document.querySelector('#progress-export').addEventListener('click', () => {
+  const exportButton = document.querySelector('#progress-export');
+  if (edition === null) {
+    exportButton.disabled = true;
+    output.textContent = 'This transfer page does not match this guide. No progress was changed.';
+  } else exportButton.addEventListener('click', () => {
     try {
       const backup = makeBackup(localStorage, edition);
       const count = Object.values(backup.progress).reduce((total, group) => total + group.length, 0);
@@ -136,7 +147,7 @@ if (typeof document !== 'undefined') {
       try {
         const count = mergeBackup(localStorage, pending);
         pending = null; apply.disabled = true; file.value = '';
-        output.textContent = count ? 'Added ' + count + ' checkmarks. Reopen any guide tabs to see them.' :
+        output.textContent = count ? 'Added ' + count + ' checkmarks in the root GitHub guide. Reopen that guide to see them.' :
           'No new checkmarks to add. Your existing progress was kept.';
       } catch (error) { output.textContent = error.message; }
     });
