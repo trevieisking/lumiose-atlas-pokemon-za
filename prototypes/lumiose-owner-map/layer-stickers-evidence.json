@@ -1,0 +1,161 @@
+{
+  "status": "private-quality draft only; no production pins",
+  "basemap": {
+    "path": "owner-full-city-day-1000037543.jpg",
+    "width": 1778,
+    "height": 2048,
+    "owner_confirmed": true
+  },
+  "layers": [
+    {
+      "id": "wz3",
+      "type": "zone",
+      "name": "Wild Zone 3 · Rouge Plaza",
+      "shape": "<ellipse cx=\"868\" cy=\"601\" rx=\"80\" ry=\"79\"/>",
+      "label": [
+        868,
+        605,
+        "3"
+      ],
+      "href": "../../workspace-v48/dist/maps.html#zone-3",
+      "proof": "../../workspace-v48/dist/assets/atlas/wild-zones/wild-zone-03-closeup.png",
+      "note": "Circular plaza outline checked against the labelled in-game close-up."
+    },
+    {
+      "id": "wz4",
+      "type": "zone",
+      "name": "Wild Zone 4 · Dormez Bien Cemetery",
+      "shape": "<path d=\"M892 305L1098 301L1100 424L891 427Z\"/>",
+      "label": [
+        996,
+        374,
+        "4"
+      ],
+      "href": "../../workspace-v48/dist/maps.html#zone-4",
+      "proof": "../../workspace-v48/dist/assets/atlas/wild-zones/wild-zone-04-overview.png",
+      "note": "The four edges of the walled cemetery match the labelled Wild Zone photo."
+    },
+    {
+      "id": "wz20",
+      "type": "zone",
+      "name": "Wild Zone 20 · Centrico Plaza",
+      "shape": "<ellipse cx=\"870\" cy=\"996\" rx=\"118\" ry=\"118\"/>",
+      "label": [
+        870,
+        1004,
+        "20"
+      ],
+      "href": "../../workspace-v48/dist/maps.html#zone-20",
+      "proof": "../../workspace-v48/dist/assets/atlas/wild-zones/wild-zone-20-closeup.png",
+      "note": "The round plaza and the distinct square building outline are visible in both photos."
+    },
+    {
+      "id": "tower",
+      "type": "building",
+      "name": "Prism Tower · building footprint",
+      "shape": "<path d=\"M816 928H924L939 943V964L928 974V1026L939 1038V1054L926 1067H816L803 1054V1038L814 1026V977L803 965V945Z\"/>",
+      "label": [
+        870,
+        1050,
+        "Tower"
+      ],
+      "href": "../../workspace-v48/dist/maps.html#zone-20",
+      "proof": "../../workspace-v48/dist/assets/atlas/wild-zones/wild-zone-20-closeup.png",
+      "note": "An approximate outline of the visible building shape. Not a roof edge survey, access point, bridge or walkable connection."
+    },
+    {
+      "id": "looker",
+      "type": "lift",
+      "name": "Holovator near Looker Bureau and Sushi High Roller",
+      "shape": "<rect x=\"814.5\" y=\"464.5\" width=\"40\" height=\"36\" rx=\"9\"/>",
+      "label": [
+        834.5,
+        482.5,
+        "H"
+      ],
+      "href": "../../workspace-v48/dist/sector-maps.html#rouge-5",
+      "proof": "../../workspace-v48/dist/assets/atlas/holovators/rouge5-looker-sushi-high-roller/holovator-rouge5-looker-sushi-high-roller-close-up-map.jpg",
+      "note": "Owner photo shows the player standing across the narrow street from Sushi High Roller, just south of the cemetery. The small H is a reference symbol for the photographed approach, not an exact device or rooftop exit.",
+      "approachBounds": {
+        "x": 801,
+        "y": 452,
+        "width": 67,
+        "height": 61,
+        "meaning": "Unchanged approximate source area; displayed sticker is independently sized."
+      }
+    }
+  ],
+  "methods": {
+    "wild_zones": "Visual traces on owner capture cross-checked against original photos; not survey geometry.",
+    "building": "Visible Prism Tower map footprint only; no rooftop paths inferred.",
+    "holovator": "Owner photographed standing location cross-checked against north end of Rouge Plaza, cemetery and east shop block. Transferred from approximate existing Atlas search area; coarse box, not exact device or destination.",
+    "next": "Only add another sticker when the same landmark can be identified on the clear base and at least one corresponding close-up. Roof connections require traversal evidence.",
+    "roof_routes": "Cards distinguish permanent bridges from deployable web crossings and multilevel scaffolds. Badge areas from owner neighbourhood landmarks; no routes drawn until both ends, levels and direction are checked."
+  },
+  "roofRoutes": [
+    {
+      "key": "r1",
+      "label": "R1",
+      "name": "Flip Turn rooftop garden · Estival Avenue",
+      "xy": [
+        372,
+        1101
+      ],
+      "kind": "fixed bridge",
+      "witness": "Player-described route with matching owner photos",
+      "steps": [
+        "Take the Holovator to the raised level.",
+        "Climb the ladder.",
+        "Cross the bridge to the planted rooftop."
+      ],
+      "anchor": "Triangular block immediately west of Magenta Sector 3, east of Wild Zone 9; sticker is a neighbourhood reference.",
+      "id": "magenta-3-flip-turn-rooftop",
+      "photo": "assets/atlas/collectibles/magenta-3-flip-turn-rooftop/map-neighbourhood.webp",
+      "hold": "Do not connect the nearby blue roof or its separate pickup. Bridge endpoints and reverse route are not yet aligned.",
+      "geometry": "area badge only",
+      "traversalLine": null,
+      "reverseTraversal": null
+    },
+    {
+      "key": "r2",
+      "label": "R2",
+      "name": "Café Ultimo · Wild Zone 15",
+      "xy": [
+        1426,
+        434
+      ],
+      "kind": "deployable web crossing",
+      "witness": "Owner rooftop and in-game map photos plus documented route",
+      "steps": [
+        "Use the Hibernal Avenue lift unlocked by Side Mission 80.",
+        "If the roof web is bunched up, hit its centre with a damaging ranged move.",
+        "Cross the web to the upper Wild Zone 15 gate and Café Ultimo roof."
+      ],
+      "anchor": "Northeast edge, along Hibernal Avenue near Café Ultimo; sticker is a neighbourhood reference.",
+      "id": "wz15-cafe-ultimo-rooftop-earth-power",
+      "photo": "assets/atlas/collectibles/wz15-cafe-ultimo-rooftop-earth-power/approach.jpg",
+      "hold": "Do not draw this as a permanent bridge. Exact web endpoints and reverse route not yet aligned.",
+      "geometry": "area badge only",
+      "traversalLine": null,
+      "reverseTraversal": null
+    },
+    {
+      "key": "hotel",
+      "label": "Research",
+      "name": "Northwest of Hotel Z",
+      "xy": null,
+      "kind": "scaffold span and lower deck",
+      "witness": "Owner photos show the span above the lower platform",
+      "steps": [
+        "Keep the connecting span and lower Nest Ball platform on different levels."
+      ],
+      "anchor": "Grassy pocket northwest of Hotel Z, Vert Sectors 8–9.",
+      "id": "hotel-z-northwest-scaffold-hidden-nest-ball",
+      "photo": "assets/atlas/collectibles/hotel-z-northwest-scaffold-hidden-nest-ball/lower-platform-pickup-beam.jpg",
+      "hold": "Through-route between the far rooftops and both bridge endpoints unverified; no map badge or line.",
+      "geometry": "no map placement",
+      "traversalLine": null,
+      "reverseTraversal": null
+    }
+  ]
+}
