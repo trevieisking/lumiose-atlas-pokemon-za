@@ -81,7 +81,7 @@ export const missionNotes={
   6:['Yvon uses two Fairy Pokémon, Spritzee and Swirlix, followed by Vivillon. Poison or Steel helps against the first two; Rock is especially strong against Bug/Flying Vivillon.'],
   7:['Xavi uses Venipede, Roselia, Kadabra and Furfrou. Fire covers the first two, Dark helps against Kadabra and Fighting helps against Furfrou; protect the Fighting Pokémon from Kadabra.'],
   8:['Rintaro brings Simisage, Simipour and Simisear: rotate Fire, Electric or Grass, and Water answers respectively. After the Rank V opponent is set, Mable’s request can award a Kanto starter once you have registered 30 Pokémon.'],
-  9:['Watch Absol’s expanding Dark Pulse and move the Trainer out of its area. Collect dropped Mega Power with the borrowed Lucario, then use its Fighting moves after you Mega Evolve.'],
+  9:['Watch Absol’s expanding Dark Pulse and move the Trainer out of its area. Attack with borrowed Lucario to drop Mega Power orbs. Run over them with your Trainer, then Mega Evolve Lucario when the gauge is full. Use Fighting moves after Mega Evolving.'],
   10:['Vinnie’s last Pokémon is Mega Drampa; keep an Ice, Fighting or Fairy answer after handling Houndoom, Sharpedo and Buneary.','The Slowbro, Camerupt and Victreebel cases form a set. Check their separate mission cards and report back after all three are resolved.'],
   11:['Slowbro is Water/Psychic: Electric and Grass hit its Water half, while Dark or Ghost hits its Psychic half. Move along the island edge to avoid the spreading whirlpools.'],
   12:['The scaffolding approach includes Trainer challenges before the rooftop fight. Camerupt is Fire/Ground and takes fourfold Water damage; leave the rock chain before it ignites.'],
