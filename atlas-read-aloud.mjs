@@ -69,6 +69,29 @@ export function speechChunks(text) {
   return sections;
 }
 
+const voicePreferenceKey = 'atlas-read-aloud-voice-v1';
+const voiceId = voice => JSON.stringify([voice.voiceURI, voice.name, voice.lang]);
+
+export function getLocalVoiceChoices(synth) {
+  try {
+    const choices = new Map();
+    for (const candidate of synth?.getVoices?.() || []) {
+      if (candidate.localService === true && /^en(?:[-_]|$)/i.test(candidate.lang) &&
+          candidate.name && !choices.has(voiceId(candidate))) choices.set(voiceId(candidate), candidate);
+    }
+    return choices;
+  } catch {
+    return new Map();
+  }
+}
+
+export function selectDeviceVoice(choices, preference, locale) {
+  return choices.get(preference) ||
+    [...choices.values()].find(candidate => candidate.lang.toLowerCase() === locale) ||
+    [...choices.values()].find(candidate => candidate.default) ||
+    choices.values().next().value;
+}
+
 export function mountReadAloud(doc = document) {
   const win = doc.defaultView;
   const synth = win.speechSynthesis;
@@ -90,6 +113,9 @@ export function mountReadAloud(doc = document) {
   let active = null;
   let rate = 1;
   let voice;
+  let voiceChoices = new Map();
+  let preferredVoice = '';
+  try { preferredVoice = win.localStorage.getItem(voicePreferenceKey) || ''; } catch { /* session only */ }
   let context;
 
   const visible = node => {
@@ -142,15 +168,27 @@ export function mountReadAloud(doc = document) {
     return parts.join('').split('\n').map(normalize).filter(Boolean).join('\n');
   }
 
-  function updateVoice() {
-    try {
-      const locale = (doc.documentElement.lang || win.navigator.language || 'en').toLowerCase();
-      const english = (synth?.getVoices?.() || []).filter(voice => voice.localService && /^en(?:[-_]|$)/i.test(voice.lang));
-      voice = english.find(candidate => candidate.lang.toLowerCase() === locale)
-        || english.find(candidate => candidate.default) || english[0];
-    } catch {
-      voice = undefined;
+  function syncVoicePicker(select) {
+    const options = [[ '', voiceChoices.size ? 'Automatic' : 'Automatic (offline voice)' ],
+      ...[...voiceChoices].map(([id, candidate]) => [id, candidate.name + ' (' + candidate.lang + ')'])];
+    if (select.options.length !== options.length ||
+        options.some(([value, label], i) => select.options[i].value !== value || select.options[i].textContent !== label)) {
+      select.replaceChildren(...options.map(([value, label]) => {
+        const option = doc.createElement('option');
+        option.value = value;
+        option.textContent = label;
+        return option;
+      }));
     }
+    select.value = voiceChoices.has(preferredVoice) ? preferredVoice : '';
+    select.disabled = !voiceChoices.size;
+  }
+
+  function updateVoice() {
+    voiceChoices = Utterance ? getLocalVoiceChoices(synth) : new Map();
+    const locale = (doc.documentElement.lang || win.navigator.language || 'en').toLowerCase();
+    voice = selectDeviceVoice(voiceChoices, preferredVoice, locale);
+    for (const picker of root.querySelectorAll('[data-atlas-speech-voice]')) syncVoicePicker(picker);
   }
 
   synth?.addEventListener?.('voiceschanged', updateVoice);
@@ -352,6 +390,26 @@ export function mountReadAloud(doc = document) {
       speed.append(option);
     }
     speedLabel.append(speed);
+    speed.dataset.atlasSpeechSpeed = '';
+
+    const voiceLabel = doc.createElement('label');
+    voiceLabel.textContent = 'Voice';
+    voiceLabel.className = 'atlas-speech-voice-label';
+    const voicePicker = doc.createElement('select');
+    voicePicker.dataset.atlasSpeechVoice = '';
+    syncVoicePicker(voicePicker);
+    voicePicker.addEventListener('focus', updateVoice);
+    voicePicker.addEventListener('change', () => {
+      const requested = voicePicker.value;
+      if (requested && !voiceChoices.has(requested)) return;
+      preferredVoice = requested;
+      try { win.localStorage.setItem(voicePreferenceKey, preferredVoice); } catch { /* session only */ }
+      updateVoice();
+      if (!active || active.scope !== scope) status.textContent = 'Voice set. Try Test Voice.';
+      else status.textContent = 'Voice set for the next reading. Use Test Voice to hear it now.';
+    });
+    voiceLabel.append(voicePicker);
+
 
     function button(label, action, icon) {
       const node = doc.createElement('button');
@@ -387,7 +445,7 @@ export function mountReadAloud(doc = document) {
     const stopButton = button('Stop', () => { if (active?.scope === scope) stop(); }, '⏹️');
     const restart = button('Restart', () => start(scope, ui, active?.scope === scope && active.sample), '🔄');
     button('Test Voice', () => start(scope, ui, true));
-    actions.append(speedLabel);
+    actions.append(voiceLabel, speedLabel);
     panel.append(actions, status);
 
     const ui = {
@@ -413,7 +471,7 @@ export function mountReadAloud(doc = document) {
     speed.addEventListener('focus', () => { speed.value = String(rate); });
     speed.addEventListener('change', () => {
       rate = Number(speed.value);
-      for (const select of root.querySelectorAll('[data-atlas-speech-controls] select')) select.value = String(rate);
+      for (const select of root.querySelectorAll('[data-atlas-speech-speed]')) select.value = String(rate);
       if (active && !active.paused) {
         cancel(active);
         speak(active);

@@ -64,3 +64,21 @@
   color: inherit;
   font: .875rem/1.45 system-ui, sans-serif;
 }
+
+/* Keep system voice names from widening compact reward cards. */
+.atlas-speech-actions .atlas-speech-voice-label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 0 1 13rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.atlas-speech-voice-label select {
+  width: 100%;
+  min-width: 0;
+}
+
+.atlas-speech-voice-label select:disabled {
+  cursor: default;
+}
