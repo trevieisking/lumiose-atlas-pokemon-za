@@ -1,5 +1,31 @@
 # Pokémon Atlas final completion plan
 
+## Buddy Vidz on-page video guides
+
+**13 December owner direction; recorded 14 December · Buddy · draft only.** Use one reusable on-page player, with a dedicated written route and gameplay pictures where already approved for each verified Buddy Vidz video. Start with Cobalion and Hoopa Unbound in [draft #368](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/368) at `62e6dbd74e5527d31f0606853fdf78676eb56d5e`; later candidates are Zeraora, Rayquaza, Groudon, Kyogre, Darkrai, Heatran and Zygarde after titles/routes are matched. Credit Buddy Vidz. Stream Bandit’s single-video player informed the reusable approach, not a change to Stream Bandit or its group player.
+
+For this trial use the public YouTube embeds only, on Atlas itself. No redirect and no private Mux URLs in the plan or public guide. A loaded player in Buddy’s browser is not evidence of playback past 0:00. Before reusing the template, verify small-phone player dimensions and no horizontal overflow at 320/360 px. Give the owner both guide links only once an approved private HTTPS preview is genuinely available; have him try playback past 0:00 in his Chrome without leaving Atlas. Keep the existing live URL, Read Aloud, saved progress and previous release untouched until acceptance. Track the owner’s OpenAI playback report separately; do not claim a response or block the private Chrome test on it.
+
+**Separate deferred reviews (19:30–19:34 UK):** [Video one](https://youtu.be/eLnn8nAqI6U) and [video two](https://youtu.be/NkfdHhkjAzU) are held until after Chatternet launches and the owner supplies any needed Mux links. Do not conflate those reviews with the two-page playback trial. No additional images saved in this plan reconciliation.
+
+## Buddy and Sativa coordinated checks
+
+**Current cadence (13 December, 18:28 UK):** every 10 minutes for the existing shared rotation; this supersedes the original 20-minute instruction below. Check the [shared handoff](https://github.com/trevieisking/stream-bandit/blob/docs/stream-bandit-creator-sites-roadmap/docs/CHATTERFRIENDS-AUDIT-ROTATION-AND-LANDING.md#buddy-and-sativa-coordinated-checks) for current priorities, avoid duplicate work, and keep one editor and one independent reviewer on a pinned change. No deadline to ship. For routine work, send a direct click-test link only once a verified change is online (13 December, 23:39 UK); log other outcomes quietly. This note does not change anyone’s schedule or release gates.
+
+13 December 2026, 13:42 UK (UTC), owner decision; Buddy initial handoff. Every 20 minutes Buddy checks Chatternet, Stream Bandit / Web Builder, Lumiose Atlas and Code Labs. The previous 30-minute cadence is superseded for these lanes. Use the [shared work and review index](https://github.com/trevieisking/stream-bandit/blob/docs/stream-bandit-creator-sites-roadmap/docs/CHATTERFRIENDS-AUDIT-ROTATION-AND-LANDING.md#buddy-and-sativa-coordinated-checks) before picking work. This is a note for Sativa in the plans, not a change to Sativa's own schedule.
+
+**Lumiose Atlas.** Buddy owns GitHub source, preservation and release parity. Sativa, please independently validate [HOME clarification draft #366](https://github.com/trevieisking/lumiose-atlas-pokemon-za/pull/366) (`b9984b102513efca557e0a26ded6a0fcfa5b2786`) and check the intended reading/search path on phone when an approved preview is available. Keep Read Aloud, current URLs, player checkmarks and photo PR #226 intact. Record both GitHub and Workspace targets and rollback versions separately; a check on one is not proof for the other.
+
+**Coordinate and record:** Before editing, check the latest owner and both reviewers' entries. Claim one narrow task; independently review a different case or an exact pinned candidate. After each change, update the relevant master plan with UK date/time, author, affected files, exact PR/commit, tests and what was not checked, draft/live status, next reviewer/link and last-known-good rollback. Verify readback and preserve existing URLs, permissions, working data and fallbacks. Keep unchanged checks quiet and summarised; never overwrite the other reviewer’s evidence.
+
+**Release and alerts:** Fix and test reversibly. Promote ordinary, already authorised fixes without another prompt only when exact evidence, independent checks, applicable device checks and rollback pass; verify the actual live result. Keep separately gated traffic switches, real account/access changes, DNS, schema, purchases/billing and Protected Writer held. Tell Trev only about verified live changes or independently confirmed user-facing breakage; keep working on safe items.
+
+## Owner access handoff — before account or settings work
+
+- Buddy first checks what existing authorised access can answer. If Trev is needed for Supabase, GitHub, IONOS or another service, name the exact service and page to open, what to look for, and whether the step is read-only. Ask for only the minimum redacted screenshot when it will answer the question; say what to leave untouched.
+- If a sign-in is needed, Buddy opens the verified service in the browser and hands control to Trev. Trev signs in directly on that site and returns control when ready. Never send passwords, one-time codes, recovery codes, API keys or magic links in chat or screenshots.
+- Signing in or sharing a screenshot is not approval to change settings, permissions, billing or live sites. Keep the project’s existing approval and release safeguards. Continue independent work while waiting when possible.
+
 ## 6 December — 3D pickup focus correction (v116)
 
 Switching from the rooftop Great Ball to the Old Building or Coulant Waterway Rare Candy now clears the gazebo and cancels its pending camera movement. The selected pickup still shows its own floor, directions and evidence. No pickup pins, photos, progress keys, Read Aloud or 2D map code changed. Photo intake PR #226 remains open.
