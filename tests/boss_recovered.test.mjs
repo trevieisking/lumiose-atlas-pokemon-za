@@ -12,6 +12,16 @@ assert.equal((html.match(/data-boss-card(?:\s|>)/g)||[]).length,28);
 for(const c of cards){
   assert.ok(html.includes('id="'+c.id+'"'),"Missing boss "+c.name);
   for(const field of ["name","counter","move","watch","tactic"]){
+    // Mission 09: retain the original PDF transcription, but the visible Absol
+    // tactic has one documented gameplay clarification (Trainer collects orbs).
+    if(c.id==="boss-01" && field==="tactic"){
+      assert.equal(c.tactic,"Use the Lucario lent to you for this fight. Attack to release Mega Power, collect the orbs and Mega Evolve Lucario. Leave the large Dark Pulse circle before it hits, then use Fighting moves during Absol’s recovery.","Original Absol PDF tactic changed");
+      const card=html.match(/<article class="boss-card" id="boss-01"[^>]*>[\s\S]*?<\/article>/)?.[0];
+      assert.ok(card,"Missing exact Absol card");
+      const reviewed="Use the Lucario lent to you for this fight. Attack with Lucario to release Mega Power orbs, run over them with your Trainer, then Mega Evolve Lucario when the gauge is full. Leave the large Dark Pulse circle before it hits, then use Fighting moves during Absol’s recovery.";
+      assert.ok(card.includes("<p>"+reviewed+"</p>"),"Reviewed Mission 09 Absol tactic missing from its card");
+      continue;
+    }
     const escaped=c[field].replace(/&/g,"&amp;").replace(/</g,"&lt;");
     assert.ok(html.includes(escaped),"PDF transcription missing "+c.name+" / "+field);
   }
